@@ -75,7 +75,6 @@
 
     .container { max-width: 980px; margin: 0 auto; padding: 16px; }
 
-    /* HERO CHOIX ACHETER / VENDEZ */
     .hero {
       background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
       color: #fff; border-radius: 20px; padding: 24px 20px; margin-bottom: 16px;
@@ -100,7 +99,6 @@
     .hero-points { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; position: relative; z-index: 1; }
     .hero-points span { background: rgba(255,255,255,.18); padding: 4px 11px; border-radius: 999px; font-size: .74rem; font-weight: 600; }
 
-    /* BARRE DE RECHERCHE */
     .search-box {
       position: relative;
       margin-bottom: 14px;
@@ -124,7 +122,6 @@
       pointer-events: none;
     }
 
-    /* BANNIÈRE STATS BOUTIQUE CLIENT */
     .shop-trust-bar {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -147,7 +144,6 @@
       color: var(--muted);
     }
 
-    /* GRILLE PRODUITS RESPONSIVE (2 -> 3 -> 4 COLONNES) */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -390,7 +386,6 @@
     }
     .qty-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* MODALE ÉDITION PRODUIT */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15,23,42,.55); backdrop-filter: blur(3px);
       z-index: 45; display: flex; align-items: center; justify-content: center; padding: 16px;
@@ -400,7 +395,6 @@
       background: #fff; border-radius: 18px; padding: 18px; box-shadow: 0 20px 50px rgba(15,23,42,.3);
     }
 
-    /* BOUTON FLOTTANT PANIER & TIROIR PANIER */
     .floating-cart-btn {
       position: fixed; right: 16px; bottom: 84px; z-index: 25;
       background: linear-gradient(135deg, var(--accent), var(--accent-dark));
@@ -463,12 +457,10 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <!-- BOUTON FLOTTANT PANIER -->
   <button type="button" class="floating-cart-btn hidden" id="btn-ouvrir-panier" onclick="ouvrirPanier()">
     Panier (<span id="panier-count">0</span>) • <span id="panier-total-mini">0 FCFA</span>
   </button>
 
-  <!-- TIROIR PANIER & VALIDATION COMMANDE -->
   <div id="drawer-panier" class="cart-drawer hidden" onclick="fermerPanierSiBackdrop(event)">
     <div class="cart-panel">
       <div class="list-item-header" style="margin-bottom:14px;">
@@ -479,7 +471,6 @@
     </div>
   </div>
 
-  <!-- MODALE MODIFIER UN PRODUIT -->
   <div id="modal-edit-item" class="modal-backdrop hidden" onclick="fermerModaleEditSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:12px;">
@@ -529,7 +520,6 @@
   </div>
 
   <main class="container">
-    <!-- VUE CLIENT (?boutique=..., ?lien=... ou ?recu=...) -->
     <section id="vue-client" class="hidden">
       <div id="contenu-client">Chargement...</div>
       <div id="confirmation-commande-vitrine" class="hidden" style="margin-top:12px;"></div>
@@ -538,7 +528,6 @@
       </div>
     </section>
 
-    <!-- ACCUEIL VISITEUR AVEC CHOIX ACHETER / VENDEZ + VITRINE MARCHÉ -->
     <section id="section-accueil-public" class="hidden">
       <div class="hero">
         <h2>Vendez, encaissez, prouvez.</h2>
@@ -547,7 +536,7 @@
           <button type="button" class="btn btn-acheter" onclick="allerVitrineMarche()">Acheter</button>
           <button type="button" class="btn btn-vendez" onclick="allerEspaceVendez()">Vendez</button>
         </div>
-        <div class="hero-points"><span>Boutiques vérifiées</span><span>Recherche rapide</span><span>Paiements & Reçus</span></div>
+        <div class="hero-points"><span>Boutiques vérifiées</span><span>Recherche rapide</span><span>Service Client 0173110743</span></div>
       </div>
 
       <div id="vitrine-marche-section" class="card">
@@ -565,7 +554,6 @@
         <div id="confirmation-commande-accueil" class="hidden" style="margin-top:12px;"></div>
       </div>
 
-      <!-- PORTAIL CONNEXION / INSCRIPTION -->
       <div id="portail-vendeur" class="card">
         <h2>Espace Vendeur Vendoz</h2>
         <div class="auth-tabs">
@@ -587,7 +575,7 @@
 
         <div id="form-inscription" class="hidden">
           <p style="color:var(--muted);font-size:0.84rem;margin-bottom:10px;">
-            Démarrez gratuitement (jusqu'à 3 produits), passez à l'illimité (2 500 FCFA/mois) ou obtenez le badge vérifié (5 000 FCFA une seule fois).
+            Démarrez gratuitement (jusqu'à 5 produits), passez à l'illimité (2 500 FCFA/mois) ou obtenez le badge vérifié (5 000 FCFA une seule fois).
           </p>
           <div class="form-group">
             <label>Nom de l'activité / boutique</label>
@@ -606,7 +594,6 @@
       </div>
     </section>
 
-    <!-- ESPACE VENDEUR CONNECTÉ -->
     <div id="espace-vendeur" class="hidden">
       <section id="tab-dashboard" class="tab-content">
         <div class="stats-grid">
@@ -637,7 +624,7 @@
             <span id="badge-plan-card" class="plan-pill plan-gratuit">Gratuit</span>
           </div>
           <p id="description-plan" style="color:var(--muted);font-size:0.84rem;">
-            Formule Gratuit (0 FCFA/mois) : jusqu'à 3 produits actifs. Articles illimités : 2 500 FCFA/mois. Badge de vérification boutique : 5 000 FCFA une seule fois.
+            Formule Gratuit : jusqu'à 5 produits. Articles illimités : 2 500 FCFA/mois. Badge de vérification boutique : 5 000 FCFA (paiement unique). Service Client : 0173110743.
           </p>
           <div class="btn-row" id="actions-plan-pro">
             <a class="btn btn-whatsapp btn-sm" id="btn-demander-pro" href="#" target="_blank" rel="noopener">
@@ -645,6 +632,9 @@
             </a>
             <a class="btn btn-primary btn-sm" id="btn-demander-badge" href="#" target="_blank" rel="noopener">
               Badge vérifié (5 000 FCFA unique) sur WhatsApp
+            </a>
+            <a class="btn btn-outline btn-sm" id="btn-service-client-dash" href="#" target="_blank" rel="noopener">
+              Service Client WhatsApp (0173110743)
             </a>
           </div>
         </div>
@@ -692,11 +682,11 @@
         <div class="card">
           <div class="list-item-header">
             <h3>Ajouter un produit ou service</h3>
-            <span class="badge badge-nouvelle" id="compteur-quota-catalogue">0 / 3 produits</span>
+            <span class="badge badge-nouvelle" id="compteur-quota-catalogue">0 / 5 produits</span>
           </div>
 
           <div id="alerte-limite-gratuit" class="limit-banner hidden">
-            <strong>Limite de 3 produits atteinte (Mode Gratuit).</strong><br />
+            <strong>Limite de 5 produits atteinte (Mode Gratuit).</strong><br />
             Passez aux articles illimités à <strong>2 500 FCFA / mois</strong> ou demandez le badge vérifié à <strong>5 000 FCFA (paiement unique)</strong>.
             <div class="btn-row">
               <a class="btn btn-whatsapp btn-sm" id="btn-upgrade-catalogue" href="#" target="_blank" rel="noopener">
@@ -704,6 +694,9 @@
               </a>
               <a class="btn btn-primary btn-sm" id="btn-badge-catalogue" href="#" target="_blank" rel="noopener">
                 Badge vérifié (5 000 FCFA unique)
+              </a>
+              <a class="btn btn-outline btn-sm" id="btn-service-client-cat" href="#" target="_blank" rel="noopener">
+                Service Client (0173110743)
               </a>
             </div>
           </div>
@@ -824,10 +817,10 @@
       SCRIPT_URL: "https://script.google.com/macros/s/AKfycbz1xcsI5qxIjO1i5bMQBpmKRDt-3xMltBegKE2p1IDs3A8AcMC1QrOhTmNGYBDWUAWD/exec",
       DEVISE: "FCFA",
       DEFAULT_COUNTRY_CODE: "225",
-      LIMITE_GRATUITE_PRODUITS: 3,
+      LIMITE_GRATUITE_PRODUITS: 5,
       TARIF_ILLIMITE_MENSUEL: "2 500 FCFA/mois",
       TARIF_BADGE_UNIQUE: "5 000 FCFA (paiement unique)",
-      SUPPORT_WHATSAPP: "2250700000000",
+      SUPPORT_WHATSAPP: "2250173110743",
       STORAGE_KEY: "vendoz_compte_v1"
     };
 
@@ -937,6 +930,17 @@
         const url = document.getElementById("url-vitrine-vendeur").textContent;
         window.location.href = url;
       });
+    }
+
+    function formaterTelephoneAffiche(telRaw) {
+      let digits = String(telRaw || "").replace(/\D/g, "");
+      if (digits.startsWith(CONFIG.DEFAULT_COUNTRY_CODE) && digits.length === 13) {
+        digits = digits.slice(3);
+      }
+      if (digits.length === 9 && /^[0157]/.test(digits)) {
+        digits = "0" + digits;
+      }
+      return digits || String(telRaw || "").trim();
     }
 
     function estBoutiqueVerifiee(val) {
@@ -1288,7 +1292,7 @@
       if (!entries.length) return showToast("Votre panier est vide.");
 
       const nom = document.getElementById("pan-cli-nom").value.trim();
-      const tel = document.getElementById("pan-cli-tel").value.trim();
+      const tel = formaterTelephoneAffiche(document.getElementById("pan-cli-tel").value.trim());
       const adresse = document.getElementById("pan-cli-adresse").value.trim();
       const canal = document.getElementById("pan-cli-canal").value;
 
@@ -1390,7 +1394,7 @@
     }
 
     function normalizePhoneDigits(raw) {
-      return String(raw || "").replace(/\D/g, "");
+      return formaterTelephoneAffiche(raw).replace(/\D/g, "");
     }
 
     function safeParseItems(raw) {
@@ -1409,10 +1413,12 @@
     }
 
     function buildWhatsAppUrl(texte, telRaw = "") {
-      const digits = normalizePhoneDigits(telRaw);
+      const digits = String(telRaw || "").replace(/\D/g, "");
       let phone = "";
       if (digits.length === 10) {
         phone = CONFIG.DEFAULT_COUNTRY_CODE + digits;
+      } else if (digits.length === 9 && /^[0157]/.test(digits)) {
+        phone = CONFIG.DEFAULT_COUNTRY_CODE + "0" + digits;
       } else if (digits.length > 10) {
         phone = digits;
       }
@@ -1420,24 +1426,38 @@
       return `${base}?text=${encodeURIComponent(texte)}`;
     }
 
+    function getUrlServiceClientWhatsApp(sujet = "Assistance Vendoz") {
+      const compte = state.compte || {};
+      const telAffiche = compte.telephone ? formaterTelephoneAffiche(compte.telephone) : "";
+      const msg = [
+        `Bonjour *Service Client Vendoz* (${sujet}) :`,
+        compte.nom_activite ? `Boutique : *${compte.nom_activite}*` : "",
+        compte.id_compte ? `ID Compte : ${compte.id_compte}` : "",
+        telAffiche ? `Téléphone : ${telAffiche}` : ""
+      ].filter(Boolean).join("\n");
+      return buildWhatsAppUrl(msg, CONFIG.SUPPORT_WHATSAPP);
+    }
+
     function getUrlUpgradeIllimiteWhatsApp() {
       const compte = state.compte || {};
+      const telAffiche = formaterTelephoneAffiche(compte.telephone);
       const msg = [
-        `Bonjour *Vendoz*, je souhaite activer les *articles illimités* (${CONFIG.TARIF_ILLIMITE_MENSUEL}) :`,
+        `Bonjour *Service Client Vendoz*, je souhaite activer les *articles illimités* (${CONFIG.TARIF_ILLIMITE_MENSUEL}) :`,
         `Boutique : *${compte.nom_activite || "Mon activité"}*`,
         `ID Compte : ${compte.id_compte || ""}`,
-        `Téléphone : ${compte.telephone || ""}`
+        `Téléphone : ${telAffiche}`
       ].join("\n");
       return buildWhatsAppUrl(msg, CONFIG.SUPPORT_WHATSAPP);
     }
 
     function getUrlBadgeVerifieWhatsApp() {
       const compte = state.compte || {};
+      const telAffiche = formaterTelephoneAffiche(compte.telephone);
       const msg = [
-        `Bonjour *Vendoz*, je souhaite obtenir le *Badge de vérification boutique* (${CONFIG.TARIF_BADGE_UNIQUE}) :`,
+        `Bonjour *Service Client Vendoz*, je souhaite obtenir le *Badge de vérification boutique* (${CONFIG.TARIF_BADGE_UNIQUE}) :`,
         `Boutique : *${compte.nom_activite || "Mon activité"}*`,
         `ID Compte : ${compte.id_compte || ""}`,
-        `Téléphone : ${compte.telephone || ""}`
+        `Téléphone : ${telAffiche}`
       ].join("\n");
       return buildWhatsAppUrl(msg, CONFIG.SUPPORT_WHATSAPP);
     }
@@ -1527,9 +1547,10 @@
         state.vitrineData = res;
         const b = res.boutique || {};
         const verifie = estBoutiqueVerifiee(b.est_verifie);
+        const telBoutique = formaterTelephoneAffiche(b.telephone);
 
         document.getElementById("titre-boutique").innerHTML = `${escapeHtml(b.nom_activite || "Boutique Vendoz")} ${renderBadgeVerifie(verifie)}`;
-        document.getElementById("sous-titre-boutique").textContent = b.telephone ? "Contact : " + b.telephone : "Catalogue Vendoz";
+        document.getElementById("sous-titre-boutique").textContent = telBoutique ? "Contact : " + telBoutique : "Catalogue Vendoz";
         renderVitrineClient();
       } catch (err) {
         box.innerHTML = `<div class="card"><p style="color:#b91c1c;">${escapeHtml(err.message)}</p></div>`;
@@ -1571,7 +1592,7 @@
           id_compte: boutique.id_compte,
           nom_activite: boutique.nom_activite,
           slug_vitrine: boutique.slug_vitrine || slugifyLocal(boutique.nom_activite),
-          tel_vendeur: boutique.telephone,
+          tel_vendeur: formaterTelephoneAffiche(boutique.telephone),
           est_verifie: verifie
         };
         const encoded = encodeURIComponent(JSON.stringify(payloadItem));
@@ -1687,6 +1708,7 @@
         state.compte = JSON.parse(saved);
         if (!state.compte.slug_vitrine) state.compte.slug_vitrine = slugifyLocal(state.compte.nom_activite);
         if (!state.compte.plan) state.compte.plan = "gratuit";
+        if (state.compte.telephone) state.compte.telephone = formaterTelephoneAffiche(state.compte.telephone);
         localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.compte));
         document.getElementById("espace-vendeur").classList.remove("hidden");
         document.getElementById("btn-deconnexion").classList.remove("hidden");
@@ -1746,6 +1768,7 @@
         if (!res || !res.compte) {
           throw lastError || new Error("Téléphone ou code PIN incorrect.");
         }
+        res.compte.telephone = formaterTelephoneAffiche(res.compte.telephone || digits);
         state.compte = res.compte;
         localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.compte));
         window.location.reload();
@@ -1771,6 +1794,7 @@
           pin: pin,
           mode_actif: "tout"
         });
+        res.compte.telephone = formaterTelephoneAffiche(res.compte.telephone || digits);
         state.compte = res.compte;
         localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.compte));
         window.location.reload();
@@ -1801,9 +1825,11 @@
       const descEl = document.getElementById("description-plan");
       const btnIllimite = document.getElementById("btn-demander-pro");
       const btnBadge = document.getElementById("btn-demander-badge");
+      const btnSupportDash = document.getElementById("btn-service-client-dash");
 
       btnIllimite.href = getUrlUpgradeIllimiteWhatsApp();
       btnBadge.href = getUrlBadgeVerifieWhatsApp();
+      btnSupportDash.href = getUrlServiceClientWhatsApp("Support vendeur");
 
       btnIllimite.classList.toggle("hidden", estIllimite);
       btnBadge.classList.toggle("hidden", verifie);
@@ -1814,7 +1840,8 @@
           : `Formule Gratuit : jusqu'à ${CONFIG.LIMITE_GRATUITE_PRODUITS} produits. Articles illimités : ${CONFIG.TARIF_ILLIMITE_MENSUEL}.`,
         verifie
           ? "Votre boutique possède le badge de vérification officiel."
-          : `Badge de vérification boutique : ${CONFIG.TARIF_BADGE_UNIQUE}.`
+          : `Badge de vérification boutique : ${CONFIG.TARIF_BADGE_UNIQUE}.`,
+        "Service Client : 0173110743."
       ].join(" ");
     }
 
@@ -1835,6 +1862,7 @@
           alerteEl.classList.remove("hidden");
           document.getElementById("btn-upgrade-catalogue").href = getUrlUpgradeIllimiteWhatsApp();
           document.getElementById("btn-badge-catalogue").href = getUrlBadgeVerifieWhatsApp();
+          document.getElementById("btn-service-client-cat").href = getUrlServiceClientWhatsApp("Limite catalogue");
           formEl.classList.add("hidden");
         } else {
           alerteEl.classList.add("hidden");
@@ -1864,6 +1892,7 @@
         ]);
         if (dashRes.plan) state.compte.plan = dashRes.plan;
         if (dashRes.est_verifie !== undefined) state.compte.est_verifie = estBoutiqueVerifiee(dashRes.est_verifie);
+        if (dashRes.telephone) state.compte.telephone = formaterTelephoneAffiche(dashRes.telephone);
         localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.compte));
         afficherHeaderCompte();
 
@@ -1911,13 +1940,14 @@
               ? `<div class="order-items-list">${articles.map(a => `<div>• <strong>${Number(a.qte || 1)}×</strong> ${escapeHtml(a.titre || "Article")} (${formatMontant(Number(a.prix || 0) * Number(a.qte || 1))})</div>`).join("")}</div>`
               : "";
             const statutActuel = c.statut_commande || "nouvelle";
-            const waClient = c.tel_client
-              ? buildWhatsAppUrl(`Bonjour ${c.nom_client || ""}, votre commande *${c.numero_commande || c.id_commande}* chez *${state.compte.nom_activite}* est *${formatStatutCommande(statutActuel)}*.`, c.tel_client)
+            const telCli = formaterTelephoneAffiche(c.tel_client);
+            const waClient = telCli
+              ? buildWhatsAppUrl(`Bonjour ${c.nom_client || ""}, votre commande *${c.numero_commande || c.id_commande}* chez *${state.compte.nom_activite}* est *${formatStatutCommande(statutActuel)}*.`, telCli)
               : "";
             return `
               <div class="list-item">
                 <div class="list-item-header"><strong>${escapeHtml(c.numero_commande || c.id_commande)}</strong><span class="badge badge-${escapeHtml(statutActuel)}">${escapeHtml(formatStatutCommande(statutActuel))}</span></div>
-                <div>Client : <strong>${escapeHtml(c.nom_client || "Client")}</strong> ${c.tel_client ? `(${escapeHtml(c.tel_client)})` : ""} — <strong>${formatMontant(c.montant_total)}</strong></div>
+                <div>Client : <strong>${escapeHtml(c.nom_client || "Client")}</strong> ${telCli ? `(${escapeHtml(telCli)})` : ""} — <strong>${formatMontant(c.montant_total)}</strong></div>
                 ${c.adresse_livraison ? `<div style="font-size:0.83rem;color:var(--muted);margin-top:2px;">Adresse : ${escapeHtml(c.adresse_livraison)}</div>` : ""}
                 ${articlesHtml}
                 <div class="btn-row">
@@ -2051,7 +2081,7 @@
       const montant = Number(document.getElementById("vente-montant").value);
       const canal = document.getElementById("vente-canal").value;
       const nom_client = document.getElementById("vente-client").value.trim() || "Client";
-      const tel_client = document.getElementById("vente-tel").value.trim();
+      const tel_client = formaterTelephoneAffiche(document.getElementById("vente-tel").value.trim());
       if (isNaN(montant) || montant <= 0) return showToast("Indiquez un montant supérieur à 0.");
 
       const items = (opt && opt.value)
