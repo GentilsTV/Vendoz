@@ -911,7 +911,7 @@
       reader.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
-          const maxSize = 600;
+          const maxSize = 480;
           let width = img.width;
           let height = img.height;
           if (width > height && width > maxSize) {
@@ -928,7 +928,7 @@
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, width, height);
 
-          onDone(canvas.toDataURL("image/jpeg", 0.72));
+          onDone(canvas.toDataURL("image/jpeg", 0.65));
         };
         img.src = ev.target.result;
       };
@@ -942,19 +942,37 @@
       document.getElementById("apercu-image-box").classList.add("hidden");
     }
 
+    function extraireUrlImage(itemObj) {
+      if (!itemObj) return "";
+      const candidates = [
+        itemObj.image,
+        itemObj.image_url,
+        itemObj.photo,
+        itemObj.url_image
+      ];
+      for (const val of candidates) {
+        const clean = String(val || "").trim();
+        if (!clean) continue;
+        if (/^data:image\/[a-zA-Z0-9+.-]+;base64,/.test(clean) || /^https?:\/\//i.test(clean) || clean.startsWith("/")) {
+          return clean;
+        }
+      }
+      return "";
+    }
+
     function renderGridImage(itemObj) {
-      const imgUrl = itemObj.image || itemObj.image_url || "";
-      if (imgUrl && (/^data:image\//.test(imgUrl) || /^https?:\/\//.test(imgUrl))) {
-        return `<img class="shop-img" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(itemObj.titre || "Article")}" />`;
+      const imgUrl = extraireUrlImage(itemObj);
+      if (imgUrl) {
+        return `<img class="shop-img" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(itemObj.titre || "Article")}" loading="lazy" onerror="this.outerHTML='<div class=\\'shop-img-placeholder\\'>${escapeHtml((itemObj.titre || "VZ").slice(0, 2).toUpperCase())}</div>'" />`;
       }
       const initiales = escapeHtml((itemObj.titre || "VZ").slice(0, 2).toUpperCase());
       return `<div class="shop-img-placeholder">${initiales}</div>`;
     }
 
     function renderThumbImage(itemObj) {
-      const imgUrl = itemObj.image || itemObj.image_url || "";
-      if (imgUrl && (/^data:image\//.test(imgUrl) || /^https?:\/\//.test(imgUrl))) {
-        return `<img class="product-thumb" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(itemObj.titre || "Article")}" />`;
+      const imgUrl = extraireUrlImage(itemObj);
+      if (imgUrl) {
+        return `<img class="product-thumb" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(itemObj.titre || "Article")}" loading="lazy" onerror="this.outerHTML='<div class=\\'product-thumb-placeholder\\'>${escapeHtml((itemObj.titre || "VZ").slice(0, 2).toUpperCase())}</div>'" />`;
       }
       const initiales = escapeHtml((itemObj.titre || "VZ").slice(0, 2).toUpperCase());
       return `<div class="product-thumb-placeholder">${initiales}</div>`;
@@ -973,7 +991,7 @@
       document.getElementById("edit-public").value = estPublic ? "true" : "false";
       document.getElementById("edit-image-file").value = "";
 
-      state.imageEditionItem = it.image || "";
+      state.imageEditionItem = extraireUrlImage(it);
       if (state.imageEditionItem) {
         document.getElementById("edit-apercu-img").src = state.imageEditionItem;
         document.getElementById("edit-apercu-box").classList.remove("hidden");
@@ -1036,7 +1054,7 @@
         renderCatalogue(state.catalogue);
         populateVenteSelect(state.catalogue);
         fermerModaleEdit();
-        showToast("Article mis à jour localement.");
+        showToast("Erreur : " + err.message);
       }
     }
 
@@ -1055,15 +1073,7 @@
         chargerAccueilPublic();
         chargerTout();
       } catch (err) {
-        state.catalogue = state.catalogue.filter(c => c.id_item !== idItem);
-        if (state.panier[idItem]) {
-          delete state.panier[idItem];
-          majBoutonPanier();
-        }
-        renderCatalogue(state.catalogue);
-        populateVenteSelect(state.catalogue);
-        majQuotaCatalogueUI();
-        showToast("Article retiré localement.");
+        showToast("Erreur : " + err.message);
       }
     }
 
@@ -1081,7 +1091,7 @@
         id_compte: itemObj.id_compte,
         nom_activite: itemObj.nom_activite || state.vitrineData?.boutique?.nom_activite || "Boutique Vendoz",
         tel_vendeur: itemObj.tel_vendeur || state.vitrineData?.boutique?.telephone || "",
-        image: itemObj.image || ""
+        image: extraireUrlImage(itemObj)
       };
       majBoutonPanier();
       rafraichirListesProduits();
