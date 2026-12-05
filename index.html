@@ -7,18 +7,18 @@
   <title>Vandooz — Vitrine, Paiements & Reçus</title>
   <style>
     :root {
-      --bg: #f6f7fb;
+      --bg: #f8fafc;
       --card: #ffffff;
-      --text: #0b1220;
-      --muted: #667085;
+      --text: #0f172a;
+      --muted: #64748b;
       --primary: #4f46e5;
       --primary-dark: #4338ca;
       --primary-soft: #eef2ff;
       --accent: #f97316;
       --accent-dark: #ea580c;
       --success: #059669;
-      --success-soft: #d1fae5;
-      --verified-bg: #dbeafe;
+      --success-soft: #ecfdf5;
+      --verified-bg: #eff6ff;
       --verified-text: #1d4ed8;
       --whatsapp: #16a34a;
       --whatsapp-dark: #15803d;
@@ -26,371 +26,348 @@
       --danger: #dc2626;
       --pro-bg: #fef3c7;
       --pro-text: #92400e;
-      --border: #e8eaf1;
-      --radius: 16px;
-      --shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 16px rgba(16,24,40,.05);
-      --shadow-lg: 0 8px 28px rgba(79,70,229,.18);
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 1px 2px rgba(15,23,42,.04), 0 2px 8px rgba(15,23,42,.03);
+      --shadow-lg: 0 8px 24px rgba(79,70,229,.16);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
     body {
       font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(900px 300px at 50% -80px, #e0e7ff 0%, transparent 70%), var(--bg);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      padding-bottom: 118px;
+      padding-bottom: 96px;
       -webkit-font-smoothing: antialiased;
     }
 
+    /* TOPBAR COMPACTE (1 LIGNE PRO) */
     .topbar {
-      background: rgba(255,255,255,.92);
-      backdrop-filter: saturate(180%) blur(14px);
-      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      background: rgba(255,255,255,.95);
+      backdrop-filter: saturate(180%) blur(12px);
+      -webkit-backdrop-filter: saturate(180%) blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 10px 14px;
       position: sticky; top: 0; z-index: 15;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      min-height: 58px;
     }
-    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .topbar-title-wrap { min-width: 0; flex: 1; }
     .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .shop-logo-avatar {
-      width: 42px; height: 42px; border-radius: 12px; object-fit: cover;
+      width: 36px; height: 36px; border-radius: 10px; object-fit: cover;
       border: 1px solid var(--border); background: var(--primary-soft); flex-shrink: 0;
     }
     .shop-logo-banner {
-      width: 58px; height: 58px; border-radius: 14px; object-fit: cover;
+      width: 54px; height: 54px; border-radius: 14px; object-fit: cover;
       border: 1px solid var(--border); background: var(--primary-soft); flex-shrink: 0;
     }
     .shop-logo-fallback {
-      width: 58px; height: 58px; border-radius: 14px;
+      width: 54px; height: 54px; border-radius: 14px;
       background: linear-gradient(135deg, var(--primary), #7c3aed);
-      color: #fff; font-weight: 800; font-size: 1.2rem;
+      color: #fff; font-weight: 800; font-size: 1.15rem;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .shop-hero-card {
-      display: flex; align-items: flex-start; gap: 12px;
-      background: #f8f9fc; border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px; margin-bottom: 14px;
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1rem; font-weight: 700; cursor: pointer; flex-shrink: 0;
+      transition: background .15s, border-color .15s;
     }
-    .shop-hero-info { flex: 1; min-width: 0; }
-    .shop-hero-title { font-size: 1.08rem; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .shop-detail-line { font-size: .84rem; color: #344054; margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .shop-logo-mini {
-      width: 18px; height: 18px; border-radius: 5px; object-fit: cover;
-      border: 1px solid var(--border); vertical-align: middle; flex-shrink: 0;
-    }
-    .brand-row { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; flex-wrap: wrap; }
+    .icon-btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+    .icon-btn-danger { color: var(--danger); border-color: #fecaca; }
+    .icon-btn-danger:hover { background: #fef2f2; }
+
+    .brand-row { display: flex; align-items: center; gap: 5px; margin-bottom: 1px; }
     .brand-badge {
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
-      color: #fff; font-weight: 800; font-size: .66rem; letter-spacing: .12em;
-      padding: 3px 9px; border-radius: 999px;
+      background: var(--primary);
+      color: #fff; font-weight: 800; font-size: .6rem; letter-spacing: .08em;
+      padding: 2px 7px; border-radius: 999px;
     }
     .plan-pill {
-      display: inline-block; font-weight: 700; font-size: .64rem;
-      padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: .05em;
+      display: inline-block; font-weight: 700; font-size: .6rem;
+      padding: 2px 7px; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em;
     }
-    .plan-gratuit { background: #eef0f6; color: #475467; }
+    .plan-gratuit { background: #f1f5f9; color: #475569; }
     .plan-pro { background: var(--pro-bg); color: var(--pro-text); }
     .verified-pill {
-      display: inline-flex; align-items: center; gap: 4px;
+      display: inline-flex; align-items: center; gap: 3px;
       background: var(--verified-bg); color: var(--verified-text);
-      font-weight: 700; font-size: .66rem; padding: 3px 9px; border-radius: 999px;
+      font-weight: 700; font-size: .64rem; padding: 2px 7px; border-radius: 999px;
       white-space: nowrap;
     }
-    .topbar h1 { font-size: 1.05rem; font-weight: 800; letter-spacing: -.01em; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .topbar small { color: var(--muted); display: block; font-size: .74rem; }
+    .topbar h1 {
+      font-size: .96rem; font-weight: 800; letter-spacing: -.01em;
+      display: flex; align-items: center; gap: 5px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .topbar small {
+      color: var(--muted); display: block; font-size: .72rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
 
-    .container { max-width: 980px; margin: 0 auto; padding: 16px; }
+    .container { max-width: 820px; margin: 0 auto; padding: 14px; }
 
+    /* FICHE BOUTIQUE CLIENT */
+    .shop-hero-card {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-bottom: 12px;
+    }
+    .shop-hero-info { flex: 1; min-width: 0; }
+    .shop-hero-title { font-size: 1.02rem; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .shop-detail-line { font-size: .82rem; color: #334155; margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .shop-logo-mini {
+      width: 16px; height: 16px; border-radius: 4px; object-fit: cover;
+      border: 1px solid var(--border); vertical-align: middle; flex-shrink: 0;
+    }
+
+    /* HERO ACCUEIL PUBLIC */
     .hero {
-      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-      color: #fff; border-radius: 20px; padding: 24px 20px; margin-bottom: 16px;
+      background: linear-gradient(135deg, #4f46e5 0%, #6d28d9 100%);
+      color: #fff; border-radius: 18px; padding: 20px 18px; margin-bottom: 14px;
       box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
     }
-    .hero::after {
-      content: ""; position: absolute; right: -50px; top: -50px; width: 190px; height: 190px;
-      border-radius: 50%; background: rgba(255,255,255,.12);
-    }
-    .hero h2 { font-size: 1.42rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 8px; position: relative; z-index: 1; }
-    .hero p { font-size: .9rem; opacity: .94; margin-bottom: 16px; position: relative; z-index: 1; max-width: 520px; }
-    .hero-cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 440px; position: relative; z-index: 1; }
-    .btn-acheter {
-      background: var(--accent); color: #fff; width: 100%; font-weight: 800;
-      box-shadow: 0 6px 18px rgba(249,115,22,.35);
-    }
+    .hero h2 { font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 6px; }
+    .hero p { font-size: .85rem; opacity: .92; margin-bottom: 14px; max-width: 480px; }
+    .hero-cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 400px; }
+    .btn-acheter { background: var(--accent); color: #fff; width: 100%; font-weight: 700; }
     .btn-acheter:hover { background: var(--accent-dark); }
-    .btn-vendez {
-      background: #fff; color: var(--primary-dark); width: 100%; font-weight: 800;
-      box-shadow: 0 4px 14px rgba(0,0,0,.15);
-    }
-    .hero-actions-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; position: relative; z-index: 1; }
+    .btn-vendez { background: #fff; color: var(--primary-dark); width: 100%; font-weight: 700; }
+    .hero-actions-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
     .hero-pill-btn {
-      background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.28); color: #fff;
-      padding: 6px 12px; border-radius: 999px; font-size: .75rem; font-weight: 700;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
-      transition: background .15s, transform .15s;
+      background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.25); color: #fff;
+      padding: 5px 10px; border-radius: 999px; font-size: .72rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
     }
-    .hero-pill-btn:hover, .hero-pill-btn.active {
-      background: #fff; color: var(--primary-dark);
-    }
+    .hero-pill-btn:hover, .hero-pill-btn.active { background: #fff; color: var(--primary-dark); }
 
-    .search-box { position: relative; margin-bottom: 14px; }
+    .search-box { position: relative; margin-bottom: 12px; }
     .search-input {
-      width: 100%; padding: 12px 16px 12px 40px; border-radius: 999px;
-      border: 1px solid var(--border); background: #fff; font-size: .92rem;
-      box-shadow: var(--shadow);
+      width: 100%; padding: 10px 14px 10px 36px; border-radius: 12px;
+      border: 1px solid var(--border); background: #f8fafc; font-size: .88rem;
     }
     .search-icon {
-      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
-      color: var(--muted); font-size: .95rem; pointer-events: none;
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); font-size: .88rem; pointer-events: none;
     }
 
-    .choice-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    @media (min-width: 600px) {
-      .choice-grid-3 { grid-template-columns: repeat(3, 1fr); }
-    }
+    .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 600px) { .choice-grid-3 { grid-template-columns: repeat(3, 1fr); } }
     .choice-chip {
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #fbfbfd;
-      color: var(--text);
-      font-size: .84rem;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      transition: all .15s ease;
+      padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border);
+      background: #f8fafc; color: var(--text); font-size: .82rem; font-weight: 600;
+      text-align: left; cursor: pointer; display: flex; align-items: center;
+      justify-content: space-between; gap: 6px; transition: all .15s ease;
     }
-    .choice-chip:hover { border-color: #c7d2fe; background: #f8f9fc; }
+    .choice-chip:hover { border-color: #c7d2fe; background: #fff; }
     .choice-chip.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary-dark);
-      font-weight: 700;
-      box-shadow: 0 0 0 3px rgba(79,70,229,.1);
+      background: var(--primary-soft); border-color: var(--primary);
+      color: var(--primary-dark); font-weight: 700;
     }
-    .choice-chip-sub { font-size: .74rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
-    .choice-chip.active .choice-chip-sub { color: var(--primary-dark); }
+    .choice-chip-sub { font-size: .72rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
 
-    .shop-trust-bar {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;
-    }
-    .trust-metric {
-      background: #f8f9fc; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
-    }
-    .trust-metric .num { font-size: 1.05rem; font-weight: 800; color: var(--text); }
-    .trust-metric .lbl { font-size: .74rem; color: var(--muted); }
+    .shop-trust-bar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .trust-metric { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
+    .trust-metric .num { font-size: 1rem; font-weight: 800; color: var(--text); }
+    .trust-metric .lbl { font-size: .72rem; color: var(--muted); }
 
     .social-links-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .social-chip {
       display: inline-flex; align-items: center; gap: 4px;
-      padding: 5px 10px; border-radius: 999px; font-size: .74rem; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px; font-size: .72rem; font-weight: 600;
       text-decoration: none; background: #fff; border: 1px solid var(--border); color: var(--primary-dark);
     }
-    .social-chip:hover { background: var(--primary-soft); border-color: #c7d2fe; }
 
-    .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    @media (min-width: 520px) { .products-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
-    @media (min-width: 820px) { .products-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
+    .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 560px) { .products-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
+    @media (min-width: 820px) { .products-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; } }
 
     .shop-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
-      box-shadow: 0 1px 3px rgba(16,24,40,.05); display: flex; flex-direction: column;
-      justify-content: space-between; transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .shop-card:hover { transform: translateY(-2px); border-color: #d5daf5; box-shadow: var(--shadow); }
-    .shop-img-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; background: #f4f5f9; overflow: hidden; }
+    .shop-img-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; background: #f1f5f9; overflow: hidden; }
     .shop-img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .shop-img-placeholder {
       width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, #eef2ff, #e0e7ff); color: var(--primary-dark);
-      font-weight: 800; font-size: 1.35rem; letter-spacing: .04em;
+      background: var(--primary-soft); color: var(--primary-dark);
+      font-weight: 800; font-size: 1.25rem;
     }
     .quick-add-btn {
-      position: absolute; right: 8px; bottom: 8px; width: 32px; height: 32px; border-radius: 50%;
-      border: none; background: rgba(15,23,42,.84); color: #fff; font-size: 1.15rem; font-weight: 700;
+      position: absolute; right: 8px; bottom: 8px; width: 30px; height: 30px; border-radius: 50%;
+      border: none; background: rgba(15,23,42,.85); color: #fff; font-size: 1.1rem; font-weight: 700;
       display: flex; align-items: center; justify-content: center; cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,.22); transition: background .15s, transform .15s;
     }
-    .quick-add-btn:hover { background: var(--primary); }
-    .quick-add-btn:active { transform: scale(.9); }
-    .shop-card-body { padding: 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .shop-card-body { padding: 9px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
     .shop-title {
-      font-size: .84rem; font-weight: 700; color: var(--text); line-height: 1.3;
+      font-size: .82rem; font-weight: 700; color: var(--text); line-height: 1.3;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .shop-seller-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-    .shop-seller { font-size: .72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .shop-stats-mini { font-size: .69rem; color: #475467; background: #f8f9fc; border: 1px solid var(--border); border-radius: 8px; padding: 4px 6px; }
-    .shop-footer { margin-top: auto; padding-top: 6px; display: flex; flex-direction: column; gap: 6px; }
-    .shop-price { font-size: .9rem; font-weight: 800; color: var(--accent-dark); }
+    .shop-seller { font-size: .7rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .shop-stats-mini { font-size: .68rem; color: #475569; }
+    .shop-footer { margin-top: auto; padding-top: 6px; display: flex; flex-direction: column; gap: 5px; }
+    .shop-price { font-size: .88rem; font-weight: 800; color: var(--accent-dark); }
     .shop-link-btn {
-      width: 100%; padding: 6px 8px; border-radius: 9px; border: 1px solid var(--border);
-      background: #f8f9fc; color: var(--primary-dark); font-size: .73rem; font-weight: 700;
+      width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border);
+      background: #f8fafc; color: var(--primary-dark); font-size: .72rem; font-weight: 700;
       text-align: center; text-decoration: none; display: inline-block;
-      transition: background .15s, border-color .15s;
     }
-    .shop-link-btn:hover { background: var(--primary-soft); border-color: #c7d2fe; }
 
+    /* CARDS & SECTIONS */
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+      padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow);
     }
-    .card h2 { font-size: 1.18rem; font-weight: 800; letter-spacing: -.01em; margin-bottom: 14px; }
-    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .card h4 { font-size: .95rem; font-weight: 700; margin-bottom: 10px; }
+    .card h2 { font-size: 1.08rem; font-weight: 800; margin-bottom: 12px; }
+    .card h3 { font-size: .95rem; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .card h4 { font-size: .9rem; font-weight: 700; margin-bottom: 8px; }
+    .section-header-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .section-header-row h3 { margin-bottom: 0; }
 
     .auth-tabs {
       display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
-      background: #eef0f6; padding: 4px; border-radius: 12px; margin-bottom: 16px;
+      background: #f1f5f9; padding: 4px; border-radius: 10px; margin-bottom: 14px;
     }
     .auth-tab-btn {
-      padding: 10px; border: none; border-radius: 9px; background: transparent;
-      font-weight: 600; font-size: .86rem; color: var(--muted); cursor: pointer; transition: all .2s;
+      padding: 8px; border: none; border-radius: 8px; background: transparent;
+      font-weight: 600; font-size: .84rem; color: var(--muted); cursor: pointer;
     }
-    .auth-tab-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 3px rgba(16,24,40,.1); }
+    .auth-tab-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 2px rgba(15,23,42,.08); }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    /* KPI STATS COMPACTS */
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
     @media (min-width: 720px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
     .stat-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 16px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; box-shadow: var(--shadow);
     }
-    .stat-box::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, #4f46e5, #7c3aed); }
-    .stat-box:nth-child(1)::before { background: linear-gradient(180deg, #059669, #34d399); }
-    .stat-box:nth-child(2)::before { background: linear-gradient(180deg, #d97706, #fbbf24); }
-    .stat-box .label { font-size: .76rem; color: var(--muted); font-weight: 500; }
-    .stat-box .value { font-size: 1.2rem; font-weight: 800; margin-top: 4px; letter-spacing: -.02em; }
+    .stat-box .label { font-size: .74rem; color: var(--muted); font-weight: 500; }
+    .stat-box .value { font-size: 1.15rem; font-weight: 800; margin-top: 3px; letter-spacing: -.02em; }
+    .stat-box:nth-child(1) .value { color: var(--success); }
 
-    .form-group { margin-bottom: 14px; }
-    .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .form-group { margin-bottom: 12px; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 8px; }
     @media (min-width: 600px) { .form-grid-2 { grid-template-columns: 1fr 1fr; } }
-    label { display: block; font-size: .8rem; font-weight: 600; margin-bottom: 6px; color: #344054; }
+    label { display: block; font-size: .78rem; font-weight: 600; margin-bottom: 5px; color: #334155; }
     input {
-      width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px;
-      font-size: .95rem; font-family: inherit; color: var(--text); background: #fbfbfd;
-      transition: border-color .2s, box-shadow .2s, background .2s; outline: none;
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+      font-size: .9rem; font-family: inherit; color: var(--text); background: #f8fafc;
+      outline: none;
     }
-    input::placeholder { color: #a0a7b8; }
-    input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(79,70,229,.12); }
+    input::placeholder { color: #94a3b8; }
+    input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(79,70,229,.1); }
 
     .img-preview-box { margin-top: 8px; display: flex; align-items: center; gap: 10px; }
-    .img-preview { width: 68px; height: 68px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); background: #f8f9fc; }
-    .product-card-row { display: flex; gap: 12px; align-items: flex-start; }
-    .product-thumb { width: 76px; height: 76px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); flex-shrink: 0; background: #f1f5f9; }
-    .product-thumb-placeholder { width: 76px; height: 76px; border-radius: 12px; background: var(--primary-soft); color: var(--primary-dark); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: .78rem; flex-shrink: 0; }
+    .img-preview { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
+    .product-card-row { display: flex; gap: 10px; align-items: flex-start; }
+    .product-thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); flex-shrink: 0; }
+    .product-thumb-placeholder { width: 64px; height: 64px; border-radius: 10px; background: var(--primary-soft); color: var(--primary-dark); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: .76rem; flex-shrink: 0; }
     .product-body { flex: 1; min-width: 0; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      width: 100%; padding: 12px 16px; border: none; border-radius: 12px;
-      font-size: .92rem; font-weight: 600; font-family: inherit; cursor: pointer;
-      text-decoration: none; transition: transform .15s, box-shadow .2s, background .2s;
+      width: 100%; padding: 11px 14px; border: none; border-radius: 10px;
+      font-size: .88rem; font-weight: 600; font-family: inherit; cursor: pointer;
+      text-decoration: none; transition: opacity .15s, transform .1s;
     }
-    .btn:active { transform: scale(.97); }
-    .btn-primary { background: linear-gradient(135deg, #4f46e5, #6d5ef0); color: #fff; box-shadow: 0 4px 14px rgba(79,70,229,.3); }
-    .btn-primary:hover { background: linear-gradient(135deg, #4338ca, #5b4de0); box-shadow: var(--shadow-lg); }
-    .btn-success { background: var(--success); color: #fff; box-shadow: 0 4px 12px rgba(5,150,105,.25); }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
     .btn-whatsapp { background: var(--whatsapp); color: #fff; }
     .btn-whatsapp:hover { background: var(--whatsapp-dark); }
     .btn-danger-outline { background: transparent; border: 1px solid #fecaca; color: var(--danger); }
-    .btn-danger-outline:hover { background: #fef2f2; }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-    .btn-outline:hover { background: #f8f9fc; border-color: #d5d9e6; }
-    .btn-sm { padding: 8px 12px; font-size: .8rem; width: auto; border-radius: 10px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .btn-sm { padding: 7px 11px; font-size: .78rem; width: auto; border-radius: 8px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 
     .list-item {
-      border: 1px solid var(--border); border-radius: 14px; padding: 14px;
-      margin-bottom: 12px; background: #fff; transition: box-shadow .2s, border-color .2s;
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      margin-bottom: 10px; background: #fff;
     }
-    .list-item:hover { border-color: #d9dcf5; box-shadow: var(--shadow); }
-    .list-item-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
-    .order-items-list { margin: 8px 0; padding: 10px 12px; background: var(--primary-soft); border-radius: 10px; font-size: .84rem; }
-    .order-items-list div + div { margin-top: 3px; }
+    .list-item-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+    .order-items-list { margin: 6px 0; padding: 8px 10px; background: var(--primary-soft); border-radius: 8px; font-size: .82rem; }
 
-    .limit-banner { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 14px; border-radius: 12px; font-size: .85rem; margin-bottom: 14px; }
-    .info-banner { background: var(--primary-soft); border: 1px solid #c7d2fe; color: var(--primary-dark); padding: 10px 12px; border-radius: 12px; font-size: .8rem; margin-bottom: 12px; }
+    .limit-banner { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 12px; border-radius: 10px; font-size: .82rem; margin-bottom: 12px; }
+    .info-banner { background: var(--primary-soft); border: 1px solid #c7d2fe; color: var(--primary-dark); padding: 9px 12px; border-radius: 10px; font-size: .78rem; margin-bottom: 12px; }
 
-    .badge { font-size: .72rem; padding: 4px 10px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+    .badge { font-size: .68rem; padding: 3px 8px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
     .badge-attente { background: #fef3c7; color: var(--warning); }
     .badge-paye, .badge-livree { background: var(--success-soft); color: #047857; }
     .badge-nouvelle, .badge-en_cours { background: var(--primary-soft); color: var(--primary-dark); }
     .badge-annulee { background: #fee2e2; color: var(--danger); }
-    .badge-prive { background: #eef0f6; color: var(--muted); }
+    .badge-prive { background: #f1f5f9; color: var(--muted); }
 
     .qty-control { display: inline-flex; align-items: center; gap: 8px; }
     .qty-btn {
-      width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border);
-      background: #fff; font-size: .95rem; font-weight: 700; color: var(--primary); cursor: pointer;
+      width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border);
+      background: #fff; font-size: .9rem; font-weight: 700; color: var(--primary); cursor: pointer;
     }
-    .qty-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,.55); backdrop-filter: blur(3px);
-      z-index: 45; display: flex; align-items: center; justify-content: center; padding: 16px;
+      position: fixed; inset: 0; background: rgba(15,23,42,.5); backdrop-filter: blur(2px);
+      z-index: 45; display: flex; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-box {
-      width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto;
-      background: #fff; border-radius: 18px; padding: 18px; box-shadow: 0 20px 50px rgba(15,23,42,.3);
+      width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto;
+      background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 20px 45px rgba(15,23,42,.25);
     }
 
     .floating-cart-btn {
-      position: fixed; right: 16px; bottom: 84px; z-index: 25;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #fff; border: none; border-radius: 999px;
-      padding: 12px 18px; font-size: .88rem; font-weight: 700;
-      box-shadow: 0 8px 24px rgba(249,115,22,.38); cursor: pointer;
-      display: inline-flex; align-items: center; gap: 8px;
+      position: fixed; right: 14px; bottom: 76px; z-index: 25;
+      background: var(--accent); color: #fff; border: none; border-radius: 999px;
+      padding: 10px 16px; font-size: .84rem; font-weight: 700;
+      box-shadow: 0 6px 20px rgba(249,115,22,.35); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
     }
     .cart-drawer {
-      position: fixed; inset: 0; background: rgba(15,23,42,.48); backdrop-filter: blur(4px);
+      position: fixed; inset: 0; background: rgba(15,23,42,.45);
       z-index: 40; display: flex; justify-content: flex-end;
     }
     .cart-panel {
-      width: 100%; max-width: 440px; height: 100%; background: #fff;
-      padding: 18px 16px 32px; overflow-y: auto; box-shadow: -8px 0 30px rgba(15,23,42,.2);
+      width: 100%; max-width: 420px; height: 100%; background: #fff;
+      padding: 16px 14px 28px; overflow-y: auto;
     }
 
+    /* NAVIGATION BASSE COMPACTE */
     .bottom-nav {
-      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 24px); max-width: 560px;
-      background: rgba(255,255,255,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 10px 30px rgba(16,24,40,.14);
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 6px; z-index: 20;
+      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 20px); max-width: 520px;
+      background: rgba(255,255,255,.96); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 8px 24px rgba(15,23,42,.12);
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 5px; z-index: 20;
     }
     .nav-btn {
-      padding: 10px 2px; border: none; background: transparent; border-radius: 14px;
-      font-size: .72rem; font-weight: 600; font-family: inherit; color: var(--muted); cursor: pointer; transition: all .2s;
+      padding: 8px 2px; border: none; background: transparent; border-radius: 11px;
+      font-size: .71rem; font-weight: 600; font-family: inherit; color: var(--muted); cursor: pointer;
     }
-    .nav-btn.active { color: #fff; background: linear-gradient(135deg, #4f46e5, #6d5ef0); box-shadow: 0 4px 12px rgba(79,70,229,.3); }
+    .nav-btn.active { color: #fff; background: var(--primary); }
     .hidden { display: none !important; }
 
     .toast {
-      position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
-      background: #101828; color: #fff; padding: 11px 18px; border-radius: 12px;
-      font-size: .85rem; font-weight: 500; z-index: 50; max-width: 90%;
-      box-shadow: 0 10px 30px rgba(16,24,40,.3); animation: pop .25s ease;
+      position: fixed; top: 66px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 10px;
+      font-size: .82rem; font-weight: 500; z-index: 50; max-width: 90%;
+      box-shadow: 0 8px 24px rgba(15,23,42,.25);
     }
-    @keyframes pop { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
-    .recu-box { border: 1.5px dashed #34d399; border-radius: 16px; padding: 18px; background: linear-gradient(180deg, #ecfdf5, #f7fffb); margin-top: 12px; }
-    .lien-partage { background: #f8f9fc; border: 1px solid var(--border); padding: 10px 12px; border-radius: 10px; font-size: .78rem; color: #475467; word-break: break-all; margin: 10px 0; }
+    .recu-box { border: 1.5px dashed #10b981; border-radius: 14px; padding: 14px; background: #ecfdf5; margin-top: 10px; }
+    .lien-partage { background: #f8fafc; border: 1px solid var(--border); padding: 8px 10px; border-radius: 8px; font-size: .76rem; color: #475569; word-break: break-all; margin: 8px 0; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <img id="logo-boutique-header" class="shop-logo-avatar hidden" alt="Logo boutique" />
-      <div>
+      <img id="logo-boutique-header" class="shop-logo-avatar hidden" alt="Logo" />
+      <div class="topbar-title-wrap">
         <div class="brand-row">
           <span class="brand-badge">VANDOOZ</span>
           <span id="badge-plan-header" class="plan-pill plan-gratuit hidden">Gratuit</span>
@@ -401,8 +378,8 @@
       </div>
     </div>
     <div class="topbar-actions">
-      <button class="btn btn-outline btn-sm" id="btn-refresh">Actualiser</button>
-      <button class="btn btn-danger-outline btn-sm hidden" id="btn-deconnexion">Déconnexion</button>
+      <button class="icon-btn" id="btn-refresh" title="Actualiser">↻</button>
+      <button class="icon-btn icon-btn-danger hidden" id="btn-deconnexion" title="Déconnexion">⎋</button>
     </div>
   </header>
 
@@ -414,7 +391,7 @@
 
   <div id="drawer-panier" class="cart-drawer hidden" onclick="fermerPanierSiBackdrop(event)">
     <div class="cart-panel">
-      <div class="list-item-header" style="margin-bottom:14px;">
+      <div class="list-item-header" style="margin-bottom:12px;">
         <h3>Mon Panier Vandooz</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="fermerPanier()">Fermer</button>
       </div>
@@ -422,9 +399,10 @@
     </div>
   </div>
 
+  <!-- MODALE EDITION ARTICLE -->
   <div id="modal-edit-item" class="modal-backdrop hidden" onclick="fermerModaleEditSiBackdrop(event)">
     <div class="modal-box">
-      <div class="list-item-header" style="margin-bottom:12px;">
+      <div class="list-item-header" style="margin-bottom:10px;">
         <h3>Modifier l'article</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleEdit()">×</button>
       </div>
@@ -446,7 +424,7 @@
         <input type="number" id="edit-prix" />
       </div>
       <div class="form-group">
-        <label>Stock actuel (laisser vide si illimité)</label>
+        <label>Stock actuel (vide = illimité)</label>
         <input type="number" id="edit-stock" placeholder="Illimité" />
       </div>
       <div class="form-group">
@@ -457,22 +435,21 @@
         </div>
       </div>
       <div class="form-group">
-        <label>Changer la photo (optionnel)</label>
+        <label>Photo (optionnel)</label>
         <input type="file" id="edit-image-file" accept="image/*" />
         <div id="edit-apercu-box" class="img-preview-box hidden">
           <img id="edit-apercu-img" class="img-preview" alt="Aperçu" />
           <button type="button" class="btn btn-danger-outline btn-sm" onclick="retirerImageEdition()">Supprimer photo</button>
         </div>
       </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-primary" onclick="sauvegarderModificationItem()">Enregistrer les modifications</button>
-      </div>
+      <button type="button" class="btn btn-primary" onclick="sauvegarderModificationItem()">Enregistrer</button>
     </div>
   </div>
 
+  <!-- MODALE EDITION MEMBRE INVITE -->
   <div id="modal-edit-membre" class="modal-backdrop hidden" onclick="fermerModaleEditMembreSiBackdrop(event)">
     <div class="modal-box">
-      <div class="list-item-header" style="margin-bottom:12px;">
+      <div class="list-item-header" style="margin-bottom:10px;">
         <h3>Modifier l'invité</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleEditMembre()">×</button>
       </div>
@@ -491,119 +468,120 @@
         <input type="password" id="edit-membre-pin" placeholder="Nouveau PIN ou laisser vide" />
       </div>
       <div class="form-group">
-        <label>Niveau d'accès / limite du membre</label>
+        <label>Niveau d'accès</label>
         <div class="choice-grid choice-grid-3" id="edit-membre-role-choices">
           <button type="button" class="choice-chip" data-val="catalogue_only" onclick="choisirOption('edit-membre-role','catalogue_only',this)">Catalogue seul</button>
           <button type="button" class="choice-chip" data-val="catalogue_vente" onclick="choisirOption('edit-membre-role','catalogue_vente',this)">Catalogue + Encaisser</button>
           <button type="button" class="choice-chip" data-val="gestion_limitee" onclick="choisirOption('edit-membre-role','gestion_limitee',this)">Gestion (hors admin)</button>
         </div>
       </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-primary" onclick="sauvegarderModificationMembre()">Enregistrer les modifications</button>
-      </div>
+      <button type="button" class="btn btn-primary" onclick="sauvegarderModificationMembre()">Enregistrer</button>
     </div>
   </div>
 
   <main class="container">
+    <!-- VUE CLIENT / VITRINE / LIEN / RECU -->
     <section id="vue-client" class="hidden">
       <div id="contenu-client">Chargement...</div>
-      <div id="confirmation-commande-vitrine" class="hidden" style="margin-top:12px;"></div>
-      <div class="card" style="margin-top: 12px;">
-        <button class="btn btn-outline btn-sm" onclick="retourModeVendeur()">Retour à l'accueil Vandooz</button>
+      <div id="confirmation-commande-vitrine" class="hidden" style="margin-top:10px;"></div>
+      <div style="margin-top:10px;">
+        <button class="btn btn-outline btn-sm" onclick="retourModeVendeur()">← Retour à Vandooz</button>
       </div>
     </section>
 
+    <!-- ACCUEIL PUBLIC NON CONNECTE -->
     <section id="section-accueil-public" class="hidden">
       <div class="hero">
         <h2>Vendez, encaissez, prouvez.</h2>
-        <p>Recherchez un article ou une boutique, achetez en un clic ou ouvrez votre espace vendeur.</p>
+        <p>Trouvez un article, commandez en un clic ou ouvrez votre boutique professionnelle.</p>
         <div class="hero-cta-row">
           <button type="button" class="btn btn-acheter" onclick="allerVitrineMarche()">Acheter</button>
           <button type="button" class="btn btn-vendez" onclick="allerEspaceVendez()">Vendez</button>
         </div>
         <div class="hero-actions-pills">
           <button type="button" class="hero-pill-btn" id="btn-filtre-verifiees" onclick="toggleFiltreBoutiquesVerifiees()">✔ Boutiques vérifiées</button>
-          <button type="button" class="hero-pill-btn" onclick="allerRechercheRapide()">🔍 Recherche rapide</button>
-          <a class="hero-pill-btn" id="btn-hero-service-client" href="#" target="_blank" rel="noopener">💬 Service Client</a>
+          <a class="hero-pill-btn" id="btn-hero-service-client" href="#" target="_blank" rel="noopener">💬 Support</a>
         </div>
       </div>
 
       <div id="vitrine-marche-section" class="card">
-        <div class="list-item-header">
-          <h3 id="titre-vitrine-marche">Vitrine des boutiques & articles Vandooz</h3>
+        <div class="section-header-row">
+          <h3 id="titre-vitrine-marche">Vitrine Vandooz</h3>
           <span class="badge badge-nouvelle" id="compteur-vitrine-marche">0 article</span>
         </div>
 
         <div class="search-box">
           <span class="search-icon">🔍</span>
-          <input type="search" id="inp-recherche-marche" class="search-input" placeholder="Rechercher un article, une boutique ou un lieu..." oninput="renderArticlesAccueil()" />
+          <input type="search" id="inp-recherche-marche" class="search-input" placeholder="Rechercher un article, une boutique, un quartier..." oninput="renderArticlesAccueil()" />
         </div>
 
-        <div id="liste-articles-accueil">Chargement des articles...</div>
-        <div id="confirmation-commande-accueil" class="hidden" style="margin-top:12px;"></div>
+        <div id="liste-articles-accueil">Chargement...</div>
+        <div id="confirmation-commande-accueil" class="hidden" style="margin-top:10px;"></div>
       </div>
 
       <div id="portail-vendeur" class="card">
-        <h2>Espace Vendeur Vandooz</h2>
+        <h2>Espace Vendeur</h2>
         <div class="auth-tabs">
           <button type="button" class="auth-tab-btn active" id="tab-auth-connexion" onclick="basculerOngletAuth('connexion')">Connexion</button>
-          <button type="button" class="auth-tab-btn" id="tab-auth-inscription" onclick="basculerOngletAuth('inscription')">Inscription</button>
+          <button type="button" class="auth-tab-btn" id="tab-auth-inscription" onclick="basculerOngletAuth('inscription')">Créer une boutique</button>
         </div>
 
         <div id="form-connexion">
           <div class="form-group">
-            <label>Téléphone enregistré (propriétaire ou membre invité)</label>
+            <label>Téléphone enregistré</label>
             <input type="tel" id="login-telephone" placeholder="Ex. 0768485172" />
           </div>
           <div class="form-group">
-            <label>Code PIN / Mot de passe</label>
+            <label>Code PIN</label>
             <input type="password" id="login-pin" placeholder="Votre code secret" />
           </div>
-          <button class="btn btn-primary" id="btn-connexion">Se connecter à ma boutique</button>
+          <button class="btn btn-primary" id="btn-connexion">Se connecter</button>
         </div>
 
         <div id="form-inscription" class="hidden">
           <div class="form-group">
-            <label>Nom de l'activité / boutique</label>
-            <input type="text" id="inp-nom-activite" placeholder="Ex. Boutique Adjouffou" />
+            <label>Nom de la boutique</label>
+            <input type="text" id="inp-nom-activite" placeholder="Ex. Gentils Services" />
           </div>
           <div class="form-group">
-            <label>Adresse complète / lieu de la boutique</label>
-            <input type="text" id="inp-adresse-boutique" placeholder="Ex. Adjouffou, Port-Bouët, Abidjan" />
+            <label>Lieu / Adresse</label>
+            <input type="text" id="inp-adresse-boutique" placeholder="Ex. Port-Bouët Gonzagueville, Abidjan" />
           </div>
           <div class="form-group">
-            <label>Logo de la boutique (optionnel)</label>
+            <label>Logo (optionnel)</label>
             <input type="file" id="inp-logo-file" accept="image/*" />
             <div id="apercu-logo-box" class="img-preview-box hidden">
               <img id="apercu-logo-img" class="img-preview" alt="Aperçu logo" />
-              <button type="button" class="btn btn-danger-outline btn-sm" id="btn-supprimer-logo">Retirer le logo</button>
+              <button type="button" class="btn btn-danger-outline btn-sm" id="btn-supprimer-logo">Retirer</button>
             </div>
           </div>
           <div class="form-group">
-            <label>Téléphone (Wave / Orange / MTN / Moov / WhatsApp)</label>
+            <label>Téléphone (Wave / Orange / MTN / Moov)</label>
             <input type="tel" id="inp-telephone" placeholder="Ex. 0768485172" />
           </div>
           <div class="form-group">
-            <label>Créer un code PIN (4 à 6 chiffres ou mot de passe)</label>
+            <label>Code PIN</label>
             <input type="password" id="inp-pin" placeholder="Ex. 1234" />
           </div>
           <div class="form-group">
-            <label>Réseaux sociaux de la boutique (optionnel)</label>
+            <label>Réseaux sociaux (optionnel)</label>
             <div class="form-grid-2">
-              <input type="text" id="inp-soc-whatsapp" placeholder="WhatsApp (numéro ou lien)" />
-              <input type="text" id="inp-soc-facebook" placeholder="Lien ou page Facebook" />
-              <input type="text" id="inp-soc-instagram" placeholder="Lien ou @Instagram" />
-              <input type="text" id="inp-soc-tiktok" placeholder="Lien ou @TikTok" />
-              <input type="text" id="inp-soc-youtube" placeholder="Lien chaîne YouTube" />
-              <input type="text" id="inp-soc-site" placeholder="Site web (https://...)" />
+              <input type="text" id="inp-soc-whatsapp" placeholder="WhatsApp" />
+              <input type="text" id="inp-soc-facebook" placeholder="Facebook" />
+              <input type="text" id="inp-soc-instagram" placeholder="Instagram" />
+              <input type="text" id="inp-soc-tiktok" placeholder="TikTok" />
+              <input type="text" id="inp-soc-youtube" placeholder="YouTube" />
+              <input type="text" id="inp-soc-site" placeholder="Site web" />
             </div>
           </div>
-          <button class="btn btn-primary" id="btn-creer-compte">Créer mon compte Vandooz</button>
+          <button class="btn btn-primary" id="btn-creer-compte">Créer mon compte</button>
         </div>
       </div>
     </section>
 
+    <!-- ESPACE VENDEUR CONNECTE -->
     <div id="espace-vendeur" class="hidden">
+      <!-- ONGLET 1 : ACCUEIL (EPURE & PRO) -->
       <section id="tab-dashboard" class="tab-content">
         <div id="banniere-role-membre" class="info-banner hidden"></div>
 
@@ -613,21 +591,31 @@
             <div class="value" id="stat-encaisse">0 FCFA</div>
           </div>
           <div class="stat-box">
-            <div class="label">Paiements en attente</div>
+            <div class="label">En attente</div>
             <div class="value" id="stat-attente">0</div>
           </div>
           <div class="stat-box">
-            <div class="label">Commandes effectuées</div>
+            <div class="label">Commandes</div>
             <div class="value" id="stat-commandes">0</div>
           </div>
           <div class="stat-box">
-            <div class="label">Livraisons approuvées</div>
+            <div class="label">Livrées</div>
             <div class="value" id="stat-livraisons">0</div>
           </div>
         </div>
 
+        <div class="card">
+          <h3>Paiements à valider</h3>
+          <div id="liste-paiements-attente"><p style="color:var(--muted);font-size:.86rem;">Aucun paiement en attente.</p></div>
+        </div>
+
+        <div class="card">
+          <h3>Dernières commandes</h3>
+          <div id="liste-dernieres-commandes"><p style="color:var(--muted);font-size:.86rem;">Aucune commande pour le moment.</p></div>
+        </div>
+
         <div class="card" id="carte-abonnement">
-          <div class="list-item-header">
+          <div class="section-header-row">
             <h3>
               Plan : <span id="texte-plan-actif">Gratuit</span>
               <span id="badge-verifie-card" class="verified-pill hidden">✔ Vérifiée</span>
@@ -635,77 +623,42 @@
             <span id="badge-plan-card" class="plan-pill plan-gratuit">Gratuit</span>
           </div>
           <div class="btn-row" id="actions-plan-pro">
-            <a class="btn btn-whatsapp btn-sm" id="btn-demander-pro" href="#" target="_blank" rel="noopener">
-              Illimité 2 500/mois
-            </a>
-            <a class="btn btn-primary btn-sm" id="btn-demander-badge" href="#" target="_blank" rel="noopener">
-              Badge vérifié 5 000 uniquement
-            </a>
-            <a class="btn btn-outline btn-sm" id="btn-service-client-dash" href="#" target="_blank" rel="noopener">
-              Contact Service Client
-            </a>
+            <a class="btn btn-whatsapp btn-sm" id="btn-demander-pro" href="#" target="_blank" rel="noopener">Illimité 2 500/mois</a>
+            <a class="btn btn-primary btn-sm" id="btn-demander-badge" href="#" target="_blank" rel="noopener">Badge vérifié 5 000</a>
+            <a class="btn btn-outline btn-sm" id="btn-service-client-dash" href="#" target="_blank" rel="noopener">Support</a>
           </div>
-        </div>
-
-        <div class="card">
-          <h3>Paiements à valider</h3>
-          <div id="liste-paiements-attente">Aucun paiement en attente.</div>
-        </div>
-
-        <div class="card">
-          <h3>Dernières commandes</h3>
-          <div id="liste-dernieres-commandes">Aucune commande pour le moment.</div>
-        </div>
-
-        <div class="card">
-          <div class="list-item-header">
-            <h3>Vitrine des boutiques & articles Vandooz</h3>
-            <span class="badge badge-nouvelle">Marché</span>
-          </div>
-          <div class="search-box">
-            <span class="search-icon">🔍</span>
-            <input type="search" id="inp-recherche-marche-connecte" class="search-input" placeholder="Rechercher un article, une boutique ou un lieu..." oninput="renderArticlesAccueil()" />
-          </div>
-          <div id="liste-articles-accueil-connecte">Chargement...</div>
-          <div id="confirmation-commande-accueil-connecte" class="hidden" style="margin-top:12px;"></div>
         </div>
       </section>
 
+      <!-- ONGLET 2 : CATALOGUE (PRODUITS EN HAUT, AJOUT EN TIROIR) -->
       <section id="tab-catalogue" class="tab-content hidden">
         <div class="card">
-          <h3>Ma vitrine publique Vandooz</h3>
+          <div class="section-header-row">
+            <h3>Ma vitrine publique</h3>
+            <button class="btn btn-outline btn-sm" id="btn-ouvrir-vitrine">Aperçu client ↗</button>
+          </div>
           <div class="lien-partage" id="url-vitrine-vendeur">...</div>
           <div class="btn-row">
-            <a class="btn btn-whatsapp btn-sm" id="btn-wa-vitrine" href="#" target="_blank" rel="noopener">
-              Partager ma vitrine sur WhatsApp
-            </a>
+            <a class="btn btn-whatsapp btn-sm" id="btn-wa-vitrine" href="#" target="_blank" rel="noopener">Partager WhatsApp</a>
             <button class="btn btn-outline btn-sm" id="btn-copier-vitrine">Copier le lien</button>
-            <button class="btn btn-outline btn-sm" id="btn-ouvrir-vitrine">Aperçu client</button>
           </div>
         </div>
 
         <div class="card">
-          <div class="list-item-header">
-            <h3>Ajouter un produit ou service</h3>
-            <span class="badge badge-nouvelle" id="compteur-quota-catalogue">0 / 5 produits</span>
+          <div class="section-header-row">
+            <h3>Catalogue <span class="badge badge-nouvelle" id="compteur-quota-catalogue">0 / 5</span></h3>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-toggle-ajout-item" onclick="toggleFormulaireAjoutItem()">+ Ajouter</button>
           </div>
 
           <div id="alerte-limite-gratuit" class="limit-banner hidden">
             <strong>Limite de 5 produits atteinte (Gratuit).</strong>
             <div class="btn-row">
-              <a class="btn btn-whatsapp btn-sm" id="btn-upgrade-catalogue" href="#" target="_blank" rel="noopener">
-                Illimité 2 500/mois
-              </a>
-              <a class="btn btn-primary btn-sm" id="btn-badge-catalogue" href="#" target="_blank" rel="noopener">
-                Badge vérifié 5 000 uniquement
-              </a>
-              <a class="btn btn-outline btn-sm" id="btn-service-client-cat" href="#" target="_blank" rel="noopener">
-                Contact Service Client
-              </a>
+              <a class="btn btn-whatsapp btn-sm" id="btn-upgrade-catalogue" href="#" target="_blank" rel="noopener">Illimité 2 500/mois</a>
+              <a class="btn btn-primary btn-sm" id="btn-badge-catalogue" href="#" target="_blank" rel="noopener">Badge vérifié 5 000</a>
             </div>
           </div>
 
-          <div id="formulaire-ajout-catalogue">
+          <div id="formulaire-ajout-catalogue" class="hidden" style="border-top:1px solid var(--border);padding-top:12px;margin-top:8px;">
             <div class="form-group">
               <label>Type</label>
               <div class="choice-grid choice-grid-3" id="cat-type-choices">
@@ -716,22 +669,24 @@
             </div>
             <div class="form-group">
               <label>Titre</label>
-              <input type="text" id="cat-titre" placeholder="Ex. Impression tee-shirt" />
+              <input type="text" id="cat-titre" placeholder="Ex. Casquette personnalisée" />
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Prix unitaire (FCFA)</label>
+                <input type="number" id="cat-prix" placeholder="Ex. 2500" />
+              </div>
+              <div class="form-group">
+                <label>Stock (vide = illimité)</label>
+                <input type="number" id="cat-stock" placeholder="Illimité" />
+              </div>
             </div>
             <div class="form-group">
-              <label>Prix unitaire (FCFA)</label>
-              <input type="number" id="cat-prix" placeholder="Ex. 3000" />
-            </div>
-            <div class="form-group">
-              <label>Stock initial (laisser vide si illimité)</label>
-              <input type="number" id="cat-stock" placeholder="Ex. 20" />
-            </div>
-            <div class="form-group">
-              <label>Photo du produit / service (optionnel)</label>
+              <label>Photo (optionnel)</label>
               <input type="file" id="cat-image-file" accept="image/*" />
               <div id="apercu-image-box" class="img-preview-box hidden">
                 <img id="apercu-image-img" class="img-preview" alt="Aperçu" />
-                <button type="button" class="btn btn-danger-outline btn-sm" id="btn-supprimer-image">Retirer l'image</button>
+                <button type="button" class="btn btn-danger-outline btn-sm" id="btn-supprimer-image">Retirer</button>
               </div>
             </div>
             <div class="form-group">
@@ -741,19 +696,19 @@
                 <button type="button" class="choice-chip" data-val="false" onclick="choisirOption('cat-public','false',this)">Privé</button>
               </div>
             </div>
-            <button class="btn btn-primary" id="btn-ajouter-item">Enregistrer dans le catalogue</button>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="btn-ajouter-item">Enregistrer l'article</button>
+            </div>
           </div>
-        </div>
 
-        <div class="card">
-          <h3>Catalogue Vandooz</h3>
-          <div id="liste-catalogue">Chargement...</div>
+          <div id="liste-catalogue" style="margin-top:10px;">Chargement...</div>
         </div>
       </section>
 
+      <!-- ONGLET 3 : ENCAISSER -->
       <section id="tab-vente" class="tab-content hidden">
         <div class="card">
-          <h3>Créer une vente ou un lien de paiement</h3>
+          <h3>Créer un lien de paiement</h3>
           <div class="form-group">
             <label>Article du catalogue (optionnel)</label>
             <div class="choice-grid" id="vente-item-choices">
@@ -762,59 +717,68 @@
               </button>
             </div>
           </div>
-          <div class="form-group">
-            <label>Quantité</label>
-            <input type="number" id="vente-qte" value="1" min="1" />
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Quantité</label>
+              <input type="number" id="vente-qte" value="1" min="1" />
+            </div>
+            <div class="form-group">
+              <label>Montant total (FCFA)</label>
+              <input type="number" id="vente-montant" placeholder="Ex. 5000" />
+            </div>
           </div>
           <div class="form-group">
-            <label>Montant total (FCFA)</label>
-            <input type="number" id="vente-montant" placeholder="Ex. 5000" />
-          </div>
-          <div class="form-group">
-            <label>Canal de paiement souhaité</label>
+            <label>Canal de paiement</label>
             <div class="choice-grid" id="vente-canal-choices">
               <button type="button" class="choice-chip active" data-val="wave" onclick="choisirOption('vente-canal','wave',this)">Wave</button>
               <button type="button" class="choice-chip" data-val="orange_money" onclick="choisirOption('vente-canal','orange_money',this)">Orange Money</button>
               <button type="button" class="choice-chip" data-val="mtn_money" onclick="choisirOption('vente-canal','mtn_money',this)">MTN Money</button>
               <button type="button" class="choice-chip" data-val="moov_money" onclick="choisirOption('vente-canal','moov_money',this)">Moov Money</button>
-              <button type="button" class="choice-chip" data-val="especes" onclick="choisirOption('vente-canal','especes',this)">Espèces / Direct</button>
+              <button type="button" class="choice-chip" data-val="especes" onclick="choisirOption('vente-canal','especes',this)">Espèces</button>
             </div>
           </div>
-          <div class="form-group">
-            <label>Nom du client</label>
-            <input type="text" id="vente-client" placeholder="Ex. Kouassi Jean" />
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Nom du client</label>
+              <input type="text" id="vente-client" placeholder="Ex. Kouassi Jean" />
+            </div>
+            <div class="form-group">
+              <label>WhatsApp client (optionnel)</label>
+              <input type="tel" id="vente-tel" placeholder="Ex. 0500000000" />
+            </div>
           </div>
-          <div class="form-group">
-            <label>Téléphone client WhatsApp (optionnel)</label>
-            <input type="tel" id="vente-tel" placeholder="Ex. 0500000000" />
-          </div>
-          <button class="btn btn-primary" id="btn-creer-lien">Générer le lien Vandooz</button>
+          <button class="btn btn-primary" id="btn-creer-lien">Générer le lien</button>
           <div id="resultat-lien" class="list-item hidden" style="margin-top: 12px;"></div>
         </div>
       </section>
 
+      <!-- ONGLET 4 : RECUS -->
       <section id="tab-recus" class="tab-content hidden">
         <div class="card">
-          <h3>Vérifier ou afficher un reçu Vandooz</h3>
+          <h3>Vérifier un reçu</h3>
           <div class="form-group">
             <label>Code de vérification ou numéro de reçu</label>
-            <input type="text" id="inp-code-recu" placeholder="Entrer le code du reçu" />
+            <input type="text" id="inp-code-recu" placeholder="Ex. VRF-1234" />
           </div>
-          <button class="btn btn-primary" id="btn-chercher-recu">Rechercher le reçu</button>
+          <button class="btn btn-primary" id="btn-chercher-recu">Rechercher</button>
           <div id="affichage-recu"></div>
         </div>
 
         <div class="card">
           <h3>Reçus récents</h3>
-          <div id="liste-recus-recents">Aucun reçu émis.</div>
+          <div id="liste-recus-recents"><p style="color:var(--muted);font-size:.86rem;">Aucun reçu émis.</p></div>
         </div>
       </section>
 
+      <!-- ONGLET 5 : BOUTIQUE & INVITES -->
       <section id="tab-boutique" class="tab-content hidden">
         <div class="card" id="carte-profil-boutique">
-          <h3>Identité, adresse & réseaux sociaux de la boutique</h3>
+          <div class="section-header-row">
+            <h3>Profil de la boutique</h3>
+            <span class="badge badge-nouvelle" id="badge-id-compte-boutique"></span>
+          </div>
           <div id="alerte-proprietaire-boutique" class="info-banner hidden">
-            Seul le propriétaire de la boutique peut modifier les informations de la boutique et gérer les membres.
+            Seul le propriétaire peut modifier la boutique et gérer les invités.
           </div>
 
           <div class="form-group">
@@ -822,8 +786,8 @@
             <input type="text" id="edit-boutique-nom" placeholder="Nom de la boutique" />
           </div>
           <div class="form-group">
-            <label>Adresse complète / lieu de la boutique</label>
-            <input type="text" id="edit-boutique-adresse" placeholder="Ex. Adjouffou, Port-Bouët, Abidjan" />
+            <label>Lieu / Adresse complète</label>
+            <input type="text" id="edit-boutique-adresse" placeholder="Ex. Port-Bouët Gonzagueville, Abidjan" />
           </div>
           <div class="form-group">
             <label>Logo de la boutique</label>
@@ -835,14 +799,14 @@
           </div>
 
           <div class="form-group">
-            <label>Liens & comptes réseaux sociaux</label>
+            <label>Réseaux sociaux</label>
             <div class="form-grid-2">
-              <input type="text" id="edit-soc-whatsapp" placeholder="WhatsApp (numéro ou lien)" />
-              <input type="text" id="edit-soc-facebook" placeholder="Lien ou page Facebook" />
-              <input type="text" id="edit-soc-instagram" placeholder="Lien ou @Instagram" />
-              <input type="text" id="edit-soc-tiktok" placeholder="Lien ou @TikTok" />
-              <input type="text" id="edit-soc-youtube" placeholder="Lien chaîne YouTube" />
-              <input type="text" id="edit-soc-site" placeholder="Site web (https://...)" />
+              <input type="text" id="edit-soc-whatsapp" placeholder="WhatsApp" />
+              <input type="text" id="edit-soc-facebook" placeholder="Facebook" />
+              <input type="text" id="edit-soc-instagram" placeholder="Instagram" />
+              <input type="text" id="edit-soc-tiktok" placeholder="TikTok" />
+              <input type="text" id="edit-soc-youtube" placeholder="YouTube" />
+              <input type="text" id="edit-soc-site" placeholder="Site web" />
             </div>
           </div>
 
@@ -850,38 +814,38 @@
         </div>
 
         <div class="card" id="carte-gestion-membres">
-          <h3>Membres invités & limites d'accès</h3>
+          <div class="section-header-row">
+            <h3>Membres invités</h3>
+            <button type="button" class="btn btn-success btn-sm" id="btn-toggle-ajout-membre" onclick="toggleFormulaireAjoutMembre()">+ Inviter</button>
+          </div>
 
-          <div id="formulaire-ajout-membre">
+          <div id="formulaire-ajout-membre" class="hidden" style="border-top:1px solid var(--border);padding-top:12px;margin-top:8px;">
             <div class="form-grid-2">
               <div class="form-group">
                 <label>Nom du membre</label>
                 <input type="text" id="membre-nom" placeholder="Ex. Koffi Yao" />
               </div>
               <div class="form-group">
-                <label>Téléphone du membre (10 chiffres)</label>
+                <label>Téléphone (10 chiffres)</label>
                 <input type="tel" id="membre-tel" placeholder="Ex. 0700000000" />
               </div>
             </div>
             <div class="form-group">
-              <label>Code PIN d'accès du membre</label>
+              <label>Code PIN d'accès</label>
               <input type="password" id="membre-pin" placeholder="Ex. 5678" />
             </div>
             <div class="form-group">
-              <label>Niveau d'accès / limite du membre</label>
+              <label>Niveau d'accès</label>
               <div class="choice-grid choice-grid-3" id="membre-role-choices">
                 <button type="button" class="choice-chip active" data-val="catalogue_only" onclick="choisirOption('membre-role','catalogue_only',this)">Catalogue seul</button>
                 <button type="button" class="choice-chip" data-val="catalogue_vente" onclick="choisirOption('membre-role','catalogue_vente',this)">Catalogue + Encaisser</button>
                 <button type="button" class="choice-chip" data-val="gestion_limitee" onclick="choisirOption('membre-role','gestion_limitee',this)">Gestion (hors admin)</button>
               </div>
             </div>
-            <button type="button" class="btn btn-success" id="btn-ajouter-membre">Inviter / Ajouter ce membre</button>
+            <button type="button" class="btn btn-success" id="btn-ajouter-membre">Valider l'invitation</button>
           </div>
 
-          <div style="margin-top:16px;">
-            <h4>Membres actifs de la boutique</h4>
-            <div id="liste-membres-boutique">Aucun membre invité.</div>
-          </div>
+          <div id="liste-membres-boutique" style="margin-top:10px;"><p style="color:var(--muted);font-size:.86rem;">Aucun membre invité.</p></div>
         </div>
       </section>
 
@@ -902,8 +866,6 @@
       DEVISE: "FCFA",
       DEFAULT_COUNTRY_CODE: "225",
       LIMITE_GRATUITE_PRODUITS: 5,
-      TARIF_ILLIMITE_MENSUEL: "2 500 FCFA/mois",
-      TARIF_BADGE_UNIQUE: "5 000 FCFA (paiement unique)",
       SUPPORT_WHATSAPP: "2250768485172",
       STORAGE_KEY: "vandooz_compte_v1"
     };
@@ -913,21 +875,21 @@
       { id: "orange_money", label: "Orange Money" },
       { id: "mtn_money", label: "MTN Money" },
       { id: "moov_money", label: "Moov Money" },
-      { id: "especes", label: "Espèces / Direct" }
+      { id: "especes", label: "Espèces" }
     ];
 
     const ROLES_MEMBRES = {
       catalogue_only: {
         label: "Catalogue seul",
-        desc: "Peut gérer les produits/services du catalogue uniquement."
+        desc: "Gère les produits/services du catalogue uniquement."
       },
       catalogue_vente: {
         label: "Catalogue + Encaisser",
-        desc: "Peut gérer le catalogue, créer des liens et suivre les commandes/paiements."
+        desc: "Gère le catalogue, les liens de paiement et commandes."
       },
       gestion_limitee: {
         label: "Gestion (hors admin)",
-        desc: "Peut gérer catalogue, encaissements, commandes et reçus (sans modifier la boutique ni gérer les membres)."
+        desc: "Gère catalogue, encaissements, commandes et reçus."
       }
     };
 
@@ -1010,6 +972,22 @@
       }
     });
 
+    function toggleFormulaireAjoutItem() {
+      const form = document.getElementById("formulaire-ajout-catalogue");
+      const btn = document.getElementById("btn-toggle-ajout-item");
+      const ouvert = !form.classList.contains("hidden");
+      form.classList.toggle("hidden", ouvert);
+      btn.textContent = ouvert ? "+ Ajouter" : "Fermer";
+    }
+
+    function toggleFormulaireAjoutMembre() {
+      const form = document.getElementById("formulaire-ajout-membre");
+      const btn = document.getElementById("btn-toggle-ajout-membre");
+      const ouvert = !form.classList.contains("hidden");
+      form.classList.toggle("hidden", ouvert);
+      btn.textContent = ouvert ? "+ Inviter" : "Fermer";
+    }
+
     function bindEvents() {
       document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1025,9 +1003,11 @@
         const slugBoutique = new URLSearchParams(window.location.search).get("boutique");
         if (slugBoutique) {
           chargerVueVitrineClient(slugBoutique);
+        } else if (state.compte) {
+          chargerTout();
+          showToast("Actualisé");
         } else {
           chargerAccueilPublic();
-          if (state.compte) chargerTout();
         }
       });
 
@@ -1080,7 +1060,7 @@
         const url = document.getElementById("url-vitrine-vendeur").textContent;
         if (navigator.clipboard) {
           navigator.clipboard.writeText(url);
-          showToast("Lien de la vitrine copié !");
+          showToast("Lien copié !");
         }
       });
 
@@ -1109,17 +1089,11 @@
     }
 
     function selectionnerArticleVente(btnEl) {
-      const id = btnEl.dataset.id || "";
-      const prix = btnEl.dataset.prix || "";
-      const titre = btnEl.dataset.titre || "";
-      state.selection["vente-item"] = id;
-      state.selection["vente-item-prix"] = prix;
-      state.selection["vente-item-titre"] = titre;
-
+      state.selection["vente-item"] = btnEl.dataset.id || "";
+      state.selection["vente-item-prix"] = btnEl.dataset.prix || "";
+      state.selection["vente-item-titre"] = btnEl.dataset.titre || "";
       const box = document.getElementById("vente-item-choices");
-      if (box) {
-        box.querySelectorAll(".choice-chip").forEach(b => b.classList.remove("active"));
-      }
+      if (box) box.querySelectorAll(".choice-chip").forEach(b => b.classList.remove("active"));
       btnEl.classList.add("active");
       syncMontantVente();
     }
@@ -1127,9 +1101,7 @@
     function syncMontantVente() {
       const prix = Number(state.selection["vente-item-prix"] || 0);
       const qte = Math.max(1, Number(document.getElementById("vente-qte").value || 1));
-      if (prix > 0) {
-        document.getElementById("vente-montant").value = prix * qte;
-      }
+      if (prix > 0) document.getElementById("vente-montant").value = prix * qte;
     }
 
     function formatLabelCanal(canal) {
@@ -1192,12 +1164,8 @@
       ];
       const chips = defs
         .filter(d => rs[d.key])
-        .map(d => {
-          const href = formatSocialUrl(d.key, rs[d.key]);
-          return `<a class="social-chip" href="${escapeHtml(href)}" target="_blank" rel="noopener">${d.label}</a>`;
-        });
-      if (!chips.length) return "";
-      return `<div class="social-links-row">${chips.join("")}</div>`;
+        .map(d => `<a class="social-chip" href="${escapeHtml(formatSocialUrl(d.key, rs[d.key]))}" target="_blank" rel="noopener">${d.label}</a>`);
+      return chips.length ? `<div class="social-links-row">${chips.join("")}</div>` : "";
     }
 
     function estProprietaireBoutique() {
@@ -1228,37 +1196,35 @@
       if (!estOwner) {
         const infoRole = ROLES_MEMBRES[roleMembre] || { label: "Membre invité", desc: "Accès limité à la boutique." };
         bannerEl.classList.remove("hidden");
-        bannerEl.innerHTML = `<strong>Membre invité (${escapeHtml(infoRole.label)})</strong> — ${escapeHtml(infoRole.desc)}`;
+        bannerEl.innerHTML = `<strong>Accès invité (${escapeHtml(infoRole.label)})</strong> — ${escapeHtml(infoRole.desc)}`;
       } else {
         bannerEl.classList.add("hidden");
       }
 
-      const peutVente = peutAccederEncaissement();
-      const peutRecus = peutAccederRecus();
-
-      document.querySelectorAll('.nav-btn[data-tab="tab-vente"]').forEach(b => b.classList.toggle("hidden", !peutVente));
-      document.querySelectorAll('.nav-btn[data-tab="tab-recus"]').forEach(b => b.classList.toggle("hidden", !peutRecus));
+      document.querySelectorAll('.nav-btn[data-tab="tab-vente"]').forEach(b => b.classList.toggle("hidden", !peutAccederEncaissement()));
+      document.querySelectorAll('.nav-btn[data-tab="tab-recus"]').forEach(b => b.classList.toggle("hidden", !peutAccederRecus()));
 
       const alerteOwner = document.getElementById("alerte-proprietaire-boutique");
       const btnSaveProfil = document.getElementById("btn-enregistrer-profil-boutique");
-      const formMembre = document.getElementById("formulaire-ajout-membre");
+      const btnToggleMembre = document.getElementById("btn-toggle-ajout-membre");
       const inputsProfilIds = [
         "edit-boutique-nom", "edit-boutique-adresse", "edit-logo-file",
         "edit-soc-whatsapp", "edit-soc-facebook", "edit-soc-instagram",
         "edit-soc-tiktok", "edit-soc-youtube", "edit-soc-site"
       ];
-
       inputsProfilIds.forEach(id => {
         const el = document.getElementById(id);
         if (el) el.disabled = !estOwner;
       });
       if (alerteOwner) alerteOwner.classList.toggle("hidden", estOwner);
       if (btnSaveProfil) btnSaveProfil.classList.toggle("hidden", !estOwner);
-      if (formMembre) formMembre.classList.toggle("hidden", !estOwner);
+      if (btnToggleMembre) btnToggleMembre.classList.toggle("hidden", !estOwner);
     }
 
     function remplirFormulaireProfilBoutique() {
       if (!state.compte) return;
+      const badgeId = document.getElementById("badge-id-compte-boutique");
+      if (badgeId) badgeId.textContent = state.compte.id_compte || "";
       document.getElementById("edit-boutique-nom").value = state.compte.nom_activite || "";
       document.getElementById("edit-boutique-adresse").value = state.compte.adresse || "";
 
@@ -1282,7 +1248,7 @@
 
     async function handleEnregistrerProfilBoutique() {
       if (!state.compte || !estProprietaireBoutique()) {
-        return showToast("Action réservée au propriétaire de la boutique.");
+        return showToast("Action réservée au propriétaire.");
       }
 
       const nomActivite = document.getElementById("edit-boutique-nom").value.trim();
@@ -1299,7 +1265,7 @@
       };
 
       try {
-        showToast("Enregistrement de la boutique...");
+        showToast("Enregistrement...");
         const res = await API.majProfilBoutique({
           id_compte: state.compte.id_compte,
           nom_activite: nomActivite,
@@ -1320,7 +1286,6 @@
         localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.compte));
         afficherHeaderCompte();
         remplirFormulaireProfilBoutique();
-        chargerAccueilPublic();
         showToast("Boutique mise à jour !");
       } catch (err) {
         showToast("Erreur : " + err.message);
@@ -1332,7 +1297,7 @@
       if (!el) return;
       const list = Array.isArray(membres) ? membres : [];
       if (!list.length) {
-        el.innerHTML = `<p style="color:var(--muted);font-size:.86rem;">Aucun membre invité pour le moment.</p>`;
+        el.innerHTML = `<p style="color:var(--muted);font-size:.86rem;">Aucun membre invité.</p>`;
         return;
       }
 
@@ -1346,12 +1311,12 @@
               <strong>${escapeHtml(m.nom || "Membre")} (${escapeHtml(telAffiche)})</strong>
               <span class="badge badge-nouvelle">${escapeHtml(roleInfo.label)}</span>
             </div>
-            <div style="font-size:.8rem;color:var(--muted);">${escapeHtml(roleInfo.desc)}</div>
+            <div style="font-size:.78rem;color:var(--muted);">${escapeHtml(roleInfo.desc)}</div>
             ${estOwner ? `
               <div class="btn-row">
-                <button type="button" class="btn btn-outline btn-sm" onclick="ouvrirModaleEditMembre(${idx})">Modifier l'invité</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="ouvrirModaleEditMembre(${idx})">Modifier</button>
                 <button type="button" class="btn btn-danger-outline btn-sm" onclick="handleSupprimerMembre('${escapeHtml(m.id_membre || m.telephone)}', '${escapeHtml(m.nom || telAffiche)}')">
-                  Supprimer l'invité
+                  Supprimer
                 </button>
               </div>
             ` : ""}
@@ -1381,9 +1346,7 @@
     }
 
     async function sauvegarderModificationMembre() {
-      if (!state.compte || !estProprietaireBoutique()) {
-        return showToast("Seul le propriétaire peut modifier un membre.");
-      }
+      if (!state.compte || !estProprietaireBoutique()) return;
 
       const id_membre = document.getElementById("edit-membre-id").value.trim();
       const ancien_telephone = document.getElementById("edit-membre-ancien-tel").value.trim();
@@ -1392,12 +1355,10 @@
       const pin = document.getElementById("edit-membre-pin").value.trim();
       const role = state.selection["edit-membre-role"] || "catalogue_only";
 
-      if (!nom || !telephone) {
-        return showToast("Le nom et le téléphone du membre sont requis.");
-      }
+      if (!nom || !telephone) return showToast("Nom et téléphone requis.");
 
       try {
-        showToast("Mise à jour de l'invité...");
+        showToast("Mise à jour...");
         const res = await API.modifierMembre({
           id_compte: state.compte.id_compte,
           id_membre,
@@ -1411,25 +1372,20 @@
         renderMembresBoutique(state.membres);
         fermerModaleEditMembre();
         showToast("Invité mis à jour !");
-        chargerTout();
       } catch (err) {
         showToast("Erreur : " + err.message);
       }
     }
 
     async function handleAjouterMembre() {
-      if (!state.compte || !estProprietaireBoutique()) {
-        return showToast("Seul le propriétaire peut ajouter un membre.");
-      }
+      if (!state.compte || !estProprietaireBoutique()) return;
 
       const nom = document.getElementById("membre-nom").value.trim();
       const tel = normalizePhoneDigits(document.getElementById("membre-tel").value.trim());
       const pin = document.getElementById("membre-pin").value.trim();
       const role = state.selection["membre-role"] || "catalogue_only";
 
-      if (!nom || !tel || !pin) {
-        return showToast("Renseignez le nom, le téléphone et le PIN du membre.");
-      }
+      if (!nom || !tel || !pin) return showToast("Nom, téléphone et PIN requis.");
 
       try {
         showToast("Ajout du membre...");
@@ -1445,21 +1401,19 @@
         document.getElementById("membre-pin").value = "";
         state.membres = res.membres || state.membres;
         renderMembresBoutique(state.membres);
-        showToast("Membre ajouté avec succès !");
-        chargerTout();
+        toggleFormulaireAjoutMembre();
+        showToast("Membre ajouté !");
       } catch (err) {
         showToast("Erreur : " + err.message);
       }
     }
 
     async function handleSupprimerMembre(idOuTel, nomMembre) {
-      if (!state.compte || !estProprietaireBoutique()) {
-        return showToast("Seul le propriétaire peut supprimer un membre.");
-      }
-      if (!confirm(`Supprimer l'accès de "${nomMembre}" à la boutique ?`)) return;
+      if (!state.compte || !estProprietaireBoutique()) return;
+      if (!confirm(`Supprimer l'accès de "${nomMembre}" ?`)) return;
 
       try {
-        showToast("Suppression du membre...");
+        showToast("Suppression...");
         const res = await API.supprimerMembre({
           id_compte: state.compte.id_compte,
           id_membre: idOuTel,
@@ -1468,7 +1422,6 @@
         state.membres = res.membres || [];
         renderMembresBoutique(state.membres);
         showToast("Membre supprimé !");
-        chargerTout();
       } catch (err) {
         showToast("Erreur : " + err.message);
       }
@@ -1480,32 +1433,15 @@
       if (btn) btn.classList.toggle("active", state.filtreVerifieesSeulement);
       const titre = document.getElementById("titre-vitrine-marche");
       if (titre) {
-        titre.textContent = state.filtreVerifieesSeulement
-          ? "Boutiques vérifiées Vandooz"
-          : "Vitrine des boutiques & articles Vandooz";
+        titre.textContent = state.filtreVerifieesSeulement ? "Boutiques vérifiées" : "Vitrine Vandooz";
       }
       renderArticlesAccueil();
-      const section = document.getElementById("vitrine-marche-section");
-      if (section) section.scrollIntoView({ behavior: "smooth" });
-    }
-
-    function allerRechercheRapide() {
-      const section = document.getElementById("vitrine-marche-section");
-      if (section) section.scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => {
-        const inp = document.getElementById("inp-recherche-marche");
-        if (inp) inp.focus();
-      }, 250);
     }
 
     function formaterTelephoneAffiche(telRaw) {
       let digits = String(telRaw || "").replace(/\D/g, "");
-      if (digits.startsWith(CONFIG.DEFAULT_COUNTRY_CODE) && digits.length === 13) {
-        digits = digits.slice(3);
-      }
-      if (digits.length === 9 && /^[0157]/.test(digits)) {
-        digits = "0" + digits;
-      }
+      if (digits.startsWith(CONFIG.DEFAULT_COUNTRY_CODE) && digits.length === 13) digits = digits.slice(3);
+      if (digits.length === 9 && /^[0157]/.test(digits)) digits = "0" + digits;
       return digits || String(telRaw || "").trim();
     }
 
@@ -1516,8 +1452,7 @@
     }
 
     function renderBadgeVerifie(estVerifie) {
-      if (!estVerifie) return "";
-      return `<span class="verified-pill" title="Boutique vérifiée sur Vandooz">✔ Vérifiée</span>`;
+      return estVerifie ? `<span class="verified-pill">✔ Vérifiée</span>` : "";
     }
 
     function extraireLogoBoutique(obj) {
@@ -1563,10 +1498,6 @@
     function allerVitrineMarche() {
       const section = document.getElementById("vitrine-marche-section");
       if (section) section.scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => {
-        const inp = document.getElementById("inp-recherche-marche");
-        if (inp) inp.focus();
-      }, 300);
     }
 
     function allerEspaceVendez() {
@@ -1582,7 +1513,6 @@
     function compressImageFile(e, onDone, maxSize = 480) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
       reader.onload = (ev) => {
         const img = new Image();
@@ -1596,13 +1526,10 @@
             width = Math.round((width * maxSize) / height);
             height = maxSize;
           }
-
           const canvas = document.createElement("canvas");
           canvas.width = width;
           canvas.height = height;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, width, height);
-
+          canvas.getContext("2d").drawImage(img, 0, 0, width, height);
           onDone(canvas.toDataURL("image/jpeg", 0.65));
         };
         img.src = ev.target.result;
@@ -1635,8 +1562,7 @@
       if (imgUrl) {
         return `<img class="shop-img" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(itemObj.titre || "Article")}" loading="lazy" onerror="this.outerHTML='<div class=\\'shop-img-placeholder\\'>${escapeHtml((itemObj.titre || "VZ").slice(0, 2).toUpperCase())}</div>'" />`;
       }
-      const initiales = escapeHtml((itemObj.titre || "VZ").slice(0, 2).toUpperCase());
-      return `<div class="shop-img-placeholder">${initiales}</div>`;
+      return `<div class="shop-img-placeholder">${escapeHtml((itemObj.titre || "VZ").slice(0, 2).toUpperCase())}</div>`;
     }
 
     function renderThumbImage(itemObj) {
@@ -1644,14 +1570,12 @@
       if (imgUrl) {
         return `<img class="product-thumb" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(itemObj.titre || "Article")}" loading="lazy" onerror="this.outerHTML='<div class=\\'product-thumb-placeholder\\'>${escapeHtml((itemObj.titre || "VZ").slice(0, 2).toUpperCase())}</div>'" />`;
       }
-      const initiales = escapeHtml((itemObj.titre || "VZ").slice(0, 2).toUpperCase());
-      return `<div class="product-thumb-placeholder">${initiales}</div>`;
+      return `<div class="product-thumb-placeholder">${escapeHtml((itemObj.titre || "VZ").slice(0, 2).toUpperCase())}</div>`;
     }
 
     function ouvrirModaleEdit(idItem) {
       const it = state.catalogue.find(c => c.id_item === idItem);
       if (!it) return;
-
       document.getElementById("edit-id-item").value = it.id_item;
       activerChipParValeur("edit-type-choices", "edit-type", it.type_item || "produit");
       document.getElementById("edit-titre").value = it.titre || "";
@@ -1669,7 +1593,6 @@
         document.getElementById("edit-apercu-img").src = "";
         document.getElementById("edit-apercu-box").classList.add("hidden");
       }
-
       document.getElementById("modal-edit-item").classList.remove("hidden");
     }
 
@@ -1697,27 +1620,22 @@
       const stockRaw = document.getElementById("edit-stock").value;
       const est_public = state.selection["edit-public"] === "true";
 
-      if (!titre || isNaN(prix_unitaire) || prix_unitaire <= 0) {
-        return showToast("Titre et prix valide requis.");
-      }
-
-      const payload = {
-        id_item,
-        id_compte: state.compte.id_compte,
-        type_item,
-        titre,
-        prix_unitaire,
-        stock_actuel: stockRaw === "" ? null : Number(stockRaw),
-        image: state.imageEditionItem || "",
-        est_public
-      };
+      if (!titre || isNaN(prix_unitaire) || prix_unitaire <= 0) return showToast("Titre et prix valide requis.");
 
       try {
-        showToast("Mise à jour de l'article...");
-        await API.modifierItem(payload);
+        showToast("Mise à jour...");
+        await API.modifierItem({
+          id_item,
+          id_compte: state.compte.id_compte,
+          type_item,
+          titre,
+          prix_unitaire,
+          stock_actuel: stockRaw === "" ? null : Number(stockRaw),
+          image: state.imageEditionItem || "",
+          est_public
+        });
         fermerModaleEdit();
         showToast("Article modifié !");
-        chargerAccueilPublic();
         chargerTout();
       } catch (err) {
         showToast("Erreur : " + err.message);
@@ -1726,7 +1644,7 @@
 
     async function supprimerProduitCatalogue(idItem, titre) {
       if (!state.compte) return;
-      if (!confirm(`Supprimer "${titre}" de votre catalogue ?`)) return;
+      if (!confirm(`Supprimer "${titre}" ?`)) return;
 
       try {
         showToast("Suppression...");
@@ -1736,7 +1654,6 @@
           majBoutonPanier();
         }
         showToast("Article supprimé !");
-        chargerAccueilPublic();
         chargerTout();
       } catch (err) {
         showToast("Erreur : " + err.message);
@@ -1746,9 +1663,7 @@
     function ajouterAuPanier(itemObj, stockMax = Infinity) {
       const actuel = state.panier[itemObj.id_item]?.qte || 0;
       const suivant = Math.min(stockMax, actuel + 1);
-      if (suivant <= actuel) {
-        return showToast("Stock maximum atteint.");
-      }
+      if (suivant <= actuel) return showToast("Stock maximum atteint.");
       state.panier[itemObj.id_item] = {
         id_item: itemObj.id_item,
         titre: itemObj.titre,
@@ -1761,18 +1676,15 @@
       };
       majBoutonPanier();
       rafraichirListesProduits();
-      showToast(`"${itemObj.titre}" ajouté au panier`);
+      showToast(`"${itemObj.titre}" ajouté`);
     }
 
     function modifierQtePanier(idItem, delta, stockMax = Infinity) {
       const entry = state.panier[idItem];
       if (!entry) return;
       const suivant = entry.qte + delta;
-      if (suivant <= 0) {
-        delete state.panier[idItem];
-      } else {
-        entry.qte = Math.min(stockMax, suivant);
-      }
+      if (suivant <= 0) delete state.panier[idItem];
+      else entry.qte = Math.min(stockMax, suivant);
       majBoutonPanier();
       rafraichirListesProduits();
       renderContenuPanier();
@@ -1786,12 +1698,8 @@
     }
 
     function rafraichirListesProduits() {
-      if (state.vitrineData && !document.getElementById("vue-client").classList.contains("hidden")) {
-        renderVitrineClient();
-      }
-      if (state.accueilItems.length) {
-        renderArticlesAccueil();
-      }
+      if (state.vitrineData && !document.getElementById("vue-client").classList.contains("hidden")) renderVitrineClient();
+      if (state.accueilItems.length) renderArticlesAccueil();
     }
 
     function majBoutonPanier() {
@@ -1799,7 +1707,6 @@
       const totalQte = entries.reduce((s, e) => s + e.qte, 0);
       const totalPrix = entries.reduce((s, e) => s + (e.qte * e.prix), 0);
       const btn = document.getElementById("btn-ouvrir-panier");
-
       if (totalQte > 0) {
         btn.classList.remove("hidden");
         document.getElementById("panier-count").textContent = totalQte;
@@ -1825,9 +1732,8 @@
     function renderContenuPanier() {
       const box = document.getElementById("contenu-panier");
       const entries = Object.values(state.panier);
-
       if (!entries.length) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:.9rem;">Votre panier est vide. Ajoutez un article pour commander.</p>`;
+        box.innerHTML = `<p style="color:var(--muted);font-size:.88rem;">Votre panier est vide.</p>`;
         return;
       }
 
@@ -1840,11 +1746,11 @@
             <div class="product-body">
               <div class="list-item-header">
                 <strong>${escapeHtml(e.titre)}</strong>
-                <button type="button" class="btn btn-danger-outline btn-sm" onclick="supprimerDuPanier('${e.id_item}')">Supprimer</button>
+                <button type="button" class="btn btn-danger-outline btn-sm" onclick="supprimerDuPanier('${e.id_item}')">×</button>
               </div>
-              <small style="color:var(--muted)">Boutique : ${escapeHtml(e.nom_activite)}</small>
-              <div style="margin-top:4px;font-weight:700;color:var(--accent-dark);">${formatMontant(e.prix * e.qte)}</div>
-              <div class="qty-control" style="margin-top:8px;">
+              <small style="color:var(--muted)">${escapeHtml(e.nom_activite)}</small>
+              <div style="margin-top:3px;font-weight:700;color:var(--accent-dark);">${formatMontant(e.prix * e.qte)}</div>
+              <div class="qty-control" style="margin-top:6px;">
                 <button type="button" class="qty-btn" onclick="modifierQtePanier('${e.id_item}', -1)">-</button>
                 <strong>${e.qte}</strong>
                 <button type="button" class="qty-btn" onclick="modifierQtePanier('${e.id_item}', 1)">+</button>
@@ -1860,37 +1766,35 @@
 
       box.innerHTML = `
         ${itemsHtml}
-        <div class="card" style="background:#f8f9fc;margin-top:12px;">
-          <div class="list-item-header" style="margin-bottom:12px;">
-            <strong>Sous-total à payer</strong>
-            <strong style="font-size:1.15rem;color:var(--primary-dark);">${formatMontant(totalGeneral)}</strong>
+        <div class="card" style="background:#f8fafc;margin-top:10px;">
+          <div class="list-item-header" style="margin-bottom:10px;">
+            <strong>Total</strong>
+            <strong style="font-size:1.1rem;color:var(--primary-dark);">${formatMontant(totalGeneral)}</strong>
           </div>
           <div class="form-group">
-            <label>Votre nom complet</label>
+            <label>Votre nom</label>
             <input type="text" id="pan-cli-nom" placeholder="Ex. Koné Aminata" />
           </div>
           <div class="form-group">
-            <label>Votre téléphone WhatsApp</label>
+            <label>Téléphone WhatsApp</label>
             <input type="tel" id="pan-cli-tel" placeholder="Ex. 0700000000" />
           </div>
           <div class="form-group">
-            <label>Adresse / zone de livraison (optionnel)</label>
-            <input type="text" id="pan-cli-adresse" placeholder="Ex. Adjouffou, Abidjan" />
+            <label>Lieu de livraison (optionnel)</label>
+            <input type="text" id="pan-cli-adresse" placeholder="Ex. Port-Bouët, Abidjan" />
           </div>
           <div class="form-group">
             <label>Moyen de paiement</label>
             <div class="choice-grid">${canauxHtml}</div>
           </div>
-          <button type="button" class="btn btn-success" id="btn-valider-panier" onclick="validerPanierCommande()">
-            Commander (${formatMontant(totalGeneral)})
-          </button>
+          <button type="button" class="btn btn-success" onclick="validerPanierCommande()">Commander (${formatMontant(totalGeneral)})</button>
         </div>
       `;
     }
 
     async function validerPanierCommande() {
       const entries = Object.values(state.panier);
-      if (!entries.length) return showToast("Votre panier est vide.");
+      if (!entries.length) return;
 
       const nom = document.getElementById("pan-cli-nom").value.trim();
       const tel = formaterTelephoneAffiche(document.getElementById("pan-cli-tel").value.trim());
@@ -1898,18 +1802,12 @@
       const canal = state.selection["pan-canal"] || "wave";
       const canalLabel = formatLabelCanal(canal);
 
-      if (!nom || !tel) return showToast("Entrez votre nom et votre téléphone.");
+      if (!nom || !tel) return showToast("Entrez votre nom et téléphone.");
 
       const parBoutique = {};
       entries.forEach(e => {
         if (!parBoutique[e.id_compte]) {
-          parBoutique[e.id_compte] = {
-            id_compte: e.id_compte,
-            nom_activite: e.nom_activite,
-            tel_vendeur: e.tel_vendeur,
-            items: [],
-            total: 0
-          };
+          parBoutique[e.id_compte] = { id_compte: e.id_compte, nom_activite: e.nom_activite, tel_vendeur: e.tel_vendeur, items: [], total: 0 };
         }
         parBoutique[e.id_compte].items.push({ id_item: e.id_item, titre: e.titre, prix: e.prix, qte: e.qte });
         parBoutique[e.id_compte].total += e.prix * e.qte;
@@ -1917,16 +1815,11 @@
 
       const groupes = Object.values(parBoutique);
       const estVueVitrine = !document.getElementById("vue-client").classList.contains("hidden");
-      const confEl = document.getElementById(
-        estVueVitrine
-          ? "confirmation-commande-vitrine"
-          : (state.compte ? "confirmation-commande-accueil-connecte" : "confirmation-commande-accueil")
-      );
+      const confEl = document.getElementById(estVueVitrine ? "confirmation-commande-vitrine" : "confirmation-commande-accueil");
 
       try {
-        showToast("Validation de votre commande...");
+        showToast("Validation...");
         const resultats = [];
-
         for (const g of groupes) {
           const res = await API.creerCommandeEtLien({
             id_compte: g.id_compte,
@@ -1943,9 +1836,9 @@
             `Bonjour ${g.nom_activite}, nouvelle commande sur *Vandooz* :`,
             `Commande : *${res.numero_commande}*`,
             `Client : ${nom} (${tel})`,
-            adresse ? `Adresse : ${adresse}` : "",
+            adresse ? `Lieu : ${adresse}` : "",
             `Total : *${formatMontant(res.montant)}* (${canalLabel})`,
-            `Lien paiement : ${urlPaiement}`
+            `Lien : ${urlPaiement}`
           ].filter(Boolean).join("\n");
 
           resultats.push({
@@ -1962,22 +1855,22 @@
         rafraichirListesProduits();
         fermerPanier();
 
-        confEl.classList.remove("hidden");
-        confEl.innerHTML = `<div class="card"><h4>Commande validée !</h4>` + resultats.map(r => `
-          <div class="list-item">
-            <div class="list-item-header">
-              <strong>${escapeHtml(r.boutique)} — ${escapeHtml(r.numero)}</strong>
-              <span class="badge badge-nouvelle">${formatMontant(r.montant)}</span>
+        if (confEl) {
+          confEl.classList.remove("hidden");
+          confEl.innerHTML = `<div class="card"><h4>Commande validée !</h4>` + resultats.map(r => `
+            <div class="list-item">
+              <div class="list-item-header">
+                <strong>${escapeHtml(r.boutique)} — ${escapeHtml(r.numero)}</strong>
+                <span class="badge badge-nouvelle">${formatMontant(r.montant)}</span>
+              </div>
+              <div class="btn-row">
+                <a class="btn btn-primary btn-sm" href="${r.urlPaiement}">Payer / Suivre</a>
+                <a class="btn btn-whatsapp btn-sm" href="${r.waUrl}" target="_blank" rel="noopener">WhatsApp vendeur</a>
+              </div>
             </div>
-            <div class="btn-row">
-              <a class="btn btn-primary btn-sm" href="${r.urlPaiement}">Payer / Suivre</a>
-              <a class="btn btn-whatsapp btn-sm" href="${r.waUrl}" target="_blank" rel="noopener">Notifier vendeur WhatsApp</a>
-            </div>
-          </div>
-        `).join("") + `</div>`;
-
+          `).join("") + `</div>`;
+        }
         showToast("Commande enregistrée !");
-        if (state.compte) chargerTout();
       } catch (err) {
         showToast("Erreur : " + err.message);
       }
@@ -1988,11 +1881,7 @@
     }
 
     function slugifyLocal(text) {
-      return String(text || "")
-        .toLowerCase()
-        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "");
+      return String(text || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
     }
 
     function normalizePhoneDigits(raw) {
@@ -2017,50 +1906,28 @@
     function buildWhatsAppUrl(texte, telRaw = "") {
       const digits = String(telRaw || "").replace(/\D/g, "");
       let phone = "";
-      if (digits.length === 10) {
-        phone = CONFIG.DEFAULT_COUNTRY_CODE + digits;
-      } else if (digits.length === 9 && /^[0157]/.test(digits)) {
-        phone = CONFIG.DEFAULT_COUNTRY_CODE + "0" + digits;
-      } else if (digits.length > 10) {
-        phone = digits;
-      }
+      if (digits.length === 10) phone = CONFIG.DEFAULT_COUNTRY_CODE + digits;
+      else if (digits.length === 9 && /^[0157]/.test(digits)) phone = CONFIG.DEFAULT_COUNTRY_CODE + "0" + digits;
+      else if (digits.length > 10) phone = digits;
       const base = phone ? `https://wa.me/${phone}` : "https://wa.me/";
       return `${base}?text=${encodeURIComponent(texte)}`;
     }
 
     function getUrlServiceClientWhatsApp(sujet = "Assistance Vandooz") {
       const compte = state.compte || {};
-      const telAffiche = compte.telephone ? formaterTelephoneAffiche(compte.telephone) : "";
-      const msg = [
-        `Bonjour *Service Client Vandooz* (${sujet}) :`,
-        compte.nom_activite ? `Boutique : *${compte.nom_activite}*` : "",
-        compte.id_compte ? `ID Compte : ${compte.id_compte}` : "",
-        telAffiche ? `Téléphone : ${telAffiche}` : ""
-      ].filter(Boolean).join("\n");
+      const msg = [`Bonjour *Service Client Vandooz* (${sujet}) :`, compte.nom_activite ? `Boutique : *${compte.nom_activite}*` : "", compte.id_compte ? `ID : ${compte.id_compte}` : ""].filter(Boolean).join("\n");
       return buildWhatsAppUrl(msg, CONFIG.SUPPORT_WHATSAPP);
     }
 
     function getUrlUpgradeIllimiteWhatsApp() {
       const compte = state.compte || {};
-      const telAffiche = formaterTelephoneAffiche(compte.telephone);
-      const msg = [
-        `Bonjour *Service Client Vandooz*, je souhaite activer *Illimité 2 500/mois* :`,
-        `Boutique : *${compte.nom_activite || "Mon activité"}*`,
-        `ID Compte : ${compte.id_compte || ""}`,
-        `Téléphone : ${telAffiche}`
-      ].join("\n");
+      const msg = [`Bonjour *Service Client Vandooz*, je souhaite activer *Illimité 2 500/mois* :`, `Boutique : *${compte.nom_activite || ""}*`, `ID : ${compte.id_compte || ""}`].join("\n");
       return buildWhatsAppUrl(msg, CONFIG.SUPPORT_WHATSAPP);
     }
 
     function getUrlBadgeVerifieWhatsApp() {
       const compte = state.compte || {};
-      const telAffiche = formaterTelephoneAffiche(compte.telephone);
-      const msg = [
-        `Bonjour *Service Client Vandooz*, je souhaite obtenir *Badge vérifié 5 000 uniquement* :`,
-        `Boutique : *${compte.nom_activite || "Mon activité"}*`,
-        `ID Compte : ${compte.id_compte || ""}`,
-        `Téléphone : ${telAffiche}`
-      ].join("\n");
+      const msg = [`Bonjour *Service Client Vandooz*, je souhaite obtenir le *Badge vérifié 5 000* :`, `Boutique : *${compte.nom_activite || ""}*`, `ID : ${compte.id_compte || ""}`].join("\n");
       return buildWhatsAppUrl(msg, CONFIG.SUPPORT_WHATSAPP);
     }
 
@@ -2070,18 +1937,16 @@
         state.accueilItems = res.items || [];
         renderArticlesAccueil();
       } catch (err) {
-        const cible = state.compte ? "liste-articles-accueil-connecte" : "liste-articles-accueil";
-        const el = document.getElementById(cible);
+        const el = document.getElementById("liste-articles-accueil");
         if (el) el.innerHTML = `<p style="color:var(--muted)">Impossible de charger les articles.</p>`;
       }
     }
 
     function renderArticlesAccueil() {
-      const estConnecte = Boolean(state.compte);
-      const listEl = document.getElementById(estConnecte ? "liste-articles-accueil-connecte" : "liste-articles-accueil");
+      const listEl = document.getElementById("liste-articles-accueil");
       if (!listEl) return;
 
-      const qInput = document.getElementById(estConnecte ? "inp-recherche-marche-connecte" : "inp-recherche-marche");
+      const qInput = document.getElementById("inp-recherche-marche");
       const query = (qInput ? qInput.value : "").trim().toLowerCase();
 
       const filtered = state.accueilItems.filter(it => {
@@ -2096,7 +1961,7 @@
       if (badgeMarche) badgeMarche.textContent = `${filtered.length} article${filtered.length > 1 ? "s" : ""}`;
 
       if (!filtered.length) {
-        listEl.innerHTML = `<p style="color:var(--muted)">Aucun article ou boutique trouvé${query ? ` pour "${escapeHtml(query)}"` : ""}.</p>`;
+        listEl.innerHTML = `<p style="color:var(--muted)">Aucun article trouvé.</p>`;
         return;
       }
 
@@ -2110,32 +1975,24 @@
         const verifie = estBoutiqueVerifiee(it.est_verifie);
         const logoBoutique = extraireLogoBoutique(it);
         const adrClean = extraireLieuPropre(it.adresse);
-        const nbCmd = Number(it.nb_commandes ?? 0);
-        const nbLiv = Number(it.nb_livraisons ?? 0);
 
         return `
           <div class="shop-card">
             <div class="shop-img-wrap">
               ${renderGridImage(it)}
-              ${!epuise ? `<button type="button" class="quick-add-btn" title="Ajouter au panier" onclick="ajouterAuPanier(JSON.parse(decodeURIComponent('${encoded}')), ${stockNum})">+</button>` : ""}
+              ${!epuise ? `<button type="button" class="quick-add-btn" onclick="ajouterAuPanier(JSON.parse(decodeURIComponent('${encoded}')), ${stockNum})">+</button>` : ""}
             </div>
             <div class="shop-card-body">
               <div class="shop-title">${escapeHtml(it.titre)}</div>
               <div class="shop-seller-row">
-                ${logoBoutique ? `<img class="shop-logo-mini" src="${escapeHtml(logoBoutique)}" alt="${escapeHtml(it.nom_activite || "Boutique")}" loading="lazy" />` : ""}
-                <span class="shop-seller">${escapeHtml(it.nom_activite || "Vendeur Vandooz")}</span>
+                ${logoBoutique ? `<img class="shop-logo-mini" src="${escapeHtml(logoBoutique)}" alt="" loading="lazy" />` : ""}
+                <span class="shop-seller">${escapeHtml(it.nom_activite || "Vendeur")}</span>
                 ${renderBadgeVerifie(verifie)}
               </div>
               ${adrClean ? `<div class="shop-seller">📍 ${escapeHtml(adrClean)}</div>` : ""}
-              <div class="shop-stats-mini">${nbCmd} cmd • ${nbLiv} livrés</div>
               <div class="shop-footer">
                 <div class="shop-price">${formatMontant(it.prix_unitaire)}</div>
-                ${epuise
-                  ? `<span class="badge badge-attente">Rupture</span>`
-                  : qte > 0
-                    ? `<small style="color:var(--success);font-weight:700;">Dans le panier : ${qte}</small>`
-                    : ""
-                }
+                ${epuise ? `<span class="badge badge-attente">Rupture</span>` : qte > 0 ? `<small style="color:var(--success);font-weight:700;">Panier : ${qte}</small>` : ""}
                 <a class="shop-link-btn" href="${boutiqueUrl}">Voir la boutique</a>
               </div>
             </div>
@@ -2160,11 +2017,8 @@
         const lieuBoutique = extraireLieuPropre(b.adresse);
 
         appliquerLogoHeader(logoBoutique, b.nom_activite);
-        document.getElementById("titre-boutique").innerHTML = `${escapeHtml(b.nom_activite || "Boutique Vandooz")} ${renderBadgeVerifie(verifie)}`;
-        const sousTitreParts = [];
-        if (lieuBoutique) sousTitreParts.push(lieuBoutique);
-        if (telBoutique) sousTitreParts.push("Tél : " + telBoutique);
-        document.getElementById("sous-titre-boutique").textContent = sousTitreParts.length ? sousTitreParts.join(" • ") : "Catalogue Vandooz";
+        document.getElementById("titre-boutique").innerHTML = `${escapeHtml(b.nom_activite || "Boutique")} ${renderBadgeVerifie(verifie)}`;
+        document.getElementById("sous-titre-boutique").textContent = [lieuBoutique, telBoutique].filter(Boolean).join(" • ") || "Vitrine Vandooz";
         renderVitrineClient();
       } catch (err) {
         box.innerHTML = `<div class="card"><p style="color:#b91c1c;">${escapeHtml(err.message)}</p></div>`;
@@ -2184,11 +2038,11 @@
       const initiales = escapeHtml((boutique.nom_activite || "VZ").slice(0, 2).toUpperCase());
 
       const logoVisuelHtml = logoBoutique
-        ? `<img class="shop-logo-banner" src="${escapeHtml(logoBoutique)}" alt="Logo ${escapeHtml(boutique.nom_activite || "Boutique")}" />`
+        ? `<img class="shop-logo-banner" src="${escapeHtml(logoBoutique)}" alt="Logo" />`
         : `<div class="shop-logo-fallback">${initiales}</div>`;
 
       const waContactHref = telBoutique
-        ? buildWhatsAppUrl(`Bonjour *${boutique.nom_activite || "Boutique Vandooz"}*, je visite votre boutique sur Vandooz.`, telBoutique)
+        ? buildWhatsAppUrl(`Bonjour *${boutique.nom_activite || "Boutique"}*, je visite votre vitrine Vandooz.`, telBoutique)
         : "";
 
       const ficheBoutiqueHtml = `
@@ -2196,14 +2050,12 @@
           ${logoVisuelHtml}
           <div class="shop-hero-info">
             <div class="shop-hero-title">
-              <span>${escapeHtml(boutique.nom_activite || "Boutique Vandooz")}</span>
+              <span>${escapeHtml(boutique.nom_activite || "Boutique")}</span>
               ${renderBadgeVerifie(verifie)}
             </div>
+            <div class="shop-detail-line">📍 ${lieuBoutique ? escapeHtml(lieuBoutique) : "Non précisé"}</div>
             <div class="shop-detail-line">
-              <span>📍 <strong>Lieu :</strong> ${lieuBoutique ? escapeHtml(lieuBoutique) : "Non précisé"}</span>
-            </div>
-            <div class="shop-detail-line">
-              <span>📞 <strong>Numéro :</strong> ${telBoutique ? escapeHtml(telBoutique) : "Non précisé"}</span>
+              <span>📞 ${telBoutique ? escapeHtml(telBoutique) : "Non précisé"}</span>
               ${telBoutique ? `<a class="social-chip" href="tel:${escapeHtml(telBoutique)}">Appeler</a>` : ""}
               ${waContactHref ? `<a class="social-chip" href="${escapeHtml(waContactHref)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
             </div>
@@ -2214,14 +2066,8 @@
 
       const trustHtml = `
         <div class="shop-trust-bar">
-          <div class="trust-metric">
-            <div class="num">${nbCommandes}</div>
-            <div class="lbl">Commandes effectuées</div>
-          </div>
-          <div class="trust-metric">
-            <div class="num">${nbLivraisons}</div>
-            <div class="lbl">Livraisons approuvées</div>
-          </div>
+          <div class="trust-metric"><div class="num">${nbCommandes}</div><div class="lbl">Commandes</div></div>
+          <div class="trust-metric"><div class="num">${nbLivraisons}</div><div class="lbl">Livraisons approuvées</div></div>
         </div>
       `;
 
@@ -2229,19 +2075,7 @@
       const totalPanier = entries.reduce((s, e) => s + (e.qte * e.prix), 0);
 
       if (!catalogue.length) {
-        box.innerHTML = `
-          <div class="card">
-            <div class="list-item-header">
-              <h3>Boutique</h3>
-              <button type="button" class="btn btn-success btn-sm" onclick="ouvrirPanier()">
-                Panier (${entries.reduce((s, e) => s + e.qte, 0)}) • ${formatMontant(totalPanier)}
-              </button>
-            </div>
-            ${ficheBoutiqueHtml}
-            ${trustHtml}
-            <p style="color:var(--muted)">Aucun article disponible dans cette vitrine.</p>
-          </div>
-        `;
+        box.innerHTML = `<div class="card">${ficheBoutiqueHtml}${trustHtml}<p style="color:var(--muted)">Aucun article disponible.</p></div>`;
         return;
       }
 
@@ -2250,35 +2084,20 @@
         const hasStock = it.stock_actuel !== "" && it.stock_actuel !== null && it.stock_actuel !== undefined;
         const stockNum = hasStock ? Number(it.stock_actuel) : Infinity;
         const epuise = hasStock && stockNum <= 0;
-        const payloadItem = {
-          ...it,
-          id_compte: boutique.id_compte,
-          nom_activite: boutique.nom_activite,
-          adresse: lieuBoutique,
-          slug_vitrine: boutique.slug_vitrine || slugifyLocal(boutique.nom_activite),
-          tel_vendeur: telBoutique,
-          est_verifie: verifie,
-          logo: logoBoutique
-        };
+        const payloadItem = { ...it, id_compte: boutique.id_compte, nom_activite: boutique.nom_activite, tel_vendeur: telBoutique };
         const encoded = encodeURIComponent(JSON.stringify(payloadItem));
 
         return `
           <div class="shop-card">
             <div class="shop-img-wrap">
               ${renderGridImage(it)}
-              ${!epuise ? `<button type="button" class="quick-add-btn" title="Ajouter au panier" onclick="ajouterAuPanier(JSON.parse(decodeURIComponent('${encoded}')), ${stockNum})">+</button>` : ""}
+              ${!epuise ? `<button type="button" class="quick-add-btn" onclick="ajouterAuPanier(JSON.parse(decodeURIComponent('${encoded}')), ${stockNum})">+</button>` : ""}
             </div>
             <div class="shop-card-body">
               <div class="shop-title">${escapeHtml(it.titre)}</div>
-              <div class="shop-seller">${escapeHtml(it.type_item)}</div>
               <div class="shop-footer">
                 <div class="shop-price">${formatMontant(it.prix_unitaire)}</div>
-                ${epuise
-                  ? `<span class="badge badge-attente">Rupture</span>`
-                  : qte > 0
-                    ? `<small style="color:var(--success);font-weight:700;">Dans le panier : ${qte}</small>`
-                    : ""
-                }
+                ${epuise ? `<span class="badge badge-attente">Rupture</span>` : qte > 0 ? `<small style="color:var(--success);font-weight:700;">Panier : ${qte}</small>` : ""}
               </div>
             </div>
           </div>
@@ -2287,8 +2106,8 @@
 
       box.innerHTML = `
         <div class="card">
-          <div class="list-item-header">
-            <h3>Catalogue de la boutique</h3>
+          <div class="section-header-row">
+            <h3>Catalogue</h3>
             <button type="button" class="btn btn-success btn-sm" onclick="ouvrirPanier()">
               Panier (${entries.reduce((s, e) => s + e.qte, 0)}) • ${formatMontant(totalPanier)}
             </button>
@@ -2302,7 +2121,7 @@
 
     async function chargerVueLienClient(refLien) {
       document.getElementById("titre-boutique").textContent = "Paiement Vandooz";
-      document.getElementById("sous-titre-boutique").textContent = "Référence : " + refLien;
+      document.getElementById("sous-titre-boutique").textContent = "Réf : " + refLien;
       document.getElementById("vue-client").classList.remove("hidden");
       const box = document.getElementById("contenu-client");
       try {
@@ -2317,13 +2136,11 @@
         }
         box.innerHTML = `
           <div class="card">
-            <h3>${escapeHtml(b.nom_activite || "Boutique Vandooz")} ${renderBadgeVerifie(estBoutiqueVerifiee(b.est_verifie))}</h3>
-            ${adrClean ? `<p style="color:var(--muted);font-size:.85rem;">📍 ${escapeHtml(adrClean)}</p>` : ""}
-            ${b.telephone ? `<p style="color:var(--muted);font-size:.85rem;">📞 ${escapeHtml(formaterTelephoneAffiche(b.telephone))}</p>` : ""}
-            <p style="margin-top:6px;">Référence : <strong>${escapeHtml(p.reference_lien)}</strong></p>
-            <p>Canal : <strong>${escapeHtml(formatLabelCanal(p.canal))}</strong></p>
-            <p style="font-size:1.6rem;margin:10px 0;font-weight:800;letter-spacing:-.02em;">${formatMontant(p.montant)}</p>
-            <button class="btn btn-success" onclick="confirmerPaiementClient('${p.id_paiement}', '${p.canal}')">Confirmer le règlement & obtenir le reçu</button>
+            <h3>${escapeHtml(b.nom_activite || "Boutique")} ${renderBadgeVerifie(estBoutiqueVerifiee(b.est_verifie))}</h3>
+            ${adrClean ? `<p style="color:var(--muted);font-size:.82rem;">📍 ${escapeHtml(adrClean)}</p>` : ""}
+            <p style="margin-top:6px;">Réf : <strong>${escapeHtml(p.reference_lien)}</strong> • ${escapeHtml(formatLabelCanal(p.canal))}</p>
+            <p style="font-size:1.5rem;margin:10px 0;font-weight:800;">${formatMontant(p.montant)}</p>
+            <button class="btn btn-success" onclick="confirmerPaiementClient('${p.id_paiement}', '${p.canal}')">Confirmer le règlement</button>
           </div>
         `;
       } catch (err) {
@@ -2343,7 +2160,7 @@
 
     async function chargerVueRecuClient(code) {
       document.getElementById("titre-boutique").textContent = "Reçu Vandooz";
-      document.getElementById("sous-titre-boutique").textContent = "Preuve de paiement officielle";
+      document.getElementById("sous-titre-boutique").textContent = "Preuve officielle";
       document.getElementById("vue-client").classList.remove("hidden");
       try {
         const res = await API.getRecu(code);
@@ -2357,22 +2174,17 @@
       const info = r.resume_affichage || {};
       const adrClean = extraireLieuPropre(info.adresse);
       const urlRecu = `${window.location.origin}${window.location.pathname}?recu=${encodeURIComponent(r.code_verification)}`;
-      const canalLabel = formatLabelCanal(info.canal || "");
-      const msgWa = `*Reçu officiel Vandooz — ${r.numero_recu}*\nVendeur : ${info.vendeur || "Vandooz"}\nClient : ${info.client || "Client"}\nMontant : ${formatMontant(info.montant || 0)}\nCode : ${r.code_verification}\nLien : ${urlRecu}`;
+      const msgWa = `*Reçu Vandooz — ${r.numero_recu}*\nVendeur : ${info.vendeur || ""}\nClient : ${info.client || "Client"}\nMontant : ${formatMontant(info.montant || 0)}\nCode : ${r.code_verification}\nLien : ${urlRecu}`;
       return `
         <div class="recu-box">
-          <div class="list-item-header"><strong>REÇU VANDOOZ ${escapeHtml(r.numero_recu)}</strong><span class="badge badge-paye">PAYÉ</span></div>
-          <div>
-            <strong>Vendeur :</strong>
-            ${info.logo ? `<img class="shop-logo-mini" src="${escapeHtml(info.logo)}" alt="Logo vendeur" />` : ""}
-            ${escapeHtml(info.vendeur || "")}
-          </div>
-          ${adrClean ? `<div><strong>Adresse :</strong> ${escapeHtml(adrClean)}</div>` : ""}
+          <div class="list-item-header"><strong>REÇU ${escapeHtml(r.numero_recu)}</strong><span class="badge badge-paye">PAYÉ</span></div>
+          <div><strong>Vendeur :</strong> ${escapeHtml(info.vendeur || "")}</div>
+          ${adrClean ? `<div><strong>Lieu :</strong> ${escapeHtml(adrClean)}</div>` : ""}
           <div><strong>Client :</strong> ${escapeHtml(info.client || "Client")}</div>
-          <div><strong>Montant :</strong> ${formatMontant(info.montant || 0)} (${escapeHtml(canalLabel)})</div>
-          <div><strong>Code vérif. :</strong> ${escapeHtml(r.code_verification)}</div>
+          <div><strong>Montant :</strong> ${formatMontant(info.montant || 0)} (${escapeHtml(formatLabelCanal(info.canal || ""))})</div>
+          <div><strong>Code :</strong> ${escapeHtml(r.code_verification)}</div>
           <div class="lien-partage">${escapeHtml(urlRecu)}</div>
-          <div class="btn-row"><a class="btn btn-whatsapp btn-sm" href="${buildWhatsAppUrl(msgWa)}" target="_blank" rel="noopener">Partager sur WhatsApp</a></div>
+          <div class="btn-row"><a class="btn btn-whatsapp btn-sm" href="${buildWhatsAppUrl(msgWa)}" target="_blank" rel="noopener">Partager WhatsApp</a></div>
         </div>
       `;
     }
@@ -2392,7 +2204,6 @@
         afficherHeaderCompte();
         remplirFormulaireProfilBoutique();
         appliquerPermissionsMembreUI();
-        chargerAccueilPublic();
         chargerTout();
       } else {
         appliquerLogoHeader("", "");
@@ -2412,9 +2223,6 @@
     function handleDeconnexion() {
       localStorage.removeItem(CONFIG.STORAGE_KEY);
       state.compte = null;
-      state.catalogue = [];
-      state.membres = [];
-      showToast("Déconnexion réussie.");
       window.location.href = window.location.pathname;
     }
 
@@ -2422,20 +2230,17 @@
       const telRaw = document.getElementById("login-telephone").value.trim();
       const pin = document.getElementById("login-pin").value.trim();
       const digits = normalizePhoneDigits(telRaw);
-      if (!digits || !pin) return showToast("Entrez votre téléphone et votre code PIN.");
+      if (!digits || !pin) return showToast("Entrez téléphone et code PIN.");
 
       const candidats = [telRaw, digits];
       if (digits.length === 10) {
         candidats.push(CONFIG.DEFAULT_COUNTRY_CODE + digits);
-        candidats.push("+" + CONFIG.DEFAULT_COUNTRY_CODE + digits);
         if (digits.startsWith("0")) candidats.push(digits.slice(1));
-      } else if (digits.length > 10 && digits.startsWith(CONFIG.DEFAULT_COUNTRY_CODE)) {
-        candidats.push(digits.slice(CONFIG.DEFAULT_COUNTRY_CODE.length));
       }
       const uniques = [...new Set(candidats.filter(Boolean))];
 
       try {
-        showToast("Connexion en cours...");
+        showToast("Connexion...");
         let res = null;
         let lastError = null;
         for (const telCandidat of uniques) {
@@ -2446,14 +2251,9 @@
             lastError = err;
           }
         }
-        if (!res || !res.compte) {
-          throw lastError || new Error("Téléphone ou code PIN incorrect.");
-        }
+        if (!res || !res.compte) throw lastError || new Error("Identifiants incorrects.");
         res.compte.telephone = formaterTelephoneAffiche(res.compte.telephone || digits);
         if (!res.compte.role_membre) res.compte.role_membre = "proprietaire";
-        if (!res.compte.logo && state.logoNouvelleBoutique) {
-          res.compte.logo = state.logoNouvelleBoutique;
-        }
         if (res.compte.adresse) res.compte.adresse = extraireLieuPropre(res.compte.adresse);
         state.compte = res.compte;
         localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.compte));
@@ -2466,12 +2266,9 @@
     async function handleCreerCompte() {
       const nom = document.getElementById("inp-nom-activite").value.trim();
       const adresse = document.getElementById("inp-adresse-boutique").value.trim();
-      const telRaw = document.getElementById("inp-telephone").value.trim();
+      const digits = normalizePhoneDigits(document.getElementById("inp-telephone").value.trim());
       const pin = document.getElementById("inp-pin").value.trim();
-      const digits = normalizePhoneDigits(telRaw);
-      if (!nom || !digits || !pin) {
-        return showToast("Remplissez le nom de boutique, le téléphone et le code PIN.");
-      }
+      if (!nom || !digits || !pin) return showToast("Nom, téléphone et PIN requis.");
 
       const reseauxSociaux = {
         whatsapp: document.getElementById("inp-soc-whatsapp").value.trim() || digits,
@@ -2483,7 +2280,7 @@
       };
 
       try {
-        showToast("Création du compte Vandooz...");
+        showToast("Création...");
         const res = await API.creerCompte({
           nom_activite: nom,
           adresse: adresse,
@@ -2495,15 +2292,6 @@
         });
         res.compte.telephone = formaterTelephoneAffiche(res.compte.telephone || digits);
         res.compte.role_membre = "proprietaire";
-        if (!res.compte.logo && state.logoNouvelleBoutique) {
-          res.compte.logo = state.logoNouvelleBoutique;
-        }
-        if (!res.compte.adresse && adresse) {
-          res.compte.adresse = adresse;
-        }
-        if (!res.compte.reseaux_sociaux) {
-          res.compte.reseaux_sociaux = reseauxSociaux;
-        }
         state.compte = res.compte;
         localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.compte));
         window.location.reload();
@@ -2539,7 +2327,7 @@
       btnIllimite.href = getUrlUpgradeIllimiteWhatsApp();
       btnBadge.href = getUrlBadgeVerifieWhatsApp();
       if (btnBadgeCat) btnBadgeCat.href = getUrlBadgeVerifieWhatsApp();
-      btnSupportDash.href = getUrlServiceClientWhatsApp("Support vendeur");
+      btnSupportDash.href = getUrlServiceClientWhatsApp("Support");
 
       btnIllimite.classList.toggle("hidden", estIllimite);
       btnBadge.classList.toggle("hidden", verifie);
@@ -2548,29 +2336,26 @@
 
     function majQuotaCatalogueUI() {
       const estIllimite = ["pro", "illimite", "illimité", "premium"].includes(String(state.compte?.plan || "gratuit").toLowerCase());
-      const verifie = estBoutiqueVerifiee(state.compte?.est_verifie);
       const nbActifs = state.catalogue.length;
       const badgeQuota = document.getElementById("compteur-quota-catalogue");
       const alerteEl = document.getElementById("alerte-limite-gratuit");
-      const formEl = document.getElementById("formulaire-ajout-catalogue");
+      const btnToggle = document.getElementById("btn-toggle-ajout-item");
 
       if (estIllimite) {
-        badgeQuota.textContent = `${nbActifs} produits (Illimité)`;
+        badgeQuota.textContent = `${nbActifs} produits`;
         alerteEl.classList.add("hidden");
-        formEl.classList.remove("hidden");
+        if (btnToggle) btnToggle.classList.remove("hidden");
       } else {
-        badgeQuota.textContent = `${nbActifs} / ${CONFIG.LIMITE_GRATUITE_PRODUITS} produits`;
-        if (nbActifs >= CONFIG.LIMITE_GRATUITE_PRODUITS) {
-          alerteEl.classList.remove("hidden");
+        badgeQuota.textContent = `${nbActifs} / ${CONFIG.LIMITE_GRATUITE_PRODUITS}`;
+        const plein = nbActifs >= CONFIG.LIMITE_GRATUITE_PRODUITS;
+        alerteEl.classList.toggle("hidden", !plein);
+        if (plein) {
           document.getElementById("btn-upgrade-catalogue").href = getUrlUpgradeIllimiteWhatsApp();
-          const btnBadgeCat = document.getElementById("btn-badge-catalogue");
-          btnBadgeCat.href = getUrlBadgeVerifieWhatsApp();
-          btnBadgeCat.classList.toggle("hidden", verifie);
-          document.getElementById("btn-service-client-cat").href = getUrlServiceClientWhatsApp("Limite catalogue");
-          formEl.classList.add("hidden");
-        } else {
-          alerteEl.classList.add("hidden");
-          formEl.classList.remove("hidden");
+          document.getElementById("btn-badge-catalogue").href = getUrlBadgeVerifieWhatsApp();
+          document.getElementById("formulaire-ajout-catalogue").classList.add("hidden");
+          if (btnToggle) btnToggle.classList.add("hidden");
+        } else if (btnToggle) {
+          btnToggle.classList.remove("hidden");
         }
       }
     }
@@ -2581,8 +2366,7 @@
       const adrClean = extraireLieuPropre(state.compte.adresse);
       appliquerLogoHeader(logoBoutique, state.compte.nom_activite);
       document.getElementById("titre-boutique").innerHTML = `${escapeHtml(state.compte.nom_activite)} ${renderBadgeVerifie(verifie)}`;
-      const sousTitre = ["Vandooz", state.compte.id_compte, adrClean].filter(Boolean).join(" • ");
-      document.getElementById("sous-titre-boutique").textContent = sousTitre;
+      document.getElementById("sous-titre-boutique").textContent = adrClean || state.compte.id_compte || "Espace vendeur";
       afficherPlanUI(state.compte.plan, verifie);
 
       const slug = state.compte.slug_vitrine || slugifyLocal(state.compte.nom_activite);
@@ -2634,18 +2418,17 @@
 
       const attente = data.paiements_attente || [];
       document.getElementById("liste-paiements-attente").innerHTML = !attente.length
-        ? "<p style='color:var(--muted)'>Aucun paiement en attente.</p>"
+        ? "<p style='color:var(--muted);font-size:.86rem;'>Aucun paiement en attente.</p>"
         : attente.map(p => {
             const urlLien = `${window.location.origin}${window.location.pathname}?lien=${encodeURIComponent(p.reference_lien)}`;
-            const canalLabel = formatLabelCanal(p.canal);
-            const waLien = buildWhatsAppUrl(`Voici votre lien de paiement Vandooz (${p.reference_lien}) de ${formatMontant(p.montant)} : ${urlLien}`);
+            const waLien = buildWhatsAppUrl(`Lien de paiement Vandooz (${p.reference_lien}) de ${formatMontant(p.montant)} : ${urlLien}`);
             return `
               <div class="list-item">
                 <div class="list-item-header"><strong>${escapeHtml(p.reference_lien)}</strong><span class="badge badge-attente">En attente</span></div>
-                <div>Montant : <strong>${formatMontant(p.montant)}</strong> (${escapeHtml(canalLabel)})</div>
+                <div><strong>${formatMontant(p.montant)}</strong> • ${escapeHtml(formatLabelCanal(p.canal))}</div>
                 <div class="btn-row">
-                  <button class="btn btn-success btn-sm" onclick="confirmerPaiementVendeur('${p.id_paiement}', '${p.canal}')">Confirmer & générer reçu</button>
-                  <a class="btn btn-whatsapp btn-sm" href="${waLien}" target="_blank" rel="noopener">Envoyer lien WhatsApp</a>
+                  <button class="btn btn-success btn-sm" onclick="confirmerPaiementVendeur('${p.id_paiement}', '${p.canal}')">Valider & Reçu</button>
+                  <a class="btn btn-whatsapp btn-sm" href="${waLien}" target="_blank" rel="noopener">WhatsApp</a>
                 </div>
               </div>
             `;
@@ -2653,7 +2436,7 @@
 
       const cmds = data.dernieres_commandes || [];
       document.getElementById("liste-dernieres-commandes").innerHTML = !cmds.length
-        ? "<p style='color:var(--muted)'>Aucune commande enregistrée.</p>"
+        ? "<p style='color:var(--muted);font-size:.86rem;'>Aucune commande enregistrée.</p>"
         : cmds.slice(0, 8).map(c => {
             const articles = safeParseItems(c.details_items);
             const articlesHtml = articles.length
@@ -2667,14 +2450,14 @@
             return `
               <div class="list-item">
                 <div class="list-item-header"><strong>${escapeHtml(c.numero_commande || c.id_commande)}</strong><span class="badge badge-${escapeHtml(statutActuel)}">${escapeHtml(formatStatutCommande(statutActuel))}</span></div>
-                <div>Client : <strong>${escapeHtml(c.nom_client || "Client")}</strong> ${telCli ? `(${escapeHtml(telCli)})` : ""} — <strong>${formatMontant(c.montant_total)}</strong></div>
-                ${c.adresse_livraison ? `<div style="font-size:0.83rem;color:var(--muted);margin-top:2px;">Adresse : ${escapeHtml(c.adresse_livraison)}</div>` : ""}
+                <div><strong>${escapeHtml(c.nom_client || "Client")}</strong> ${telCli ? `(${escapeHtml(telCli)})` : ""} — <strong>${formatMontant(c.montant_total)}</strong></div>
+                ${c.adresse_livraison ? `<div style="font-size:0.8rem;color:var(--muted);margin-top:2px;">📍 ${escapeHtml(c.adresse_livraison)}</div>` : ""}
                 ${articlesHtml}
                 <div class="btn-row">
                   ${statutActuel !== "en_cours" ? `<button class="btn btn-outline btn-sm" onclick="changerStatutCommande('${c.id_commande}', 'en_cours')">En cours</button>` : ""}
-                  ${statutActuel !== "livree" ? `<button class="btn btn-success btn-sm" onclick="changerStatutCommande('${c.id_commande}', 'livree')">Livraison approuvée</button>` : ""}
+                  ${statutActuel !== "livree" ? `<button class="btn btn-success btn-sm" onclick="changerStatutCommande('${c.id_commande}', 'livree')">Livrée</button>` : ""}
                   ${statutActuel !== "annulee" ? `<button class="btn btn-danger-outline btn-sm" onclick="changerStatutCommande('${c.id_commande}', 'annulee')">Annuler</button>` : ""}
-                  ${waClient ? `<a class="btn btn-whatsapp btn-sm" href="${waClient}" target="_blank" rel="noopener">WhatsApp client</a>` : ""}
+                  ${waClient ? `<a class="btn btn-whatsapp btn-sm" href="${waClient}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
                 </div>
               </div>
             `;
@@ -2682,17 +2465,17 @@
 
       const recus = data.derniers_recus || [];
       document.getElementById("liste-recus-recents").innerHTML = !recus.length
-        ? "<p style='color:var(--muted)'>Aucun reçu émis.</p>"
+        ? "<p style='color:var(--muted);font-size:.86rem;'>Aucun reçu émis.</p>"
         : recus.slice(0, 6).map(r => {
             const urlRecu = `${window.location.origin}${window.location.pathname}?recu=${encodeURIComponent(r.code_verification)}`;
-            const waRecu = buildWhatsAppUrl(`Voici votre reçu officiel Vandooz ${r.numero_recu} (Code : ${r.code_verification}) : ${urlRecu}`);
+            const waRecu = buildWhatsAppUrl(`Reçu officiel Vandooz ${r.numero_recu} (Code : ${r.code_verification}) : ${urlRecu}`);
             return `
               <div class="list-item">
                 <div class="list-item-header"><strong>${escapeHtml(r.numero_recu)}</strong><span class="badge badge-paye">PAYÉ</span></div>
                 <small style="color:var(--muted)">Code : ${escapeHtml(r.code_verification)}</small>
                 <div class="btn-row">
-                  <button class="btn btn-outline btn-sm" onclick="afficherRecuDepuisCode('${r.code_verification}')">Voir reçu</button>
-                  <a class="btn btn-whatsapp btn-sm" href="${waRecu}" target="_blank" rel="noopener">Partager WhatsApp</a>
+                  <button class="btn btn-outline btn-sm" onclick="afficherRecuDepuisCode('${r.code_verification}')">Voir</button>
+                  <a class="btn btn-whatsapp btn-sm" href="${waRecu}" target="_blank" rel="noopener">WhatsApp</a>
                 </div>
               </div>
             `;
@@ -2703,8 +2486,7 @@
       try {
         showToast("Mise à jour...");
         await API.majStatutCommande(idCommande, nouveauStatut);
-        showToast("Statut mis à jour : " + formatStatutCommande(nouveauStatut));
-        chargerAccueilPublic();
+        showToast("Statut mis à jour !");
         chargerTout();
       } catch (err) {
         showToast("Erreur : " + err.message);
@@ -2714,12 +2496,12 @@
     function renderCatalogue(items) {
       const el = document.getElementById("liste-catalogue");
       if (!items.length) {
-        el.innerHTML = "<p style='color:var(--muted)'>Aucun article dans le catalogue.</p>";
+        el.innerHTML = "<p style='color:var(--muted);font-size:.86rem;'>Aucun article. Cliquez sur « + Ajouter » pour commencer.</p>";
         return;
       }
       el.innerHTML = items.map(it => {
         const stockTxt = (it.stock_actuel === "" || it.stock_actuel === null || it.stock_actuel === undefined)
-          ? "Illimité / Service"
+          ? "Illimité"
           : "Stock : " + it.stock_actuel;
         const estPublic = it.est_public === true || String(it.est_public).toLowerCase() === "true";
         return `
@@ -2729,12 +2511,9 @@
               <div class="product-body">
                 <div class="list-item-header">
                   <strong>${escapeHtml(it.titre)}</strong>
-                  <div>
-                    <span class="badge ${estPublic ? "badge-paye" : "badge-prive"}">${estPublic ? "Public" : "Privé"}</span>
-                    <span class="badge badge-nouvelle">${escapeHtml(it.type_item)}</span>
-                  </div>
+                  <span class="badge ${estPublic ? "badge-paye" : "badge-prive"}">${estPublic ? "Public" : "Privé"}</span>
                 </div>
-                <div>Prix : <strong>${formatMontant(it.prix_unitaire)}</strong> — ${escapeHtml(stockTxt)}</div>
+                <div style="font-size:.84rem;"><strong>${formatMontant(it.prix_unitaire)}</strong> • <span style="color:var(--muted)">${escapeHtml(stockTxt)}</span></div>
                 <div class="btn-row">
                   <button type="button" class="btn btn-outline btn-sm" onclick="ouvrirModaleEdit('${it.id_item}')">Modifier</button>
                   <button type="button" class="btn btn-danger-outline btn-sm" onclick="supprimerProduitCatalogue('${it.id_item}', '${escapeHtml(it.titre)}')">Supprimer</button>
@@ -2750,25 +2529,18 @@
       const box = document.getElementById("vente-item-choices");
       if (!box) return;
       const activeId = state.selection["vente-item"] || "";
-      const libreHtml = `
-        <button type="button" class="choice-chip ${activeId === "" ? "active" : ""}" data-id="" data-prix="" data-titre="" onclick="selectionnerArticleVente(this)">
-          <span>Montant libre</span>
+      const libreHtml = `<button type="button" class="choice-chip ${activeId === "" ? "active" : ""}" data-id="" data-prix="" data-titre="" onclick="selectionnerArticleVente(this)"><span>Montant libre</span></button>`;
+      const itemsHtml = items.map(it => `
+        <button type="button" class="choice-chip ${activeId === it.id_item ? "active" : ""}" data-id="${it.id_item}" data-prix="${it.prix_unitaire}" data-titre="${escapeHtml(it.titre)}" onclick="selectionnerArticleVente(this)">
+          <span>${escapeHtml(it.titre)}</span>
+          <span class="choice-chip-sub">${formatMontant(it.prix_unitaire)}</span>
         </button>
-      `;
-      const itemsHtml = items.map(it => {
-        const isAct = activeId === it.id_item;
-        return `
-          <button type="button" class="choice-chip ${isAct ? "active" : ""}" data-id="${it.id_item}" data-prix="${it.prix_unitaire}" data-titre="${escapeHtml(it.titre)}" onclick="selectionnerArticleVente(this)">
-            <span>${escapeHtml(it.titre)}</span>
-            <span class="choice-chip-sub">${formatMontant(it.prix_unitaire)}</span>
-          </button>
-        `;
-      }).join("");
+      `).join("");
       box.innerHTML = libreHtml + itemsHtml;
     }
 
     async function handleAjouterItem() {
-      if (!state.compte) return showToast("Connectez-vous d'abord.");
+      if (!state.compte) return;
       const titre = document.getElementById("cat-titre").value.trim();
       const prix = Number(document.getElementById("cat-prix").value);
       const stockRaw = document.getElementById("cat-stock").value;
@@ -2777,7 +2549,7 @@
       if (!titre || isNaN(prix) || prix <= 0) return showToast("Titre et prix valide requis.");
 
       try {
-        showToast("Ajout en cours...");
+        showToast("Ajout...");
         await API.ajouterItem({
           id_compte: state.compte.id_compte,
           type_item,
@@ -2791,8 +2563,8 @@
         document.getElementById("cat-prix").value = "";
         document.getElementById("cat-stock").value = "";
         clearImagePreview();
-        showToast("Article ajouté à Vandooz !");
-        chargerAccueilPublic();
+        toggleFormulaireAjoutItem();
+        showToast("Article ajouté !");
         chargerTout();
       } catch (err) {
         showToast("Erreur : " + err.message);
@@ -2800,24 +2572,21 @@
     }
 
     async function handleCreerLien() {
-      if (!state.compte) return showToast("Connectez-vous d'abord.");
+      if (!state.compte) return;
       const itemId = state.selection["vente-item"] || "";
       const itemTitre = state.selection["vente-item-titre"] || "";
       const itemPrix = Number(state.selection["vente-item-prix"] || 0);
       const qte = Math.max(1, Number(document.getElementById("vente-qte").value || 1));
       const montant = Number(document.getElementById("vente-montant").value);
       const canal = state.selection["vente-canal"] || "wave";
-      const canalLabel = formatLabelCanal(canal);
       const nom_client = document.getElementById("vente-client").value.trim() || "Client";
       const tel_client = formaterTelephoneAffiche(document.getElementById("vente-tel").value.trim());
-      if (isNaN(montant) || montant <= 0) return showToast("Indiquez un montant supérieur à 0.");
+      if (isNaN(montant) || montant <= 0) return showToast("Montant invalide.");
 
-      const items = itemId
-        ? [{ id_item: itemId, titre: itemTitre, prix: itemPrix, qte }]
-        : [];
+      const items = itemId ? [{ id_item: itemId, titre: itemTitre, prix: itemPrix, qte }] : [];
 
       try {
-        showToast("Génération du lien Vandooz...");
+        showToast("Création du lien...");
         const res = await API.creerCommandeEtLien({
           id_compte: state.compte.id_compte,
           items,
@@ -2829,19 +2598,18 @@
         });
 
         const urlPartage = `${window.location.origin}${window.location.pathname}?lien=${encodeURIComponent(res.reference_lien)}`;
-        const msgWa = `Bonjour ${nom_client}, voici votre lien de paiement *Vandooz* (${res.reference_lien}) : *${formatMontant(res.montant)}* (${canalLabel}) — ${urlPartage}`;
+        const msgWa = `Bonjour ${nom_client}, lien de paiement *Vandooz* (${res.reference_lien}) : *${formatMontant(res.montant)}* (${formatLabelCanal(canal)}) — ${urlPartage}`;
         const box = document.getElementById("resultat-lien");
         box.classList.remove("hidden");
         box.innerHTML = `
-          <div><strong>Référence :</strong> ${escapeHtml(res.reference_lien)}</div>
-          <div><strong>Montant :</strong> ${formatMontant(res.montant)} (${escapeHtml(canalLabel)})</div>
+          <div><strong>Réf :</strong> ${escapeHtml(res.reference_lien)} • <strong>${formatMontant(res.montant)}</strong></div>
           <div class="lien-partage">${escapeHtml(urlPartage)}</div>
           <div class="btn-row">
-            <a class="btn btn-whatsapp btn-sm" href="${buildWhatsAppUrl(msgWa, tel_client)}" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
-            <button class="btn btn-success btn-sm" onclick="confirmerPaiementVendeur('${res.id_paiement}', '${canal}')">Marquer payé & générer reçu</button>
+            <a class="btn btn-whatsapp btn-sm" href="${buildWhatsAppUrl(msgWa, tel_client)}" target="_blank" rel="noopener">Envoyer WhatsApp</a>
+            <button class="btn btn-success btn-sm" onclick="confirmerPaiementVendeur('${res.id_paiement}', '${canal}')">Valider & Reçu</button>
           </div>
         `;
-        showToast("Lien Vandooz créé !");
+        showToast("Lien créé !");
         chargerTout();
       } catch (err) {
         showToast("Erreur : " + err.message);
@@ -2852,9 +2620,8 @@
       try {
         showToast("Validation...");
         const res = await API.validerPaiement(idPaiement, canal);
-        showToast("Payé ! Reçu Vandooz : " + (res.recu?.numero_recu || ""));
+        showToast("Payé ! Reçu : " + (res.recu?.numero_recu || ""));
         if (res.recu?.code_verification) afficherRecuDepuisCode(res.recu.code_verification);
-        chargerAccueilPublic();
         chargerTout();
       } catch (err) {
         showToast("Erreur : " + err.message);
@@ -2884,11 +2651,7 @@
     }
 
     function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function showToast(msg) {
@@ -2896,7 +2659,7 @@
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 3000);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
     }
   </script>
 </body>
