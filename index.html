@@ -57,6 +57,24 @@
       width: 42px; height: 42px; border-radius: 12px; object-fit: cover;
       border: 1px solid var(--border); background: var(--primary-soft); flex-shrink: 0;
     }
+    .shop-logo-banner {
+      width: 58px; height: 58px; border-radius: 14px; object-fit: cover;
+      border: 1px solid var(--border); background: var(--primary-soft); flex-shrink: 0;
+    }
+    .shop-logo-fallback {
+      width: 58px; height: 58px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
+      color: #fff; font-weight: 800; font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .shop-hero-card {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: #f8f9fc; border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; margin-bottom: 14px;
+    }
+    .shop-hero-info { flex: 1; min-width: 0; }
+    .shop-hero-title { font-size: 1.08rem; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .shop-detail-line { font-size: .84rem; color: #344054; margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .shop-logo-mini {
       width: 18px; height: 18px; border-radius: 5px; object-fit: cover;
       border: 1px solid var(--border); vertical-align: middle; flex-shrink: 0;
@@ -171,10 +189,6 @@
     .trust-metric .num { font-size: 1.05rem; font-weight: 800; color: var(--text); }
     .trust-metric .lbl { font-size: .74rem; color: var(--muted); }
 
-    .shop-meta-box {
-      background: #f8f9fc; border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; margin-bottom: 14px; font-size: .82rem; color: #344054;
-    }
     .social-links-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .social-chip {
       display: inline-flex; align-items: center; gap: 4px;
@@ -972,8 +986,13 @@
       });
 
       document.getElementById("btn-refresh").addEventListener("click", () => {
-        chargerAccueilPublic();
-        if (state.compte) chargerTout();
+        const slugBoutique = new URLSearchParams(window.location.search).get("boutique");
+        if (slugBoutique) {
+          chargerVueVitrineClient(slugBoutique);
+        } else {
+          chargerAccueilPublic();
+          if (state.compte) chargerTout();
+        }
       });
 
       document.getElementById("inp-logo-file").addEventListener("change", (e) => compressImageFile(e, (url) => {
@@ -2051,14 +2070,41 @@
       const { boutique, catalogue, stats_boutique } = state.vitrineData || { boutique: {}, catalogue: [], stats_boutique: {} };
       const verifie = estBoutiqueVerifiee(boutique.est_verifie);
       const logoBoutique = extraireLogoBoutique(boutique);
+      const lieuBoutique = String(boutique.adresse || "").trim();
+      const telBoutique = formaterTelephoneAffiche(boutique.telephone);
       const nbCommandes = Number(stats_boutique?.nb_commandes ?? boutique.nb_commandes ?? 0);
       const nbLivraisons = Number(stats_boutique?.nb_livraisons ?? boutique.nb_livraisons ?? 0);
       const reseauxHtml = renderReseauxHtml(boutique.reseaux_sociaux);
-      const adresseHtml = boutique.adresse ? `<div>📍 <strong>Adresse :</strong> ${escapeHtml(boutique.adresse)}</div>` : "";
+      const initiales = escapeHtml((boutique.nom_activite || "VZ").slice(0, 2).toUpperCase());
 
-      const metaHtml = (adresseHtml || reseauxHtml)
-        ? `<div class="shop-meta-box">${adresseHtml}${reseauxHtml}</div>`
+      const logoVisuelHtml = logoBoutique
+        ? `<img class="shop-logo-banner" src="${escapeHtml(logoBoutique)}" alt="Logo ${escapeHtml(boutique.nom_activite || "Boutique")}" />`
+        : `<div class="shop-logo-fallback">${initiales}</div>`;
+
+      const waContactHref = telBoutique
+        ? buildWhatsAppUrl(`Bonjour *${boutique.nom_activite || "Boutique Vandooz"}*, je visite votre boutique sur Vandooz.`, telBoutique)
         : "";
+
+      const ficheBoutiqueHtml = `
+        <div class="shop-hero-card">
+          ${logoVisuelHtml}
+          <div class="shop-hero-info">
+            <div class="shop-hero-title">
+              <span>${escapeHtml(boutique.nom_activite || "Boutique Vandooz")}</span>
+              ${renderBadgeVerifie(verifie)}
+            </div>
+            <div class="shop-detail-line">
+              <span>📍 <strong>Lieu :</strong> ${lieuBoutique ? escapeHtml(lieuBoutique) : "Non précisé"}</span>
+            </div>
+            <div class="shop-detail-line">
+              <span>📞 <strong>Numéro :</strong> ${telBoutique ? escapeHtml(telBoutique) : "Non précisé"}</span>
+              ${telBoutique ? `<a class="social-chip" href="tel:${escapeHtml(telBoutique)}">Appeler</a>` : ""}
+              ${waContactHref ? `<a class="social-chip" href="${escapeHtml(waContactHref)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+            </div>
+            ${reseauxHtml}
+          </div>
+        </div>
+      `;
 
       const trustHtml = `
         <div class="shop-trust-bar">
@@ -2073,8 +2119,23 @@
         </div>
       `;
 
+      const entries = Object.values(state.panier);
+      const totalPanier = entries.reduce((s, e) => s + (e.qte * e.prix), 0);
+
       if (!catalogue.length) {
-        box.innerHTML = `<div class="card">${metaHtml}${trustHtml}<p style="color:var(--muted)">Aucun article disponible dans cette vitrine.</p></div>`;
+        box.innerHTML = `
+          <div class="card">
+            <div class="list-item-header">
+              <h3>Boutique</h3>
+              <button type="button" class="btn btn-success btn-sm" onclick="ouvrirPanier()">
+                Panier (${entries.reduce((s, e) => s + e.qte, 0)}) • ${formatMontant(totalPanier)}
+              </button>
+            </div>
+            ${ficheBoutiqueHtml}
+            ${trustHtml}
+            <p style="color:var(--muted)">Aucun article disponible dans cette vitrine.</p>
+          </div>
+        `;
         return;
       }
 
@@ -2087,9 +2148,9 @@
           ...it,
           id_compte: boutique.id_compte,
           nom_activite: boutique.nom_activite,
-          adresse: boutique.adresse || "",
+          adresse: lieuBoutique,
           slug_vitrine: boutique.slug_vitrine || slugifyLocal(boutique.nom_activite),
-          tel_vendeur: formaterTelephoneAffiche(boutique.telephone),
+          tel_vendeur: telBoutique,
           est_verifie: verifie,
           logo: logoBoutique
         };
@@ -2118,21 +2179,15 @@
         `;
       }).join("");
 
-      const entries = Object.values(state.panier);
-      const totalPanier = entries.reduce((s, e) => s + (e.qte * e.prix), 0);
-
       box.innerHTML = `
         <div class="card">
           <div class="list-item-header">
-            <h3>
-              ${logoBoutique ? `<img class="shop-logo-mini" src="${escapeHtml(logoBoutique)}" alt="${escapeHtml(boutique.nom_activite || "Boutique")}" />` : ""}
-              ${escapeHtml(boutique.nom_activite || "la boutique")} ${renderBadgeVerifie(verifie)}
-            </h3>
+            <h3>Catalogue de la boutique</h3>
             <button type="button" class="btn btn-success btn-sm" onclick="ouvrirPanier()">
               Panier (${entries.reduce((s, e) => s + e.qte, 0)}) • ${formatMontant(totalPanier)}
             </button>
           </div>
-          ${metaHtml}
+          ${ficheBoutiqueHtml}
           ${trustHtml}
           <div class="products-grid">${itemsHtml}</div>
         </div>
@@ -2157,6 +2212,7 @@
           <div class="card">
             <h3>${escapeHtml(b.nom_activite || "Boutique Vandooz")} ${renderBadgeVerifie(estBoutiqueVerifiee(b.est_verifie))}</h3>
             ${b.adresse ? `<p style="color:var(--muted);font-size:.85rem;">📍 ${escapeHtml(b.adresse)}</p>` : ""}
+            ${b.telephone ? `<p style="color:var(--muted);font-size:.85rem;">📞 ${escapeHtml(formaterTelephoneAffiche(b.telephone))}</p>` : ""}
             <p style="margin-top:6px;">Référence : <strong>${escapeHtml(p.reference_lien)}</strong></p>
             <p>Canal : <strong>${escapeHtml(formatLabelCanal(p.canal))}</strong></p>
             <p style="font-size:1.6rem;margin:10px 0;font-weight:800;letter-spacing:-.02em;">${formatMontant(p.montant)}</p>
