@@ -118,7 +118,6 @@
       color: var(--muted); font-size: .95rem; pointer-events: none;
     }
 
-    /* SÉLECTEURS PROPRES (REMPLACE LES MENUS DÉROULANTS NATIFS) */
     .choice-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -382,7 +381,6 @@
     </div>
   </div>
 
-  <!-- MODALE MODIFIER UN PRODUIT -->
   <div id="modal-edit-item" class="modal-backdrop hidden" onclick="fermerModaleEditSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:12px;">
@@ -451,7 +449,7 @@
         <div class="hero-actions-pills">
           <button type="button" class="hero-pill-btn" id="btn-filtre-verifiees" onclick="toggleFiltreBoutiquesVerifiees()">✔ Boutiques vérifiées</button>
           <button type="button" class="hero-pill-btn" onclick="allerRechercheRapide()">🔍 Recherche rapide</button>
-          <a class="hero-pill-btn" id="btn-hero-service-client" href="#" target="_blank" rel="noopener">💬 Service Client 0173110743</a>
+          <a class="hero-pill-btn" id="btn-hero-service-client" href="#" target="_blank" rel="noopener">💬 Service Client</a>
         </div>
       </div>
 
@@ -480,7 +478,7 @@
         <div id="form-connexion">
           <div class="form-group">
             <label>Téléphone enregistré</label>
-            <input type="tel" id="login-telephone" placeholder="Ex. 0173110743" />
+            <input type="tel" id="login-telephone" placeholder="Ex. 0768485172" />
           </div>
           <div class="form-group">
             <label>Code PIN / Mot de passe</label>
@@ -496,7 +494,7 @@
           </div>
           <div class="form-group">
             <label>Téléphone (Wave / Orange / MTN / Moov / WhatsApp)</label>
-            <input type="tel" id="inp-telephone" placeholder="Ex. 0173110743" />
+            <input type="tel" id="inp-telephone" placeholder="Ex. 0768485172" />
           </div>
           <div class="form-group">
             <label>Créer un code PIN (4 à 6 chiffres ou mot de passe)</label>
@@ -528,7 +526,6 @@
           </div>
         </div>
 
-        <!-- CARTE ABONNEMENT ÉPURÉE : UNIQUEMENT LES 3 BOUTONS DEMANDÉS -->
         <div class="card" id="carte-abonnement">
           <div class="list-item-header">
             <h3>
@@ -731,7 +728,7 @@
       LIMITE_GRATUITE_PRODUITS: 5,
       TARIF_ILLIMITE_MENSUEL: "2 500 FCFA/mois",
       TARIF_BADGE_UNIQUE: "5 000 FCFA (paiement unique)",
-      SUPPORT_WHATSAPP: "2250173110743",
+      SUPPORT_WHATSAPP: "2250768485172",
       STORAGE_KEY: "vendoz_compte_v1"
     };
 
