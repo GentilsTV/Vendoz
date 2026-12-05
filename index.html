@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f46e5" />
-  <title>Vendoz — Vitrine, Paiements & Reçus</title>
+  <title>Vandooz — Vitrine, Paiements & Reçus</title>
   <style>
     :root {
       --bg: #f6f7fb;
@@ -352,11 +352,11 @@
   <header class="topbar">
     <div>
       <div class="brand-row">
-        <span class="brand-badge">VENDOZ</span>
+        <span class="brand-badge">VANDOOZ</span>
         <span id="badge-plan-header" class="plan-pill plan-gratuit hidden">Gratuit</span>
         <span id="badge-verifie-header" class="verified-pill hidden">✔ Vérifiée</span>
       </div>
-      <h1 id="titre-boutique">Vendoz</h1>
+      <h1 id="titre-boutique">Vandooz</h1>
       <small id="sous-titre-boutique">Vendez, encaissez, prouvez</small>
     </div>
     <div class="topbar-actions">
@@ -374,7 +374,7 @@
   <div id="drawer-panier" class="cart-drawer hidden" onclick="fermerPanierSiBackdrop(event)">
     <div class="cart-panel">
       <div class="list-item-header" style="margin-bottom:14px;">
-        <h3>Mon Panier Vendoz</h3>
+        <h3>Mon Panier Vandooz</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="fermerPanier()">Fermer</button>
       </div>
       <div id="contenu-panier"></div>
@@ -434,7 +434,7 @@
       <div id="contenu-client">Chargement...</div>
       <div id="confirmation-commande-vitrine" class="hidden" style="margin-top:12px;"></div>
       <div class="card" style="margin-top: 12px;">
-        <button class="btn btn-outline btn-sm" onclick="retourModeVendeur()">Retour à l'accueil Vendoz</button>
+        <button class="btn btn-outline btn-sm" onclick="retourModeVendeur()">Retour à l'accueil Vandooz</button>
       </div>
     </section>
 
@@ -455,7 +455,7 @@
 
       <div id="vitrine-marche-section" class="card">
         <div class="list-item-header">
-          <h3 id="titre-vitrine-marche">Vitrine des boutiques & articles Vendoz</h3>
+          <h3 id="titre-vitrine-marche">Vitrine des boutiques & articles Vandooz</h3>
           <span class="badge badge-nouvelle" id="compteur-vitrine-marche">0 article</span>
         </div>
 
@@ -469,7 +469,7 @@
       </div>
 
       <div id="portail-vendeur" class="card">
-        <h2>Espace Vendeur Vendoz</h2>
+        <h2>Espace Vendeur Vandooz</h2>
         <div class="auth-tabs">
           <button type="button" class="auth-tab-btn active" id="tab-auth-connexion" onclick="basculerOngletAuth('connexion')">Connexion</button>
           <button type="button" class="auth-tab-btn" id="tab-auth-inscription" onclick="basculerOngletAuth('inscription')">Inscription</button>
@@ -500,7 +500,7 @@
             <label>Créer un code PIN (4 à 6 chiffres ou mot de passe)</label>
             <input type="password" id="inp-pin" placeholder="Ex. 1234" />
           </div>
-          <button class="btn btn-primary" id="btn-creer-compte">Créer mon compte Vendoz</button>
+          <button class="btn btn-primary" id="btn-creer-compte">Créer mon compte Vandooz</button>
         </div>
       </div>
     </section>
@@ -559,7 +559,7 @@
 
         <div class="card">
           <div class="list-item-header">
-            <h3>Vitrine des boutiques & articles Vendoz</h3>
+            <h3>Vitrine des boutiques & articles Vandooz</h3>
             <span class="badge badge-nouvelle">Marché</span>
           </div>
           <div class="search-box">
@@ -573,7 +573,7 @@
 
       <section id="tab-catalogue" class="tab-content hidden">
         <div class="card">
-          <h3>Ma vitrine publique Vendoz</h3>
+          <h3>Ma vitrine publique Vandooz</h3>
           <div class="lien-partage" id="url-vitrine-vendeur">...</div>
           <div class="btn-row">
             <a class="btn btn-whatsapp btn-sm" id="btn-wa-vitrine" href="#" target="_blank" rel="noopener">
@@ -646,7 +646,7 @@
         </div>
 
         <div class="card">
-          <h3>Catalogue Vendoz</h3>
+          <h3>Catalogue Vandooz</h3>
           <div id="liste-catalogue">Chargement...</div>
         </div>
       </section>
@@ -688,14 +688,14 @@
             <label>Téléphone client WhatsApp (optionnel)</label>
             <input type="tel" id="vente-tel" placeholder="Ex. 0500000000" />
           </div>
-          <button class="btn btn-primary" id="btn-creer-lien">Générer le lien Vendoz</button>
+          <button class="btn btn-primary" id="btn-creer-lien">Générer le lien Vandooz</button>
           <div id="resultat-lien" class="list-item hidden" style="margin-top: 12px;"></div>
         </div>
       </section>
 
       <section id="tab-recus" class="tab-content hidden">
         <div class="card">
-          <h3>Vérifier ou afficher un reçu Vendoz</h3>
+          <h3>Vérifier ou afficher un reçu Vandooz</h3>
           <div class="form-group">
             <label>Code de vérification ou numéro de reçu</label>
             <input type="text" id="inp-code-recu" placeholder="Entrer le code du reçu" />
@@ -721,7 +721,7 @@
 
   <script>
     const CONFIG = {
-      APP_NAME: "Vendoz",
+      APP_NAME: "Vandooz",
       SCRIPT_URL: "https://script.google.com/macros/s/AKfycbz1xcsI5qxIjO1i5bMQBpmKRDt-3xMltBegKE2p1IDs3A8AcMC1QrOhTmNGYBDWUAWD/exec",
       DEVISE: "FCFA",
       DEFAULT_COUNTRY_CODE: "225",
@@ -729,7 +729,7 @@
       TARIF_ILLIMITE_MENSUEL: "2 500 FCFA/mois",
       TARIF_BADGE_UNIQUE: "5 000 FCFA (paiement unique)",
       SUPPORT_WHATSAPP: "2250768485172",
-      STORAGE_KEY: "vendoz_compte_v1"
+      STORAGE_KEY: "vandooz_compte_v1"
     };
 
     const CANAUX_PAIEMENT = [
@@ -791,7 +791,7 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       const heroSupport = document.getElementById("btn-hero-service-client");
-      if (heroSupport) heroSupport.href = getUrlServiceClientWhatsApp("Accueil Vendoz");
+      if (heroSupport) heroSupport.href = getUrlServiceClientWhatsApp("Accueil Vandooz");
 
       bindEvents();
       const params = new URLSearchParams(window.location.search);
@@ -916,8 +916,8 @@
       const titre = document.getElementById("titre-vitrine-marche");
       if (titre) {
         titre.textContent = state.filtreVerifieesSeulement
-          ? "Boutiques vérifiées Vendoz"
-          : "Vitrine des boutiques & articles Vendoz";
+          ? "Boutiques vérifiées Vandooz"
+          : "Vitrine des boutiques & articles Vandooz";
       }
       renderArticlesAccueil();
       const section = document.getElementById("vitrine-marche-section");
@@ -952,7 +952,7 @@
 
     function renderBadgeVerifie(estVerifie) {
       if (!estVerifie) return "";
-      return `<span class="verified-pill" title="Boutique vérifiée sur Vendoz">✔ Vérifiée</span>`;
+      return `<span class="verified-pill" title="Boutique vérifiée sur Vandooz">✔ Vérifiée</span>`;
     }
 
     function allerVitrineMarche() {
@@ -1151,7 +1151,7 @@
         prix: Number(itemObj.prix_unitaire ?? itemObj.prix ?? 0),
         qte: suivant,
         id_compte: itemObj.id_compte,
-        nom_activite: itemObj.nom_activite || state.vitrineData?.boutique?.nom_activite || "Boutique Vendoz",
+        nom_activite: itemObj.nom_activite || state.vitrineData?.boutique?.nom_activite || "Boutique Vandooz",
         tel_vendeur: itemObj.tel_vendeur || state.vitrineData?.boutique?.telephone || "",
         image: extraireUrlImage(itemObj)
       };
@@ -1336,7 +1336,7 @@
           });
           const urlPaiement = `${window.location.origin}${window.location.pathname}?lien=${encodeURIComponent(res.reference_lien)}`;
           const msgWa = [
-            `Bonjour ${g.nom_activite}, nouvelle commande sur *Vendoz* :`,
+            `Bonjour ${g.nom_activite}, nouvelle commande sur *Vandooz* :`,
             `Commande : *${res.numero_commande}*`,
             `Client : ${nom} (${tel})`,
             adresse ? `Adresse : ${adresse}` : "",
@@ -1424,11 +1424,11 @@
       return `${base}?text=${encodeURIComponent(texte)}`;
     }
 
-    function getUrlServiceClientWhatsApp(sujet = "Assistance Vendoz") {
+    function getUrlServiceClientWhatsApp(sujet = "Assistance Vandooz") {
       const compte = state.compte || {};
       const telAffiche = compte.telephone ? formaterTelephoneAffiche(compte.telephone) : "";
       const msg = [
-        `Bonjour *Service Client Vendoz* (${sujet}) :`,
+        `Bonjour *Service Client Vandooz* (${sujet}) :`,
         compte.nom_activite ? `Boutique : *${compte.nom_activite}*` : "",
         compte.id_compte ? `ID Compte : ${compte.id_compte}` : "",
         telAffiche ? `Téléphone : ${telAffiche}` : ""
@@ -1440,7 +1440,7 @@
       const compte = state.compte || {};
       const telAffiche = formaterTelephoneAffiche(compte.telephone);
       const msg = [
-        `Bonjour *Service Client Vendoz*, je souhaite activer *Illimité 2 500/mois* :`,
+        `Bonjour *Service Client Vandooz*, je souhaite activer *Illimité 2 500/mois* :`,
         `Boutique : *${compte.nom_activite || "Mon activité"}*`,
         `ID Compte : ${compte.id_compte || ""}`,
         `Téléphone : ${telAffiche}`
@@ -1452,7 +1452,7 @@
       const compte = state.compte || {};
       const telAffiche = formaterTelephoneAffiche(compte.telephone);
       const msg = [
-        `Bonjour *Service Client Vendoz*, je souhaite obtenir *Badge vérifié 5 000 uniquement* :`,
+        `Bonjour *Service Client Vandooz*, je souhaite obtenir *Badge vérifié 5 000 uniquement* :`,
         `Boutique : *${compte.nom_activite || "Mon activité"}*`,
         `ID Compte : ${compte.id_compte || ""}`,
         `Téléphone : ${telAffiche}`
@@ -1515,7 +1515,7 @@
             <div class="shop-card-body">
               <div class="shop-title">${escapeHtml(it.titre)}</div>
               <div class="shop-seller-row">
-                <span class="shop-seller">${escapeHtml(it.nom_activite || "Vendeur Vendoz")}</span>
+                <span class="shop-seller">${escapeHtml(it.nom_activite || "Vendeur Vandooz")}</span>
                 ${renderBadgeVerifie(verifie)}
               </div>
               <div class="shop-stats-mini">${nbCmd} cmd • ${nbLiv} livrés</div>
@@ -1536,7 +1536,7 @@
     }
 
     async function chargerVueVitrineClient(slug) {
-      document.getElementById("titre-boutique").textContent = "Vitrine Vendoz";
+      document.getElementById("titre-boutique").textContent = "Vitrine Vandooz";
       document.getElementById("sous-titre-boutique").textContent = "Catalogue en ligne";
       document.getElementById("vue-client").classList.remove("hidden");
       const box = document.getElementById("contenu-client");
@@ -1548,8 +1548,8 @@
         const verifie = estBoutiqueVerifiee(b.est_verifie);
         const telBoutique = formaterTelephoneAffiche(b.telephone);
 
-        document.getElementById("titre-boutique").innerHTML = `${escapeHtml(b.nom_activite || "Boutique Vendoz")} ${renderBadgeVerifie(verifie)}`;
-        document.getElementById("sous-titre-boutique").textContent = telBoutique ? "Contact : " + telBoutique : "Catalogue Vendoz";
+        document.getElementById("titre-boutique").innerHTML = `${escapeHtml(b.nom_activite || "Boutique Vandooz")} ${renderBadgeVerifie(verifie)}`;
+        document.getElementById("sous-titre-boutique").textContent = telBoutique ? "Contact : " + telBoutique : "Catalogue Vandooz";
         renderVitrineClient();
       } catch (err) {
         box.innerHTML = `<div class="card"><p style="color:#b91c1c;">${escapeHtml(err.message)}</p></div>`;
@@ -1637,7 +1637,7 @@
     }
 
     async function chargerVueLienClient(refLien) {
-      document.getElementById("titre-boutique").textContent = "Paiement Vendoz";
+      document.getElementById("titre-boutique").textContent = "Paiement Vandooz";
       document.getElementById("sous-titre-boutique").textContent = "Référence : " + refLien;
       document.getElementById("vue-client").classList.remove("hidden");
       const box = document.getElementById("contenu-client");
@@ -1651,7 +1651,7 @@
         }
         box.innerHTML = `
           <div class="card">
-            <h3>${escapeHtml(b.nom_activite || "Boutique Vendoz")} ${renderBadgeVerifie(estBoutiqueVerifiee(b.est_verifie))}</h3>
+            <h3>${escapeHtml(b.nom_activite || "Boutique Vandooz")} ${renderBadgeVerifie(estBoutiqueVerifiee(b.est_verifie))}</h3>
             <p>Référence : <strong>${escapeHtml(p.reference_lien)}</strong></p>
             <p>Canal : <strong>${escapeHtml(formatLabelCanal(p.canal))}</strong></p>
             <p style="font-size:1.6rem;margin:10px 0;font-weight:800;letter-spacing:-.02em;">${formatMontant(p.montant)}</p>
@@ -1674,7 +1674,7 @@
     }
 
     async function chargerVueRecuClient(code) {
-      document.getElementById("titre-boutique").textContent = "Reçu Vendoz";
+      document.getElementById("titre-boutique").textContent = "Reçu Vandooz";
       document.getElementById("sous-titre-boutique").textContent = "Preuve de paiement officielle";
       document.getElementById("vue-client").classList.remove("hidden");
       try {
@@ -1689,10 +1689,10 @@
       const info = r.resume_affichage || {};
       const urlRecu = `${window.location.origin}${window.location.pathname}?recu=${encodeURIComponent(r.code_verification)}`;
       const canalLabel = formatLabelCanal(info.canal || "");
-      const msgWa = `*Reçu officiel Vendoz — ${r.numero_recu}*\nVendeur : ${info.vendeur || "Vendoz"}\nClient : ${info.client || "Client"}\nMontant : ${formatMontant(info.montant || 0)}\nCode : ${r.code_verification}\nLien : ${urlRecu}`;
+      const msgWa = `*Reçu officiel Vandooz — ${r.numero_recu}*\nVendeur : ${info.vendeur || "Vandooz"}\nClient : ${info.client || "Client"}\nMontant : ${formatMontant(info.montant || 0)}\nCode : ${r.code_verification}\nLien : ${urlRecu}`;
       return `
         <div class="recu-box">
-          <div class="list-item-header"><strong>REÇU VENDOZ ${escapeHtml(r.numero_recu)}</strong><span class="badge badge-paye">PAYÉ</span></div>
+          <div class="list-item-header"><strong>REÇU VANDOOZ ${escapeHtml(r.numero_recu)}</strong><span class="badge badge-paye">PAYÉ</span></div>
           <div><strong>Vendeur :</strong> ${escapeHtml(info.vendeur || "")}</div>
           <div><strong>Client :</strong> ${escapeHtml(info.client || "Client")}</div>
           <div><strong>Montant :</strong> ${formatMontant(info.montant || 0)} (${escapeHtml(canalLabel)})</div>
@@ -1788,7 +1788,7 @@
       }
 
       try {
-        showToast("Création du compte Vendoz...");
+        showToast("Création du compte Vandooz...");
         const res = await API.creerCompte({
           nom_activite: nom,
           telephone: digits,
@@ -1864,13 +1864,13 @@
     function afficherHeaderCompte() {
       const verifie = estBoutiqueVerifiee(state.compte.est_verifie);
       document.getElementById("titre-boutique").innerHTML = `${escapeHtml(state.compte.nom_activite)} ${renderBadgeVerifie(verifie)}`;
-      document.getElementById("sous-titre-boutique").textContent = "Vendoz • " + state.compte.id_compte;
+      document.getElementById("sous-titre-boutique").textContent = "Vandooz • " + state.compte.id_compte;
       afficherPlanUI(state.compte.plan, verifie);
 
       const slug = state.compte.slug_vitrine || slugifyLocal(state.compte.nom_activite);
       const urlVitrine = `${window.location.origin}${window.location.pathname}?boutique=${encodeURIComponent(slug)}`;
       document.getElementById("url-vitrine-vendeur").textContent = urlVitrine;
-      document.getElementById("btn-wa-vitrine").href = buildWhatsAppUrl(`Découvrez notre boutique *${state.compte.nom_activite}* sur Vendoz : ${urlVitrine}`);
+      document.getElementById("btn-wa-vitrine").href = buildWhatsAppUrl(`Découvrez notre boutique *${state.compte.nom_activite}* sur Vandooz : ${urlVitrine}`);
     }
 
     async function chargerTout() {
@@ -1909,7 +1909,7 @@
         : attente.map(p => {
             const urlLien = `${window.location.origin}${window.location.pathname}?lien=${encodeURIComponent(p.reference_lien)}`;
             const canalLabel = formatLabelCanal(p.canal);
-            const waLien = buildWhatsAppUrl(`Voici votre lien de paiement Vendoz (${p.reference_lien}) de ${formatMontant(p.montant)} : ${urlLien}`);
+            const waLien = buildWhatsAppUrl(`Voici votre lien de paiement Vandooz (${p.reference_lien}) de ${formatMontant(p.montant)} : ${urlLien}`);
             return `
               <div class="list-item">
                 <div class="list-item-header"><strong>${escapeHtml(p.reference_lien)}</strong><span class="badge badge-attente">En attente</span></div>
@@ -1956,7 +1956,7 @@
         ? "<p style='color:var(--muted)'>Aucun reçu émis.</p>"
         : recus.slice(0, 6).map(r => {
             const urlRecu = `${window.location.origin}${window.location.pathname}?recu=${encodeURIComponent(r.code_verification)}`;
-            const waRecu = buildWhatsAppUrl(`Voici votre reçu officiel Vendoz ${r.numero_recu} (Code : ${r.code_verification}) : ${urlRecu}`);
+            const waRecu = buildWhatsAppUrl(`Voici votre reçu officiel Vandooz ${r.numero_recu} (Code : ${r.code_verification}) : ${urlRecu}`);
             return `
               <div class="list-item">
                 <div class="list-item-header"><strong>${escapeHtml(r.numero_recu)}</strong><span class="badge badge-paye">PAYÉ</span></div>
@@ -2062,7 +2062,7 @@
         document.getElementById("cat-prix").value = "";
         document.getElementById("cat-stock").value = "";
         clearImagePreview();
-        showToast("Article ajouté à Vendoz !");
+        showToast("Article ajouté à Vandooz !");
         chargerAccueilPublic();
         chargerTout();
       } catch (err) {
@@ -2088,7 +2088,7 @@
         : [];
 
       try {
-        showToast("Génération du lien Vendoz...");
+        showToast("Génération du lien Vandooz...");
         const res = await API.creerCommandeEtLien({
           id_compte: state.compte.id_compte,
           items,
@@ -2100,7 +2100,7 @@
         });
 
         const urlPartage = `${window.location.origin}${window.location.pathname}?lien=${encodeURIComponent(res.reference_lien)}`;
-        const msgWa = `Bonjour ${nom_client}, voici votre lien de paiement *Vendoz* (${res.reference_lien}) : *${formatMontant(res.montant)}* (${canalLabel}) — ${urlPartage}`;
+        const msgWa = `Bonjour ${nom_client}, voici votre lien de paiement *Vandooz* (${res.reference_lien}) : *${formatMontant(res.montant)}* (${canalLabel}) — ${urlPartage}`;
         const box = document.getElementById("resultat-lien");
         box.classList.remove("hidden");
         box.innerHTML = `
@@ -2112,7 +2112,7 @@
             <button class="btn btn-success btn-sm" onclick="confirmerPaiementVendeur('${res.id_paiement}', '${canal}')">Marquer payé & générer reçu</button>
           </div>
         `;
-        showToast("Lien Vendoz créé !");
+        showToast("Lien Vandooz créé !");
         chargerTout();
       } catch (err) {
         showToast("Erreur : " + err.message);
@@ -2123,7 +2123,7 @@
       try {
         showToast("Validation...");
         const res = await API.validerPaiement(idPaiement, canal);
-        showToast("Payé ! Reçu Vendoz : " + (res.recu?.numero_recu || ""));
+        showToast("Payé ! Reçu Vandooz : " + (res.recu?.numero_recu || ""));
         if (res.recu?.code_verification) afficherRecuDepuisCode(res.recu.code_verification);
         chargerAccueilPublic();
         chargerTout();
