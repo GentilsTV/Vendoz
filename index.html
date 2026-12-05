@@ -51,7 +51,16 @@
       position: sticky; top: 0; z-index: 15;
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    .topbar-actions { display: flex; align-items: center; gap: 6px; }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .shop-logo-avatar {
+      width: 42px; height: 42px; border-radius: 12px; object-fit: cover;
+      border: 1px solid var(--border); background: var(--primary-soft); flex-shrink: 0;
+    }
+    .shop-logo-mini {
+      width: 18px; height: 18px; border-radius: 5px; object-fit: cover;
+      border: 1px solid var(--border); vertical-align: middle; flex-shrink: 0;
+    }
     .brand-row { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; flex-wrap: wrap; }
     .brand-badge {
       background: linear-gradient(135deg, #4f46e5, #7c3aed);
@@ -350,14 +359,17 @@
 </head>
 <body>
   <header class="topbar">
-    <div>
-      <div class="brand-row">
-        <span class="brand-badge">VANDOOZ</span>
-        <span id="badge-plan-header" class="plan-pill plan-gratuit hidden">Gratuit</span>
-        <span id="badge-verifie-header" class="verified-pill hidden">✔ Vérifiée</span>
+    <div class="topbar-left">
+      <img id="logo-boutique-header" class="shop-logo-avatar hidden" alt="Logo boutique" />
+      <div>
+        <div class="brand-row">
+          <span class="brand-badge">VANDOOZ</span>
+          <span id="badge-plan-header" class="plan-pill plan-gratuit hidden">Gratuit</span>
+          <span id="badge-verifie-header" class="verified-pill hidden">✔ Vérifiée</span>
+        </div>
+        <h1 id="titre-boutique">Vandooz</h1>
+        <small id="sous-titre-boutique">Vendez, encaissez, prouvez</small>
       </div>
-      <h1 id="titre-boutique">Vandooz</h1>
-      <small id="sous-titre-boutique">Vendez, encaissez, prouvez</small>
     </div>
     <div class="topbar-actions">
       <button class="btn btn-outline btn-sm" id="btn-refresh">Actualiser</button>
@@ -491,6 +503,14 @@
           <div class="form-group">
             <label>Nom de l'activité / boutique</label>
             <input type="text" id="inp-nom-activite" placeholder="Ex. Boutique Adjouffou" />
+          </div>
+          <div class="form-group">
+            <label>Logo de la boutique (optionnel)</label>
+            <input type="file" id="inp-logo-file" accept="image/*" />
+            <div id="apercu-logo-box" class="img-preview-box hidden">
+              <img id="apercu-logo-img" class="img-preview" alt="Aperçu logo" />
+              <button type="button" class="btn btn-danger-outline btn-sm" id="btn-supprimer-logo">Retirer le logo</button>
+            </div>
           </div>
           <div class="form-group">
             <label>Téléphone (Wave / Orange / MTN / Moov / WhatsApp)</label>
@@ -773,6 +793,7 @@
       accueilItems: [],
       vitrineData: null,
       panier: {},
+      logoNouvelleBoutique: "",
       imageNouvelItem: "",
       imageEditionItem: "",
       filtreVerifieesSeulement: false,
@@ -825,6 +846,14 @@
         chargerAccueilPublic();
         if (state.compte) chargerTout();
       });
+
+      document.getElementById("inp-logo-file").addEventListener("change", (e) => compressImageFile(e, (url) => {
+        state.logoNouvelleBoutique = url;
+        document.getElementById("apercu-logo-img").src = url;
+        document.getElementById("apercu-logo-box").classList.remove("hidden");
+      }, 280));
+
+      document.getElementById("btn-supprimer-logo").addEventListener("click", clearLogoPreview);
 
       document.getElementById("cat-image-file").addEventListener("change", (e) => compressImageFile(e, (url) => {
         state.imageNouvelItem = url;
@@ -955,6 +984,39 @@
       return `<span class="verified-pill" title="Boutique vérifiée sur Vandooz">✔ Vérifiée</span>`;
     }
 
+    function extraireLogoBoutique(obj) {
+      if (!obj) return "";
+      const candidates = [obj.logo, obj.logo_boutique, obj.logo_url, obj.avatar];
+      for (const val of candidates) {
+        const clean = String(val || "").trim();
+        if (!clean) continue;
+        if (/^data:image\/[a-zA-Z0-9+.-]+;base64,/.test(clean) || /^https?:\/\//i.test(clean) || clean.startsWith("/")) {
+          return clean;
+        }
+      }
+      return "";
+    }
+
+    function appliquerLogoHeader(logoUrl, nomBoutique) {
+      const imgEl = document.getElementById("logo-boutique-header");
+      if (!imgEl) return;
+      if (logoUrl) {
+        imgEl.src = logoUrl;
+        imgEl.alt = "Logo " + (nomBoutique || "boutique");
+        imgEl.classList.remove("hidden");
+      } else {
+        imgEl.src = "";
+        imgEl.classList.add("hidden");
+      }
+    }
+
+    function clearLogoPreview() {
+      state.logoNouvelleBoutique = "";
+      document.getElementById("inp-logo-file").value = "";
+      document.getElementById("apercu-logo-img").src = "";
+      document.getElementById("apercu-logo-box").classList.add("hidden");
+    }
+
     function allerVitrineMarche() {
       const section = document.getElementById("vitrine-marche-section");
       if (section) section.scrollIntoView({ behavior: "smooth" });
@@ -974,7 +1036,7 @@
       return `${window.location.origin}${window.location.pathname}?boutique=${encodeURIComponent(slug)}`;
     }
 
-    function compressImageFile(e, onDone) {
+    function compressImageFile(e, onDone, maxSize = 480) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
 
@@ -982,7 +1044,6 @@
       reader.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
-          const maxSize = 480;
           let width = img.width;
           let height = img.height;
           if (width > height && width > maxSize) {
@@ -1503,6 +1564,7 @@
         const encoded = encodeURIComponent(JSON.stringify(it));
         const boutiqueUrl = getBoutiqueUrl(it);
         const verifie = estBoutiqueVerifiee(it.est_verifie);
+        const logoBoutique = extraireLogoBoutique(it);
         const nbCmd = Number(it.nb_commandes ?? 0);
         const nbLiv = Number(it.nb_livraisons ?? 0);
 
@@ -1515,6 +1577,7 @@
             <div class="shop-card-body">
               <div class="shop-title">${escapeHtml(it.titre)}</div>
               <div class="shop-seller-row">
+                ${logoBoutique ? `<img class="shop-logo-mini" src="${escapeHtml(logoBoutique)}" alt="${escapeHtml(it.nom_activite || "Boutique")}" loading="lazy" />` : ""}
                 <span class="shop-seller">${escapeHtml(it.nom_activite || "Vendeur Vandooz")}</span>
                 ${renderBadgeVerifie(verifie)}
               </div>
@@ -1547,7 +1610,9 @@
         const b = res.boutique || {};
         const verifie = estBoutiqueVerifiee(b.est_verifie);
         const telBoutique = formaterTelephoneAffiche(b.telephone);
+        const logoBoutique = extraireLogoBoutique(b);
 
+        appliquerLogoHeader(logoBoutique, b.nom_activite);
         document.getElementById("titre-boutique").innerHTML = `${escapeHtml(b.nom_activite || "Boutique Vandooz")} ${renderBadgeVerifie(verifie)}`;
         document.getElementById("sous-titre-boutique").textContent = telBoutique ? "Contact : " + telBoutique : "Catalogue Vandooz";
         renderVitrineClient();
@@ -1560,6 +1625,7 @@
       const box = document.getElementById("contenu-client");
       const { boutique, catalogue, stats_boutique } = state.vitrineData || { boutique: {}, catalogue: [], stats_boutique: {} };
       const verifie = estBoutiqueVerifiee(boutique.est_verifie);
+      const logoBoutique = extraireLogoBoutique(boutique);
       const nbCommandes = Number(stats_boutique?.nb_commandes ?? boutique.nb_commandes ?? 0);
       const nbLivraisons = Number(stats_boutique?.nb_livraisons ?? boutique.nb_livraisons ?? 0);
 
@@ -1592,7 +1658,8 @@
           nom_activite: boutique.nom_activite,
           slug_vitrine: boutique.slug_vitrine || slugifyLocal(boutique.nom_activite),
           tel_vendeur: formaterTelephoneAffiche(boutique.telephone),
-          est_verifie: verifie
+          est_verifie: verifie,
+          logo: logoBoutique
         };
         const encoded = encodeURIComponent(JSON.stringify(payloadItem));
 
@@ -1625,7 +1692,10 @@
       box.innerHTML = `
         <div class="card">
           <div class="list-item-header">
-            <h3>${escapeHtml(boutique.nom_activite || "la boutique")} ${renderBadgeVerifie(verifie)}</h3>
+            <h3>
+              ${logoBoutique ? `<img class="shop-logo-mini" src="${escapeHtml(logoBoutique)}" alt="${escapeHtml(boutique.nom_activite || "Boutique")}" />` : ""}
+              ${escapeHtml(boutique.nom_activite || "la boutique")} ${renderBadgeVerifie(verifie)}
+            </h3>
             <button type="button" class="btn btn-success btn-sm" onclick="ouvrirPanier()">
               Panier (${entries.reduce((s, e) => s + e.qte, 0)}) • ${formatMontant(totalPanier)}
             </button>
@@ -1645,6 +1715,7 @@
         const res = await API.getPaiementParRef(refLien);
         const p = res.paiement;
         const b = res.boutique || {};
+        if (b.logo) appliquerLogoHeader(b.logo, b.nom_activite);
         if (p.statut_paiement === "paye" && res.recu) {
           box.innerHTML = `<div class="card">${renderRecuHtml(res.recu)}</div>`;
           return;
@@ -1693,7 +1764,11 @@
       return `
         <div class="recu-box">
           <div class="list-item-header"><strong>REÇU VANDOOZ ${escapeHtml(r.numero_recu)}</strong><span class="badge badge-paye">PAYÉ</span></div>
-          <div><strong>Vendeur :</strong> ${escapeHtml(info.vendeur || "")}</div>
+          <div>
+            <strong>Vendeur :</strong>
+            ${info.logo ? `<img class="shop-logo-mini" src="${escapeHtml(info.logo)}" alt="Logo vendeur" />` : ""}
+            ${escapeHtml(info.vendeur || "")}
+          </div>
           <div><strong>Client :</strong> ${escapeHtml(info.client || "Client")}</div>
           <div><strong>Montant :</strong> ${formatMontant(info.montant || 0)} (${escapeHtml(canalLabel)})</div>
           <div><strong>Code vérif. :</strong> ${escapeHtml(r.code_verification)}</div>
@@ -1717,6 +1792,7 @@
         chargerAccueilPublic();
         chargerTout();
       } else {
+        appliquerLogoHeader("", "");
         document.getElementById("section-accueil-public").classList.remove("hidden");
         chargerAccueilPublic();
       }
@@ -1793,9 +1869,13 @@
           nom_activite: nom,
           telephone: digits,
           pin: pin,
+          logo: state.logoNouvelleBoutique || "",
           mode_actif: "tout"
         });
         res.compte.telephone = formaterTelephoneAffiche(res.compte.telephone || digits);
+        if (!res.compte.logo && state.logoNouvelleBoutique) {
+          res.compte.logo = state.logoNouvelleBoutique;
+        }
         state.compte = res.compte;
         localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.compte));
         window.location.reload();
@@ -1825,18 +1905,22 @@
       document.getElementById("texte-plan-actif").textContent = label;
       const btnIllimite = document.getElementById("btn-demander-pro");
       const btnBadge = document.getElementById("btn-demander-badge");
+      const btnBadgeCat = document.getElementById("btn-badge-catalogue");
       const btnSupportDash = document.getElementById("btn-service-client-dash");
 
       btnIllimite.href = getUrlUpgradeIllimiteWhatsApp();
       btnBadge.href = getUrlBadgeVerifieWhatsApp();
+      if (btnBadgeCat) btnBadgeCat.href = getUrlBadgeVerifieWhatsApp();
       btnSupportDash.href = getUrlServiceClientWhatsApp("Support vendeur");
 
       btnIllimite.classList.toggle("hidden", estIllimite);
       btnBadge.classList.toggle("hidden", verifie);
+      if (btnBadgeCat) btnBadgeCat.classList.toggle("hidden", verifie);
     }
 
     function majQuotaCatalogueUI() {
       const estIllimite = ["pro", "illimite", "illimité", "premium"].includes(String(state.compte?.plan || "gratuit").toLowerCase());
+      const verifie = estBoutiqueVerifiee(state.compte?.est_verifie);
       const nbActifs = state.catalogue.length;
       const badgeQuota = document.getElementById("compteur-quota-catalogue");
       const alerteEl = document.getElementById("alerte-limite-gratuit");
@@ -1851,7 +1935,9 @@
         if (nbActifs >= CONFIG.LIMITE_GRATUITE_PRODUITS) {
           alerteEl.classList.remove("hidden");
           document.getElementById("btn-upgrade-catalogue").href = getUrlUpgradeIllimiteWhatsApp();
-          document.getElementById("btn-badge-catalogue").href = getUrlBadgeVerifieWhatsApp();
+          const btnBadgeCat = document.getElementById("btn-badge-catalogue");
+          btnBadgeCat.href = getUrlBadgeVerifieWhatsApp();
+          btnBadgeCat.classList.toggle("hidden", verifie);
           document.getElementById("btn-service-client-cat").href = getUrlServiceClientWhatsApp("Limite catalogue");
           formEl.classList.add("hidden");
         } else {
@@ -1863,6 +1949,8 @@
 
     function afficherHeaderCompte() {
       const verifie = estBoutiqueVerifiee(state.compte.est_verifie);
+      const logoBoutique = extraireLogoBoutique(state.compte);
+      appliquerLogoHeader(logoBoutique, state.compte.nom_activite);
       document.getElementById("titre-boutique").innerHTML = `${escapeHtml(state.compte.nom_activite)} ${renderBadgeVerifie(verifie)}`;
       document.getElementById("sous-titre-boutique").textContent = "Vandooz • " + state.compte.id_compte;
       afficherPlanUI(state.compte.plan, verifie);
@@ -1883,6 +1971,7 @@
         if (dashRes.plan) state.compte.plan = dashRes.plan;
         if (dashRes.est_verifie !== undefined) state.compte.est_verifie = estBoutiqueVerifiee(dashRes.est_verifie);
         if (dashRes.telephone) state.compte.telephone = formaterTelephoneAffiche(dashRes.telephone);
+        if (dashRes.logo) state.compte.logo = dashRes.logo;
         localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.compte));
         afficherHeaderCompte();
 
