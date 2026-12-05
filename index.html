@@ -1,249 +1,1472 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>WôyôPay Marchand</title>
-<style>
-:root{--ink:#10261e;--gold:#f5b700;--bg:#f6f7f2;--card:#fff;--mut:#66726c;--in:#0e7a4b;--out:#c0392b;--line:#e3e7e0}
-*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{background:var(--bg);color:var(--ink);min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-[hidden]{display:none!important}
-header{display:flex;align-items:center;gap:8px;padding:14px 16px;background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
-header button{background:none;border:0;color:#fff;font-size:28px;line-height:1;padding:0 8px}
-.v{padding:16px;max-width:480px;margin:0 auto}
-.logo{font-size:36px;font-weight:800;margin:32px 0 20px;letter-spacing:-1px}.logo span{color:var(--gold);background:var(--ink);padding:0 8px;border-radius:8px;margin-left:2px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
-input,select{width:100%;padding:14px;font-size:17px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
-.b{width:100%;margin-top:16px;padding:15px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-size:17px;font-weight:700}
-.l{width:100%;margin-top:8px;padding:12px;border:0;background:none;color:var(--ink);font-size:16px;text-decoration:underline}
-.hero{background:var(--ink);color:#fff;border-radius:18px;padding:22px 20px;margin-bottom:14px}
-.hero small{color:#b9cbc2}.bal{font-size:36px;font-weight:800;margin:6px 0 2px;letter-spacing:-.5px}
-.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.stat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
-.stat small{display:block;color:var(--mut);font-size:13px}.stat b{font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
-.grid button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 6px;font-size:15px;font-weight:600;color:var(--ink)}
-.grid button i{display:block;font-style:normal;font-size:28px;margin-bottom:4px}
-.grid .main{background:var(--gold);border-color:var(--gold)}
-.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.row small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
-.pos{color:var(--in)}.neg{color:var(--out)}.mut{color:var(--mut);font-size:14px}
-.pv{margin-top:12px;padding:10px 12px;background:#f1f4ee;border-radius:8px;font-size:14px;color:var(--ink)}
-video{width:100%;border-radius:14px;background:#000;aspect-ratio:1}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;padding:14px 16px;border-radius:12px;font-size:15px;z-index:9;text-align:center}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Vendoz" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Vendoz — Vitrine, Paiements & Reçus</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #0b1220;
+      --muted: #667085;
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --primary-soft: #eef2ff;
+      --success: #059669;
+      --success-soft: #d1fae5;
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+      --warning: #b45309;
+      --danger: #dc2626;
+      --pro-bg: #fef3c7;
+      --pro-text: #92400e;
+      --border: #e8eaf1;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 16px rgba(16,24,40,.05);
+      --shadow-lg: 0 8px 28px rgba(79,70,229,.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(900px 300px at 50% -80px, #e0e7ff 0%, transparent 70%), var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 96px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: rgba(255,255,255,.82);
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      position: sticky; top: 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 6px; }
+    .brand-row { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+    .brand-badge {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff; font-weight: 800; font-size: .66rem; letter-spacing: .12em;
+      padding: 3px 9px; border-radius: 999px;
+    }
+    .plan-pill {
+      display: inline-block; font-weight: 700; font-size: .64rem;
+      padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: .05em;
+    }
+    .plan-gratuit { background: #eef0f6; color: #475467; }
+    .plan-pro { background: var(--pro-bg); color: var(--pro-text); }
+    .topbar h1 { font-size: 1.08rem; font-weight: 800; letter-spacing: -.01em; }
+    .topbar small { color: var(--muted); display: block; font-size: .75rem; }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 18px 16px; }
+
+    .hero {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      color: #fff; border-radius: 20px; padding: 26px 22px; margin-bottom: 16px;
+      box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: ""; position: absolute; right: -50px; top: -50px; width: 190px; height: 190px;
+      border-radius: 50%; background: rgba(255,255,255,.12);
+    }
+    .hero h2 { font-size: 1.45rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 8px; position: relative; }
+    .hero p { font-size: .9rem; opacity: .9; margin-bottom: 16px; position: relative; max-width: 440px; }
+    .hero .btn { background: #fff; color: var(--primary-dark); width: auto; position: relative; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+    .hero-points { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; position: relative; }
+    .hero-points span { background: rgba(255,255,255,.18); padding: 4px 11px; border-radius: 999px; font-size: .74rem; font-weight: 600; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .card h2 { font-size: 1.2rem; font-weight: 800; letter-spacing: -.01em; margin-bottom: 14px; }
+    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 12px; }
+    .card h4 { font-size: .95rem; font-weight: 700; margin-bottom: 10px; }
+
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      background: #eef0f6; padding: 4px; border-radius: 12px; margin-bottom: 16px;
+    }
+    .auth-tab-btn {
+      padding: 10px; border: none; border-radius: 9px; background: transparent;
+      font-weight: 600; font-size: .86rem; color: var(--muted); cursor: pointer; transition: all .2s;
+    }
+    .auth-tab-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 3px rgba(16,24,40,.1); }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+    }
+    .stat-box::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, #4f46e5, #7c3aed); }
+    .stat-box:nth-child(1)::before { background: linear-gradient(180deg, #059669, #34d399); }
+    .stat-box:nth-child(2)::before { background: linear-gradient(180deg, #d97706, #fbbf24); }
+    .stat-box .label { font-size: .76rem; color: var(--muted); font-weight: 500; }
+    .stat-box .value { font-size: 1.3rem; font-weight: 800; margin-top: 4px; letter-spacing: -.02em; }
+
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: .8rem; font-weight: 600; margin-bottom: 5px; color: #344054; }
+    input, select {
+      width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px;
+      font-size: .95rem; font-family: inherit; color: var(--text); background: #fbfbfd;
+      transition: border-color .2s, box-shadow .2s, background .2s; outline: none;
+    }
+    input::placeholder { color: #a0a7b8; }
+    input:focus, select:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(79,70,229,.12); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; padding: 12px 16px; border: none; border-radius: 12px;
+      font-size: .92rem; font-weight: 600; font-family: inherit; cursor: pointer;
+      text-decoration: none; transition: transform .15s, box-shadow .2s, background .2s;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-primary { background: linear-gradient(135deg, #4f46e5, #6d5ef0); color: #fff; box-shadow: 0 4px 14px rgba(79,70,229,.3); }
+    .btn-primary:hover { background: linear-gradient(135deg, #4338ca, #5b4de0); box-shadow: var(--shadow-lg); }
+    .btn-success { background: var(--success); color: #fff; box-shadow: 0 4px 12px rgba(5,150,105,.25); }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-whatsapp:hover { background: var(--whatsapp-dark); }
+    .btn-danger-outline { background: transparent; border: 1px solid #fecaca; color: var(--danger); }
+    .btn-danger-outline:hover { background: #fef2f2; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f8f9fc; border-color: #d5d9e6; }
+    .btn-sm { padding: 8px 12px; font-size: .8rem; width: auto; border-radius: 10px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+    .list-item {
+      border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      margin-bottom: 12px; background: #fff; transition: box-shadow .2s, border-color .2s;
+    }
+    .list-item:hover { border-color: #d9dcf5; box-shadow: var(--shadow); }
+    .list-item-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .order-items-list { margin: 8px 0; padding: 10px 12px; background: var(--primary-soft); border-radius: 10px; font-size: .84rem; }
+    .order-items-list div + div { margin-top: 3px; }
+
+    .limit-banner { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 14px; border-radius: 12px; font-size: .85rem; margin-bottom: 14px; }
+
+    .badge { font-size: .72rem; padding: 4px 10px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+    .badge-attente { background: #fef3c7; color: var(--warning); }
+    .badge-paye, .badge-livree { background: var(--success-soft); color: #047857; }
+    .badge-nouvelle, .badge-en_cours { background: var(--primary-soft); color: var(--primary-dark); }
+    .badge-annulee { background: #fee2e2; color: var(--danger); }
+    .badge-prive { background: #eef0f6; color: var(--muted); }
+
+    .qty-control { display: inline-flex; align-items: center; gap: 12px; margin-top: 10px; }
+    .qty-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
+      background: #fff; font-size: 1.05rem; font-weight: 700; color: var(--primary); cursor: pointer; transition: all .15s;
+    }
+    .qty-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .qty-btn:active { transform: scale(.9); }
+
+    .visitor-checkout { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); }
+
+    .bottom-nav {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 24px); max-width: 520px;
+      background: rgba(255,255,255,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 10px 30px rgba(16,24,40,.14);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px; z-index: 20;
+    }
+    .nav-btn {
+      padding: 11px 4px; border: none; background: transparent; border-radius: 14px;
+      font-size: .76rem; font-weight: 600; font-family: inherit; color: var(--muted); cursor: pointer; transition: all .2s;
+    }
+    .nav-btn.active { color: #fff; background: linear-gradient(135deg, #4f46e5, #6d5ef0); box-shadow: 0 4px 12px rgba(79,70,229,.3); }
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+      background: #101828; color: #fff; padding: 11px 18px; border-radius: 12px;
+      font-size: .85rem; font-weight: 500; z-index: 50; max-width: 90%;
+      box-shadow: 0 10px 30px rgba(16,24,40,.3); animation: pop .25s ease;
+    }
+    @keyframes pop { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+    .recu-box { border: 1.5px dashed #34d399; border-radius: 16px; padding: 18px; background: linear-gradient(180deg, #ecfdf5, #f7fffb); margin-top: 12px; }
+    .lien-partage { background: #f8f9fc; border: 1px solid var(--border); padding: 10px 12px; border-radius: 10px; font-size: .78rem; color: #475467; word-break: break-all; margin: 10px 0; }
+
+    @media (max-width: 380px) {
+      .stat-box .value { font-size: 1.1rem; }
+      .btn-sm { padding: 8px 10px; }
+    }
+  </style>
 </head>
 <body>
-<header id="top" hidden><button onclick="go('home')" aria-label="Retour">‹</button><b id="title"></b></header>
-
-<section id="v-auth" class="v" hidden>
-  <div class="logo">Wôyô<span>Marchand</span></div>
-  <div class="card">
-    <p class="mut">Connectez-vous avec le numéro de votre compte WôyôPay.</p>
-    <label for="lp">Numéro de téléphone</label>
-    <input id="lp" type="tel" inputmode="numeric" placeholder="0700000000" autocomplete="tel">
-    <label for="lpin">Code PIN à 4 chiffres</label>
-    <input id="lpin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password">
-    <button class="b" onclick="login()">Se connecter</button>
-    <p class="mut" style="margin-top:12px">Pas encore de compte ? Créez-le d’abord dans l’application WôyôPay.</p>
-  </div>
-</section>
-
-<section id="v-home" class="v" hidden>
-  <div class="card" id="open" hidden>
-    <b>Aucun compte Marchand pour ce numéro</b>
-    <p class="mut" style="margin-top:6px">Ouvrez-le pour faire des dépôts et des retraits pour vos clients.</p>
-    <button class="b" onclick="openAcc()">Ouvrir mon compte Marchand</button>
-  </div>
-  <div id="main" hidden>
-    <div class="hero"><small id="hp"></small><div class="bal" id="bal">…</div><small>Solde disponible pour vos dépôts</small></div>
-    <div class="stat">
-      <div><small>Volume du jour</small><b id="dv">0</b></div>
-      <div><small>Taux actuel</small><b id="rt">–</b></div>
-      <div><small>Commission aujourd’hui</small><b id="cj">0</b></div>
-      <div><small>Commission du mois</small><b id="cm">0</b></div>
-      <div><small>Bonus parrainage du mois</small><b id="bm">0</b></div>
-      <div><small>Clients parrainés (90 j)</small><b id="cl">0</b></div>
+  <header class="topbar">
+    <div>
+      <div class="brand-row">
+        <img src="icons/icon-192.png" alt="" width="22" height="22" style="border-radius:6px;display:block;" /><span class="brand-badge">VENDOZ</span>
+        <span id="badge-plan-header" class="plan-pill plan-gratuit hidden">Gratuit</span>
+      </div>
+      <h1 id="titre-boutique">Vendoz</h1>
+      <small id="sous-titre-boutique">Vendez, encaissez, prouvez</small>
     </div>
-    <p class="mut" id="nx" style="margin-bottom:14px"></p>
-    <div class="grid">
-      <button class="main" onclick="go('dep','Dépôt client')"><i>⬇️</i>Dépôt client</button>
-      <button onclick="go('wd','Retrait client')"><i>⬆️</i>Retrait client</button>
-      <button onclick="go('rc','Recharger mon solde')"><i>💰</i>Recharger mon solde</button>
-      <button onclick="go('hist','Historique')"><i>🧾</i>Historique</button>
+    <div class="topbar-actions">
+      <button class="btn btn-outline btn-sm" id="btn-refresh">Actualiser</button>
+      <button class="btn btn-danger-outline btn-sm hidden" id="btn-deconnexion">Déconnexion</button>
     </div>
-    <button class="l" onclick="logout()">Se déconnecter</button>
-  </div>
-</section>
+  </header>
 
-<section id="v-dep" class="v" hidden>
-  <div class="card">
-    <p class="mut">Le client vous remet de l’argent liquide. Son compte est crédité, votre solde diminue du même montant.</p>
-    <label for="dp">Numéro du client</label>
-    <input id="dp" type="tel" inputmode="numeric" placeholder="0700000000" oninput="look()">
-    <div class="pv" id="dn" hidden></div>
-    <label for="da">Montant en FCFA</label><input id="da" type="number" inputmode="numeric" min="1">
-    <button class="b" onclick="dep()">Faire le dépôt</button>
-  </div>
-</section>
+  <div id="toast" class="toast hidden"></div>
 
-<section id="v-wd" class="v" hidden>
-  <div class="card">
-    <p class="mut">Vous remettez de l’argent liquide. Le client montre son QR code (Mon QR dans l’application WôyôPay) : il vaut accord, dure 60 s et ne sert qu’une fois.</p>
-    <label for="wa">Montant à remettre en FCFA</label><input id="wa" type="number" inputmode="numeric" min="1">
-    <button class="b" onclick="scanFor()">Scanner le QR du client</button>
-  </div>
-</section>
+  <main class="container">
+    <!-- VUE CLIENT (?boutique=..., ?lien=... ou ?recu=...) -->
+    <section id="vue-client" class="hidden">
+      <div id="contenu-client">Chargement...</div>
+      <div class="card" style="margin-top: 12px;">
+        <button class="btn btn-outline btn-sm" onclick="retourModeVendeur()">Retour à l'accueil Vendoz</button>
+      </div>
+    </section>
 
-<section id="v-scan" class="v" hidden>
-  <video id="vid" playsinline muted></video>
-  <p class="mut" id="sst" style="margin-top:12px">Placez le QR code du client dans le cadre.</p>
-</section>
+    <!-- ACCUEIL VISITEUR + PORTAIL CONNEXION / INSCRIPTION -->
+    <section id="section-accueil-public" class="hidden">
+      <div class="hero">
+        <h2>Vendez, encaissez, prouvez.</h2>
+        <p>Créez votre vitrine, recevez vos paiements Wave, Orange, MTN et Moov Money, et remettez des reçus officiels en un clic.</p>
+        <a class="btn btn-sm" href="#portail-vendeur">Ouvrir ma boutique</a>
+        <div class="hero-points"><span>Vitrine en ligne</span><span>Liens de paiement</span><span>Reçus vérifiables</span></div>
+      </div>
 
-<section id="v-rc" class="v" hidden>
-  <div class="card">
-    <p class="mut">Par mobile money : une demande de paiement arrive sur votre téléphone. Les frais du réseau sont déduits du montant crédité. Par espèces ou virement : remettez le montant à WôyôPay, votre solde sera crédité à réception.</p>
-    <label for="ro">Réseau</label><select id="ro" onchange="otpUi()"></select>
-    <label for="ra">Montant en FCFA</label><input id="ra" type="number" inputmode="numeric" min="1">
-    <div id="otpb" hidden>
-      <div class="pv" id="ussd"></div>
-      <label for="rotp">Code OTP reçu</label><input id="rotp" inputmode="numeric">
+      <div class="card">
+        <div class="list-item-header">
+          <h3>Articles des vendeurs sur Vendoz</h3>
+          <a class="btn btn-outline btn-sm" href="#portail-vendeur">Espace vendeur</a>
+        </div>
+        <p style="color:var(--muted);font-size:0.84rem;margin-bottom:10px;">
+          Parcourez les articles disponibles et commandez directement.
+        </p>
+        <div id="liste-articles-accueil">Chargement des articles...</div>
+        <div id="formulaire-commande-accueil" class="visitor-checkout hidden"></div>
+        <div id="confirmation-commande-accueil" class="hidden" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- PORTAIL CONNEXION / INSCRIPTION -->
+      <div id="portail-vendeur" class="card">
+        <h2>Espace Vendeur Vendoz</h2>
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab-btn active" id="tab-auth-connexion" onclick="basculerOngletAuth('connexion')">Connexion</button>
+          <button type="button" class="auth-tab-btn" id="tab-auth-inscription" onclick="basculerOngletAuth('inscription')">Inscription</button>
+        </div>
+
+        <div id="form-connexion">
+          <div class="form-group">
+            <label>Téléphone enregistré</label>
+            <input type="tel" id="login-telephone" placeholder="Ex. 0700000000" />
+          </div>
+          <div class="form-group">
+            <label>Code PIN / Mot de passe</label>
+            <input type="password" id="login-pin" placeholder="Votre code secret" />
+          </div>
+          <button class="btn btn-primary" id="btn-connexion">Se connecter à ma boutique</button>
+        </div>
+
+        <div id="form-inscription" class="hidden">
+          <p style="color:var(--muted);font-size:0.84rem;margin-bottom:10px;">
+            Démarrez gratuitement (jusqu'à 3 produits) ou passez à Vendoz Pro (5 000 FCFA/mois) pour le volume illimité.
+          </p>
+          <div class="form-group">
+            <label>Nom de l'activité / boutique</label>
+            <input type="text" id="inp-nom-activite" placeholder="Ex. Boutique Adjouffou" />
+          </div>
+          <div class="form-group">
+            <label>Téléphone (Wave / Orange / MTN / Moov Money / WhatsApp)</label>
+            <input type="tel" id="inp-telephone" placeholder="Ex. 0700000000" />
+          </div>
+          <div class="form-group">
+            <label>Créer un code PIN (4 à 6 chiffres ou mot de passe)</label>
+            <input type="password" id="inp-pin" placeholder="Ex. 1234" />
+          </div>
+          <button class="btn btn-primary" id="btn-creer-compte">Créer mon compte Vendoz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPACE VENDEUR CONNECTÉ -->
+    <div id="espace-vendeur" class="hidden">
+      <section id="tab-dashboard" class="tab-content">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="label">Total encaissé</div>
+            <div class="value" id="stat-encaisse">0 FCFA</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Paiements en attente</div>
+            <div class="value" id="stat-attente">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Commandes</div>
+            <div class="value" id="stat-commandes">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Reçus émis</div>
+            <div class="value" id="stat-recus">0</div>
+          </div>
+        </div>
+
+        <div class="card" id="carte-abonnement">
+          <div class="list-item-header">
+            <h3>Plan actuel : <span id="texte-plan-actif">Gratuit</span></h3>
+            <span id="badge-plan-card" class="plan-pill plan-gratuit">Gratuit</span>
+          </div>
+          <p id="description-plan" style="color:var(--muted);font-size:0.84rem;">
+            Formule Gratuit (0 FCFA/mois) : jusqu'à 3 produits actifs, vitrine publique, liens de paiement et reçus inclus. Passez à Vendoz Pro (5 000 FCFA/mois ou 50 000 FCFA/an) pour le catalogue illimité.
+          </p>
+          <div class="btn-row" id="actions-plan-pro">
+            <a class="btn btn-whatsapp btn-sm" id="btn-demander-pro" href="#" target="_blank" rel="noopener">
+              Passer à Vendoz Pro (5 000 FCFA/mois) sur WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Paiements à valider</h3>
+          <div id="liste-paiements-attente">Aucun paiement en attente.</div>
+        </div>
+
+        <div class="card">
+          <h3>Dernières commandes</h3>
+          <div id="liste-dernieres-commandes">Aucune commande pour le moment.</div>
+        </div>
+
+        <div class="card">
+          <div class="list-item-header">
+            <h3>Articles des vendeurs sur Vendoz</h3>
+            <span class="badge badge-nouvelle">Accueil</span>
+          </div>
+          <div id="liste-articles-accueil-connecte">Chargement...</div>
+          <div id="formulaire-commande-accueil-connecte" class="visitor-checkout hidden"></div>
+          <div id="confirmation-commande-accueil-connecte" class="hidden" style="margin-top:12px;"></div>
+        </div>
+      </section>
+
+      <section id="tab-catalogue" class="tab-content hidden">
+        <div class="card">
+          <h3>Ma vitrine publique Vendoz</h3>
+          <p style="color:var(--muted);font-size:0.84rem;">
+            Partagez ce lien à vos clients pour qu'ils parcourent vos articles publics et commandent directement.
+          </p>
+          <div class="lien-partage" id="url-vitrine-vendeur">...</div>
+          <div class="btn-row">
+            <a class="btn btn-whatsapp btn-sm" id="btn-wa-vitrine" href="#" target="_blank" rel="noopener">
+              Partager ma vitrine sur WhatsApp
+            </a>
+            <button class="btn btn-outline btn-sm" id="btn-copier-vitrine">Copier le lien</button>
+            <button class="btn btn-outline btn-sm" id="btn-ouvrir-vitrine">Aperçu client</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="list-item-header">
+            <h3>Ajouter un produit ou service</h3>
+            <span class="badge badge-nouvelle" id="compteur-quota-catalogue">0 / 3 produits</span>
+          </div>
+
+          <div id="alerte-limite-gratuit" class="limit-banner hidden">
+            <strong>Limite de 3 produits atteinte (Mode Gratuit).</strong><br />
+            Passez à <strong>Vendoz Pro (5 000 FCFA/mois)</strong> pour ajouter un nombre illimité d'articles.
+            <div class="btn-row">
+              <a class="btn btn-whatsapp btn-sm" id="btn-upgrade-catalogue" href="#" target="_blank" rel="noopener">
+                Débloquer Vendoz Pro sur WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div id="formulaire-ajout-catalogue">
+            <div class="form-group">
+              <label>Type</label>
+              <select id="cat-type">
+                <option value="produit">Produit</option>
+                <option value="service">Service</option>
+                <option value="ticket">Ticket / Accès</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Titre</label>
+              <input type="text" id="cat-titre" placeholder="Ex. Livraison express" />
+            </div>
+            <div class="form-group">
+              <label>Prix unitaire (FCFA)</label>
+              <input type="number" id="cat-prix" placeholder="Ex. 2500" />
+            </div>
+            <div class="form-group">
+              <label>Stock initial (laisser vide si illimité)</label>
+              <input type="number" id="cat-stock" placeholder="Ex. 20" />
+            </div>
+            <div class="form-group">
+              <label>Visibilité</label>
+              <select id="cat-public">
+                <option value="true">Public (visible sur la vitrine et l'accueil)</option>
+                <option value="false">Privé (vente directe uniquement)</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="btn-ajouter-item">Enregistrer dans le catalogue</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Catalogue Vendoz</h3>
+          <div id="liste-catalogue">Chargement...</div>
+        </div>
+      </section>
+
+      <section id="tab-vente" class="tab-content hidden">
+        <div class="card">
+          <h3>Créer une vente ou un lien de paiement</h3>
+          <div class="form-group">
+            <label>Article du catalogue (optionnel)</label>
+            <select id="vente-item">
+              <option value="">-- Montant libre / Service rapide --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Quantité</label>
+            <input type="number" id="vente-qte" value="1" min="1" />
+          </div>
+          <div class="form-group">
+            <label>Montant total (FCFA)</label>
+            <input type="number" id="vente-montant" placeholder="Ex. 5000" />
+          </div>
+          <div class="form-group">
+            <label>Canal de paiement souhaité</label>
+            <select id="vente-canal">
+              <option value="wave">Wave</option>
+              <option value="orange_money">Orange Money</option>
+              <option value="mtn_money">MTN Money</option>
+              <option value="moov_money">Moov Money</option>
+              <option value="especes">Espèces / Direct</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nom du client</label>
+            <input type="text" id="vente-client" placeholder="Ex. Kouassi Jean" />
+          </div>
+          <div class="form-group">
+            <label>Téléphone client WhatsApp (optionnel)</label>
+            <input type="tel" id="vente-tel" placeholder="Ex. 0500000000" />
+          </div>
+          <button class="btn btn-primary" id="btn-creer-lien">Générer le lien Vendoz</button>
+          <div id="resultat-lien" class="list-item hidden" style="margin-top: 12px;"></div>
+        </div>
+      </section>
+
+      <section id="tab-recus" class="tab-content hidden">
+        <div class="card">
+          <h3>Vérifier ou afficher un reçu Vendoz</h3>
+          <div class="form-group">
+            <label>Code de vérification ou numéro de reçu</label>
+            <input type="text" id="inp-code-recu" placeholder="Entrer le code du reçu" />
+          </div>
+          <button class="btn btn-primary" id="btn-chercher-recu">Rechercher le reçu</button>
+          <div id="affichage-recu"></div>
+        </div>
+
+        <div class="card">
+          <h3>Reçus récents</h3>
+          <div id="liste-recus-recents">Aucun reçu émis.</div>
+        </div>
+      </section>
+
+      <nav class="bottom-nav">
+        <button class="nav-btn active" data-tab="tab-dashboard">Accueil</button>
+        <button class="nav-btn" data-tab="tab-catalogue">Catalogue</button>
+        <button class="nav-btn" data-tab="tab-vente">Encaisser</button>
+        <button class="nav-btn" data-tab="tab-recus">Reçus</button>
+      </nav>
     </div>
-    <button class="b" onclick="rech()">Payer par mobile money</button>
-  </div>
-</section>
+  </main>
 
-<section id="v-hist" class="v" hidden><div class="card" id="hl"></div></section>
-<div id="toast" hidden></div>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    }
 
-<script>
-/* === COLLEZ ICI L’ADRESSE /exec DE VOTRE APPLICATION WEB APPS SCRIPT === */
-const API = "https://script.google.com/macros/s/AKfycbyW1HFXK7C_vLhvdNRbroR4-2MUxiAI9vPafCAvJzZ5GgO3PumWbmBMKIGbbqkXx4Y/exec";
+    const CONFIG = {
+      APP_NAME: "Vendoz",
+      SCRIPT_URL: "https://script.google.com/macros/s/AKfycbz1xcsI5qxIjO1i5bMQBpmKRDt-3xMltBegKE2p1IDs3A8AcMC1QrOhTmNGYBDWUAWD/exec",
+      DEVISE: "FCFA",
+      DEFAULT_COUNTRY_CODE: "225",
+      LIMITE_GRATUITE_PRODUITS: 3,
+      TARIF_PRO_MENSUEL: "5 000 FCFA/mois",
+      TARIF_PRO_ANNUEL: "50 000 FCFA/an",
+      SUPPORT_WHATSAPP: "2250700000000",
+      STORAGE_KEY: "vendoz_compte_v1"
+    };
 
-const S = { token: sessionStorage.getItem("wp_mt") || "", phone: localStorage.getItem("wp_mp") || "", idem: {}, ops: [] };
-const $ = id => document.getElementById(id);
-const fmt = n => Number(n).toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g, " ") + " FCFA";
-const pct = r => (r * 100).toFixed(2).replace(".", ",") + " %";
-const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : "i" + Date.now() + Math.random().toString(36).slice(2));
-const norm = v => { let s = String(v || "").replace(/\D/g, ""); if (s.length === 13 && s.startsWith("225")) s = s.slice(3); return s.length === 10 ? s : ""; };
-const idem = (k, v) => { const key = k + JSON.stringify(v); return S.idem[key] || (S.idem[key] = uuid()); };
-const done = (k, v) => delete S.idem[k + JSON.stringify(v)];
-function toast(m) { const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(S.tt); S.tt = setTimeout(() => t.hidden = true, 4000); }
-async function act(fn) { try { await fn(); } catch (e) { toast(e.message); } }
-async function api(p) {
-  if (API.indexOf("COLLEZ") === 0) throw new Error("Configurez l’adresse API dans le fichier.");
-  if (S.token) p.token = S.token;
-  let r;
-  try { r = await (await fetch(API, { method: "POST", body: JSON.stringify(p) })).json(); }
-  catch (e) { throw new Error("Connexion impossible. Vérifiez votre réseau."); }
-  if (!r.ok) { if (/Session/.test(r.error || "")) logout(); throw new Error(r.error || "Erreur"); }
-  return r;
-}
+    const API = {
+      async request(action, payload = {}) {
+        const res = await fetch(CONFIG.SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action, ...payload })
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.error || "Erreur serveur");
+        return data;
+      },
+      creerCompte: (compte) => API.request("creerCompte", { compte }),
+      connexionCompte: (telephone, pin) => API.request("connexionCompte", { telephone, pin }),
+      getAccueilPublic: () => API.request("getAccueilPublic"),
+      getVitrine: (slug_vitrine) => API.request("getVitrine", { slug_vitrine }),
+      getCatalogue: (id_compte) => API.request("getCatalogue", { id_compte }),
+      ajouterItem: (item) => API.request("ajouterItem", { item }),
+      creerCommandeEtLien: (payload) => API.request("creerCommandeEtLien", payload),
+      getDashboard: (id_compte) => API.request("getDashboard", { id_compte }),
+      majStatutCommande: (id_commande, statut_commande) => API.request("majStatutCommande", { id_commande, statut_commande }),
+      getPaiementParRef: (reference_lien) => API.request("getPaiementParRef", { reference_lien }),
+      validerPaiement: (id_paiement, canal) => API.request("validerPaiement", { id_paiement, canal }),
+      getRecu: (code_verification) => API.request("getRecu", { code_verification })
+    };
 
-function stopCam() { clearInterval(S.sc); if (S.cam) { S.cam.getTracks().forEach(t => t.stop()); S.cam = null; } }
-function go(v, t) {
-  stopCam();
-  document.querySelectorAll(".v").forEach(e => e.hidden = true);
-  $("v-" + v).hidden = false;
-  $("top").hidden = (v === "home" || v === "auth");
-  $("title").textContent = t || "";
-  scrollTo(0, 0);
-  if (v === "home") home();
-  if (v === "hist") hist();
-  if (v === "rc") rcInit();
-  if (v === "scan") scan();
-}
+    let state = {
+      compte: null,
+      catalogue: [],
+      accueilItems: [],
+      panierAccueil: {},
+      vitrineData: null,
+      panierClient: {}
+    };
 
-function login() { act(async () => {
-  const p = norm($("lp").value), pin = $("lpin").value;
-  if (!p || !/^\d{4}$/.test(pin)) throw new Error("Entrez votre numéro (10 chiffres) et votre PIN à 4 chiffres.");
-  const r = await api({ action: "login", phone: p, pin });
-  S.token = r.token; S.phone = p; sessionStorage.setItem("wp_mt", r.token); localStorage.setItem("wp_mp", p);
-  $("lpin").value = ""; go("home");
-}); }
-function logout() { S.token = ""; sessionStorage.removeItem("wp_mt"); $("lp").value = S.phone; go("auth"); }
-function openAcc() { act(async () => { await api({ action: "open_account", type: "MARCHAND" }); toast("Compte Marchand ouvert."); home(); }); }
+    document.addEventListener("DOMContentLoaded", () => {
+      bindEvents();
+      const params = new URLSearchParams(window.location.search);
+      const slugBoutique = params.get("boutique");
+      const refLien = params.get("lien");
+      const codeRecu = params.get("recu");
 
-/* ---------- Accueil : volume, palier, commissions ---------- */
-function home() { $("hp").textContent = "Point de vente " + S.phone; act(async () => {
-  let s;
-  try { s = await api({ action: "pdv_summary" }); }
-  catch (e) { if (/introuvable/i.test(e.message)) { $("open").hidden = false; $("main").hidden = true; return; } throw e; }
-  $("open").hidden = true; $("main").hidden = false;
-  $("bal").textContent = fmt(s.balance); $("dv").textContent = fmt(s.dayVolume); $("rt").textContent = pct(s.rate);
-  $("cj").textContent = fmt(s.commissionToday); $("cm").textContent = fmt(s.commissionMonth);
-  $("bm").textContent = fmt(s.bonusMonth); $("cl").textContent = s.clientsActive + " / " + s.clients;
-  const nx = s.tiers.find(t => t.max !== null && s.dayVolume <= t.max), i = s.tiers.indexOf(nx);
-  $("nx").textContent = nx && s.tiers[i + 1] ? "Encore " + fmt(nx.max - s.dayVolume + 1) + " aujourd’hui pour passer à " + pct(s.tiers[i + 1].rate) + "." : "Vous êtes au palier maximum aujourd’hui.";
-}); }
+      if (slugBoutique) {
+        chargerVueVitrineClient(slugBoutique);
+      } else if (refLien) {
+        chargerVueLienClient(refLien);
+      } else if (codeRecu) {
+        chargerVueRecuClient(codeRecu);
+      } else {
+        initAccueilOuVendeur();
+      }
+    });
 
-/* ---------- Dépôt ---------- */
-function look() { const p = norm($("dp").value), n = $("dn"); n.hidden = true; S.dn = ""; if (!p) return;
-  act(async () => { const r = await api({ action: "lookup_client", clientPhone: p }); if (norm($("dp").value) === p) { S.dn = r.name; n.textContent = "Client : " + r.name; n.hidden = false; } }); }
-function dep() { act(async () => {
-  const p = norm($("dp").value), a = Math.round(+$("da").value);
-  if (!p || !(a > 0)) throw new Error("Vérifiez le numéro du client et le montant.");
-  if (!S.dn) throw new Error("Numéro non vérifié : aucun compte WôyôPay trouvé.");
-  if (!confirm("Déposer " + fmt(a) + " sur le compte de " + S.dn + " ?\nVotre solde diminue de " + fmt(a) + ".")) return;
-  await api({ action: "pdv_deposit", clientPhone: p, amount: a, idem: idem("d", [p, a]) });
-  done("d", [p, a]); $("da").value = ""; $("dp").value = ""; $("dn").hidden = true; S.dn = ""; toast("Dépôt effectué."); go("home");
-}); }
+    function bindEvents() {
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.querySelectorAll(".tab-content").forEach(sec => sec.classList.add("hidden"));
+          document.getElementById(btn.dataset.tab).classList.remove("hidden");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
 
-/* ---------- Retrait (QR du client) ---------- */
-function scanFor() { if (!(Math.round(+$("wa").value) > 0)) return toast("Entrez d’abord le montant."); go("scan", "QR du client"); }
-async function scan() {
-  const st = $("sst");
-  if (!("BarcodeDetector" in window)) { st.textContent = "Le scan n’est pas pris en charge par ce navigateur. Ouvrez ce fichier dans Chrome."; return; }
-  try {
-    S.cam = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-    $("vid").srcObject = S.cam; await $("vid").play();
-    const det = new BarcodeDetector({ formats: ["qr_code"] });
-    S.sc = setInterval(async () => { try { const c = await det.detect($("vid")); if (c.length) { const v = c[0].rawValue; stopCam(); wd(v); } } catch (e) {} }, 400);
-  } catch (e) { st.textContent = "Autorisez l’appareil photo pour scanner le QR du client."; }
-}
-function wd(qr) { act(async () => {
-  const a = Math.round(+$("wa").value);
-  if (qr.split("|")[0] !== "CLIENT") { go("wd", "Retrait client"); throw new Error("Ce n’est pas le QR d’un client WôyôPay."); }
-  if (!confirm("Remettre " + fmt(a) + " en espèces au client " + qr.split("|")[1].slice(0, 2) + "******" + qr.split("|")[1].slice(-2) + " ?")) { go("wd", "Retrait client"); return; }
-  try { await api({ action: "pdv_withdraw", qr, amount: a, idem: idem("w", [qr, a]) }); }
-  catch (e) { go("wd", "Retrait client"); throw e; }
-  done("w", [qr, a]); $("wa").value = ""; toast("Retrait enregistré. Remettez " + fmt(a) + " au client."); go("home");
-}); }
+      document.getElementById("btn-refresh").addEventListener("click", () => {
+        chargerAccueilPublic();
+        if (state.compte) chargerTout();
+      });
 
-/* ---------- Recharge du solde par mobile money ---------- */
-const FALLBACK = [["wave", "Wave"], ["orange", "Orange Money"], ["mtn", "MTN Money"], ["moov", "Moov Money"]];
-async function rcInit() {
-  if (!S.ops.length) {
-    try { S.ops = (await api({ action: "operators" })).operators.filter(o => ["wave", "orange", "mtn", "moov"].indexOf(o.code) >= 0); } catch (e) {}
-    if (!S.ops.length) S.ops = FALLBACK.map(f => ({ code: f[0], name: f[1], otp_required: false, ussd_code: "" }));
-  }
-  $("ro").innerHTML = S.ops.map(o => `<option value="${o.code}">${o.name}</option>`).join(""); otpUi();
-}
-function otpUi() { const o = S.ops.find(x => x.code === $("ro").value) || {}; $("otpb").hidden = !o.otp_required; $("ussd").textContent = o.ussd_code ? "Composez " + o.ussd_code + " sur votre téléphone pour recevoir votre code OTP." : "Un code OTP est nécessaire pour ce réseau."; }
-function rech() { act(async () => {
-  const op = $("ro").value, a = Math.round(+$("ra").value), otp = $("rotp").value.trim(), o = S.ops.find(x => x.code === op) || {};
-  if (!(a > 0)) throw new Error("Entrez un montant.");
-  if (o.otp_required && !otp) throw new Error("Entrez le code OTP reçu.");
-  const r = await api({ action: "float_collect", operator: op, amount: a, otp, idem: idem("r", [op, a, otp]) });
-  done("r", [op, a, otp]); $("ra").value = ""; $("rotp").value = "";
-  toast(r.status === "REJECTED" ? "Paiement refusé par l’opérateur." : "Validez sur votre téléphone. Votre solde sera crédité de " + fmt(r.willCredit || a) + " (frais " + fmt(r.fee || 0) + ").");
-  go("home");
-}); }
+      document.getElementById("btn-deconnexion").addEventListener("click", handleDeconnexion);
+      document.getElementById("btn-connexion").addEventListener("click", handleConnexion);
+      document.getElementById("btn-creer-compte").addEventListener("click", handleCreerCompte);
+      document.getElementById("btn-ajouter-item").addEventListener("click", handleAjouterItem);
+      document.getElementById("vente-item").addEventListener("change", syncMontantVente);
+      document.getElementById("vente-qte").addEventListener("input", syncMontantVente);
+      document.getElementById("btn-creer-lien").addEventListener("click", handleCreerLien);
+      document.getElementById("btn-chercher-recu").addEventListener("click", handleChercherRecu);
 
-/* ---------- Historique ---------- */
-const LB = { DEPOSIT: "Dépôt client", WITHDRAW: "Retrait client", PDV_COMMISSION: "Commission", FLOAT_IN: "Solde rechargé" };
-function hist() { act(async () => {
-  const me = "MARCHAND_" + S.phone, a = (await api({ action: "history", type: "MARCHAND" })).items;
-  $("hl").innerHTML = a.length ? a.map(t => { const out = t.FromAcc === me;
-    return `<div class="row"><div><b>${LB[t.Type] || t.Type}</b><small>${new Date(t.Ts).toLocaleString("fr-FR")}</small></div><b class="${out ? "neg" : "pos"}">${out ? "−" : "+"}${fmt(t.Amount)}</b></div>`;
-  }).join("") : '<p class="mut">Aucune opération pour le moment.</p>';
-}); }
+      document.getElementById("btn-copier-vitrine").addEventListener("click", () => {
+        const url = document.getElementById("url-vitrine-vendeur").textContent;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(url);
+          showToast("Lien de la vitrine copié !");
+        }
+      });
 
-$("lp").value = S.phone;
-go(S.token ? "home" : "auth");
-</script>
+      document.getElementById("btn-ouvrir-vitrine").addEventListener("click", () => {
+        const url = document.getElementById("url-vitrine-vendeur").textContent;
+        window.location.href = url;
+      });
+    }
+
+    function basculerOngletAuth(mode) {
+      const estConnexion = mode === "connexion";
+      document.getElementById("tab-auth-connexion").classList.toggle("active", estConnexion);
+      document.getElementById("tab-auth-inscription").classList.toggle("active", !estConnexion);
+      document.getElementById("form-connexion").classList.toggle("hidden", !estConnexion);
+      document.getElementById("form-inscription").classList.toggle("hidden", estConnexion);
+    }
+
+    function retourModeVendeur() {
+      window.location.href = window.location.pathname;
+    }
+
+    function slugifyLocal(text) {
+      return String(text || "")
+        .toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+    }
+
+    function safeParseItems(raw) {
+      if (Array.isArray(raw)) return raw;
+      try {
+        const parsed = JSON.parse(raw || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function formatStatutCommande(statut) {
+      const map = { nouvelle: "Nouvelle", en_cours: "En cours", livree: "Livrée", annulee: "Annulée" };
+      return map[statut] || statut || "Nouvelle";
+    }
+
+    function buildWhatsAppUrl(texte, telRaw = "") {
+      const digits = String(telRaw || "").replace(/\D/g, "");
+      let phone = "";
+      if (digits.length === 10) {
+        phone = CONFIG.DEFAULT_COUNTRY_CODE + digits;
+      } else if (digits.length > 10) {
+        phone = digits;
+      }
+      const base = phone ? `https://wa.me/${phone}` : "https://wa.me/";
+      return `${base}?text=${encodeURIComponent(texte)}`;
+    }
+
+    function getUrlUpgradeWhatsApp() {
+      const compte = state.compte || {};
+      const msgUpgrade = [
+        `Bonjour *Vendoz*, je souhaite passer au plan *Vendoz Pro* (${CONFIG.TARIF_PRO_MENSUEL}) :`,
+        `Boutique : *${compte.nom_activite || "Mon activité"}*`,
+        `ID Compte : ${compte.id_compte || ""}`,
+        `Téléphone : ${compte.telephone || ""}`
+      ].join("\n");
+      return buildWhatsAppUrl(msgUpgrade, CONFIG.SUPPORT_WHATSAPP);
+    }
+
+    /* ARTICLES VENDEURS À L'ACCUEIL (VISITEURS & CONNECTÉS) */
+    async function chargerAccueilPublic() {
+      try {
+        const res = await API.getAccueilPublic();
+        state.accueilItems = res.items || [];
+        renderArticlesAccueil();
+      } catch (err) {
+        const cible = state.compte ? "liste-articles-accueil-connecte" : "liste-articles-accueil";
+        const el = document.getElementById(cible);
+        if (el) el.innerHTML = `<p style="color:var(--muted)">Impossible de charger les articles.</p>`;
+      }
+    }
+
+    function renderArticlesAccueil() {
+      const estConnecte = Boolean(state.compte);
+      const listEl = document.getElementById(estConnecte ? "liste-articles-accueil-connecte" : "liste-articles-accueil");
+      const formEl = document.getElementById(estConnecte ? "formulaire-commande-accueil-connecte" : "formulaire-commande-accueil");
+      if (!listEl || !formEl) return;
+
+      if (!state.accueilItems.length) {
+        listEl.innerHTML = `<p style="color:var(--muted)">Aucun article public disponible pour le moment.</p>`;
+        formEl.classList.add("hidden");
+        return;
+      }
+
+      listEl.innerHTML = state.accueilItems.map(it => {
+        const qte = state.panierAccueil[it.id_item] || 0;
+        const hasStock = it.stock_actuel !== "" && it.stock_actuel !== null && it.stock_actuel !== undefined;
+        const stockNum = hasStock ? Number(it.stock_actuel) : Infinity;
+        const epuise = hasStock && stockNum <= 0;
+
+        return `
+          <div class="list-item">
+            <div class="list-item-header">
+              <strong>${escapeHtml(it.titre)}</strong>
+              <span class="badge badge-nouvelle">${escapeHtml(it.nom_activite || "Vendeur")}</span>
+            </div>
+            <div>Prix : <strong>${formatMontant(it.prix_unitaire)}</strong></div>
+            ${hasStock ? `<small style="color:var(--muted)">Disponible : ${stockNum}</small>` : ""}
+            <div class="qty-control">
+              ${epuise
+                ? `<span class="badge badge-attente">Rupture de stock</span>`
+                : `
+                  <button class="qty-btn" onclick="majPanierAccueil('${it.id_item}', -1)">-</button>
+                  <strong>${qte}</strong>
+                  <button class="qty-btn" onclick="majPanierAccueil('${it.id_item}', 1, ${stockNum})">+</button>
+                `
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const groupes = calculerGroupesAccueil();
+      if (!groupes.length) {
+        formEl.classList.add("hidden");
+        formEl.innerHTML = "";
+        return;
+      }
+
+      const resumeGroupes = groupes.map(g =>
+        `<div>• <strong>${escapeHtml(g.nom_activite)}</strong> : ${g.items.map(i => `${i.qte}× ${escapeHtml(i.titre)}`).join(", ")} — <strong>${formatMontant(g.total)}</strong></div>`
+      ).join("");
+
+      const totalGeneral = groupes.reduce((s, g) => s + g.total, 0);
+
+      formEl.classList.remove("hidden");
+      formEl.innerHTML = `
+        <h4>Passer ma commande (${formatMontant(totalGeneral)})</h4>
+        <div class="order-items-list" style="margin:8px 0 10px;">${resumeGroupes}</div>
+        <div class="form-group">
+          <label>Votre nom complet</label>
+          <input type="text" id="acc-cli-nom" placeholder="Ex. Yao Kouamé" />
+        </div>
+        <div class="form-group">
+          <label>Votre téléphone WhatsApp</label>
+          <input type="tel" id="acc-cli-tel" placeholder="Ex. 0700000000" />
+        </div>
+        <div class="form-group">
+          <label>Adresse / zone de livraison (optionnel)</label>
+          <input type="text" id="acc-cli-adresse" placeholder="Ex. Port-Bouët" />
+        </div>
+        <div class="form-group">
+          <label>Moyen de paiement</label>
+          <select id="acc-cli-canal">
+            <option value="wave">Wave</option>
+            <option value="orange_money">Orange Money</option>
+              <option value="mtn_money">MTN Money</option>
+              <option value="moov_money">Moov Money</option>
+            <option value="especes">Espèces / Direct</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="validerCommandeAccueil()">
+          Valider la commande (${formatMontant(totalGeneral)})
+        </button>
+      `;
+    }
+
+    function majPanierAccueil(idItem, delta, stockMax = Infinity) {
+      const actuel = state.panierAccueil[idItem] || 0;
+      const suivant = Math.max(0, Math.min(stockMax, actuel + delta));
+      if (suivant === 0) {
+        delete state.panierAccueil[idItem];
+      } else {
+        state.panierAccueil[idItem] = suivant;
+      }
+      renderArticlesAccueil();
+    }
+
+    function calculerGroupesAccueil() {
+      const parVendeur = {};
+      Object.keys(state.panierAccueil).forEach(idItem => {
+        const qte = state.panierAccueil[idItem];
+        const art = state.accueilItems.find(a => a.id_item === idItem);
+        if (!art || qte <= 0) return;
+
+        if (!parVendeur[art.id_compte]) {
+          parVendeur[art.id_compte] = {
+            id_compte: art.id_compte,
+            nom_activite: art.nom_activite || "Vendeur",
+            tel_vendeur: art.tel_vendeur || "",
+            items: [],
+            total: 0
+          };
+        }
+        const prix = Number(art.prix_unitaire || 0);
+        parVendeur[art.id_compte].items.push({ id_item: art.id_item, titre: art.titre, prix, qte });
+        parVendeur[art.id_compte].total += prix * qte;
+      });
+      return Object.values(parVendeur);
+    }
+
+    async function validerCommandeAccueil() {
+      const groupes = calculerGroupesAccueil();
+      if (!groupes.length) return showToast("Choisissez au moins 1 article.");
+
+      const nom = document.getElementById("acc-cli-nom").value.trim();
+      const tel = document.getElementById("acc-cli-tel").value.trim();
+      const adresse = document.getElementById("acc-cli-adresse").value.trim();
+      const canal = document.getElementById("acc-cli-canal").value;
+
+      if (!nom || !tel) return showToast("Entrez votre nom et votre téléphone.");
+
+      const confEl = document.getElementById(state.compte ? "confirmation-commande-accueil-connecte" : "confirmation-commande-accueil");
+
+      try {
+        showToast("Enregistrement de la commande...");
+        const resultats = [];
+
+        for (const g of groupes) {
+          const res = await API.creerCommandeEtLien({
+            id_compte: g.id_compte,
+            items: g.items,
+            avec_commande: true,
+            montant_total: g.total,
+            canal,
+            nom_client: nom,
+            tel_client: tel,
+            adresse_livraison: adresse
+          });
+          const urlPaiement = `${window.location.origin}${window.location.pathname}?lien=${encodeURIComponent(res.reference_lien)}`;
+          const msgWa = [
+            `Bonjour ${g.nom_activite}, nouvelle commande sur *Vendoz* :`,
+            `Commande : *${res.numero_commande}*`,
+            `Client : ${nom} (${tel})`,
+            adresse ? `Adresse : ${adresse}` : "",
+            `Total : *${formatMontant(res.montant)}* (${libelleCanal(canal)})`,
+            `Lien paiement : ${urlPaiement}`
+          ].filter(Boolean).join("\n");
+          resultats.push({
+            boutique: g.nom_activite,
+            numero: res.numero_commande,
+            montant: res.montant,
+            urlPaiement,
+            waUrl: buildWhatsAppUrl(msgWa, g.tel_vendeur)
+          });
+        }
+
+        state.panierAccueil = {};
+        renderArticlesAccueil();
+
+        confEl.classList.remove("hidden");
+        confEl.innerHTML = resultats.map(r => `
+          <div class="list-item">
+            <div class="list-item-header">
+              <strong>${escapeHtml(r.boutique)} — ${escapeHtml(r.numero)}</strong>
+              <span class="badge badge-nouvelle">${formatMontant(r.montant)}</span>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary btn-sm" href="${r.urlPaiement}">Payer / Suivre</a>
+              <a class="btn btn-whatsapp btn-sm" href="${r.waUrl}" target="_blank" rel="noopener">Notifier vendeur WhatsApp</a>
+            </div>
+          </div>
+        `).join("");
+
+        showToast("Commande envoyée !");
+        if (state.compte) chargerTout();
+      } catch (err) {
+        showToast("Erreur : " + err.message);
+      }
+    }
+
+    /* VUE CLIENT (?boutique=..., ?lien=... ou ?recu=...) */
+    async function chargerVueVitrineClient(slug) {
+      document.getElementById("titre-boutique").textContent = "Vitrine Vendoz";
+      document.getElementById("sous-titre-boutique").textContent = "Catalogue en ligne";
+      document.getElementById("vue-client").classList.remove("hidden");
+      const box = document.getElementById("contenu-client");
+
+      try {
+        const res = await API.getVitrine(slug);
+        state.vitrineData = res;
+        state.panierClient = {};
+        const b = res.boutique || {};
+        document.getElementById("titre-boutique").textContent = b.nom_activite || "Boutique Vendoz";
+        document.getElementById("sous-titre-boutique").textContent = b.telephone ? "Contact : " + b.telephone : "Catalogue Vendoz";
+        renderVitrineClient();
+      } catch (err) {
+        box.innerHTML = `<div class="card"><p style="color:#b91c1c;">${escapeHtml(err.message)}</p></div>`;
+      }
+    }
+
+    function renderVitrineClient() {
+      const box = document.getElementById("contenu-client");
+      const { catalogue } = state.vitrineData || { boutique: {}, catalogue: [] };
+      if (!catalogue.length) {
+        box.innerHTML = `<div class="card"><p style="color:var(--muted)">Aucun article disponible dans cette vitrine.</p></div>`;
+        return;
+      }
+
+      const itemsHtml = catalogue.map(it => {
+        const qte = state.panierClient[it.id_item] || 0;
+        const hasStock = it.stock_actuel !== "" && it.stock_actuel !== null && it.stock_actuel !== undefined;
+        const stockNum = hasStock ? Number(it.stock_actuel) : Infinity;
+        const epuise = hasStock && stockNum <= 0;
+
+        return `
+          <div class="list-item">
+            <div class="list-item-header">
+              <strong>${escapeHtml(it.titre)}</strong>
+              <span class="badge badge-nouvelle">${escapeHtml(it.type_item)}</span>
+            </div>
+            <div>Prix : <strong>${formatMontant(it.prix_unitaire)}</strong></div>
+            ${hasStock ? `<small style="color:var(--muted)">Disponible : ${stockNum}</small>` : ""}
+            <div class="qty-control">
+              ${epuise
+                ? `<span class="badge badge-attente">Rupture de stock</span>`
+                : `<button class="qty-btn" onclick="majPanierClient('${it.id_item}', -1)">-</button><strong>${qte}</strong><button class="qty-btn" onclick="majPanierClient('${it.id_item}', 1, ${stockNum})">+</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const resume = calculerPanierClient();
+      box.innerHTML = `
+        <div class="card"><h3>Articles disponibles</h3>${itemsHtml}</div>
+        <div class="card">
+          <h3>Votre commande (${resume.nbArticles}) — ${formatMontant(resume.total)}</h3>
+          <div class="form-group"><label>Votre nom</label><input type="text" id="cli-nom" placeholder="Ex. Koné Aminata" /></div>
+          <div class="form-group"><label>Votre téléphone WhatsApp</label><input type="tel" id="cli-tel" placeholder="Ex. 0700000000" /></div>
+          <div class="form-group"><label>Adresse de livraison (optionnel)</label><input type="text" id="cli-adresse" placeholder="Ex. Port-Bouët" /></div>
+          <div class="form-group">
+            <label>Moyen de paiement</label>
+            <select id="cli-canal">
+              <option value="wave">Wave</option>
+              <option value="orange_money">Orange Money</option>
+              <option value="mtn_money">MTN Money</option>
+              <option value="moov_money">Moov Money</option>
+              <option value="especes">Espèces / Direct</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="validerCommandeVitrine()">Commander (${formatMontant(resume.total)})</button>
+        </div>
+      `;
+    }
+
+    function majPanierClient(idItem, delta, stockMax = Infinity) {
+      const actuel = state.panierClient[idItem] || 0;
+      const suivant = Math.max(0, Math.min(stockMax, actuel + delta));
+      if (suivant === 0) delete state.panierClient[idItem];
+      else state.panierClient[idItem] = suivant;
+      renderVitrineClient();
+    }
+
+    function calculerPanierClient() {
+      const catalogue = state.vitrineData?.catalogue || [];
+      let total = 0, nbArticles = 0;
+      const items = [];
+      Object.keys(state.panierClient).forEach(idItem => {
+        const qte = state.panierClient[idItem];
+        const art = catalogue.find(c => c.id_item === idItem);
+        if (art && qte > 0) {
+          const prix = Number(art.prix_unitaire || 0);
+          total += prix * qte;
+          nbArticles += qte;
+          items.push({ id_item: art.id_item, titre: art.titre, prix, qte });
+        }
+      });
+      return { total, nbArticles, items };
+    }
+
+    async function validerCommandeVitrine() {
+      const panier = calculerPanierClient();
+      if (!panier.items.length) return showToast("Sélectionnez au moins 1 article.");
+      const nom = document.getElementById("cli-nom").value.trim();
+      const tel = document.getElementById("cli-tel").value.trim();
+      const adresse = document.getElementById("cli-adresse").value.trim();
+      const canal = document.getElementById("cli-canal").value;
+      if (!nom || !tel) return showToast("Entrez votre nom et votre téléphone.");
+      const boutique = state.vitrineData.boutique;
+
+      try {
+        showToast("Envoi de votre commande...");
+        const res = await API.creerCommandeEtLien({
+          id_compte: boutique.id_compte,
+          items: panier.items,
+          avec_commande: true,
+          montant_total: panier.total,
+          canal,
+          nom_client: nom,
+          tel_client: tel,
+          adresse_livraison: adresse
+        });
+        const urlPaiement = `${window.location.origin}${window.location.pathname}?lien=${encodeURIComponent(res.reference_lien)}`;
+        const msgWa = `Bonjour ${boutique.nom_activite}, commande *${res.numero_commande}* de *${formatMontant(res.montant)}* par ${nom} (${tel}). Lien : ${urlPaiement}`;
+        document.getElementById("contenu-client").innerHTML = `
+          <div class="card">
+            <h3>Commande enregistrée (${escapeHtml(res.numero_commande)})</h3>
+            <p style="margin:8px 0;">Montant : <strong>${formatMontant(res.montant)}</strong></p>
+            <div class="btn-row">
+              <a class="btn btn-primary btn-sm" href="${urlPaiement}">Procéder au règlement</a>
+              <a class="btn btn-whatsapp btn-sm" href="${buildWhatsAppUrl(msgWa, boutique.telephone)}" target="_blank" rel="noopener">Notifier vendeur WhatsApp</a>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        showToast("Erreur : " + err.message);
+      }
+    }
+
+    async function chargerVueLienClient(refLien) {
+      document.getElementById("titre-boutique").textContent = "Paiement Vendoz";
+      document.getElementById("sous-titre-boutique").textContent = "Référence : " + refLien;
+      document.getElementById("vue-client").classList.remove("hidden");
+      const box = document.getElementById("contenu-client");
+      try {
+        const res = await API.getPaiementParRef(refLien);
+        const p = res.paiement;
+        const b = res.boutique || {};
+        if (p.statut_paiement === "paye" && res.recu) {
+          box.innerHTML = `<div class="card">${renderRecuHtml(res.recu)}</div>`;
+          return;
+        }
+        box.innerHTML = `
+          <div class="card">
+            <h3>${escapeHtml(b.nom_activite || "Boutique Vendoz")}</h3>
+            <p>Référence : <strong>${escapeHtml(p.reference_lien)}</strong></p>
+            <p style="font-size:1.6rem;margin:10px 0;font-weight:800;letter-spacing:-.02em;">${formatMontant(p.montant)}</p>
+            <button class="btn btn-success" onclick="confirmerPaiementClient('${p.id_paiement}', '${p.canal}')">Confirmer le règlement & obtenir le reçu</button>
+          </div>
+        `;
+      } catch (err) {
+        box.innerHTML = `<div class="card"><p style="color:#b91c1c;">${escapeHtml(err.message)}</p></div>`;
+      }
+    }
+
+    async function confirmerPaiementClient(idPaiement, canal) {
+      try {
+        showToast("Validation...");
+        const res = await API.validerPaiement(idPaiement, canal);
+        document.getElementById("contenu-client").innerHTML = `<div class="card">${renderRecuHtml(res.recu)}</div>`;
+      } catch (err) {
+        showToast("Erreur : " + err.message);
+      }
+    }
+
+    async function chargerVueRecuClient(code) {
+      document.getElementById("titre-boutique").textContent = "Reçu Vendoz";
+      document.getElementById("sous-titre-boutique").textContent = "Preuve de paiement officielle";
+      document.getElementById("vue-client").classList.remove("hidden");
+      try {
+        const res = await API.getRecu(code);
+        document.getElementById("contenu-client").innerHTML = `<div class="card">${renderRecuHtml(res.recu)}</div>`;
+      } catch (err) {
+        document.getElementById("contenu-client").innerHTML = `<div class="card"><p>${escapeHtml(err.message)}</p></div>`;
+      }
+    }
+
+    function renderRecuHtml(r) {
+      const info = r.resume_affichage || {};
+      const urlRecu = `${window.location.origin}${window.location.pathname}?recu=${encodeURIComponent(r.code_verification)}`;
+      const msgWa = `*Reçu officiel Vendoz — ${r.numero_recu}*\nVendeur : ${info.vendeur || "Vendoz"}\nClient : ${info.client || "Client"}\nMontant : ${formatMontant(info.montant || 0)}\nCode : ${r.code_verification}\nLien : ${urlRecu}`;
+      return `
+        <div class="recu-box">
+          <div class="list-item-header"><strong>REÇU VENDOZ ${escapeHtml(r.numero_recu)}</strong><span class="badge badge-paye">PAYÉ</span></div>
+          <div><strong>Vendeur :</strong> ${escapeHtml(info.vendeur || "")}</div>
+          <div><strong>Client :</strong> ${escapeHtml(info.client || "Client")}</div>
+          <div><strong>Montant :</strong> ${formatMontant(info.montant || 0)} (${escapeHtml(libelleCanal(info.canal))})</div>
+          <div><strong>Code vérif. :</strong> ${escapeHtml(r.code_verification)}</div>
+          <div class="lien-partage">${escapeHtml(urlRecu)}</div>
+          <div class="btn-row"><a class="btn btn-whatsapp btn-sm" href="${buildWhatsAppUrl(msgWa)}" target="_blank" rel="noopener">Partager sur WhatsApp</a></div>
+        </div>
+      `;
+    }
+
+    /* PORTAIL CONNEXION / DÉCONNEXION / INSCRIPTION & ESPACE VENDEUR */
+    function initAccueilOuVendeur() {
+      const saved = localStorage.getItem(CONFIG.STORAGE_KEY);
+      if (saved) {
+        state.compte = JSON.parse(saved);
+        if (!state.compte.slug_vitrine) state.compte.slug_vitrine = slugifyLocal(state.compte.nom_activite);
+        if (!state.compte.plan) state.compte.plan = "gratuit";
+        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.compte));
+        document.getElementById("espace-vendeur").classList.remove("hidden");
+        document.getElementById("btn-deconnexion").classList.remove("hidden");
+        afficherHeaderCompte();
+        chargerAccueilPublic();
+        chargerTout();
+      } else {
+        document.getElementById("section-accueil-public").classList.remove("hidden");
+        chargerAccueilPublic();
+      }
+    }
+
+    function handleDeconnexion() {
+      localStorage.removeItem(CONFIG.STORAGE_KEY);
+      state.compte = null;
+      state.catalogue = [];
+      showToast("Déconnexion réussie.");
+      window.location.href = window.location.pathname;
+    }
+
+    async function handleConnexion() {
+      const telephone = document.getElementById("login-telephone").value.trim();
+      const pin = document.getElementById("login-pin").value.trim();
+      if (!telephone || !pin) return showToast("Entrez votre téléphone et votre code PIN.");
+
+      try {
+        showToast("Connexion en cours...");
+        const res = await API.connexionCompte(telephone, pin);
+        state.compte = res.compte;
+        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.compte));
+        window.location.reload();
+      } catch (err) {
+        showToast("Erreur : " + err.message);
+      }
+    }
+
+    async function handleCreerCompte() {
+      const nom = document.getElementById("inp-nom-activite").value.trim();
+      const tel = document.getElementById("inp-telephone").value.trim();
+      const pin = document.getElementById("inp-pin").value.trim();
+      if (!nom || !tel || !pin) {
+        return showToast("Remplissez le nom de boutique, le téléphone et le code PIN.");
+      }
+
+      try {
+        showToast("Création du compte Vendoz...");
+        const res = await API.creerCompte({
+          nom_activite: nom,
+          telephone: tel,
+          pin: pin,
+          mode_actif: "tout"
+        });
+        state.compte = res.compte;
+        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.compte));
+        window.location.reload();
+      } catch (err) {
+        showToast("Erreur : " + err.message);
+      }
+    }
+
+    function afficherPlanUI(planRaw) {
+      const estPro = String(planRaw || "gratuit").toLowerCase() === "pro";
+      const label = estPro ? "Pro" : "Gratuit";
+      const badgeHeader = document.getElementById("badge-plan-header");
+      badgeHeader.textContent = label;
+      badgeHeader.classList.remove("hidden", "plan-gratuit", "plan-pro");
+      badgeHeader.classList.add(estPro ? "plan-pro" : "plan-gratuit");
+
+      const badgeCard = document.getElementById("badge-plan-card");
+      badgeCard.textContent = label;
+      badgeCard.classList.remove("plan-gratuit", "plan-pro");
+      badgeCard.classList.add(estPro ? "plan-pro" : "plan-gratuit");
+
+      document.getElementById("texte-plan-actif").textContent = label;
+      const descEl = document.getElementById("description-plan");
+      const actionsProEl = document.getElementById("actions-plan-pro");
+
+      if (estPro) {
+        descEl.textContent = "Votre espace bénéficie de Vendoz Pro : produits illimités, vitrine publique, liens de paiement, reçus et support prioritaire.";
+        actionsProEl.classList.add("hidden");
+      } else {
+        descEl.textContent = `Formule Gratuit (0 FCFA/mois) : limitée à ${CONFIG.LIMITE_GRATUITE_PRODUITS} produits actifs. Passez à Vendoz Pro (${CONFIG.TARIF_PRO_MENSUEL} ou ${CONFIG.TARIF_PRO_ANNUEL}) pour publier en illimité.`;
+        actionsProEl.classList.remove("hidden");
+        document.getElementById("btn-demander-pro").href = getUrlUpgradeWhatsApp();
+      }
+    }
+
+    function majQuotaCatalogueUI() {
+      const estPro = String(state.compte?.plan || "gratuit").toLowerCase() === "pro";
+      const nbActifs = state.catalogue.length;
+      const badgeQuota = document.getElementById("compteur-quota-catalogue");
+      const alerteEl = document.getElementById("alerte-limite-gratuit");
+      const formEl = document.getElementById("formulaire-ajout-catalogue");
+
+      if (estPro) {
+        badgeQuota.textContent = `${nbActifs} produits (Illimité)`;
+        alerteEl.classList.add("hidden");
+        formEl.classList.remove("hidden");
+      } else {
+        badgeQuota.textContent = `${nbActifs} / ${CONFIG.LIMITE_GRATUITE_PRODUITS} produits`;
+        if (nbActifs >= CONFIG.LIMITE_GRATUITE_PRODUITS) {
+          alerteEl.classList.remove("hidden");
+          document.getElementById("btn-upgrade-catalogue").href = getUrlUpgradeWhatsApp();
+          formEl.classList.add("hidden");
+        } else {
+          alerteEl.classList.add("hidden");
+          formEl.classList.remove("hidden");
+        }
+      }
+    }
+
+    function afficherHeaderCompte() {
+      document.getElementById("titre-boutique").textContent = state.compte.nom_activite;
+      document.getElementById("sous-titre-boutique").textContent = "Vendoz • " + state.compte.id_compte;
+      afficherPlanUI(state.compte.plan);
+
+      const slug = state.compte.slug_vitrine || slugifyLocal(state.compte.nom_activite);
+      const urlVitrine = `${window.location.origin}${window.location.pathname}?boutique=${encodeURIComponent(slug)}`;
+      document.getElementById("url-vitrine-vendeur").textContent = urlVitrine;
+      document.getElementById("btn-wa-vitrine").href = buildWhatsAppUrl(`Découvrez notre boutique *${state.compte.nom_activite}* sur Vendoz : ${urlVitrine}`);
+    }
+
+    async function chargerTout() {
+      if (!state.compte) return;
+      try {
+        const [dashRes, catRes] = await Promise.all([
+          API.getDashboard(state.compte.id_compte),
+          API.getCatalogue(state.compte.id_compte)
+        ]);
+        if (dashRes.plan) {
+          state.compte.plan = dashRes.plan;
+          localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.compte));
+          afficherPlanUI(state.compte.plan);
+        }
+        renderDashboard(dashRes);
+        state.catalogue = catRes.items || [];
+        renderCatalogue(state.catalogue);
+        populateVenteSelect(state.catalogue);
+        majQuotaCatalogueUI();
+      } catch (err) {
+        showToast("Erreur : " + err.message);
+      }
+    }
+
+    function renderDashboard(data) {
+      const stats = data.stats || {};
+      document.getElementById("stat-encaisse").textContent = formatMontant(stats.total_encaisse || 0);
+      document.getElementById("stat-attente").textContent = stats.nb_paiements_attente || 0;
+      document.getElementById("stat-commandes").textContent = stats.nb_commandes || 0;
+      document.getElementById("stat-recus").textContent = stats.nb_recus || 0;
+
+      const attente = data.paiements_attente || [];
+      document.getElementById("liste-paiements-attente").innerHTML = !attente.length
+        ? "<p style='color:var(--muted)'>Aucun paiement en attente.</p>"
+        : attente.map(p => {
+            const urlLien = `${window.location.origin}${window.location.pathname}?lien=${encodeURIComponent(p.reference_lien)}`;
+            const waLien = buildWhatsAppUrl(`Voici votre lien de paiement Vendoz (${p.reference_lien}) de ${formatMontant(p.montant)} : ${urlLien}`);
+            return `
+              <div class="list-item">
+                <div class="list-item-header"><strong>${escapeHtml(p.reference_lien)}</strong><span class="badge badge-attente">En attente</span></div>
+                <div>Montant : <strong>${formatMontant(p.montant)}</strong> (${escapeHtml(libelleCanal(p.canal))})</div>
+                <div class="btn-row">
+                  <button class="btn btn-success btn-sm" onclick="confirmerPaiementVendeur('${p.id_paiement}', '${p.canal}')">Confirmer & générer reçu</button>
+                  <a class="btn btn-whatsapp btn-sm" href="${waLien}" target="_blank" rel="noopener">Envoyer lien WhatsApp</a>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+      const cmds = data.dernieres_commandes || [];
+      document.getElementById("liste-dernieres-commandes").innerHTML = !cmds.length
+        ? "<p style='color:var(--muted)'>Aucune commande enregistrée.</p>"
+        : cmds.slice(0, 8).map(c => {
+            const articles = safeParseItems(c.details_items);
+            const articlesHtml = articles.length
+              ? `<div class="order-items-list">${articles.map(a => `<div>• <strong>${Number(a.qte || 1)}×</strong> ${escapeHtml(a.titre || "Article")} (${formatMontant(Number(a.prix || 0) * Number(a.qte || 1))})</div>`).join("")}</div>`
+              : "";
+            const statutActuel = c.statut_commande || "nouvelle";
+            const waClient = c.tel_client
+              ? buildWhatsAppUrl(`Bonjour ${c.nom_client || ""}, votre commande *${c.numero_commande || c.id_commande}* chez *${state.compte.nom_activite}* est *${formatStatutCommande(statutActuel)}*.`, c.tel_client)
+              : "";
+            return `
+              <div class="list-item">
+                <div class="list-item-header"><strong>${escapeHtml(c.numero_commande || c.id_commande)}</strong><span class="badge badge-${escapeHtml(statutActuel)}">${escapeHtml(formatStatutCommande(statutActuel))}</span></div>
+                <div>Client : <strong>${escapeHtml(c.nom_client || "Client")}</strong> ${c.tel_client ? `(${escapeHtml(c.tel_client)})` : ""} — <strong>${formatMontant(c.montant_total)}</strong></div>
+                ${c.adresse_livraison ? `<div style="font-size:0.83rem;color:var(--muted);margin-top:2px;">Adresse : ${escapeHtml(c.adresse_livraison)}</div>` : ""}
+                ${articlesHtml}
+                <div class="btn-row">
+                  ${statutActuel !== "en_cours" ? `<button class="btn btn-outline btn-sm" onclick="changerStatutCommande('${c.id_commande}', 'en_cours')">En cours</button>` : ""}
+                  ${statutActuel !== "livree" ? `<button class="btn btn-success btn-sm" onclick="changerStatutCommande('${c.id_commande}', 'livree')">Livrée</button>` : ""}
+                  ${statutActuel !== "annulee" ? `<button class="btn btn-danger-outline btn-sm" onclick="changerStatutCommande('${c.id_commande}', 'annulee')">Annuler</button>` : ""}
+                  ${waClient ? `<a class="btn btn-whatsapp btn-sm" href="${waClient}" target="_blank" rel="noopener">WhatsApp client</a>` : ""}
+                </div>
+              </div>
+            `;
+          }).join("");
+
+      const recus = data.derniers_recus || [];
+      document.getElementById("liste-recus-recents").innerHTML = !recus.length
+        ? "<p style='color:var(--muted)'>Aucun reçu émis.</p>"
+        : recus.slice(0, 6).map(r => {
+            const urlRecu = `${window.location.origin}${window.location.pathname}?recu=${encodeURIComponent(r.code_verification)}`;
+            const waRecu = buildWhatsAppUrl(`Voici votre reçu officiel Vendoz ${r.numero_recu} (Code : ${r.code_verification}) : ${urlRecu}`);
+            return `
+              <div class="list-item">
+                <div class="list-item-header"><strong>${escapeHtml(r.numero_recu)}</strong><span class="badge badge-paye">PAYÉ</span></div>
+                <small style="color:var(--muted)">Code : ${escapeHtml(r.code_verification)}</small>
+                <div class="btn-row">
+                  <button class="btn btn-outline btn-sm" onclick="afficherRecuDepuisCode('${r.code_verification}')">Voir reçu</button>
+                  <a class="btn btn-whatsapp btn-sm" href="${waRecu}" target="_blank" rel="noopener">Partager WhatsApp</a>
+                </div>
+              </div>
+            `;
+          }).join("");
+    }
+
+    async function changerStatutCommande(idCommande, nouveauStatut) {
+      try {
+        showToast("Mise à jour...");
+        await API.majStatutCommande(idCommande, nouveauStatut);
+        showToast("Statut mis à jour : " + formatStatutCommande(nouveauStatut));
+        chargerTout();
+      } catch (err) {
+        showToast("Erreur : " + err.message);
+      }
+    }
+
+    function renderCatalogue(items) {
+      const el = document.getElementById("liste-catalogue");
+      if (!items.length) {
+        el.innerHTML = "<p style='color:var(--muted)'>Aucun article dans le catalogue.</p>";
+        return;
+      }
+      el.innerHTML = items.map(it => {
+        const stockTxt = (it.stock_actuel === "" || it.stock_actuel === null || it.stock_actuel === undefined)
+          ? "Illimité / Service"
+          : "Stock : " + it.stock_actuel;
+        const estPublic = it.est_public === true || String(it.est_public).toLowerCase() === "true";
+        return `
+          <div class="list-item">
+            <div class="list-item-header">
+              <strong>${escapeHtml(it.titre)}</strong>
+              <div>
+                <span class="badge ${estPublic ? "badge-paye" : "badge-prive"}">${estPublic ? "Public" : "Privé"}</span>
+                <span class="badge badge-nouvelle">${escapeHtml(it.type_item)}</span>
+              </div>
+            </div>
+            <div>Prix : <strong>${formatMontant(it.prix_unitaire)}</strong> — ${escapeHtml(stockTxt)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function populateVenteSelect(items) {
+      const sel = document.getElementById("vente-item");
+      sel.innerHTML = `<option value="">-- Montant libre / Service rapide --</option>` +
+        items.map(it => `<option value="${it.id_item}" data-prix="${it.prix_unitaire}" data-titre="${escapeHtml(it.titre)}">${escapeHtml(it.titre)} (${formatMontant(it.prix_unitaire)})</option>`).join("");
+    }
+
+    function syncMontantVente() {
+      const sel = document.getElementById("vente-item");
+      const opt = sel.options[sel.selectedIndex];
+      const qte = Math.max(1, Number(document.getElementById("vente-qte").value || 1));
+      if (opt && opt.dataset.prix) {
+        document.getElementById("vente-montant").value = Number(opt.dataset.prix) * qte;
+      }
+    }
+
+    async function handleAjouterItem() {
+      if (!state.compte) return showToast("Connectez-vous d'abord.");
+      const titre = document.getElementById("cat-titre").value.trim();
+      const prix = Number(document.getElementById("cat-prix").value);
+      const stockRaw = document.getElementById("cat-stock").value;
+      const type_item = document.getElementById("cat-type").value;
+      const est_public = document.getElementById("cat-public").value === "true";
+      if (!titre || isNaN(prix) || prix <= 0) return showToast("Titre et prix valide requis.");
+
+      try {
+        showToast("Ajout en cours...");
+        await API.ajouterItem({
+          id_compte: state.compte.id_compte,
+          type_item,
+          titre,
+          prix_unitaire: prix,
+          stock_actuel: stockRaw === "" ? null : Number(stockRaw),
+          est_public
+        });
+        document.getElementById("cat-titre").value = "";
+        document.getElementById("cat-prix").value = "";
+        document.getElementById("cat-stock").value = "";
+        showToast("Article ajouté à Vendoz !");
+        chargerAccueilPublic();
+        chargerTout();
+      } catch (err) {
+        showToast("Erreur : " + err.message);
+      }
+    }
+
+    async function handleCreerLien() {
+      if (!state.compte) return showToast("Connectez-vous d'abord.");
+      const sel = document.getElementById("vente-item");
+      const opt = sel.options[sel.selectedIndex];
+      const qte = Math.max(1, Number(document.getElementById("vente-qte").value || 1));
+      const montant = Number(document.getElementById("vente-montant").value);
+      const canal = document.getElementById("vente-canal").value;
+      const nom_client = document.getElementById("vente-client").value.trim() || "Client";
+      const tel_client = document.getElementById("vente-tel").value.trim();
+      if (isNaN(montant) || montant <= 0) return showToast("Indiquez un montant supérieur à 0.");
+
+      const items = (opt && opt.value)
+        ? [{ id_item: opt.value, titre: opt.dataset.titre, prix: Number(opt.dataset.prix), qte }]
+        : [];
+
+      try {
+        showToast("Génération du lien Vendoz...");
+        const res = await API.creerCommandeEtLien({
+          id_compte: state.compte.id_compte,
+          items,
+          avec_commande: items.length > 0,
+          montant_total: montant,
+          canal,
+          nom_client,
+          tel_client
+        });
+
+        const urlPartage = `${window.location.origin}${window.location.pathname}?lien=${encodeURIComponent(res.reference_lien)}`;
+        const msgWa = `Bonjour ${nom_client}, voici votre lien de paiement *Vendoz* (${res.reference_lien}) : *${formatMontant(res.montant)}* (${libelleCanal(canal)}) — ${urlPartage}`;
+        const box = document.getElementById("resultat-lien");
+        box.classList.remove("hidden");
+        box.innerHTML = `
+          <div><strong>Référence :</strong> ${escapeHtml(res.reference_lien)}</div>
+          <div><strong>Montant :</strong> ${formatMontant(res.montant)}</div>
+          <div class="lien-partage">${escapeHtml(urlPartage)}</div>
+          <div class="btn-row">
+            <a class="btn btn-whatsapp btn-sm" href="${buildWhatsAppUrl(msgWa, tel_client)}" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+            <button class="btn btn-success btn-sm" onclick="confirmerPaiementVendeur('${res.id_paiement}', '${canal}')">Marquer payé & générer reçu</button>
+          </div>
+        `;
+        showToast("Lien Vendoz créé !");
+        chargerTout();
+      } catch (err) {
+        showToast("Erreur : " + err.message);
+      }
+    }
+
+    async function confirmerPaiementVendeur(idPaiement, canal) {
+      try {
+        showToast("Validation...");
+        const res = await API.validerPaiement(idPaiement, canal);
+        showToast("Payé ! Reçu Vendoz : " + (res.recu?.numero_recu || ""));
+        if (res.recu?.code_verification) afficherRecuDepuisCode(res.recu.code_verification);
+        chargerAccueilPublic();
+        chargerTout();
+      } catch (err) {
+        showToast("Erreur : " + err.message);
+      }
+    }
+
+    async function handleChercherRecu() {
+      const code = document.getElementById("inp-code-recu").value.trim();
+      if (!code) return showToast("Entrez un code.");
+      afficherRecuDepuisCode(code);
+    }
+
+    async function afficherRecuDepuisCode(code) {
+      try {
+        const res = await API.getRecu(code);
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "tab-recus"));
+        document.querySelectorAll(".tab-content").forEach(sec => sec.classList.add("hidden"));
+        document.getElementById("tab-recus").classList.remove("hidden");
+        document.getElementById("affichage-recu").innerHTML = renderRecuHtml(res.recu);
+      } catch (err) {
+        showToast("Reçu introuvable : " + err.message);
+      }
+    }
+
+    function libelleCanal(c) {
+      const map = { wave: "Wave", orange_money: "Orange Money", mtn_money: "MTN Money", moov_money: "Moov Money", especes: "Espèces" };
+      return map[c] || c || "";
+    }
+
+    function formatMontant(val) {
+      return Number(val || 0).toLocaleString("fr-FR") + " " + CONFIG.DEVISE;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+  </script>
 </body>
 </html>
