@@ -470,6 +470,40 @@
     </div>
   </div>
 
+  <div id="modal-edit-membre" class="modal-backdrop hidden" onclick="fermerModaleEditMembreSiBackdrop(event)">
+    <div class="modal-box">
+      <div class="list-item-header" style="margin-bottom:12px;">
+        <h3>Modifier l'invité</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleEditMembre()">×</button>
+      </div>
+      <input type="hidden" id="edit-membre-id" />
+      <input type="hidden" id="edit-membre-ancien-tel" />
+      <div class="form-group">
+        <label>Nom du membre</label>
+        <input type="text" id="edit-membre-nom" placeholder="Ex. Épouse Nacky" />
+      </div>
+      <div class="form-group">
+        <label>Téléphone du membre (10 chiffres)</label>
+        <input type="tel" id="edit-membre-tel" placeholder="Ex. 0700894778" />
+      </div>
+      <div class="form-group">
+        <label>Nouveau code PIN (laisser vide pour garder l'actuel)</label>
+        <input type="password" id="edit-membre-pin" placeholder="Nouveau PIN ou laisser vide" />
+      </div>
+      <div class="form-group">
+        <label>Niveau d'accès / limite du membre</label>
+        <div class="choice-grid choice-grid-3" id="edit-membre-role-choices">
+          <button type="button" class="choice-chip" data-val="catalogue_only" onclick="choisirOption('edit-membre-role','catalogue_only',this)">Catalogue seul</button>
+          <button type="button" class="choice-chip" data-val="catalogue_vente" onclick="choisirOption('edit-membre-role','catalogue_vente',this)">Catalogue + Encaisser</button>
+          <button type="button" class="choice-chip" data-val="gestion_limitee" onclick="choisirOption('edit-membre-role','gestion_limitee',this)">Gestion (hors admin)</button>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="sauvegarderModificationMembre()">Enregistrer les modifications</button>
+      </div>
+    </div>
+  </div>
+
   <main class="container">
     <section id="vue-client" class="hidden">
       <div id="contenu-client">Chargement...</div>
@@ -912,6 +946,7 @@
       connexionCompte: (telephone, pin) => API.request("connexionCompte", { telephone, pin }),
       majProfilBoutique: (payload) => API.request("majProfilBoutique", payload),
       ajouterMembre: (payload) => API.request("ajouterMembre", payload),
+      modifierMembre: (payload) => API.request("modifierMembre", payload),
       supprimerMembre: (payload) => API.request("supprimerMembre", payload),
       getAccueilPublic: () => API.request("getAccueilPublic"),
       getVitrine: (slug_vitrine) => API.request("getVitrine", { slug_vitrine }),
@@ -949,7 +984,8 @@
         "vente-item-titre": "",
         "vente-canal": "wave",
         "pan-canal": "wave",
-        "membre-role": "catalogue_only"
+        "membre-role": "catalogue_only",
+        "edit-membre-role": "catalogue_only"
       }
     };
 
@@ -1106,8 +1142,10 @@
       if (raw && typeof raw === "object" && !Array.isArray(raw)) {
         obj = raw;
       } else if (typeof raw === "string" && raw.trim()) {
+        const idx = raw.indexOf("{");
+        const slice = idx >= 0 ? raw.slice(idx) : raw;
         try {
-          const parsed = JSON.parse(raw);
+          const parsed = JSON.parse(slice);
           if (parsed && typeof parsed === "object") obj = parsed;
         } catch (e) {
           obj = {};
@@ -1299,7 +1337,7 @@
       }
 
       const estOwner = estProprietaireBoutique();
-      el.innerHTML = list.map(m => {
+      el.innerHTML = list.map((m, idx) => {
         const roleInfo = ROLES_MEMBRES[m.role] || { label: m.role || "Membre", desc: "" };
         const telAffiche = formaterTelephoneAffiche(m.telephone);
         return `
@@ -1311,6 +1349,7 @@
             <div style="font-size:.8rem;color:var(--muted);">${escapeHtml(roleInfo.desc)}</div>
             ${estOwner ? `
               <div class="btn-row">
+                <button type="button" class="btn btn-outline btn-sm" onclick="ouvrirModaleEditMembre(${idx})">Modifier l'invité</button>
                 <button type="button" class="btn btn-danger-outline btn-sm" onclick="handleSupprimerMembre('${escapeHtml(m.id_membre || m.telephone)}', '${escapeHtml(m.nom || telAffiche)}')">
                   Supprimer l'invité
                 </button>
@@ -1319,6 +1358,63 @@
           </div>
         `;
       }).join("");
+    }
+
+    function ouvrirModaleEditMembre(index) {
+      const m = state.membres[index];
+      if (!m) return;
+      document.getElementById("edit-membre-id").value = m.id_membre || "";
+      document.getElementById("edit-membre-ancien-tel").value = formaterTelephoneAffiche(m.telephone || "");
+      document.getElementById("edit-membre-nom").value = m.nom || "";
+      document.getElementById("edit-membre-tel").value = formaterTelephoneAffiche(m.telephone || "");
+      document.getElementById("edit-membre-pin").value = "";
+      activerChipParValeur("edit-membre-role-choices", "edit-membre-role", m.role || "catalogue_only");
+      document.getElementById("modal-edit-membre").classList.remove("hidden");
+    }
+
+    function fermerModaleEditMembre() {
+      document.getElementById("modal-edit-membre").classList.add("hidden");
+    }
+
+    function fermerModaleEditMembreSiBackdrop(e) {
+      if (e.target.id === "modal-edit-membre") fermerModaleEditMembre();
+    }
+
+    async function sauvegarderModificationMembre() {
+      if (!state.compte || !estProprietaireBoutique()) {
+        return showToast("Seul le propriétaire peut modifier un membre.");
+      }
+
+      const id_membre = document.getElementById("edit-membre-id").value.trim();
+      const ancien_telephone = document.getElementById("edit-membre-ancien-tel").value.trim();
+      const nom = document.getElementById("edit-membre-nom").value.trim();
+      const telephone = normalizePhoneDigits(document.getElementById("edit-membre-tel").value.trim());
+      const pin = document.getElementById("edit-membre-pin").value.trim();
+      const role = state.selection["edit-membre-role"] || "catalogue_only";
+
+      if (!nom || !telephone) {
+        return showToast("Le nom et le téléphone du membre sont requis.");
+      }
+
+      try {
+        showToast("Mise à jour de l'invité...");
+        const res = await API.modifierMembre({
+          id_compte: state.compte.id_compte,
+          id_membre,
+          ancien_telephone,
+          nom,
+          telephone,
+          pin,
+          role
+        });
+        state.membres = res.membres || state.membres;
+        renderMembresBoutique(state.membres);
+        fermerModaleEditMembre();
+        showToast("Invité mis à jour !");
+        chargerTout();
+      } catch (err) {
+        showToast("Erreur : " + err.message);
+      }
     }
 
     async function handleAjouterMembre() {
@@ -1435,6 +1531,13 @@
         }
       }
       return "";
+    }
+
+    function extraireLieuPropre(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      const idx = s.indexOf("{");
+      return (idx >= 0 ? s.slice(0, idx) : s).trim();
     }
 
     function appliquerLogoHeader(logoUrl, nomBoutique) {
@@ -1984,7 +2087,8 @@
       const filtered = state.accueilItems.filter(it => {
         if (state.filtreVerifieesSeulement && !estBoutiqueVerifiee(it.est_verifie)) return false;
         if (!query) return true;
-        const hay = `${it.titre || ""} ${it.nom_activite || ""} ${it.adresse || ""} ${it.type_item || ""}`.toLowerCase();
+        const adrClean = extraireLieuPropre(it.adresse);
+        const hay = `${it.titre || ""} ${it.nom_activite || ""} ${adrClean} ${it.type_item || ""}`.toLowerCase();
         return hay.includes(query);
       });
 
@@ -2005,6 +2109,7 @@
         const boutiqueUrl = getBoutiqueUrl(it);
         const verifie = estBoutiqueVerifiee(it.est_verifie);
         const logoBoutique = extraireLogoBoutique(it);
+        const adrClean = extraireLieuPropre(it.adresse);
         const nbCmd = Number(it.nb_commandes ?? 0);
         const nbLiv = Number(it.nb_livraisons ?? 0);
 
@@ -2021,7 +2126,7 @@
                 <span class="shop-seller">${escapeHtml(it.nom_activite || "Vendeur Vandooz")}</span>
                 ${renderBadgeVerifie(verifie)}
               </div>
-              ${it.adresse ? `<div class="shop-seller">📍 ${escapeHtml(it.adresse)}</div>` : ""}
+              ${adrClean ? `<div class="shop-seller">📍 ${escapeHtml(adrClean)}</div>` : ""}
               <div class="shop-stats-mini">${nbCmd} cmd • ${nbLiv} livrés</div>
               <div class="shop-footer">
                 <div class="shop-price">${formatMontant(it.prix_unitaire)}</div>
@@ -2052,11 +2157,12 @@
         const verifie = estBoutiqueVerifiee(b.est_verifie);
         const telBoutique = formaterTelephoneAffiche(b.telephone);
         const logoBoutique = extraireLogoBoutique(b);
+        const lieuBoutique = extraireLieuPropre(b.adresse);
 
         appliquerLogoHeader(logoBoutique, b.nom_activite);
         document.getElementById("titre-boutique").innerHTML = `${escapeHtml(b.nom_activite || "Boutique Vandooz")} ${renderBadgeVerifie(verifie)}`;
         const sousTitreParts = [];
-        if (b.adresse) sousTitreParts.push(b.adresse);
+        if (lieuBoutique) sousTitreParts.push(lieuBoutique);
         if (telBoutique) sousTitreParts.push("Tél : " + telBoutique);
         document.getElementById("sous-titre-boutique").textContent = sousTitreParts.length ? sousTitreParts.join(" • ") : "Catalogue Vandooz";
         renderVitrineClient();
@@ -2070,7 +2176,7 @@
       const { boutique, catalogue, stats_boutique } = state.vitrineData || { boutique: {}, catalogue: [], stats_boutique: {} };
       const verifie = estBoutiqueVerifiee(boutique.est_verifie);
       const logoBoutique = extraireLogoBoutique(boutique);
-      const lieuBoutique = String(boutique.adresse || "").trim();
+      const lieuBoutique = extraireLieuPropre(boutique.adresse);
       const telBoutique = formaterTelephoneAffiche(boutique.telephone);
       const nbCommandes = Number(stats_boutique?.nb_commandes ?? boutique.nb_commandes ?? 0);
       const nbLivraisons = Number(stats_boutique?.nb_livraisons ?? boutique.nb_livraisons ?? 0);
@@ -2203,6 +2309,7 @@
         const res = await API.getPaiementParRef(refLien);
         const p = res.paiement;
         const b = res.boutique || {};
+        const adrClean = extraireLieuPropre(b.adresse);
         if (b.logo) appliquerLogoHeader(b.logo, b.nom_activite);
         if (p.statut_paiement === "paye" && res.recu) {
           box.innerHTML = `<div class="card">${renderRecuHtml(res.recu)}</div>`;
@@ -2211,7 +2318,7 @@
         box.innerHTML = `
           <div class="card">
             <h3>${escapeHtml(b.nom_activite || "Boutique Vandooz")} ${renderBadgeVerifie(estBoutiqueVerifiee(b.est_verifie))}</h3>
-            ${b.adresse ? `<p style="color:var(--muted);font-size:.85rem;">📍 ${escapeHtml(b.adresse)}</p>` : ""}
+            ${adrClean ? `<p style="color:var(--muted);font-size:.85rem;">📍 ${escapeHtml(adrClean)}</p>` : ""}
             ${b.telephone ? `<p style="color:var(--muted);font-size:.85rem;">📞 ${escapeHtml(formaterTelephoneAffiche(b.telephone))}</p>` : ""}
             <p style="margin-top:6px;">Référence : <strong>${escapeHtml(p.reference_lien)}</strong></p>
             <p>Canal : <strong>${escapeHtml(formatLabelCanal(p.canal))}</strong></p>
@@ -2248,6 +2355,7 @@
 
     function renderRecuHtml(r) {
       const info = r.resume_affichage || {};
+      const adrClean = extraireLieuPropre(info.adresse);
       const urlRecu = `${window.location.origin}${window.location.pathname}?recu=${encodeURIComponent(r.code_verification)}`;
       const canalLabel = formatLabelCanal(info.canal || "");
       const msgWa = `*Reçu officiel Vandooz — ${r.numero_recu}*\nVendeur : ${info.vendeur || "Vandooz"}\nClient : ${info.client || "Client"}\nMontant : ${formatMontant(info.montant || 0)}\nCode : ${r.code_verification}\nLien : ${urlRecu}`;
@@ -2259,7 +2367,7 @@
             ${info.logo ? `<img class="shop-logo-mini" src="${escapeHtml(info.logo)}" alt="Logo vendeur" />` : ""}
             ${escapeHtml(info.vendeur || "")}
           </div>
-          ${info.adresse ? `<div><strong>Adresse :</strong> ${escapeHtml(info.adresse)}</div>` : ""}
+          ${adrClean ? `<div><strong>Adresse :</strong> ${escapeHtml(adrClean)}</div>` : ""}
           <div><strong>Client :</strong> ${escapeHtml(info.client || "Client")}</div>
           <div><strong>Montant :</strong> ${formatMontant(info.montant || 0)} (${escapeHtml(canalLabel)})</div>
           <div><strong>Code vérif. :</strong> ${escapeHtml(r.code_verification)}</div>
@@ -2277,6 +2385,7 @@
         if (!state.compte.plan) state.compte.plan = "gratuit";
         if (!state.compte.role_membre) state.compte.role_membre = "proprietaire";
         if (state.compte.telephone) state.compte.telephone = formaterTelephoneAffiche(state.compte.telephone);
+        if (state.compte.adresse) state.compte.adresse = extraireLieuPropre(state.compte.adresse);
         localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.compte));
         document.getElementById("espace-vendeur").classList.remove("hidden");
         document.getElementById("btn-deconnexion").classList.remove("hidden");
@@ -2342,6 +2451,10 @@
         }
         res.compte.telephone = formaterTelephoneAffiche(res.compte.telephone || digits);
         if (!res.compte.role_membre) res.compte.role_membre = "proprietaire";
+        if (!res.compte.logo && state.logoNouvelleBoutique) {
+          res.compte.logo = state.logoNouvelleBoutique;
+        }
+        if (res.compte.adresse) res.compte.adresse = extraireLieuPropre(res.compte.adresse);
         state.compte = res.compte;
         localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.compte));
         window.location.reload();
@@ -2465,9 +2578,10 @@
     function afficherHeaderCompte() {
       const verifie = estBoutiqueVerifiee(state.compte.est_verifie);
       const logoBoutique = extraireLogoBoutique(state.compte);
+      const adrClean = extraireLieuPropre(state.compte.adresse);
       appliquerLogoHeader(logoBoutique, state.compte.nom_activite);
       document.getElementById("titre-boutique").innerHTML = `${escapeHtml(state.compte.nom_activite)} ${renderBadgeVerifie(verifie)}`;
-      const sousTitre = ["Vandooz", state.compte.id_compte, state.compte.adresse].filter(Boolean).join(" • ");
+      const sousTitre = ["Vandooz", state.compte.id_compte, adrClean].filter(Boolean).join(" • ");
       document.getElementById("sous-titre-boutique").textContent = sousTitre;
       afficherPlanUI(state.compte.plan, verifie);
 
@@ -2489,7 +2603,7 @@
         if (dashRes.telephone) state.compte.telephone = formaterTelephoneAffiche(dashRes.telephone);
         if (dashRes.logo !== undefined) state.compte.logo = dashRes.logo;
         if (dashRes.nom_activite) state.compte.nom_activite = dashRes.nom_activite;
-        if (dashRes.adresse !== undefined) state.compte.adresse = dashRes.adresse;
+        if (dashRes.adresse !== undefined) state.compte.adresse = extraireLieuPropre(dashRes.adresse);
         if (dashRes.reseaux_sociaux !== undefined) state.compte.reseaux_sociaux = dashRes.reseaux_sociaux;
         if (dashRes.role_membre) state.compte.role_membre = dashRes.role_membre;
 
