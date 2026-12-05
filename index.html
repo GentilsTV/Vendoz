@@ -201,7 +201,7 @@
       padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
       flex: 1;
     }
     .shop-title {
@@ -221,12 +221,35 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .shop-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
     .shop-price {
       font-size: .9rem;
       font-weight: 800;
       color: var(--accent-dark);
-      margin-top: auto;
-      padding-top: 4px;
+    }
+    .shop-link-btn {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8f9fc;
+      color: var(--primary-dark);
+      font-size: .73rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      transition: background .15s, border-color .15s;
+    }
+    .shop-link-btn:hover {
+      background: var(--primary-soft);
+      border-color: #c7d2fe;
     }
 
     .card {
@@ -507,7 +530,7 @@
         <div id="form-connexion">
           <div class="form-group">
             <label>Téléphone enregistré</label>
-            <input type="tel" id="login-telephone" placeholder="Ex. 0700000000" />
+            <input type="tel" id="login-telephone" placeholder="Ex. 0173110743" />
           </div>
           <div class="form-group">
             <label>Code PIN / Mot de passe</label>
@@ -526,7 +549,7 @@
           </div>
           <div class="form-group">
             <label>Téléphone (Wave / Orange Money / WhatsApp)</label>
-            <input type="tel" id="inp-telephone" placeholder="Ex. 0700000000" />
+            <input type="tel" id="inp-telephone" placeholder="Ex. 0173110743" />
           </div>
           <div class="form-group">
             <label>Créer un code PIN (4 à 6 chiffres ou mot de passe)</label>
@@ -873,6 +896,11 @@
     function allerEspaceVendez() {
       const portail = document.getElementById("portail-vendeur");
       if (portail) portail.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function getBoutiqueUrl(itemObj) {
+      const slug = itemObj.slug_vitrine || slugifyLocal(itemObj.nom_activite || "boutique");
+      return `${window.location.origin}${window.location.pathname}?boutique=${encodeURIComponent(slug)}`;
     }
 
     function compressImageFile(e, onDone) {
@@ -1289,6 +1317,10 @@
         .replace(/^-+|-+$/g, "");
     }
 
+    function normalizePhoneDigits(raw) {
+      return String(raw || "").replace(/\D/g, "");
+    }
+
     function safeParseItems(raw) {
       if (Array.isArray(raw)) return raw;
       try {
@@ -1305,7 +1337,7 @@
     }
 
     function buildWhatsAppUrl(texte, telRaw = "") {
-      const digits = String(telRaw || "").replace(/\D/g, "");
+      const digits = normalizePhoneDigits(telRaw);
       let phone = "";
       if (digits.length === 10) {
         phone = CONFIG.DEFAULT_COUNTRY_CODE + digits;
@@ -1367,6 +1399,7 @@
         const stockNum = hasStock ? Number(it.stock_actuel) : Infinity;
         const epuise = hasStock && stockNum <= 0;
         const encoded = encodeURIComponent(JSON.stringify(it));
+        const boutiqueUrl = getBoutiqueUrl(it);
 
         return `
           <div class="shop-card">
@@ -1377,13 +1410,16 @@
             <div class="shop-card-body">
               <div class="shop-title">${escapeHtml(it.titre)}</div>
               <div class="shop-seller">${escapeHtml(it.nom_activite || "Vendeur Vendoz")}</div>
-              <div class="shop-price">${formatMontant(it.prix_unitaire)}</div>
-              ${epuise
-                ? `<span class="badge badge-attente" style="margin-top:4px;">Rupture</span>`
-                : qte > 0
-                  ? `<small style="color:var(--success);font-weight:700;">Dans le panier : ${qte}</small>`
-                  : ""
-              }
+              <div class="shop-footer">
+                <div class="shop-price">${formatMontant(it.prix_unitaire)}</div>
+                ${epuise
+                  ? `<span class="badge badge-attente">Rupture</span>`
+                  : qte > 0
+                    ? `<small style="color:var(--success);font-weight:700;">Dans le panier : ${qte}</small>`
+                    : ""
+                }
+                <a class="shop-link-btn" href="${boutiqueUrl}">Voir la boutique</a>
+              </div>
             </div>
           </div>
         `;
@@ -1425,6 +1461,7 @@
           ...it,
           id_compte: boutique.id_compte,
           nom_activite: boutique.nom_activite,
+          slug_vitrine: boutique.slug_vitrine || slugifyLocal(boutique.nom_activite),
           tel_vendeur: boutique.telephone
         };
         const encoded = encodeURIComponent(JSON.stringify(payloadItem));
@@ -1438,13 +1475,15 @@
             <div class="shop-card-body">
               <div class="shop-title">${escapeHtml(it.titre)}</div>
               <div class="shop-seller">${escapeHtml(it.type_item)}</div>
-              <div class="shop-price">${formatMontant(it.prix_unitaire)}</div>
-              ${epuise
-                ? `<span class="badge badge-attente" style="margin-top:4px;">Rupture</span>`
-                : qte > 0
-                  ? `<small style="color:var(--success);font-weight:700;">Dans le panier : ${qte}</small>`
-                  : ""
-              }
+              <div class="shop-footer">
+                <div class="shop-price">${formatMontant(it.prix_unitaire)}</div>
+                ${epuise
+                  ? `<span class="badge badge-attente">Rupture</span>`
+                  : qte > 0
+                    ? `<small style="color:var(--success);font-weight:700;">Dans le panier : ${qte}</small>`
+                    : ""
+                }
+              </div>
             </div>
           </div>
         `;
@@ -1566,13 +1605,36 @@
     }
 
     async function handleConnexion() {
-      const telephone = document.getElementById("login-telephone").value.trim();
+      const telRaw = document.getElementById("login-telephone").value.trim();
       const pin = document.getElementById("login-pin").value.trim();
-      if (!telephone || !pin) return showToast("Entrez votre téléphone et votre code PIN.");
+      const digits = normalizePhoneDigits(telRaw);
+      if (!digits || !pin) return showToast("Entrez votre téléphone et votre code PIN.");
+
+      const candidats = [telRaw, digits];
+      if (digits.length === 10) {
+        candidats.push(CONFIG.DEFAULT_COUNTRY_CODE + digits);
+        candidats.push("+" + CONFIG.DEFAULT_COUNTRY_CODE + digits);
+        if (digits.startsWith("0")) candidats.push(digits.slice(1));
+      } else if (digits.length > 10 && digits.startsWith(CONFIG.DEFAULT_COUNTRY_CODE)) {
+        candidats.push(digits.slice(CONFIG.DEFAULT_COUNTRY_CODE.length));
+      }
+      const uniques = [...new Set(candidats.filter(Boolean))];
 
       try {
         showToast("Connexion en cours...");
-        const res = await API.connexionCompte(telephone, pin);
+        let res = null;
+        let lastError = null;
+        for (const telCandidat of uniques) {
+          try {
+            res = await API.connexionCompte(telCandidat, pin);
+            if (res && res.compte) break;
+          } catch (err) {
+            lastError = err;
+          }
+        }
+        if (!res || !res.compte) {
+          throw lastError || new Error("Téléphone ou code PIN incorrect.");
+        }
         state.compte = res.compte;
         localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.compte));
         window.location.reload();
@@ -1583,9 +1645,10 @@
 
     async function handleCreerCompte() {
       const nom = document.getElementById("inp-nom-activite").value.trim();
-      const tel = document.getElementById("inp-telephone").value.trim();
+      const telRaw = document.getElementById("inp-telephone").value.trim();
       const pin = document.getElementById("inp-pin").value.trim();
-      if (!nom || !tel || !pin) {
+      const digits = normalizePhoneDigits(telRaw);
+      if (!nom || !digits || !pin) {
         return showToast("Remplissez le nom de boutique, le téléphone et le code PIN.");
       }
 
@@ -1593,7 +1656,7 @@
         showToast("Création du compte Vendoz...");
         const res = await API.creerCompte({
           nom_activite: nom,
-          telephone: tel,
+          telephone: digits,
           pin: pin,
           mode_actif: "tout"
         });
