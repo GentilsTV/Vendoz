@@ -18,6 +18,8 @@
       --accent-dark: #ea580c;
       --success: #059669;
       --success-soft: #d1fae5;
+      --verified-bg: #dbeafe;
+      --verified-text: #1d4ed8;
       --whatsapp: #16a34a;
       --whatsapp-dark: #15803d;
       --warning: #b45309;
@@ -50,7 +52,7 @@
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     .topbar-actions { display: flex; align-items: center; gap: 6px; }
-    .brand-row { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+    .brand-row { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; flex-wrap: wrap; }
     .brand-badge {
       background: linear-gradient(135deg, #4f46e5, #7c3aed);
       color: #fff; font-weight: 800; font-size: .66rem; letter-spacing: .12em;
@@ -62,7 +64,13 @@
     }
     .plan-gratuit { background: #eef0f6; color: #475467; }
     .plan-pro { background: var(--pro-bg); color: var(--pro-text); }
-    .topbar h1 { font-size: 1.05rem; font-weight: 800; letter-spacing: -.01em; }
+    .verified-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--verified-bg); color: var(--verified-text);
+      font-weight: 700; font-size: .66rem; padding: 3px 9px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .topbar h1 { font-size: 1.05rem; font-weight: 800; letter-spacing: -.01em; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .topbar small { color: var(--muted); display: block; font-size: .74rem; }
 
     .container { max-width: 980px; margin: 0 auto; padding: 16px; }
@@ -114,6 +122,29 @@
       color: var(--muted);
       font-size: .95rem;
       pointer-events: none;
+    }
+
+    /* BANNIÈRE STATS BOUTIQUE CLIENT */
+    .shop-trust-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .trust-metric {
+      background: #f8f9fc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .trust-metric .num {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .trust-metric .lbl {
+      font-size: .74rem;
+      color: var(--muted);
     }
 
     /* GRILLE PRODUITS RESPONSIVE (2 -> 3 -> 4 COLONNES) */
@@ -214,12 +245,26 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+    .shop-seller-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
     .shop-seller {
       font-size: .72rem;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    .shop-stats-mini {
+      font-size: .69rem;
+      color: #475467;
+      background: #f8f9fc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 6px;
     }
     .shop-footer {
       margin-top: auto;
@@ -257,7 +302,7 @@
       padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow);
     }
     .card h2 { font-size: 1.18rem; font-weight: 800; letter-spacing: -.01em; margin-bottom: 14px; }
-    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 12px; }
+    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .card h4 { font-size: .95rem; font-weight: 700; margin-bottom: 10px; }
 
     .auth-tabs {
@@ -325,7 +370,7 @@
       margin-bottom: 12px; background: #fff; transition: box-shadow .2s, border-color .2s;
     }
     .list-item:hover { border-color: #d9dcf5; box-shadow: var(--shadow); }
-    .list-item-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .list-item-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
     .order-items-list { margin: 8px 0; padding: 10px 12px; background: var(--primary-soft); border-radius: 10px; font-size: .84rem; }
     .order-items-list div + div { margin-top: 3px; }
 
@@ -405,6 +450,7 @@
       <div class="brand-row">
         <span class="brand-badge">VENDOZ</span>
         <span id="badge-plan-header" class="plan-pill plan-gratuit hidden">Gratuit</span>
+        <span id="badge-verifie-header" class="verified-pill hidden">✔ Vérifiée</span>
       </div>
       <h1 id="titre-boutique">Vendoz</h1>
       <small id="sous-titre-boutique">Vendez, encaissez, prouvez</small>
@@ -496,23 +542,23 @@
     <section id="section-accueil-public" class="hidden">
       <div class="hero">
         <h2>Vendez, encaissez, prouvez.</h2>
-        <p>Parcourez tous les produits des vendeurs en un clic ou ouvrez votre boutique Vendoz.</p>
+        <p>Recherchez un article ou une boutique, achetez en un clic ou ouvrez votre espace vendeur.</p>
         <div class="hero-cta-row">
           <button type="button" class="btn btn-acheter" onclick="allerVitrineMarche()">Acheter</button>
           <button type="button" class="btn btn-vendez" onclick="allerEspaceVendez()">Vendez</button>
         </div>
-        <div class="hero-points"><span>Vitrine en ligne</span><span>Recherche rapide</span><span>Paiements & Reçus</span></div>
+        <div class="hero-points"><span>Boutiques vérifiées</span><span>Recherche rapide</span><span>Paiements & Reçus</span></div>
       </div>
 
       <div id="vitrine-marche-section" class="card">
         <div class="list-item-header">
-          <h3>Vitrine des vendeurs Vendoz</h3>
+          <h3>Vitrine des boutiques & articles Vendoz</h3>
           <span class="badge badge-nouvelle" id="compteur-vitrine-marche">0 article</span>
         </div>
 
         <div class="search-box">
           <span class="search-icon">🔍</span>
-          <input type="search" id="inp-recherche-marche" class="search-input" placeholder="Rechercher un produit, service ou boutique..." oninput="renderArticlesAccueil()" />
+          <input type="search" id="inp-recherche-marche" class="search-input" placeholder="Rechercher un article ou une boutique..." oninput="renderArticlesAccueil()" />
         </div>
 
         <div id="liste-articles-accueil">Chargement des articles...</div>
@@ -541,7 +587,7 @@
 
         <div id="form-inscription" class="hidden">
           <p style="color:var(--muted);font-size:0.84rem;margin-bottom:10px;">
-            Démarrez gratuitement (jusqu'à 3 produits) ou passez à Vendoz Pro (5 000 FCFA/mois) pour le volume illimité.
+            Démarrez gratuitement (jusqu'à 3 produits), passez à l'illimité (2 500 FCFA/mois) ou obtenez le badge vérifié (5 000 FCFA une seule fois).
           </p>
           <div class="form-group">
             <label>Nom de l'activité / boutique</label>
@@ -573,26 +619,32 @@
             <div class="value" id="stat-attente">0</div>
           </div>
           <div class="stat-box">
-            <div class="label">Commandes</div>
+            <div class="label">Commandes effectuées</div>
             <div class="value" id="stat-commandes">0</div>
           </div>
           <div class="stat-box">
-            <div class="label">Reçus émis</div>
-            <div class="value" id="stat-recus">0</div>
+            <div class="label">Livraisons approuvées</div>
+            <div class="value" id="stat-livraisons">0</div>
           </div>
         </div>
 
         <div class="card" id="carte-abonnement">
           <div class="list-item-header">
-            <h3>Plan actuel : <span id="texte-plan-actif">Gratuit</span></h3>
+            <h3>
+              Plan actuel : <span id="texte-plan-actif">Gratuit</span>
+              <span id="badge-verifie-card" class="verified-pill hidden">✔ Boutique vérifiée</span>
+            </h3>
             <span id="badge-plan-card" class="plan-pill plan-gratuit">Gratuit</span>
           </div>
           <p id="description-plan" style="color:var(--muted);font-size:0.84rem;">
-            Formule Gratuit (0 FCFA/mois) : jusqu'à 3 produits actifs, vitrine publique, liens de paiement et reçus inclus. Passez à Vendoz Pro (5 000 FCFA/mois ou 50 000 FCFA/an) pour le catalogue illimité.
+            Formule Gratuit (0 FCFA/mois) : jusqu'à 3 produits actifs. Articles illimités : 2 500 FCFA/mois. Badge de vérification boutique : 5 000 FCFA une seule fois.
           </p>
           <div class="btn-row" id="actions-plan-pro">
             <a class="btn btn-whatsapp btn-sm" id="btn-demander-pro" href="#" target="_blank" rel="noopener">
-              Passer à Vendoz Pro (5 000 FCFA/mois) sur WhatsApp
+              Articles illimités (2 500 FCFA/mois) sur WhatsApp
+            </a>
+            <a class="btn btn-primary btn-sm" id="btn-demander-badge" href="#" target="_blank" rel="noopener">
+              Badge vérifié (5 000 FCFA unique) sur WhatsApp
             </a>
           </div>
         </div>
@@ -609,12 +661,12 @@
 
         <div class="card">
           <div class="list-item-header">
-            <h3>Vitrine des vendeurs Vendoz</h3>
+            <h3>Vitrine des boutiques & articles Vendoz</h3>
             <span class="badge badge-nouvelle">Marché</span>
           </div>
           <div class="search-box">
             <span class="search-icon">🔍</span>
-            <input type="search" id="inp-recherche-marche-connecte" class="search-input" placeholder="Rechercher un article ou vendeur..." oninput="renderArticlesAccueil()" />
+            <input type="search" id="inp-recherche-marche-connecte" class="search-input" placeholder="Rechercher un article ou une boutique..." oninput="renderArticlesAccueil()" />
           </div>
           <div id="liste-articles-accueil-connecte">Chargement...</div>
           <div id="confirmation-commande-accueil-connecte" class="hidden" style="margin-top:12px;"></div>
@@ -645,10 +697,13 @@
 
           <div id="alerte-limite-gratuit" class="limit-banner hidden">
             <strong>Limite de 3 produits atteinte (Mode Gratuit).</strong><br />
-            Passez à <strong>Vendoz Pro (5 000 FCFA/mois)</strong> pour ajouter un nombre illimité d'articles.
+            Passez aux articles illimités à <strong>2 500 FCFA / mois</strong> ou demandez le badge vérifié à <strong>5 000 FCFA (paiement unique)</strong>.
             <div class="btn-row">
               <a class="btn btn-whatsapp btn-sm" id="btn-upgrade-catalogue" href="#" target="_blank" rel="noopener">
-                Débloquer Vendoz Pro sur WhatsApp
+                Illimité (2 500 FCFA/mois) sur WhatsApp
+              </a>
+              <a class="btn btn-primary btn-sm" id="btn-badge-catalogue" href="#" target="_blank" rel="noopener">
+                Badge vérifié (5 000 FCFA unique)
               </a>
             </div>
           </div>
@@ -770,8 +825,8 @@
       DEVISE: "FCFA",
       DEFAULT_COUNTRY_CODE: "225",
       LIMITE_GRATUITE_PRODUITS: 3,
-      TARIF_PRO_MENSUEL: "5 000 FCFA/mois",
-      TARIF_PRO_ANNUEL: "50 000 FCFA/an",
+      TARIF_ILLIMITE_MENSUEL: "2 500 FCFA/mois",
+      TARIF_BADGE_UNIQUE: "5 000 FCFA (paiement unique)",
       SUPPORT_WHATSAPP: "2250700000000",
       STORAGE_KEY: "vendoz_compte_v1"
     };
@@ -882,6 +937,17 @@
         const url = document.getElementById("url-vitrine-vendeur").textContent;
         window.location.href = url;
       });
+    }
+
+    function estBoutiqueVerifiee(val) {
+      if (typeof val === "boolean") return val;
+      const s = String(val || "").trim().toLowerCase();
+      return s === "true" || s === "1" || s === "oui" || s === "verifie" || s === "vérifié" || s === "verified";
+    }
+
+    function renderBadgeVerifie(estVerifie) {
+      if (!estVerifie) return "";
+      return `<span class="verified-pill" title="Boutique vérifiée sur Vendoz">✔ Vérifiée</span>`;
     }
 
     function allerVitrineMarche() {
@@ -1050,10 +1116,6 @@
         chargerAccueilPublic();
         chargerTout();
       } catch (err) {
-        state.catalogue = state.catalogue.map(c => c.id_item === id_item ? { ...c, ...payload } : c);
-        renderCatalogue(state.catalogue);
-        populateVenteSelect(state.catalogue);
-        fermerModaleEdit();
         showToast("Erreur : " + err.message);
       }
     }
@@ -1358,15 +1420,26 @@
       return `${base}?text=${encodeURIComponent(texte)}`;
     }
 
-    function getUrlUpgradeWhatsApp() {
+    function getUrlUpgradeIllimiteWhatsApp() {
       const compte = state.compte || {};
-      const msgUpgrade = [
-        `Bonjour *Vendoz*, je souhaite passer au plan *Vendoz Pro* (${CONFIG.TARIF_PRO_MENSUEL}) :`,
+      const msg = [
+        `Bonjour *Vendoz*, je souhaite activer les *articles illimités* (${CONFIG.TARIF_ILLIMITE_MENSUEL}) :`,
         `Boutique : *${compte.nom_activite || "Mon activité"}*`,
         `ID Compte : ${compte.id_compte || ""}`,
         `Téléphone : ${compte.telephone || ""}`
       ].join("\n");
-      return buildWhatsAppUrl(msgUpgrade, CONFIG.SUPPORT_WHATSAPP);
+      return buildWhatsAppUrl(msg, CONFIG.SUPPORT_WHATSAPP);
+    }
+
+    function getUrlBadgeVerifieWhatsApp() {
+      const compte = state.compte || {};
+      const msg = [
+        `Bonjour *Vendoz*, je souhaite obtenir le *Badge de vérification boutique* (${CONFIG.TARIF_BADGE_UNIQUE}) :`,
+        `Boutique : *${compte.nom_activite || "Mon activité"}*`,
+        `ID Compte : ${compte.id_compte || ""}`,
+        `Téléphone : ${compte.telephone || ""}`
+      ].join("\n");
+      return buildWhatsAppUrl(msg, CONFIG.SUPPORT_WHATSAPP);
     }
 
     async function chargerAccueilPublic() {
@@ -1399,7 +1472,7 @@
       if (badgeMarche) badgeMarche.textContent = `${filtered.length} article${filtered.length > 1 ? "s" : ""}`;
 
       if (!filtered.length) {
-        listEl.innerHTML = `<p style="color:var(--muted)">Aucun article trouvé${query ? ` pour "${escapeHtml(query)}"` : ""}.</p>`;
+        listEl.innerHTML = `<p style="color:var(--muted)">Aucun article ou boutique trouvé${query ? ` pour "${escapeHtml(query)}"` : ""}.</p>`;
         return;
       }
 
@@ -1410,6 +1483,9 @@
         const epuise = hasStock && stockNum <= 0;
         const encoded = encodeURIComponent(JSON.stringify(it));
         const boutiqueUrl = getBoutiqueUrl(it);
+        const verifie = estBoutiqueVerifiee(it.est_verifie);
+        const nbCmd = Number(it.nb_commandes ?? 0);
+        const nbLiv = Number(it.nb_livraisons ?? 0);
 
         return `
           <div class="shop-card">
@@ -1419,7 +1495,11 @@
             </div>
             <div class="shop-card-body">
               <div class="shop-title">${escapeHtml(it.titre)}</div>
-              <div class="shop-seller">${escapeHtml(it.nom_activite || "Vendeur Vendoz")}</div>
+              <div class="shop-seller-row">
+                <span class="shop-seller">${escapeHtml(it.nom_activite || "Vendeur Vendoz")}</span>
+                ${renderBadgeVerifie(verifie)}
+              </div>
+              <div class="shop-stats-mini">${nbCmd} cmd • ${nbLiv} livrés</div>
               <div class="shop-footer">
                 <div class="shop-price">${formatMontant(it.prix_unitaire)}</div>
                 ${epuise
@@ -1446,7 +1526,9 @@
         const res = await API.getVitrine(slug);
         state.vitrineData = res;
         const b = res.boutique || {};
-        document.getElementById("titre-boutique").textContent = b.nom_activite || "Boutique Vendoz";
+        const verifie = estBoutiqueVerifiee(b.est_verifie);
+
+        document.getElementById("titre-boutique").innerHTML = `${escapeHtml(b.nom_activite || "Boutique Vendoz")} ${renderBadgeVerifie(verifie)}`;
         document.getElementById("sous-titre-boutique").textContent = b.telephone ? "Contact : " + b.telephone : "Catalogue Vendoz";
         renderVitrineClient();
       } catch (err) {
@@ -1456,9 +1538,26 @@
 
     function renderVitrineClient() {
       const box = document.getElementById("contenu-client");
-      const { boutique, catalogue } = state.vitrineData || { boutique: {}, catalogue: [] };
+      const { boutique, catalogue, stats_boutique } = state.vitrineData || { boutique: {}, catalogue: [], stats_boutique: {} };
+      const verifie = estBoutiqueVerifiee(boutique.est_verifie);
+      const nbCommandes = Number(stats_boutique?.nb_commandes ?? boutique.nb_commandes ?? 0);
+      const nbLivraisons = Number(stats_boutique?.nb_livraisons ?? boutique.nb_livraisons ?? 0);
+
+      const trustHtml = `
+        <div class="shop-trust-bar">
+          <div class="trust-metric">
+            <div class="num">${nbCommandes}</div>
+            <div class="lbl">Commandes effectuées</div>
+          </div>
+          <div class="trust-metric">
+            <div class="num">${nbLivraisons}</div>
+            <div class="lbl">Livraisons approuvées</div>
+          </div>
+        </div>
+      `;
+
       if (!catalogue.length) {
-        box.innerHTML = `<div class="card"><p style="color:var(--muted)">Aucun article disponible dans cette vitrine.</p></div>`;
+        box.innerHTML = `<div class="card">${trustHtml}<p style="color:var(--muted)">Aucun article disponible dans cette vitrine.</p></div>`;
         return;
       }
 
@@ -1472,7 +1571,8 @@
           id_compte: boutique.id_compte,
           nom_activite: boutique.nom_activite,
           slug_vitrine: boutique.slug_vitrine || slugifyLocal(boutique.nom_activite),
-          tel_vendeur: boutique.telephone
+          tel_vendeur: boutique.telephone,
+          est_verifie: verifie
         };
         const encoded = encodeURIComponent(JSON.stringify(payloadItem));
 
@@ -1505,11 +1605,12 @@
       box.innerHTML = `
         <div class="card">
           <div class="list-item-header">
-            <h3>Articles de ${escapeHtml(boutique.nom_activite || "la boutique")}</h3>
+            <h3>${escapeHtml(boutique.nom_activite || "la boutique")} ${renderBadgeVerifie(verifie)}</h3>
             <button type="button" class="btn btn-success btn-sm" onclick="ouvrirPanier()">
               Panier (${entries.reduce((s, e) => s + e.qte, 0)}) • ${formatMontant(totalPanier)}
             </button>
           </div>
+          ${trustHtml}
           <div class="products-grid">${itemsHtml}</div>
         </div>
       `;
@@ -1530,7 +1631,7 @@
         }
         box.innerHTML = `
           <div class="card">
-            <h3>${escapeHtml(b.nom_activite || "Boutique Vendoz")}</h3>
+            <h3>${escapeHtml(b.nom_activite || "Boutique Vendoz")} ${renderBadgeVerifie(estBoutiqueVerifiee(b.est_verifie))}</h3>
             <p>Référence : <strong>${escapeHtml(p.reference_lien)}</strong></p>
             <p style="font-size:1.6rem;margin:10px 0;font-weight:800;letter-spacing:-.02em;">${formatMontant(p.montant)}</p>
             <button class="btn btn-success" onclick="confirmerPaiementClient('${p.id_paiement}', '${p.canal}')">Confirmer le règlement & obtenir le reçu</button>
@@ -1678,41 +1779,53 @@
       }
     }
 
-    function afficherPlanUI(planRaw) {
-      const estPro = String(planRaw || "gratuit").toLowerCase() === "pro";
-      const label = estPro ? "Pro" : "Gratuit";
+    function afficherPlanUI(planRaw, verifieRaw) {
+      const estIllimite = ["pro", "illimite", "illimité", "premium"].includes(String(planRaw || "gratuit").toLowerCase());
+      const verifie = estBoutiqueVerifiee(verifieRaw ?? state.compte?.est_verifie);
+      const label = estIllimite ? "Illimité" : "Gratuit";
+
       const badgeHeader = document.getElementById("badge-plan-header");
       badgeHeader.textContent = label;
       badgeHeader.classList.remove("hidden", "plan-gratuit", "plan-pro");
-      badgeHeader.classList.add(estPro ? "plan-pro" : "plan-gratuit");
+      badgeHeader.classList.add(estIllimite ? "plan-pro" : "plan-gratuit");
+
+      document.getElementById("badge-verifie-header").classList.toggle("hidden", !verifie);
+      document.getElementById("badge-verifie-card").classList.toggle("hidden", !verifie);
 
       const badgeCard = document.getElementById("badge-plan-card");
       badgeCard.textContent = label;
       badgeCard.classList.remove("plan-gratuit", "plan-pro");
-      badgeCard.classList.add(estPro ? "plan-pro" : "plan-gratuit");
+      badgeCard.classList.add(estIllimite ? "plan-pro" : "plan-gratuit");
 
       document.getElementById("texte-plan-actif").textContent = label;
       const descEl = document.getElementById("description-plan");
-      const actionsProEl = document.getElementById("actions-plan-pro");
+      const btnIllimite = document.getElementById("btn-demander-pro");
+      const btnBadge = document.getElementById("btn-demander-badge");
 
-      if (estPro) {
-        descEl.textContent = "Votre espace bénéficie de Vendoz Pro : produits illimités, vitrine publique, liens de paiement, reçus et support prioritaire.";
-        actionsProEl.classList.add("hidden");
-      } else {
-        descEl.textContent = `Formule Gratuit (0 FCFA/mois) : limitée à ${CONFIG.LIMITE_GRATUITE_PRODUITS} produits actifs. Passez à Vendoz Pro (${CONFIG.TARIF_PRO_MENSUEL} ou ${CONFIG.TARIF_PRO_ANNUEL}) pour publier en illimité.`;
-        actionsProEl.classList.remove("hidden");
-        document.getElementById("btn-demander-pro").href = getUrlUpgradeWhatsApp();
-      }
+      btnIllimite.href = getUrlUpgradeIllimiteWhatsApp();
+      btnBadge.href = getUrlBadgeVerifieWhatsApp();
+
+      btnIllimite.classList.toggle("hidden", estIllimite);
+      btnBadge.classList.toggle("hidden", verifie);
+
+      descEl.textContent = [
+        estIllimite
+          ? `Articles illimités actifs (${CONFIG.TARIF_ILLIMITE_MENSUEL}).`
+          : `Formule Gratuit : jusqu'à ${CONFIG.LIMITE_GRATUITE_PRODUITS} produits. Articles illimités : ${CONFIG.TARIF_ILLIMITE_MENSUEL}.`,
+        verifie
+          ? "Votre boutique possède le badge de vérification officiel."
+          : `Badge de vérification boutique : ${CONFIG.TARIF_BADGE_UNIQUE}.`
+      ].join(" ");
     }
 
     function majQuotaCatalogueUI() {
-      const estPro = String(state.compte?.plan || "gratuit").toLowerCase() === "pro";
+      const estIllimite = ["pro", "illimite", "illimité", "premium"].includes(String(state.compte?.plan || "gratuit").toLowerCase());
       const nbActifs = state.catalogue.length;
       const badgeQuota = document.getElementById("compteur-quota-catalogue");
       const alerteEl = document.getElementById("alerte-limite-gratuit");
       const formEl = document.getElementById("formulaire-ajout-catalogue");
 
-      if (estPro) {
+      if (estIllimite) {
         badgeQuota.textContent = `${nbActifs} produits (Illimité)`;
         alerteEl.classList.add("hidden");
         formEl.classList.remove("hidden");
@@ -1720,7 +1833,8 @@
         badgeQuota.textContent = `${nbActifs} / ${CONFIG.LIMITE_GRATUITE_PRODUITS} produits`;
         if (nbActifs >= CONFIG.LIMITE_GRATUITE_PRODUITS) {
           alerteEl.classList.remove("hidden");
-          document.getElementById("btn-upgrade-catalogue").href = getUrlUpgradeWhatsApp();
+          document.getElementById("btn-upgrade-catalogue").href = getUrlUpgradeIllimiteWhatsApp();
+          document.getElementById("btn-badge-catalogue").href = getUrlBadgeVerifieWhatsApp();
           formEl.classList.add("hidden");
         } else {
           alerteEl.classList.add("hidden");
@@ -1730,9 +1844,10 @@
     }
 
     function afficherHeaderCompte() {
-      document.getElementById("titre-boutique").textContent = state.compte.nom_activite;
+      const verifie = estBoutiqueVerifiee(state.compte.est_verifie);
+      document.getElementById("titre-boutique").innerHTML = `${escapeHtml(state.compte.nom_activite)} ${renderBadgeVerifie(verifie)}`;
       document.getElementById("sous-titre-boutique").textContent = "Vendoz • " + state.compte.id_compte;
-      afficherPlanUI(state.compte.plan);
+      afficherPlanUI(state.compte.plan, verifie);
 
       const slug = state.compte.slug_vitrine || slugifyLocal(state.compte.nom_activite);
       const urlVitrine = `${window.location.origin}${window.location.pathname}?boutique=${encodeURIComponent(slug)}`;
@@ -1747,11 +1862,11 @@
           API.getDashboard(state.compte.id_compte),
           API.getCatalogue(state.compte.id_compte)
         ]);
-        if (dashRes.plan) {
-          state.compte.plan = dashRes.plan;
-          localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.compte));
-          afficherPlanUI(state.compte.plan);
-        }
+        if (dashRes.plan) state.compte.plan = dashRes.plan;
+        if (dashRes.est_verifie !== undefined) state.compte.est_verifie = estBoutiqueVerifiee(dashRes.est_verifie);
+        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.compte));
+        afficherHeaderCompte();
+
         renderDashboard(dashRes);
         state.catalogue = catRes.items || [];
         renderCatalogue(state.catalogue);
@@ -1767,7 +1882,7 @@
       document.getElementById("stat-encaisse").textContent = formatMontant(stats.total_encaisse || 0);
       document.getElementById("stat-attente").textContent = stats.nb_paiements_attente || 0;
       document.getElementById("stat-commandes").textContent = stats.nb_commandes || 0;
-      document.getElementById("stat-recus").textContent = stats.nb_recus || 0;
+      document.getElementById("stat-livraisons").textContent = stats.nb_livraisons ?? stats.nb_recus ?? 0;
 
       const attente = data.paiements_attente || [];
       document.getElementById("liste-paiements-attente").innerHTML = !attente.length
@@ -1807,7 +1922,7 @@
                 ${articlesHtml}
                 <div class="btn-row">
                   ${statutActuel !== "en_cours" ? `<button class="btn btn-outline btn-sm" onclick="changerStatutCommande('${c.id_commande}', 'en_cours')">En cours</button>` : ""}
-                  ${statutActuel !== "livree" ? `<button class="btn btn-success btn-sm" onclick="changerStatutCommande('${c.id_commande}', 'livree')">Livrée</button>` : ""}
+                  ${statutActuel !== "livree" ? `<button class="btn btn-success btn-sm" onclick="changerStatutCommande('${c.id_commande}', 'livree')">Livraison approuvée</button>` : ""}
                   ${statutActuel !== "annulee" ? `<button class="btn btn-danger-outline btn-sm" onclick="changerStatutCommande('${c.id_commande}', 'annulee')">Annuler</button>` : ""}
                   ${waClient ? `<a class="btn btn-whatsapp btn-sm" href="${waClient}" target="_blank" rel="noopener">WhatsApp client</a>` : ""}
                 </div>
@@ -1839,6 +1954,7 @@
         showToast("Mise à jour...");
         await API.majStatutCommande(idCommande, nouveauStatut);
         showToast("Statut mis à jour : " + formatStatutCommande(nouveauStatut));
+        chargerAccueilPublic();
         chargerTout();
       } catch (err) {
         showToast("Erreur : " + err.message);
