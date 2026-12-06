@@ -140,6 +140,12 @@
       font-weight: 700; font-size: .64rem; padding: 2px 7px; border-radius: 999px;
       white-space: nowrap;
     }
+    .pending-pill {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: #fef3c7; color: #92400e;
+      font-weight: 700; font-size: .64rem; padding: 2px 7px; border-radius: 999px;
+      white-space: nowrap;
+    }
     .topbar h1 {
       font-size: .96rem; font-weight: 800; letter-spacing: -.01em;
       display: flex; align-items: center; gap: 5px;
@@ -598,7 +604,7 @@
       </div>
 
       <div id="zone-appel-boutique" class="call-panel">
-        <div id="statut-appel-boutique">📞 Contacter la boutique par téléphone</div>
+        <div id="statut-appel-boutique">📞 Appel direct</div>
         <a id="btn-appeler-numero-boutique" href="#" class="btn btn-primary btn-sm" onclick="handleClicBoutonAppelerBoutique(event)">
           📞 Appeler
         </a>
@@ -795,10 +801,18 @@
         </div>
         <div id="form-inscription-createur" class="hidden" style="border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;background:#f8fafc;">
           <h4>Inscription Créateur de boutiques</h4>
+          <div class="warn-banner">
+            <strong>Validation Vandooz Admin :</strong> votre profil sera vérifié et approuvé par le DG / Chef d'agence avant attribution du badge vérifié.
+          </div>
           <div class="form-group">
-            <label>Photo de profil (Créateur / Studio)</label>
+            <label>Photo de profil (Créateur / Studio) *</label>
             <input type="file" id="cr-photo-file" accept="image/*" />
             <div id="prev-cr-photo" class="img-preview-box hidden"></div>
+          </div>
+          <div class="form-group">
+            <label>Pièce justificative / Dossier studio (réservé Vandooz Admin)</label>
+            <input type="file" id="cr-piece-file" accept="image/*" />
+            <div id="prev-cr-piece" class="img-preview-box hidden"></div>
           </div>
           <div class="form-grid-2">
             <div class="form-group"><label>Nom complet / Studio *</label><input type="text" id="cr-nom" placeholder="Ex. Stephane Nacky" /></div>
@@ -830,7 +844,7 @@
         <div id="form-inscription-livreur" class="hidden" style="border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;background:#f8fafc;">
           <h4>Inscription sécurisée Livreur</h4>
           <div class="warn-banner">
-            <strong>Sécurité obligatoire :</strong> photo de profil (une vraie photo de vous), pièce d'identité, photo complète de vous, permis de conduire, carte grise, et photos avant, arrière, gauche, droite et intérieur du véhicule/engin + zone.
+            <strong>Dossier confidentiel & validation DG / Chef d'agence :</strong> vos documents et photos d'engin sont transmis uniquement au tableau de bord <strong>Vandooz Admin</strong>. Le badge vérifié est attribué après approbation manuelle.
           </div>
           <div class="form-group">
             <label>Photo de profil du livreur (une photo de vous) *</label>
@@ -890,6 +904,39 @@
           <div class="form-group"><label>Code PIN</label><input type="password" id="inp-pin" placeholder="Ex. 1234" /></div>
           <button class="btn btn-primary" id="btn-creer-compte">Créer ma boutique</button>
         </div>
+      </div>
+    </section>
+
+    <!-- TABLEAU DE BORD VANDOOZ ADMIN (DG & CHEF D'AGENCE) -->
+    <section id="espace-vandooz-admin" class="hidden">
+      <div class="card">
+        <div class="section-header-row">
+          <h3>🛡️ Vandooz Admin — DG & Chef d'agence</h3>
+          <span class="badge badge-nouvelle" id="badge-admin-direction">DG / Chef d'agence</span>
+        </div>
+        <div class="info-banner">
+          Contrôle complet des dossiers <strong>Livreurs</strong> et <strong>Créateurs</strong> : consultez toutes les pièces et photos, puis approuvez ou retirez le badge vérifié.
+        </div>
+        <div class="search-box">
+          <span class="search-icon">🔎</span>
+          <input type="search" id="inp-recherche-admin-dossiers" class="search-input" placeholder="Filtrer par nom, zone, téléphone ou engin..." oninput="renderAdminDossiers()" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header-row">
+          <h3>🛵 Dossiers Livreurs (Pièces complètes & Approbation)</h3>
+          <span class="badge badge-attente" id="compteur-admin-livreurs">0 dossier</span>
+        </div>
+        <div id="liste-admin-livreurs"><p style="color:var(--muted);font-size:.84rem;">Chargement...</p></div>
+      </div>
+
+      <div class="card">
+        <div class="section-header-row">
+          <h3>🎨 Dossiers Créateurs de boutiques (Approbation)</h3>
+          <span class="badge badge-nouvelle" id="compteur-admin-createurs">0 dossier</span>
+        </div>
+        <div id="liste-admin-createurs"><p style="color:var(--muted);font-size:.84rem;">Chargement...</p></div>
       </div>
     </section>
 
@@ -1157,6 +1204,7 @@
       },
       getAnnoncesEtReglement: () => API.request("getAnnoncesEtReglement"),
       getAdminOverview: () => API.request("getAdminOverview"),
+      approuverVerificationDossier: (payload) => API.request("approuverVerificationDossier", payload),
       enregistrerPromotionAds: (promotion) => API.request("enregistrerPromotionAds", { promotion }),
       creerCompte: (compte) => API.request("creerCompte", { compte }),
       connexionCompte: (telephone, pin, profil_type = "boutique") => API.request("connexionCompte", { telephone, pin, profil_type }),
@@ -1216,6 +1264,7 @@
       adsCible: "boutique",
       categorieActive: "Toutes",
       photoProfilCreateur: "",
+      pieceJustificativeCreateur: "",
       logoNouvelleBoutique: "",
       imageNouvelItem: "",
       imageEditionItem: "",
@@ -1247,6 +1296,176 @@
         "edit-membre-role": "catalogue_only"
       }
     };
+
+    /* ======================================================================
+       APPEL DIRECT & APPROBATION ADMIN (DG / CHEF D'AGENCE)
+       ====================================================================== */
+    function formaterLienTelHref(rawTel) {
+      const digits = normalizePhoneDigits(rawTel || "");
+      if (!digits) return "";
+      const intl = digits.startsWith(CONFIG.DEFAULT_COUNTRY_CODE) ? digits : (CONFIG.DEFAULT_COUNTRY_CODE + digits);
+      return `tel:+${intl}`;
+    }
+
+    function appelerDirectementNumero(rawTel, label = "le contact") {
+      const href = formaterLienTelHref(rawTel || "");
+      if (!href) return showToast(`Numéro de téléphone de ${label} non renseigné.`);
+      window.location.href = href;
+    }
+
+    function estApprouveParAdmin(v) {
+      if (v === true) return true;
+      const s = String(v ?? "").trim().toLowerCase();
+      return ["true", "1", "oui", "verifie", "vérifié", "approuve", "approuvé", "valide", "validé"].includes(s);
+    }
+
+    async function basculerApprobationDossier(typeDossier, identifiant, approuver) {
+      try {
+        await API.approuverVerificationDossier({
+          type_dossier: typeDossier,
+          id_dossier: identifiant,
+          approuve: Boolean(approuver),
+          est_verifie: Boolean(approuver),
+          approuve_par: state.compte?.nom_complet || "DG / Chef d'agence"
+        });
+        showToast(approuver ? "Dossier approuvé : badge vérifié activé." : "Badge vérifié retiré.");
+        await chargerCreateursEtLivreurs();
+      } catch (err) {
+        const list = typeDossier === "livreur" ? state.livreurs : state.createurs;
+        const cible = list.find(d => String(d.id_livreur || d.id_createur || d.telephone) === String(identifiant));
+        if (cible) {
+          cible.est_verifie = Boolean(approuver);
+          cible.verifie_admin = Boolean(approuver);
+        }
+        renderCreateursListe();
+        renderLivreursListe();
+        renderAdminDossiers();
+        showToast(approuver ? "Badge vérifié mis à jour (local — vérifiez l'action Sheets : " + err.message + ")" : "Badge vérifié retiré.");
+      }
+    }
+
+    function renderAdminDossiers() {
+      const boxLiv = document.getElementById("liste-admin-livreurs");
+      const boxCr = document.getElementById("liste-admin-createurs");
+      if (!boxLiv || !boxCr) return;
+
+      const q = (document.getElementById("inp-recherche-admin-dossiers")?.value || "").trim().toLowerCase();
+
+      const livs = (state.livreurs || []).filter(lv =>
+        !q || `${lv.nom_complet || ""} ${lv.zone || ""} ${lv.telephone || ""} ${lv.type_engin || ""}`.toLowerCase().includes(q)
+      );
+      const crs = (state.createurs || []).filter(cr =>
+        !q || `${cr.nom_complet || ""} ${cr.zone || ""} ${cr.telephone || ""} ${cr.bio || ""}`.toLowerCase().includes(q)
+      );
+
+      const cntLiv = document.getElementById("compteur-admin-livreurs");
+      const cntCr = document.getElementById("compteur-admin-createurs");
+      if (cntLiv) cntLiv.textContent = `${livs.length} dossier${livs.length > 1 ? "s" : ""}`;
+      if (cntCr) cntCr.textContent = `${crs.length} dossier${crs.length > 1 ? "s" : ""}`;
+
+      if (!livs.length) {
+        boxLiv.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun dossier livreur.</p>`;
+      } else {
+        boxLiv.innerHTML = livs.map(lv => {
+          const idDossier = lv.id_livreur || lv.telephone || lv.nom_complet;
+          const verifie = estApprouveParAdmin(lv.est_verifie ?? lv.verifie_admin);
+          const avatarSrc = lv.photo_profil_img || lv.photo_complete_img || "";
+          const avatarHtml = avatarSrc
+            ? `<img src="${escapeHtml(avatarSrc)}" class="profile-avatar" alt="${escapeHtml(lv.nom_complet)}" />`
+            : `<div class="profile-avatar-placeholder">LV</div>`;
+
+          const docs = [
+            ["Profil", lv.photo_profil_img],
+            ["Pièce d'identité", lv.piece_identite_img],
+            ["Photo complète", lv.photo_complete_img],
+            ["Permis", lv.permis_img],
+            ["Carte grise", lv.carte_grise_img],
+            ["Avant", lv.photo_avant_img],
+            ["Arrière", lv.photo_arriere_img],
+            ["Gauche", lv.photo_gauche_img],
+            ["Droite", lv.photo_droite_img],
+            ["Intérieur", lv.photo_interieur_img]
+          ].filter(([, img]) => Boolean(img));
+
+          const docsHtml = docs.length
+            ? `<div class="docs-gallery">${docs.map(([lbl, img]) => `
+                <div class="doc-thumb-card">
+                  <img src="${escapeHtml(img)}" alt="${escapeHtml(lbl)}" loading="lazy" />
+                  <span>${escapeHtml(lbl)}</span>
+                </div>
+              `).join("")}</div>`
+            : `<p style="font-size:.76rem;color:var(--muted);margin-top:6px;">Aucune pièce jointe enregistrée.</p>`;
+
+          return `
+            <div class="list-item">
+              <div class="list-item-header">
+                <div class="profile-head-row">
+                  ${avatarHtml}
+                  <div>
+                    <strong>${escapeHtml(lv.nom_complet || "Livreur")}</strong>
+                    <div style="font-size:.74rem;color:var(--muted);">📍 ${escapeHtml(lv.zone || "")} • Tél : ${escapeHtml(formaterTelephoneAffiche(lv.telephone || ""))}</div>
+                  </div>
+                </div>
+                ${verifie
+                  ? `<span class="verified-pill">✔ Vérifié (Approuvé)</span>`
+                  : `<span class="pending-pill">⏳ En attente approbation</span>`}
+              </div>
+              <div style="font-size:.8rem;margin:6px 0;"><strong>Engin :</strong> ${escapeHtml(lv.type_engin || "Non précisé")}</div>
+              ${docsHtml}
+              <div class="btn-row">
+                ${!verifie
+                  ? `<button type="button" class="btn btn-success btn-sm" onclick="basculerApprobationDossier('livreur', '${escapeHtml(idDossier)}', true)">✓ Approuver (Badge vérifié)</button>`
+                  : `<button type="button" class="btn btn-danger-outline btn-sm" onclick="basculerApprobationDossier('livreur', '${escapeHtml(idDossier)}', false)">✕ Retirer badge vérifié</button>`}
+                <button type="button" class="btn btn-outline btn-sm" onclick="appelerDirectementNumero('${escapeHtml(lv.telephone || "")}', '${escapeHtml(lv.nom_complet || "ce livreur")}')">📞 Appeler</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('livreur', '${escapeHtml(idDossier)}', '${escapeHtml(lv.nom_complet || "Livreur")}', '${escapeHtml(lv.telephone || "")}', '', '${escapeHtml(avatarSrc)}')">💬 Écrire au livreur</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      if (!crs.length) {
+        boxCr.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun dossier créateur.</p>`;
+      } else {
+        boxCr.innerHTML = crs.map(cr => {
+          const idDossier = cr.id_createur || cr.telephone || cr.nom_complet;
+          const verifie = estApprouveParAdmin(cr.est_verifie ?? cr.verifie_admin);
+          const avatarHtml = cr.photo_profil
+            ? `<img src="${escapeHtml(cr.photo_profil)}" class="profile-avatar" alt="${escapeHtml(cr.nom_complet)}" />`
+            : `<div class="profile-avatar-placeholder">CR</div>`;
+          const pieceHtml = cr.piece_justificative
+            ? `<div class="docs-gallery"><div class="doc-thumb-card"><img src="${escapeHtml(cr.piece_justificative)}" alt="Dossier studio" loading="lazy" /><span>Dossier / Pièce</span></div></div>`
+            : "";
+
+          return `
+            <div class="list-item">
+              <div class="list-item-header">
+                <div class="profile-head-row">
+                  ${avatarHtml}
+                  <div>
+                    <strong>${escapeHtml(cr.nom_complet || "Créateur")}</strong>
+                    <div style="font-size:.74rem;color:var(--muted);">📍 ${escapeHtml(cr.zone || "")} • Tél : ${escapeHtml(formaterTelephoneAffiche(cr.telephone || ""))}</div>
+                  </div>
+                </div>
+                ${verifie
+                  ? `<span class="verified-pill">✔ Vérifié (Approuvé)</span>`
+                  : `<span class="pending-pill">⏳ En attente approbation</span>`}
+              </div>
+              ${cr.bio ? `<p style="font-size:.8rem;color:#334155;margin:6px 0;">${escapeHtml(cr.bio)}</p>` : ""}
+              <div style="font-size:.8rem;"><strong>Création :</strong> ${formatMontant(cr.tarif_creation || 0)} • <strong>Gestion :</strong> ${formatMontant(cr.tarif_gestion_mensuel || 0)}/mois</div>
+              ${pieceHtml}
+              <div class="btn-row">
+                ${!verifie
+                  ? `<button type="button" class="btn btn-success btn-sm" onclick="basculerApprobationDossier('createur', '${escapeHtml(idDossier)}', true)">✓ Approuver (Badge vérifié)</button>`
+                  : `<button type="button" class="btn btn-danger-outline btn-sm" onclick="basculerApprobationDossier('createur', '${escapeHtml(idDossier)}', false)">✕ Retirer badge vérifié</button>`}
+                <button type="button" class="btn btn-outline btn-sm" onclick="appelerDirectementNumero('${escapeHtml(cr.telephone || "")}', '${escapeHtml(cr.nom_complet || "ce créateur")}')">📞 Appeler</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('createur', '${escapeHtml(idDossier)}', '${escapeHtml(cr.nom_complet || "Créateur")}', '${escapeHtml(cr.telephone || "")}', '', '${escapeHtml(cr.photo_profil || "")}')">💬 Écrire au créateur</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
 
     /* ======================================================================
        FICHE DÉTAIL PRODUIT (APPEL + AJOUTER AU PANIER + WHATSAPP)
@@ -1289,7 +1508,7 @@
 
       const btnAppelHtml = telHref
         ? `<a href="${escapeHtml(telHref)}" class="btn btn-outline btn-sm" style="width:auto;">📞 ${escapeHtml(telAffiche || "Appeler")}</a>`
-        : `<button type="button" class="btn btn-outline btn-sm" onclick="showToast('Numéro non renseigné')">📞 Numéro</button>`;
+        : `<button type="button" class="btn btn-outline btn-sm" onclick="showToast('Numéro non renseigné')">📞 Appeler</button>`;
 
       document.getElementById("contenu-detail-produit").innerHTML = `
         <div class="list-item-header" style="margin-bottom:10px;">
@@ -1643,7 +1862,7 @@
       const el = document.getElementById("liste-notifications-flux");
       if (!el) return;
       if (!state.notificationsLog.length) {
-        el.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun message reçu pour l'instant.</p>`;
+        el.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun message reçu pour le moment.</p>`;
         return;
       }
       el.innerHTML = state.notificationsLog.map((n, idx) => `
@@ -1753,31 +1972,19 @@
       } catch (e) {}
     }
 
-    function formaterLienTelHref(rawTel) {
-      const digits = normalizePhoneDigits(rawTel || "");
-      if (!digits) return "";
-      const intl = digits.startsWith(CONFIG.DEFAULT_COUNTRY_CODE) ? digits : (CONFIG.DEFAULT_COUNTRY_CODE + digits);
-      return `tel:+${intl}`;
-    }
-
     function mettreAJourBoutonAppelBoutique(cfg) {
       const zone = document.getElementById("zone-appel-boutique");
       const btnApp = document.getElementById("btn-appeler-numero-boutique");
       const statut = document.getElementById("statut-appel-boutique");
       if (!zone || !btnApp || !statut) return;
 
-      if (cfg.type === "boutique") {
+      const telHref = formaterLienTelHref(cfg.telephone || "");
+      const telAffiche = formaterTelephoneAffiche(cfg.telephone || "");
+      if (telHref) {
         zone.classList.remove("hidden");
-        const telHref = formaterLienTelHref(cfg.telephone || "");
-        if (telHref) {
-          btnApp.href = telHref;
-          btnApp.textContent = `📞 Appeler (${formaterTelephoneAffiche(cfg.telephone)})`;
-          statut.textContent = `📞 Appel direct vers ${cfg.nom || "la boutique"}`;
-        } else {
-          btnApp.href = "#";
-          btnApp.textContent = "📞 Appeler";
-          statut.textContent = `📞 Ligne boutique ${cfg.nom || ""}`;
-        }
+        btnApp.href = telHref;
+        btnApp.textContent = `📞 Appeler (${telAffiche})`;
+        statut.textContent = `📞 Appel direct vers ${cfg.nom || "le contact"}`;
       } else {
         zone.classList.add("hidden");
       }
@@ -1787,7 +1994,7 @@
       const href = e.currentTarget.getAttribute("href") || "";
       if (!href || href === "#") {
         e.preventDefault();
-        showToast("Numéro de téléphone de la boutique non renseigné.");
+        showToast("Numéro de téléphone non renseigné.");
       }
     }
 
@@ -1836,7 +2043,7 @@
         : [
             { titre: "1. Objet de la plateforme Vandooz", contenu: "Vandooz met en relation acheteurs, boutiques, créateurs de boutiques et livreurs vérifiés. Chaque boutique est responsable de la conformité et de la disponibilité de ses articles." },
             { titre: "2. Promotions, abonnements & validation", contenu: "Les demandes de promotion et d'abonnement sont enregistrées et vérifiées par l'administration Vandooz." },
-            { titre: "3. Livreurs & sécurité", contenu: "Les livreurs inscrits doivent fournir des informations et photos conformes à leur identité et à leur véhicule/engin." },
+            { titre: "3. Livreurs, créateurs & badge vérifié", contenu: "Les pièces justificatives et photos sont réservées à Vandooz Admin (DG / Chef d'agence). Le badge vérifié est attribué uniquement après approbation manuelle." },
             { titre: "4. Confidentialité des échanges", contenu: "Les échanges entre un client et une boutique sont privés et accessibles à la boutique concernée." }
           ];
 
@@ -2065,7 +2272,7 @@
       if (headerBox) {
         const logoHtml = cfg.logo
           ? `<img src="${escapeHtml(cfg.logo)}" class="shop-logo-avatar" alt="${escapeHtml(cfg.nom)}" />`
-          : `<div class="profile-avatar-placeholder" style="width:32px;height:32px;font-size:.75rem;">${cfg.type === "livreur" ? "LV" : "VZ"}</div>`;
+          : `<div class="profile-avatar-placeholder" style="width:32px;height:32px;font-size:.75rem;">${cfg.type === "livreur" ? "LV" : cfg.type === "createur" ? "CR" : "VZ"}</div>`;
         headerBox.innerHTML = `${logoHtml}<h3 id="chat-titre-interlocuteur" style="margin-bottom:0;">${escapeHtml(cfg.nom)}</h3>`;
       }
 
@@ -2078,7 +2285,7 @@
       if (cfg.isSupportTeam) {
         banniere.textContent = "💬 Équipe Vandooz : écris ton message ci-dessous, un membre de l'équipe te répondra directement ici.";
       } else {
-        banniere.textContent = "💬 Discussion directe : écris ton message et clique sur Envoyer pour échanger dans l'application.";
+        banniere.textContent = `💬 Discussion directe avec ${cfg.nom} : écris ton message et clique sur Envoyer.`;
       }
 
       document.getElementById("modal-chat-direct").classList.remove("hidden");
@@ -2136,7 +2343,7 @@
                <div class="chat-meta">Équipe Vandooz</div>
                Bonjour ! Écris ton message ci-dessous pour contacter directement l'équipe Vandooz.
              </div>`
-          : `<div class="chat-msg chat-msg-other"><div class="chat-meta">Discussion directe</div>Écris un message ci-dessous pour démarrer l'échange avec ${escapeHtml(state.activeChat?.nom || "la boutique")}.</div>`;
+          : `<div class="chat-msg chat-msg-other"><div class="chat-meta">Discussion directe</div>Écris un message ci-dessous pour démarrer l'échange avec ${escapeHtml(state.activeChat?.nom || "ce contact")}.</div>`;
         return;
       }
 
@@ -2286,7 +2493,8 @@
       initCustomSelect("vs-login-profil", "loginProfil", [
         { value: "boutique", label: "Boutique / Membre invité" },
         { value: "createur", label: "Créateur de boutiques" },
-        { value: "livreur", label: "Livreur" }
+        { value: "livreur", label: "Livreur" },
+        { value: "admin", label: "Vandooz Admin (DG & Chef d'agence)" }
       ], "boutique");
 
       initCustomSelect("vs-liv-engin", "livEngin", [
@@ -2330,8 +2538,13 @@
         try {
           await chargerAnnoncesEtReglement();
           await verifierNouveauxMessagesEntrants();
-          if (state.compte) await Promise.all([chargerTout(), chargerCreateursEtLivreurs()]);
-          else await Promise.all([chargerAccueilPublic(), chargerCreateursEtLivreurs()]);
+          if (state.compte && state.sessionType === "admin") {
+            await chargerCreateursEtLivreurs();
+          } else if (state.compte) {
+            await Promise.all([chargerTout(), chargerCreateursEtLivreurs()]);
+          } else {
+            await Promise.all([chargerAccueilPublic(), chargerCreateursEtLivreurs()]);
+          }
           showToast("Données actualisées");
         } catch (err) {
           showToast("Actualisation : " + err.message);
@@ -2346,6 +2559,13 @@
         box.innerHTML = `<img src="${url}" class="img-preview" style="border-radius:999px;" alt="Photo profil créateur" /><span style="font-size:.72rem;color:var(--success);font-weight:700;">Photo de profil prête</span>`;
         box.classList.remove("hidden");
       }, 320));
+
+      document.getElementById("cr-piece-file").addEventListener("change", (e) => compressImageFile(e, (url) => {
+        state.pieceJustificativeCreateur = url;
+        const box = document.getElementById("prev-cr-piece");
+        box.innerHTML = `<img src="${url}" class="img-preview" alt="Pièce créateur" /><span style="font-size:.72rem;color:var(--success);font-weight:700;">Pièce enregistrée (Admin)</span>`;
+        box.classList.remove("hidden");
+      }, 360));
 
       document.getElementById("inp-logo-file").addEventListener("change", (e) => compressImageFile(e, (url) => {
         state.logoNouvelleBoutique = url;
@@ -2495,11 +2715,15 @@
         await API.inscrireCreateur({
           nom_complet: nom, telephone: tel, pin, zone,
           tarif_creation: tarifCreation, tarif_gestion_mensuel: tarifGestion,
-          bio, photo_profil: state.photoProfilCreateur || ""
+          bio, photo_profil: state.photoProfilCreateur || "",
+          piece_justificative: state.pieceJustificativeCreateur || "",
+          est_verifie: false, verifie_admin: false
         });
-        showToast("Profil Créateur activé !");
+        showToast("Profil Créateur soumis (en attente d'approbation Vandooz Admin).");
         state.photoProfilCreateur = "";
+        state.pieceJustificativeCreateur = "";
         document.getElementById("prev-cr-photo").classList.add("hidden");
+        document.getElementById("prev-cr-piece").classList.add("hidden");
         document.getElementById("form-inscription-createur").classList.add("hidden");
         chargerCreateursEtLivreurs();
       } catch (err) { showToast("Erreur : " + err.message); }
@@ -2529,13 +2753,14 @@
       try {
         await API.inscrireLivreur({
           nom_complet: nom, telephone: tel, pin, zone, type_engin: engin,
+          est_verifie: false, verifie_admin: false,
           photo_profil_img: d.photo_profil, piece_identite_img: d.piece_identite,
           photo_complete_img: d.photo_complete, permis_img: d.permis,
           carte_grise_img: d.carte_grise, photo_avant_img: d.photo_avant,
           photo_arriere_img: d.photo_arriere, photo_gauche_img: d.photo_gauche,
           photo_droite_img: d.photo_droite, photo_interieur_img: d.photo_interieur
         });
-        showToast("Inscription livreur enregistrée !");
+        showToast("Dossier livreur transmis à Vandooz Admin (approbation requise pour badge vérifié).");
         document.getElementById("form-inscription-livreur").classList.add("hidden");
         chargerCreateursEtLivreurs();
       } catch (err) { showToast("Erreur : " + err.message); }
@@ -2550,9 +2775,11 @@
         renderCreateursListe();
         renderLivreursListe();
         renderTransfertsListe();
+        renderAdminDossiers();
       } catch (err) {
         renderCreateursListe();
         renderLivreursListe();
+        renderAdminDossiers();
       }
     }
 
@@ -2564,6 +2791,7 @@
         return;
       }
       const html = state.createurs.map(cr => {
+        const verifie = estApprouveParAdmin(cr.est_verifie ?? cr.verifie_admin);
         const avatarHtml = cr.photo_profil
           ? `<img src="${escapeHtml(cr.photo_profil)}" class="profile-avatar" alt="${escapeHtml(cr.nom_complet)}" />`
           : `<div class="profile-avatar-placeholder">CR</div>`;
@@ -2573,7 +2801,7 @@
               <div class="profile-head-row">
                 ${avatarHtml}
                 <div>
-                  <strong>${escapeHtml(cr.nom_complet)}</strong>
+                  <strong>${escapeHtml(cr.nom_complet)} ${verifie ? `<span class="verified-pill">✔ Créateur vérifié</span>` : ""}</strong>
                   <div style="font-size:.74rem;color:var(--muted);">📍 ${escapeHtml(cr.zone || "Zone non précisée")}</div>
                 </div>
               </div>
@@ -2582,7 +2810,8 @@
             ${cr.bio ? `<p style="font-size:.8rem;color:#334155;margin:6px 0;">${escapeHtml(cr.bio)}</p>` : ""}
             <div style="font-size:.82rem;"><strong>Création :</strong> ${formatMontant(cr.tarif_creation || 0)} • <strong>Gestion :</strong> ${formatMontant(cr.tarif_gestion_mensuel || 0)}/mois</div>
             <div class="btn-row">
-              <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('createur', '${escapeHtml(cr.id_createur || cr.nom_complet)}', '${escapeHtml(cr.nom_complet)}', '${escapeHtml(cr.telephone || "")}', '', '${escapeHtml(cr.photo_profil || "")}')">Écrire / Contact boutique</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="appelerDirectementNumero('${escapeHtml(cr.telephone || "")}', '${escapeHtml(cr.nom_complet || "ce créateur")}')">📞 Appeler</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('createur', '${escapeHtml(cr.id_createur || cr.nom_complet)}', '${escapeHtml(cr.nom_complet)}', '${escapeHtml(cr.telephone || "")}', '', '${escapeHtml(cr.photo_profil || "")}')">💬 Écrire au créateur</button>
             </div>
           </div>
         `;
@@ -2600,29 +2829,26 @@
         return;
       }
       const html = list.map(lv => {
+        const verifie = estApprouveParAdmin(lv.est_verifie ?? lv.verifie_admin);
         const avatarSrc = lv.photo_profil_img || lv.photo_complete_img || "";
-        const avatarHtml = avatarSrc ? `<img src="${escapeHtml(avatarSrc)}" class="profile-avatar" alt="${escapeHtml(lv.nom_complet)}" />` : `<div class="profile-avatar-placeholder">LV</div>`;
-        const docs = [
-          ["Profil", lv.photo_profil_img], ["Identité", lv.piece_identite_img], ["Livreur", lv.photo_complete_img],
-          ["Permis", lv.permis_img], ["Carte grise", lv.carte_grise_img], ["Avant", lv.photo_avant_img],
-          ["Arrière", lv.photo_arriere_img], ["Gauche", lv.photo_gauche_img], ["Droite", lv.photo_droite_img], ["Intérieur", lv.photo_interieur_img]
-        ].filter(([, img]) => Boolean(img));
-        const docsHtml = docs.length ? `<div class="docs-gallery">${docs.map(([lbl, img]) => `<div class="doc-thumb-card"><img src="${escapeHtml(img)}" alt="${escapeHtml(lbl)}" loading="lazy" /><span>${escapeHtml(lbl)}</span></div>`).join("")}</div>` : "";
+        const avatarHtml = avatarSrc
+          ? `<img src="${escapeHtml(avatarSrc)}" class="profile-avatar" alt="${escapeHtml(lv.nom_complet)}" />`
+          : `<div class="profile-avatar-placeholder">LV</div>`;
         return `
           <div class="list-item">
             <div class="list-item-header">
               <div class="profile-head-row">
                 ${avatarHtml}
                 <div>
-                  <strong>${escapeHtml(lv.nom_complet)} <span class="verified-pill">✔ Livreur vérifié</span></strong>
+                  <strong>${escapeHtml(lv.nom_complet)} ${verifie ? `<span class="verified-pill">✔ Livreur vérifié</span>` : ""}</strong>
                   <div style="font-size:.76rem;color:#334155;">📍 ${escapeHtml(lv.zone || "")}</div>
                 </div>
               </div>
               <span class="badge badge-paye">${escapeHtml(lv.type_engin || "Engin")}</span>
             </div>
-            ${docsHtml}
             <div class="btn-row">
-              <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('livreur', '${escapeHtml(lv.id_livreur || lv.nom_complet)}', '${escapeHtml(lv.nom_complet)}', '${escapeHtml(lv.telephone || "")}', '', '${escapeHtml(avatarSrc)}')">Écrire / Contact boutique</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="appelerDirectementNumero('${escapeHtml(lv.telephone || "")}', '${escapeHtml(lv.nom_complet || "ce livreur")}')">📞 Appeler</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('livreur', '${escapeHtml(lv.id_livreur || lv.nom_complet)}', '${escapeHtml(lv.nom_complet)}', '${escapeHtml(lv.telephone || "")}', '', '${escapeHtml(avatarSrc)}')">💬 Écrire au livreur</button>
             </div>
           </div>
         `;
@@ -2697,11 +2923,20 @@
           if (parsed && parsed.compte) {
             state.sessionType = parsed.sessionType || "boutique";
             state.compte = parsed.compte;
-            document.getElementById("espace-vendeur").classList.remove("hidden");
+            document.getElementById("section-accueil-public").classList.add("hidden");
             document.getElementById("btn-deconnexion").classList.remove("hidden");
             afficherHeaderCompte();
-            chargerTout();
-            chargerCreateursEtLivreurs();
+
+            if (state.sessionType === "admin") {
+              document.getElementById("espace-vandooz-admin").classList.remove("hidden");
+              document.getElementById("espace-vendeur").classList.add("hidden");
+              chargerCreateursEtLivreurs();
+            } else {
+              document.getElementById("espace-vendeur").classList.remove("hidden");
+              document.getElementById("espace-vandooz-admin").classList.add("hidden");
+              chargerTout();
+              chargerCreateursEtLivreurs();
+            }
             verifierNouveauxMessagesEntrants();
             return;
           }
@@ -2733,9 +2968,18 @@
       try {
         const res = await API.connexionCompte(tel, pin, profilType);
         const compteSession = res.compte || {};
-        if (profilType === "createur") { state.createurProfil = res.createur || compteSession; compteSession.role_membre = "createur"; }
-        else if (profilType === "livreur") { state.livreurProfil = res.livreur || compteSession; compteSession.role_membre = "livreur"; }
-        else if (!compteSession.role_membre) { compteSession.role_membre = "proprietaire"; }
+        if (profilType === "admin") {
+          compteSession.role_membre = "admin_dg_agence";
+          compteSession.nom_activite = compteSession.nom_activite || compteSession.nom_complet || "Vandooz Admin";
+        } else if (profilType === "createur") {
+          state.createurProfil = res.createur || compteSession;
+          compteSession.role_membre = "createur";
+        } else if (profilType === "livreur") {
+          state.livreurProfil = res.livreur || compteSession;
+          compteSession.role_membre = "livreur";
+        } else if (!compteSession.role_membre) {
+          compteSession.role_membre = "proprietaire";
+        }
         localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ sessionType: profilType, compte: compteSession }));
         window.location.reload();
       } catch (err) { showToast("Erreur : " + err.message); }
@@ -2761,6 +3005,7 @@
     function afficherHeaderCompte() {
       const c = state.compte;
       const estProprietaire = String(c.role_membre || "proprietaire") === "proprietaire";
+      const estAdmin = state.sessionType === "admin" || String(c.role_membre || "") === "admin_dg_agence";
 
       document.querySelectorAll(".owner-only-el").forEach(el => {
         el.classList.toggle("hidden", !estProprietaire);
@@ -2770,8 +3015,8 @@
       const estPro = planRaw === "pro" || planRaw === "illimite" || planRaw === "illimité";
       const badgePlanHeader = document.getElementById("badge-plan-header");
       if (badgePlanHeader) {
-        badgePlanHeader.textContent = estPro ? "ILLIMITÉ" : "GRATUIT";
-        badgePlanHeader.classList.toggle("pro", estPro);
+        badgePlanHeader.textContent = estAdmin ? "ADMIN" : (estPro ? "ILLIMITÉ" : "GRATUIT");
+        badgePlanHeader.classList.toggle("pro", estPro || estAdmin);
         badgePlanHeader.classList.remove("hidden");
       }
 
@@ -2788,6 +3033,7 @@
 
       const badgeRole = document.getElementById("badge-role-session");
       const roleLabels = {
+        admin_dg_agence: "DG & Chef d'agence",
         proprietaire: "Propriétaire", createur: "Créateur", livreur: "Livreur",
         catalogue_only: "Invité • Catalogue", catalogue_vente: "Invité • Vente", gestion_limitee: "Invité • Gestion"
       };
@@ -2803,6 +3049,12 @@
       const verifSuffix = estBoutiqueVerifiee(c.est_verifie) ? " • boutique vérifiée" : "";
       document.getElementById("titre-boutique").textContent = (c.nom_activite || c.nom_complet || "Vandooz") + verifSuffix;
       document.getElementById("sous-titre-boutique").textContent = c.adresse || c.zone || c.id_compte || "";
+
+      const badgeDir = document.getElementById("badge-admin-direction");
+      if (badgeDir && c.fonction_admin) {
+        badgeDir.textContent = c.fonction_admin;
+      }
+
       document.getElementById("badge-id-compte-boutique").textContent = c.id_compte || "";
       document.getElementById("edit-boutique-nom").value = c.nom_activite || "";
       document.getElementById("edit-boutique-adresse").value = c.adresse || "";
