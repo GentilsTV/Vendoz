@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vandooz Admin — Direction, Agences, Agents & Gestion</title>
+  <title>Vandooz Admin — Direction, Tableur Sheet, Annonces & Gestion</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -38,7 +38,7 @@
     }
     .topbar h1 { font-size: 1rem; font-weight: 800; }
     .topbar small { color: #94a3b8; font-size: .74rem; display: block; }
-    .container { max-width: 960px; margin: 0 auto; padding: 14px; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 14px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 15px; margin-bottom: 12px;
@@ -90,6 +90,34 @@
       border-radius: 16px; padding: 14px; z-index: 60;
       animation: pulseRing 1.2s infinite;
       box-shadow: 0 18px 40px rgba(0,0,0,.35);
+    }
+
+    /* TABLEUR TYPE GOOGLE SHEET */
+    .sheet-toolbar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .sheet-scroll {
+      overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff;
+    }
+    table.sheet-grid {
+      width: 100%; border-collapse: collapse; font-size: .78rem;
+    }
+    table.sheet-grid th, table.sheet-grid td {
+      border: 1px solid #cbd5e1; padding: 4px 6px; min-width: 110px;
+    }
+    table.sheet-grid th {
+      background: #e2e8f0; color: #0f172a; font-weight: 800; text-align: left; position: sticky; top: 0;
+    }
+    .sheet-cell-input {
+      width: 100%; border: none; background: transparent; padding: 4px;
+      font-size: .78rem; font-family: inherit; color: #0f172a; outline: none;
+    }
+    .sheet-cell-input:focus {
+      background: #eef2ff; box-shadow: inset 0 0 0 1.5px var(--primary);
+    }
+    .annonce-preview-img {
+      width: 48px; height: 48px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border);
     }
   </style>
 </head>
@@ -154,6 +182,48 @@
         </div>
       </div>
 
+      <!-- ANNONCES DEFILANTES AVEC IMAGE (DIRECTEUR GENERAL) -->
+      <div id="bloc-annonces-dg" class="card hidden">
+        <h3 style="margin-bottom:10px;">📢 Annonces défilantes (Texte + Image)</h3>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Texte de l'annonce défilante</label>
+            <input type="text" id="ann-texte" placeholder="Ex. Promotion spéciale Vandooz : 500 FCFA/jour !" />
+          </div>
+          <div class="form-group">
+            <label>Image de l'annonce (optionnel)</label>
+            <input type="file" id="ann-image-file" accept="image/*" onchange="handleAnnonceImageUpload(event)" />
+          </div>
+        </div>
+        <div id="ann-image-apercu" class="hidden" style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <img id="ann-img-tag" class="annonce-preview-img" alt="Aperçu annonce" />
+          <span style="font-size:.76rem;color:var(--success);font-weight:700;">Image prête pour l'annonce</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="ajouterAnnonceDefilante()">Publier l'annonce défilante</button>
+        <div id="adm-liste-annonces" style="margin-top:10px;"></div>
+      </div>
+
+      <!-- TABLEUR TYPE GOOGLE SHEET (DIRECTEUR GENERAL) -->
+      <div id="bloc-editeur-sheet-dg" class="card hidden">
+        <div class="sheet-toolbar">
+          <h3>📊 Éditeur Google Sheet (Modification directe)</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <select id="sheet-onglet-select" style="width:auto;" onchange="renderSheetTable()">
+              <option value="comptes">comptes (Boutiques)</option>
+              <option value="personnel_vandooz">personnel_vandooz (Équipe)</option>
+              <option value="commandes">commandes</option>
+              <option value="paiements">paiements</option>
+              <option value="annonces">annonces</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" onclick="ajouterLigneSheetLocale()">+ Nouvelle ligne</button>
+            <button type="button" class="btn btn-success btn-sm" onclick="enregistrerModificationsSheet()">💾 Enregistrer dans Sheet</button>
+          </div>
+        </div>
+        <div class="sheet-scroll">
+          <table class="sheet-grid" id="sheet-table-grid"></table>
+        </div>
+      </div>
+
       <div id="bloc-boutiques-badges" class="card hidden">
         <h3 style="margin-bottom:10px;">Boutiques — Badges de vérification & Mise en avant</h3>
         <div id="adm-liste-boutiques">Chargement...</div>
@@ -201,6 +271,8 @@
     let admState = {
       membre: null,
       overview: null,
+      annonceImageDataUrl: "",
+      sheetRowsCache: {},
       callActive: false,
       stream: null,
       ringInterval: null,
@@ -309,7 +381,7 @@
 
       const role = admState.membre.titre_role;
       const roleLabels = {
-        directeur_general: "Directeur général (Vue globale)",
+        directeur_general: "Directeur général (Vue globale & Sheet)",
         agent_vandooz: "Agent Vandooz (Messages & Appels clients)",
         chef_agence: "Chef d'agence Vandooz (Badges & Agence)",
         secretariat: "Secrétariat Vandooz (Chiffres & Suivi)",
@@ -329,6 +401,8 @@
       document.getElementById("bloc-boutiques-badges").classList.toggle("hidden", !peutBadgesEtMiseEnAvant);
       document.getElementById("bloc-messages-appels").classList.toggle("hidden", !voitMessagesEtAppels);
       document.getElementById("bloc-gestion-personnel").classList.toggle("hidden", !estDG);
+      document.getElementById("bloc-annonces-dg").classList.toggle("hidden", !estDG);
+      document.getElementById("bloc-editeur-sheet-dg").classList.toggle("hidden", !estDG);
 
       await refreshAdminOverview();
       setInterval(refreshAdminOverview, 7000);
@@ -356,6 +430,109 @@
       } catch (err) {}
     }
 
+    function handleAnnonceImageUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxS = 360;
+          let w = img.width, h = img.height;
+          if (w > h && w > maxS) { h = Math.round((h * maxS) / w); w = maxS; }
+          else if (h > maxS) { w = Math.round((w * maxS) / h); h = maxS; }
+          const canvas = document.createElement("canvas");
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          admState.annonceImageDataUrl = canvas.toDataURL("image/jpeg", 0.65);
+          document.getElementById("ann-img-tag").src = admState.annonceImageDataUrl;
+          document.getElementById("ann-image-apercu").classList.remove("hidden");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function ajouterAnnonceDefilante() {
+      const texte = document.getElementById("ann-texte").value.trim();
+      const image = admState.annonceImageDataUrl || "";
+      if (!texte && !image) return showToast("Entre un texte ou choisis une image.");
+      await admApi("adminAjouterAnnonce", { annonce: { texte, image } });
+      document.getElementById("ann-texte").value = "";
+      admState.annonceImageDataUrl = "";
+      document.getElementById("ann-image-apercu").classList.add("hidden");
+      showToast("Annonce défilante publiée !");
+      refreshAdminOverview();
+    }
+
+    /* ======================================================================
+       TABLEUR TYPE GOOGLE SHEET (MODIFICATION DIRECTE PAR LE DG)
+       ====================================================================== */
+    function getSheetDataset(sheetName) {
+      if (admState.sheetRowsCache[sheetName]) return admState.sheetRowsCache[sheetName];
+      const ov = admState.overview || {};
+      const raw = ov[sheetName] || [];
+      const copy = raw.map(row => Object.assign({}, row));
+      admState.sheetRowsCache[sheetName] = copy;
+      return copy;
+    }
+
+    function renderSheetTable() {
+      const table = document.getElementById("sheet-table-grid");
+      const sheetName = document.getElementById("sheet-onglet-select")?.value || "comptes";
+      const rows = getSheetDataset(sheetName);
+      if (!rows.length) {
+        table.innerHTML = `<tr><td style="padding:10px;color:var(--muted);">Aucune ligne dans ${escapeHtml(sheetName)}. Clique sur + Nouvelle ligne.</td></tr>`;
+        return;
+      }
+
+      const headers = Array.from(new Set(rows.flatMap(r => Object.keys(r))));
+      const thead = `<thead><tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>`;
+      const tbody = `<tbody>` + rows.map((r, rIdx) => `
+        <tr>
+          ${headers.map(h => `
+            <td>
+              <input class="sheet-cell-input" value="${escapeHtml(r[h] ?? "")}" onchange="majCelluleSheet('${escapeHtml(sheetName)}', ${rIdx}, '${escapeHtml(h)}', this.value)" />
+            </td>
+          `).join("")}
+        </tr>
+      `).join("") + `</tbody>`;
+
+      table.innerHTML = thead + tbody;
+    }
+
+    function majCelluleSheet(sheetName, rowIndex, colName, newValue) {
+      const rows = getSheetDataset(sheetName);
+      if (rows[rowIndex]) {
+        rows[rowIndex][colName] = newValue;
+      }
+    }
+
+    function ajouterLigneSheetLocale() {
+      const sheetName = document.getElementById("sheet-onglet-select")?.value || "comptes";
+      const rows = getSheetDataset(sheetName);
+      const headers = rows.length
+        ? Array.from(new Set(rows.flatMap(r => Object.keys(r))))
+        : ["id_compte", "nom_activite", "telephone", "adresse", "plan", "est_verifie"];
+      const newRow = {};
+      headers.forEach(h => { newRow[h] = ""; });
+      rows.push(newRow);
+      renderSheetTable();
+    }
+
+    async function enregistrerModificationsSheet() {
+      const sheetName = document.getElementById("sheet-onglet-select")?.value || "comptes";
+      const rows = getSheetDataset(sheetName);
+      try {
+        await admApi("adminSauvegarderFeuille", { sheet_name: sheetName, rows });
+        admState.sheetRowsCache = {};
+        showToast(`Feuille ${sheetName} enregistrée dans Google Sheets !`);
+        refreshAdminOverview();
+      } catch (err) {
+        showToast("Erreur : " + err.message);
+      }
+    }
+
     function renderAdminViews() {
       const ov = admState.overview;
       if (!ov) return;
@@ -376,6 +553,25 @@
       document.getElementById("adm-kpi-boutiques").textContent = String(comptes.length);
       document.getElementById("adm-kpi-verifiees").textContent = String(verifieesCount);
       document.getElementById("adm-kpi-commandes").textContent = String(commandes.length);
+
+      // Liste annonces DG
+      const annList = ov.annonces || [];
+      document.getElementById("adm-liste-annonces").innerHTML = annList.map(a => `
+        <div class="list-item">
+          <div class="list-item-header">
+            <div style="display:flex;align-items:center;gap:8px;">
+              ${a.image ? `<img src="${escapeHtml(a.image)}" class="annonce-preview-img" alt="" />` : ""}
+              <strong>${escapeHtml(a.texte || "Annonce image")}</strong>
+            </div>
+            <span class="badge badge-ok">Actif</span>
+          </div>
+        </div>
+      `).join("");
+
+      if (role === "directeur_general") {
+        admState.sheetRowsCache = {};
+        renderSheetTable();
+      }
 
       const boutiquesFiltrees = role === "chef_agence" && agence
         ? comptes.filter(c => String(c.adresse || "").toLowerCase().includes(agence) || !c.adresse)
