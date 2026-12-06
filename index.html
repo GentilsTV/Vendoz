@@ -164,13 +164,47 @@
       box-shadow: var(--shadow-lg);
     }
     .hero h2 { font-size: 1.28rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 6px; }
-    .hero p { font-size: .85rem; opacity: .92; margin-bottom: 14px; max-width: 520px; }
+    .hero p { font-size: .85rem; opacity: .92; margin-bottom: 14px; max-width: 560px; }
     .hero-cta-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     @media (min-width: 600px) { .hero-cta-row { grid-template-columns: repeat(4, 1fr); } }
     .btn-acheter { background: var(--accent); color: #fff; width: 100%; font-weight: 700; }
     .btn-vendez { background: #fff; color: var(--primary-dark); width: 100%; font-weight: 700; }
     .btn-createur { background: #a855f7; color: #fff; width: 100%; font-weight: 700; }
     .btn-livreur { background: #10b981; color: #fff; width: 100%; font-weight: 700; }
+
+    /* Boutons isolés pour la vue Visiteur */
+    .visitor-isolated-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 640px) {
+      .visitor-isolated-actions { grid-template-columns: repeat(3, 1fr); }
+    }
+    .btn-isolated-livreur {
+      background: #059669; color: #fff; width: 100%; font-weight: 700; padding: 12px 14px;
+      box-shadow: 0 4px 12px rgba(5,150,105,.18);
+    }
+    .btn-isolated-createur {
+      background: #7c3aed; color: #fff; width: 100%; font-weight: 700; padding: 12px 14px;
+      box-shadow: 0 4px 12px rgba(124,58,237,.18);
+    }
+    .btn-isolated-vendeur {
+      background: #4f46e5; color: #fff; width: 100%; font-weight: 700; padding: 12px 14px;
+      box-shadow: 0 4px 12px rgba(79,70,229,.18);
+    }
+
+    .boutiques-strip {
+      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px;
+      scrollbar-width: thin;
+    }
+    .boutique-pill-card {
+      min-width: 190px; max-width: 220px; flex-shrink: 0;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px; cursor: pointer; transition: border-color .15s, transform .12s;
+    }
+    .boutique-pill-card:hover { border-color: var(--primary); transform: translateY(-1px); background: #fff; }
 
     .categories-strip {
       display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px;
@@ -348,12 +382,12 @@
     }
 
     .auth-tabs {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
       background: #f1f5f9; padding: 4px; border-radius: 10px; margin-bottom: 14px;
     }
     .auth-tab-btn {
       padding: 8px 6px; border: none; border-radius: 8px; background: transparent;
-      font-weight: 600; font-size: .8rem; color: var(--muted); cursor: pointer;
+      font-weight: 600; font-size: .78rem; color: var(--muted); cursor: pointer;
     }
     .auth-tab-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 2px rgba(15,23,42,.08); }
 
@@ -547,6 +581,36 @@
   </header>
 
   <div id="toast" class="toast hidden"></div>
+
+  <!-- MODALE COMPTE VISITEUR OBLIGATOIRE AVANT CONTACTER UN VENDEUR -->
+  <div id="modal-compte-visiteur" class="modal-backdrop hidden" onclick="fermerModaleCompteVisiteurSiBackdrop(event)">
+    <div class="modal-box">
+      <div class="list-item-header" style="margin-bottom:8px;">
+        <h3>👤 Compte Visiteur Vandooz</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleCompteVisiteur()">×</button>
+      </div>
+      <div class="info-banner">
+        Créez un compte visiteur (ou connectez-vous) avant de contacter un vendeur.
+      </div>
+      <div class="form-group">
+        <label>Votre nom complet *</label>
+        <input type="text" id="vis-modal-nom" placeholder="Ex. Kouassi Jean" />
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label>Téléphone (10 chiffres) *</label>
+          <input type="tel" id="vis-modal-tel" placeholder="Ex. 0700000000" />
+        </div>
+        <div class="form-group">
+          <label>Code PIN *</label>
+          <input type="password" id="vis-modal-pin" placeholder="Ex. 1234" />
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-valider-compte-visiteur" onclick="handleCreerOuConnecterVisiteurModal()">
+        Créer mon compte visiteur & continuer
+      </button>
+    </div>
+  </div>
 
   <!-- MODALE DÉTAIL PRODUIT -->
   <div id="modal-detail-produit" class="modal-backdrop hidden" onclick="fermerModaleDetailProduitSiBackdrop(event)">
@@ -769,6 +833,79 @@
       </div>
     </section>
 
+    <!-- ESPACE DÉDIÉ VISITEUR INSCRIT (BOUTIQUES, TOUS LES ARTICLES + 3 BOUTONS ISOLÉS) -->
+    <section id="espace-visiteur" class="hidden">
+      <div class="card">
+        <div class="section-header-row">
+          <h3>👋 Espace Visiteur Vandooz</h3>
+          <span class="badge badge-paye" id="visiteur-nom-badge">Visiteur</span>
+        </div>
+        <p style="font-size:.82rem;color:var(--muted);">
+          Consultez les boutiques, parcourez tous les articles et accédez directement aux actions ci-dessous.
+        </p>
+      </div>
+
+      <!-- 3 BOUTONS ISOLÉS DEMANDÉS -->
+      <div class="visitor-isolated-actions">
+        <button type="button" class="btn btn-isolated-livreur" onclick="visiteurActionTrouverLivreur()">
+          🛵 Trouver un livreur
+        </button>
+        <button type="button" class="btn btn-isolated-createur" onclick="visiteurActionTrouverCreateur()">
+          🎨 Trouver un créateur de boutique
+        </button>
+        <button type="button" class="btn btn-isolated-vendeur" onclick="visiteurActionDevenirVendeur()">
+          🏪 Devenir vendeur
+        </button>
+      </div>
+
+      <!-- RUBRIQUE 1 : LES BOUTIQUES -->
+      <div id="visiteur-bloc-boutiques" class="card">
+        <div class="section-header-row">
+          <h3>🏪 Les boutiques</h3>
+          <span class="badge badge-nouvelle" id="compteur-visiteur-boutiques">0 boutique</span>
+        </div>
+        <div id="liste-visiteur-boutiques" class="boutiques-strip">
+          <p style="color:var(--muted);font-size:.84rem;">Chargement des boutiques...</p>
+        </div>
+      </div>
+
+      <!-- RUBRIQUE 2 : TOUS LES ARTICLES -->
+      <div id="visiteur-bloc-articles" class="card">
+        <div class="section-header-row">
+          <h3>🛍️ Tous les articles</h3>
+          <span class="badge badge-nouvelle" id="compteur-visiteur-articles">0 article</span>
+        </div>
+        <div class="categories-strip" id="barre-categories-visiteur"></div>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="inp-recherche-visiteur" class="search-input" placeholder="Rechercher un article ou une boutique..." oninput="renderVisiteurArticles()" />
+        </div>
+        <div id="liste-visiteur-articles">Chargement...</div>
+      </div>
+
+      <!-- ZONE ISOLÉE : TROUVER UN LIVREUR -->
+      <div id="visiteur-bloc-livreur" class="card hidden">
+        <div class="section-header-row">
+          <h3>🛵 Trouver un livreur</h3>
+          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('visiteur-bloc-livreur').classList.add('hidden')">Fermer</button>
+        </div>
+        <div class="search-box">
+          <span class="search-icon">🛵</span>
+          <input type="search" id="inp-recherche-livreur-visiteur" class="search-input" placeholder="Chercher un livreur par zone (ex. Port-Bouët, Cocody)..." oninput="renderLivreursListe()" />
+        </div>
+        <div id="liste-livreurs-visiteur"><p style="color:var(--muted);font-size:.84rem;">Chargement des livreurs...</p></div>
+      </div>
+
+      <!-- ZONE ISOLÉE : TROUVER UN CRÉATEUR DE BOUTIQUE -->
+      <div id="visiteur-bloc-createur" class="card hidden">
+        <div class="section-header-row">
+          <h3>🎨 Trouver un créateur de boutique</h3>
+          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('visiteur-bloc-createur').classList.add('hidden')">Fermer</button>
+        </div>
+        <div id="liste-createurs-visiteur"><p style="color:var(--muted);font-size:.84rem;">Chargement des créateurs...</p></div>
+      </div>
+    </section>
+
     <section id="section-accueil-public" class="hidden">
       <div class="hero">
         <h2>Vendez, encaissez, faites-vous livrer.</h2>
@@ -882,6 +1019,7 @@
         <h2>Connexion & Création de compte</h2>
         <div class="auth-tabs">
           <button type="button" class="auth-tab-btn active" id="tab-auth-connexion" onclick="basculerOngletAuth('connexion')">Connexion</button>
+          <button type="button" class="auth-tab-btn" id="tab-auth-visiteur" onclick="basculerOngletAuth('visiteur')">Compte Visiteur</button>
           <button type="button" class="auth-tab-btn" id="tab-auth-inscription" onclick="basculerOngletAuth('inscription')">Nouvelle boutique</button>
         </div>
 
@@ -890,6 +1028,18 @@
           <div class="form-group"><label>Téléphone enregistré</label><input type="tel" id="login-telephone" placeholder="Ex. 0768485172" /></div>
           <div class="form-group"><label>Code PIN</label><input type="password" id="login-pin" placeholder="Votre code secret" /></div>
           <button class="btn btn-primary" id="btn-connexion">Se connecter</button>
+        </div>
+
+        <div id="form-visiteur" class="hidden">
+          <div class="info-banner">
+            Créez votre compte visiteur pour parcourir les boutiques et articles, ou contacter un vendeur.
+          </div>
+          <div class="form-group"><label>Votre nom complet *</label><input type="text" id="vis-nom" placeholder="Ex. Kouassi Jean" /></div>
+          <div class="form-grid-2">
+            <div class="form-group"><label>Téléphone (10 chiffres) *</label><input type="tel" id="vis-tel" placeholder="Ex. 0700000000" /></div>
+            <div class="form-group"><label>Code PIN *</label><input type="password" id="vis-pin" placeholder="Ex. 1234" /></div>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-creer-visiteur">Créer mon compte visiteur</button>
         </div>
 
         <div id="form-inscription" class="hidden">
@@ -1208,6 +1358,7 @@
       enregistrerPromotionAds: (promotion) => API.request("enregistrerPromotionAds", { promotion }),
       creerCompte: (compte) => API.request("creerCompte", { compte }),
       connexionCompte: (telephone, pin, profil_type = "boutique") => API.request("connexionCompte", { telephone, pin, profil_type }),
+      inscrireVisiteur: (visiteur) => API.request("inscrireVisiteur", { visiteur }),
       majProfilBoutique: (payload) => API.request("majProfilBoutique", payload),
       ajouterMembre: (payload) => API.request("ajouterMembre", payload),
       modifierMembre: (payload) => API.request("modifierMembre", payload),
@@ -1263,6 +1414,8 @@
       panier: JSON.parse(localStorage.getItem(CONFIG.CART_KEY) || "[]"),
       adsCible: "boutique",
       categorieActive: "Toutes",
+      categorieVisiteur: "Toutes",
+      pendingActionAfterAuth: null,
       photoProfilCreateur: "",
       pieceJustificativeCreateur: "",
       logoNouvelleBoutique: "",
@@ -1296,6 +1449,277 @@
         "edit-membre-role": "catalogue_only"
       }
     };
+
+    /* ======================================================================
+       COMPTE VISITEUR OBLIGATOIRE AVANT CONTACTER UN VENDEUR & VUE VISITEUR
+       ====================================================================== */
+    function estVisiteurConnecte() {
+      return Boolean(state.compte && (state.sessionType === "visiteur" || String(state.compte.role_membre || "") === "visiteur"));
+    }
+
+    function aUnCompteActif() {
+      return Boolean(state.compte && (state.compte.id_compte || state.compte.telephone || state.compte.nom_complet));
+    }
+
+    function ouvrirModaleCompteVisiteur(callbackApresAuth = null) {
+      state.pendingActionAfterAuth = typeof callbackApresAuth === "function" ? callbackApresAuth : null;
+      const nomSave = localStorage.getItem("vandooz_client_nom") || "";
+      const telSave = localStorage.getItem("vandooz_client_tel") || "";
+      const inpNom = document.getElementById("vis-modal-nom");
+      const inpTel = document.getElementById("vis-modal-tel");
+      if (inpNom && !inpNom.value) inpNom.value = nomSave;
+      if (inpTel && !inpTel.value) inpTel.value = telSave;
+      document.getElementById("modal-compte-visiteur").classList.remove("hidden");
+    }
+
+    function fermerModaleCompteVisiteur() {
+      document.getElementById("modal-compte-visiteur").classList.add("hidden");
+    }
+
+    function fermerModaleCompteVisiteurSiBackdrop(e) {
+      if (e.target.id === "modal-compte-visiteur") fermerModaleCompteVisiteur();
+    }
+
+    async function enregistrerSessionVisiteur(nom, tel, pin = "") {
+      const nomClean = String(nom || "").trim();
+      const telClean = normalizePhoneDigits(tel || "");
+      if (!nomClean || !telClean) {
+        showToast("Nom et numéro de téléphone requis pour créer votre compte visiteur.");
+        return false;
+      }
+
+      let compteVisiteur = {
+        id_compte: "VIS-" + telClean,
+        nom_complet: nomClean,
+        nom_activite: nomClean,
+        telephone: telClean,
+        role_membre: "visiteur"
+      };
+
+      try {
+        const res = await API.inscrireVisiteur({
+          nom_complet: nomClean,
+          telephone: telClean,
+          pin: pin || "0000",
+          role_membre: "visiteur"
+        });
+        if (res && res.compte) {
+          compteVisiteur = Object.assign({}, compteVisiteur, res.compte, { role_membre: "visiteur" });
+        }
+      } catch (e) {}
+
+      localStorage.setItem("vandooz_client_nom", nomClean);
+      localStorage.setItem("vandooz_client_tel", telClean);
+      localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({
+        sessionType: "visiteur",
+        compte: compteVisiteur
+      }));
+
+      state.sessionType = "visiteur";
+      state.compte = compteVisiteur;
+
+      document.getElementById("section-accueil-public").classList.add("hidden");
+      document.getElementById("espace-vendeur").classList.add("hidden");
+      document.getElementById("espace-vandooz-admin").classList.add("hidden");
+      document.getElementById("espace-visiteur").classList.remove("hidden");
+      document.getElementById("btn-deconnexion").classList.remove("hidden");
+
+      afficherHeaderCompte();
+      await Promise.all([chargerAccueilPublic(), chargerCreateursEtLivreurs()]);
+      renderVisiteurSpace();
+      return true;
+    }
+
+    async function handleCreerVisiteurFormulaire() {
+      const nom = document.getElementById("vis-nom").value.trim();
+      const tel = document.getElementById("vis-tel").value.trim();
+      const pin = document.getElementById("vis-pin").value.trim();
+      const ok = await enregistrerSessionVisiteur(nom, tel, pin);
+      if (ok) {
+        showToast("Compte visiteur créé !");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    async function handleCreerOuConnecterVisiteurModal() {
+      const nom = document.getElementById("vis-modal-nom").value.trim();
+      const tel = document.getElementById("vis-modal-tel").value.trim();
+      const pin = document.getElementById("vis-modal-pin").value.trim();
+      const ok = await enregistrerSessionVisiteur(nom, tel, pin);
+      if (!ok) return;
+      fermerModaleCompteVisiteur();
+      showToast("Compte visiteur activé !");
+      const cb = state.pendingActionAfterAuth;
+      state.pendingActionAfterAuth = null;
+      if (typeof cb === "function") cb();
+    }
+
+    function exigerCompteVisiteurAvantContact(actionFn) {
+      if (aUnCompteActif()) {
+        actionFn();
+      } else {
+        ouvrirModaleCompteVisiteur(actionFn);
+      }
+    }
+
+    function renderBarreCategoriesVisiteur() {
+      const strip = document.getElementById("barre-categories-visiteur");
+      if (!strip) return;
+      strip.innerHTML = CATEGORIES_VANDOOZ.map(cat => `
+        <button type="button" class="cat-pill ${state.categorieVisiteur === cat ? "active" : ""}" onclick="selectionnerCategorieVisiteur('${escapeHtml(cat)}')">
+          ${escapeHtml(cat)}
+        </button>
+      `).join("");
+    }
+
+    function selectionnerCategorieVisiteur(cat) {
+      state.categorieVisiteur = cat;
+      renderBarreCategoriesVisiteur();
+      renderVisiteurArticles();
+    }
+
+    function renderVisiteurSpace() {
+      const badgeNom = document.getElementById("visiteur-nom-badge");
+      if (badgeNom && state.compte) {
+        badgeNom.textContent = state.compte.nom_complet || "Visiteur";
+      }
+      renderBarreCategoriesVisiteur();
+      renderVisiteurBoutiques();
+      renderVisiteurArticles();
+      renderLivreursListe();
+      renderCreateursListe();
+    }
+
+    function renderVisiteurBoutiques() {
+      const container = document.getElementById("liste-visiteur-boutiques");
+      const compteur = document.getElementById("compteur-visiteur-boutiques");
+      if (!container) return;
+
+      const mapBoutiques = new Map();
+      (state.accueilItems || []).forEach(it => {
+        const key = String(it.id_compte || it.slug_vitrine || it.nom_activite || "").trim();
+        if (!key) return;
+        if (!mapBoutiques.has(key)) {
+          mapBoutiques.set(key, {
+            id_compte: it.id_compte || "",
+            nom_activite: it.nom_activite || "Boutique",
+            slug_vitrine: it.slug_vitrine || slugifyLocal(it.nom_activite || "boutique"),
+            adresse: it.adresse || "",
+            logo: it.logo || "",
+            est_verifie: it.est_verifie,
+            nbArticles: 1
+          });
+        } else {
+          mapBoutiques.get(key).nbArticles += 1;
+        }
+      });
+
+      const boutiques = Array.from(mapBoutiques.values());
+      if (compteur) compteur.textContent = `${boutiques.length} boutique${boutiques.length > 1 ? "s" : ""}`;
+
+      if (!boutiques.length) {
+        container.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucune boutique disponible pour le moment.</p>`;
+        return;
+      }
+
+      container.innerHTML = boutiques.map(b => {
+        const logoHtml = b.logo
+          ? `<img src="${escapeHtml(b.logo)}" class="shop-logo-mini" style="width:28px;height:28px;border-radius:7px;" alt="${escapeHtml(b.nom_activite)}" />`
+          : `<span class="shop-logo-mini-placeholder" style="width:28px;height:28px;border-radius:7px;">VZ</span>`;
+        const verifHtml = estBoutiqueVerifiee(b.est_verifie) ? `<span class="verified-pill">✔ Vérifiée</span>` : "";
+        return `
+          <div class="boutique-pill-card" onclick="chargerVueVitrineClient('${escapeHtml(b.slug_vitrine)}')">
+            <div class="profile-head-row" style="margin-bottom:6px;">
+              ${logoHtml}
+              <div style="min-width:0;">
+                <strong style="display:block;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(b.nom_activite)}</strong>
+                <span style="font-size:.7rem;color:var(--muted);">${b.nbArticles} article${b.nbArticles > 1 ? "s" : ""}</span>
+              </div>
+            </div>
+            ${verifHtml ? `<div style="margin-bottom:4px;">${verifHtml}</div>` : ""}
+            ${b.adresse ? `<div style="font-size:.7rem;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">📍 ${escapeHtml(b.adresse)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderVisiteurArticles() {
+      const el = document.getElementById("liste-visiteur-articles");
+      const compteur = document.getElementById("compteur-visiteur-articles");
+      if (!el) return;
+
+      const q = (document.getElementById("inp-recherche-visiteur")?.value || "").trim().toLowerCase();
+      const filtered = (state.accueilItems || []).filter(it => {
+        if (state.categorieVisiteur && state.categorieVisiteur !== "Toutes") {
+          if (String(it.categorie || "").toLowerCase() !== state.categorieVisiteur.toLowerCase()) return false;
+        }
+        if (!q) return true;
+        return `${it.titre || ""} ${it.description || ""} ${it.categorie || ""} ${it.nom_activite || ""} ${it.adresse || ""}`.toLowerCase().includes(q);
+      });
+
+      if (compteur) compteur.textContent = `${filtered.length} article${filtered.length > 1 ? "s" : ""}`;
+      if (!filtered.length) {
+        el.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun article trouvé.</p>`;
+        return;
+      }
+
+      el.innerHTML = `<div class="products-grid">` + filtered.map(it => {
+        const slug = it.slug_vitrine || slugifyLocal(it.nom_activite);
+        const verifMini = estBoutiqueVerifiee(it.est_verifie) ? `<span class="verified-pill">✔ boutique vérifiée</span>` : "";
+        return `
+          <div class="shop-card" onclick="ouvrirDetailProduit('${escapeHtml(it.id_item)}', 'accueil')">
+            <div class="shop-img-wrap">
+              ${it.image ? `<img class="shop-img" src="${escapeHtml(it.image)}" alt="" loading="lazy" />` : `<div class="shop-img-placeholder">VZ</div>`}
+              <button type="button" class="img-overlay-btn" onclick="event.stopPropagation(); ajouterAuPanierParId('${escapeHtml(it.id_item)}', 'accueil')">
+                🛒 Ajouter au panier
+              </button>
+            </div>
+            <div class="shop-card-body">
+              <span class="shop-cat-tag">${escapeHtml(it.categorie || "Autres")}</span>
+              <div class="shop-title">${escapeHtml(it.titre)}</div>
+              ${it.description ? `<div class="shop-desc">${escapeHtml(it.description)}</div>` : ""}
+              <div class="shop-seller-row">
+                <span class="shop-seller">${escapeHtml(it.nom_activite || "Boutique")}</span>
+                ${verifMini}
+              </div>
+              <div class="shop-footer">
+                <div class="shop-price">${formatMontant(it.prix_unitaire)}</div>
+                <button type="button" class="shop-link-btn" onclick="event.stopPropagation(); chargerVueVitrineClient('${escapeHtml(slug)}')">Voir la boutique</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("") + `</div>`;
+    }
+
+    function visiteurActionTrouverLivreur() {
+      const bloc = document.getElementById("visiteur-bloc-livreur");
+      if (!bloc) return;
+      bloc.classList.remove("hidden");
+      renderLivreursListe();
+      bloc.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function visiteurActionTrouverCreateur() {
+      const bloc = document.getElementById("visiteur-bloc-createur");
+      if (!bloc) return;
+      bloc.classList.remove("hidden");
+      renderCreateursListe();
+      bloc.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function visiteurActionDevenirVendeur() {
+      localStorage.removeItem(CONFIG.STORAGE_KEY);
+      state.sessionType = "boutique";
+      state.compte = null;
+      document.getElementById("espace-visiteur").classList.add("hidden");
+      document.getElementById("espace-vendeur").classList.add("hidden");
+      document.getElementById("espace-vandooz-admin").classList.add("hidden");
+      document.getElementById("btn-deconnexion").classList.add("hidden");
+      document.getElementById("section-accueil-public").classList.remove("hidden");
+      basculerOngletAuth("inscription");
+      allerSection("portail-vendeur");
+    }
 
     /* ======================================================================
        APPEL DIRECT & APPROBATION ADMIN (DG / CHEF D'AGENCE)
@@ -1468,7 +1892,7 @@
     }
 
     /* ======================================================================
-       FICHE DÉTAIL PRODUIT (APPEL + AJOUTER AU PANIER + WHATSAPP)
+       FICHE DÉTAIL PRODUIT (COMPTE REQUIS POUR CONTACTER VENDEUR)
        ====================================================================== */
     function trouverProduitParId(idItem, sourceListe = "vitrine") {
       const pool = sourceListe === "vitrine" && window.__vitrineItems
@@ -1479,6 +1903,33 @@
         || (window.__vitrineItems || []).find(it => String(it.id_item) === String(idItem))
         || (state.catalogue || []).find(it => String(it.id_item) === String(idItem))
         || null;
+    }
+
+    function contacterVendeurDepuisProduit(idItem, sourceListe = "vitrine") {
+      const prod = trouverProduitParId(idItem, sourceListe);
+      if (!prod) return showToast("Produit introuvable.");
+      const b = (sourceListe === "vitrine" && window.__vitrineBoutique) ? window.__vitrineBoutique : {};
+      const nomBoutique = prod.nom_activite || b.nom_activite || "Boutique";
+      const telRaw = prod.telephone || b.telephone || "";
+      const logoBoutique = prod.logo || b.logo || "";
+      const slug = prod.slug_vitrine || b.slug_vitrine || slugifyLocal(nomBoutique);
+      const lienBoutique = `${window.location.origin}${window.location.pathname}?boutique=${encodeURIComponent(slug)}`;
+      const texteWa =
+        `Bonjour *${nomBoutique}*, je souhaite commander : *${prod.titre || "Article"}* (${formatMontant(prod.prix_unitaire)}).\nLien boutique : ${lienBoutique}`;
+      const urlWa = buildWhatsAppUrl(texteWa, telRaw);
+
+      exigerCompteVisiteurAvantContact(() => {
+        fermerModaleDetailProduit();
+        ouvrirChatInterlocuteur(
+          "boutique",
+          prod.id_compte || b.id_compte || nomBoutique,
+          nomBoutique,
+          telRaw,
+          "",
+          logoBoutique
+        );
+      });
+      return urlWa;
     }
 
     function ouvrirDetailProduit(idItem, sourceListe = "vitrine") {
@@ -1507,7 +1958,7 @@
         : `<div class="profile-avatar-placeholder">VZ</div>`;
 
       const btnAppelHtml = telHref
-        ? `<a href="${escapeHtml(telHref)}" class="btn btn-outline btn-sm" style="width:auto;">📞 ${escapeHtml(telAffiche || "Appeler")}</a>`
+        ? `<button type="button" class="btn btn-outline btn-sm" style="width:auto;" onclick="exigerCompteVisiteurAvantContact(() => appelerDirectementNumero('${escapeHtml(telRaw)}', '${escapeHtml(nomBoutique)}'))">📞 ${escapeHtml(telAffiche || "Appeler")}</button>`
         : `<button type="button" class="btn btn-outline btn-sm" onclick="showToast('Numéro non renseigné')">📞 Appeler</button>`;
 
       document.getElementById("contenu-detail-produit").innerHTML = `
@@ -1541,9 +1992,9 @@
           <button type="button" class="btn btn-outline btn-sm" onclick="ajouterAuPanierParId('${escapeHtml(prod.id_item)}', '${escapeHtml(sourceListe)}')">
             🛒 Ajouter
           </button>
-          <a href="${escapeHtml(urlWa)}" target="_blank" rel="noopener" class="btn btn-whatsapp">
-            💬 Commander sur WhatsApp
-          </a>
+          <button type="button" class="btn btn-whatsapp" onclick="contacterVendeurDepuisProduit('${escapeHtml(prod.id_item)}', '${escapeHtml(sourceListe)}')">
+            💬 Contacter le vendeur
+          </button>
         </div>
       `;
 
@@ -1660,7 +2111,7 @@
 
       const premier = state.panier[0] || {};
       const nomSauve = localStorage.getItem("vandooz_client_nom") || (state.compte?.nom_complet || "");
-      const telSauve = localStorage.getItem("vandooz_client_tel") || "";
+      const telSauve = localStorage.getItem("vandooz_client_tel") || (state.compte?.telephone || "");
 
       piedEl.innerHTML = `
         <div class="form-grid-2" style="margin-bottom:10px;">
@@ -1678,7 +2129,7 @@
           <strong style="color:var(--accent-dark);font-size:1rem;">${formatMontant(total)}</strong>
         </div>
         <div class="btn-row" style="margin-top:0;">
-          <button type="button" class="btn btn-primary btn-sm" id="btn-envoyer-commande-sheets" onclick="envoyerPanierDansChatBoutique('${escapeHtml(premier.boutique_id || "")}', '${escapeHtml(premier.boutique_nom || "Boutique")}', '${escapeHtml(premier.boutique_tel || "")}', ${total})">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-envoyer-commande-sheets" onclick="exigerCompteVisiteurAvantContact(() => envoyerPanierDansChatBoutique('${escapeHtml(premier.boutique_id || "")}', '${escapeHtml(premier.boutique_nom || "Boutique")}', '${escapeHtml(premier.boutique_tel || "")}', ${total}))">
             Envoyer commande à la boutique
           </button>
           <button type="button" class="btn btn-outline btn-sm" onclick="viderPanier()">Vider</button>
@@ -1689,8 +2140,8 @@
     async function envoyerPanierDansChatBoutique(boutiqueId, boutiqueNom, boutiqueTel, totalMontant) {
       if (!state.panier || !state.panier.length) return showToast("Votre panier est vide.");
 
-      const nomClient = (document.getElementById("panier-nom-client")?.value || "").trim() || "Client";
-      const telClient = normalizePhoneDigits((document.getElementById("panier-tel-client")?.value || "").trim());
+      const nomClient = (document.getElementById("panier-nom-client")?.value || state.compte?.nom_complet || "").trim() || "Client";
+      const telClient = normalizePhoneDigits((document.getElementById("panier-tel-client")?.value || state.compte?.telephone || "").trim());
       if (!telClient) return showToast("Entre ton numéro de téléphone pour enregistrer la commande.");
 
       localStorage.setItem("vandooz_client_nom", nomClient);
@@ -1764,7 +2215,7 @@
           destinataire_id: state.activeChat.id,
           destinataire_nom: state.activeChat.nom,
           expediteur_nom: nomClient,
-          expediteur_role: state.compte?.role_membre || "client",
+          expediteur_role: state.compte?.role_membre || "visiteur",
           texte: messageCommandeAuto
         });
         await rafraichirMessagesChat(false);
@@ -2277,8 +2728,10 @@
       }
 
       const expInput = document.getElementById("chat-nom-expediteur");
-      if (!expInput.value.trim()) {
-        expInput.value = state.compte?.nom_activite || state.compte?.nom_complet || `Client (${getClientSessionId().slice(-4)})`;
+      if (state.compte?.nom_complet || state.compte?.nom_activite) {
+        expInput.value = state.compte.nom_complet || state.compte.nom_activite;
+      } else if (!expInput.value.trim()) {
+        expInput.value = `Visiteur (${getClientSessionId().slice(-4)})`;
       }
 
       const banniere = document.getElementById("chat-banniere-mode");
@@ -2364,9 +2817,13 @@
 
     async function envoyerMessageChat() {
       if (!state.activeChat) return;
+      if (!aUnCompteActif()) {
+        ouvrirModaleCompteVisiteur(() => envoyerMessageChat());
+        return;
+      }
       const inp = document.getElementById("chat-input-texte");
       const texte = inp.value.trim();
-      const expNom = document.getElementById("chat-nom-expediteur").value.trim() || "Visiteur";
+      const expNom = document.getElementById("chat-nom-expediteur").value.trim() || state.compte?.nom_complet || "Visiteur";
       const pj = state.pendingAttachment;
       if (!texte && !pj) return;
 
@@ -2381,7 +2838,7 @@
           destinataire_id: state.activeChat.id,
           destinataire_nom: state.activeChat.nom,
           expediteur_nom: expNom,
-          expediteur_role: state.compte?.role_membre || "client",
+          expediteur_role: state.compte?.role_membre || "visiteur",
           texte: texte || (pj?.kind === "image" ? "[Image]" : pj?.kind === "document" ? `[Document: ${pj.name}]` : pj?.kind === "contact" ? `[Contact: ${pj.name}]` : ""),
           piece_jointe: pj || ""
         });
@@ -2484,6 +2941,7 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       renderBarreCategoriesPublic();
+      renderBarreCategoriesVisiteur();
       mettreAJourBadgePanier();
 
       const catOptions = CATEGORIES_VANDOOZ.filter(c => c !== "Toutes").map(c => ({ value: c, label: c }));
@@ -2492,6 +2950,7 @@
 
       initCustomSelect("vs-login-profil", "loginProfil", [
         { value: "boutique", label: "Boutique / Membre invité" },
+        { value: "visiteur", label: "Visiteur" },
         { value: "createur", label: "Créateur de boutiques" },
         { value: "livreur", label: "Livreur" },
         { value: "admin", label: "Vandooz Admin (DG & Chef d'agence)" }
@@ -2540,6 +2999,9 @@
           await verifierNouveauxMessagesEntrants();
           if (state.compte && state.sessionType === "admin") {
             await chargerCreateursEtLivreurs();
+          } else if (state.compte && estVisiteurConnecte()) {
+            await Promise.all([chargerAccueilPublic(), chargerCreateursEtLivreurs()]);
+            renderVisiteurSpace();
           } else if (state.compte) {
             await Promise.all([chargerTout(), chargerCreateursEtLivreurs()]);
           } else {
@@ -2583,6 +3045,7 @@
 
       document.getElementById("btn-deconnexion").addEventListener("click", handleDeconnexion);
       document.getElementById("btn-connexion").addEventListener("click", handleConnexion);
+      document.getElementById("btn-creer-visiteur").addEventListener("click", handleCreerVisiteurFormulaire);
       document.getElementById("btn-creer-compte").addEventListener("click", handleCreerCompte);
       document.getElementById("btn-ajouter-item").addEventListener("click", handleAjouterItem);
       document.getElementById("btn-creer-lien").addEventListener("click", handleCreerLien);
@@ -2784,7 +3247,8 @@
     }
 
     function renderCreateursListe() {
-      const targets = ["liste-createurs-public", "liste-createurs-connecte"].map(id => document.getElementById(id)).filter(Boolean);
+      const targets = ["liste-createurs-public", "liste-createurs-connecte", "liste-createurs-visiteur"]
+        .map(id => document.getElementById(id)).filter(Boolean);
       if (!targets.length) return;
       if (!state.createurs.length) {
         targets.forEach(el => { el.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun créateur inscrit pour le moment.</p>`; });
@@ -2820,9 +3284,14 @@
     }
 
     function renderLivreursListe() {
-      const targets = ["liste-livreurs-public", "liste-livreurs-connecte"].map(id => document.getElementById(id)).filter(Boolean);
+      const targets = ["liste-livreurs-public", "liste-livreurs-connecte", "liste-livreurs-visiteur"]
+        .map(id => document.getElementById(id)).filter(Boolean);
       if (!targets.length) return;
-      const q = ((document.getElementById("inp-recherche-livreur-zone")?.value || "") || (document.getElementById("inp-recherche-livreur-connecte")?.value || "")).trim().toLowerCase();
+      const q = (
+        (document.getElementById("inp-recherche-livreur-zone")?.value || "") ||
+        (document.getElementById("inp-recherche-livreur-connecte")?.value || "") ||
+        (document.getElementById("inp-recherche-livreur-visiteur")?.value || "")
+      ).trim().toLowerCase();
       const list = state.livreurs.filter(lv => !q || `${lv.nom_complet || ""} ${lv.zone || ""} ${lv.type_engin || ""}`.toLowerCase().includes(q));
       if (!list.length) {
         targets.forEach(el => { el.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun livreur trouvé pour cette zone.</p>`; });
@@ -2930,10 +3399,17 @@
             if (state.sessionType === "admin") {
               document.getElementById("espace-vandooz-admin").classList.remove("hidden");
               document.getElementById("espace-vendeur").classList.add("hidden");
+              document.getElementById("espace-visiteur").classList.add("hidden");
               chargerCreateursEtLivreurs();
+            } else if (state.sessionType === "visiteur" || String(state.compte.role_membre || "") === "visiteur") {
+              document.getElementById("espace-visiteur").classList.remove("hidden");
+              document.getElementById("espace-vendeur").classList.add("hidden");
+              document.getElementById("espace-vandooz-admin").classList.add("hidden");
+              Promise.all([chargerAccueilPublic(), chargerCreateursEtLivreurs()]).then(() => renderVisiteurSpace());
             } else {
               document.getElementById("espace-vendeur").classList.remove("hidden");
               document.getElementById("espace-vandooz-admin").classList.add("hidden");
+              document.getElementById("espace-visiteur").classList.add("hidden");
               chargerTout();
               chargerCreateursEtLivreurs();
             }
@@ -2948,11 +3424,13 @@
     }
 
     function basculerOngletAuth(mode) {
-      const estConnexion = mode === "connexion";
-      document.getElementById("tab-auth-connexion").classList.toggle("active", estConnexion);
-      document.getElementById("tab-auth-inscription").classList.toggle("active", !estConnexion);
-      document.getElementById("form-connexion").classList.toggle("hidden", !estConnexion);
-      document.getElementById("form-inscription").classList.toggle("hidden", estConnexion);
+      document.getElementById("tab-auth-connexion").classList.toggle("active", mode === "connexion");
+      document.getElementById("tab-auth-visiteur").classList.toggle("active", mode === "visiteur");
+      document.getElementById("tab-auth-inscription").classList.toggle("active", mode === "inscription");
+
+      document.getElementById("form-connexion").classList.toggle("hidden", mode !== "connexion");
+      document.getElementById("form-visiteur").classList.toggle("hidden", mode !== "visiteur");
+      document.getElementById("form-inscription").classList.toggle("hidden", mode !== "inscription");
     }
 
     function handleDeconnexion() {
@@ -2971,6 +3449,9 @@
         if (profilType === "admin") {
           compteSession.role_membre = "admin_dg_agence";
           compteSession.nom_activite = compteSession.nom_activite || compteSession.nom_complet || "Vandooz Admin";
+        } else if (profilType === "visiteur") {
+          compteSession.role_membre = "visiteur";
+          compteSession.nom_complet = compteSession.nom_complet || compteSession.nom_activite || "Visiteur";
         } else if (profilType === "createur") {
           state.createurProfil = res.createur || compteSession;
           compteSession.role_membre = "createur";
@@ -3006,6 +3487,7 @@
       const c = state.compte;
       const estProprietaire = String(c.role_membre || "proprietaire") === "proprietaire";
       const estAdmin = state.sessionType === "admin" || String(c.role_membre || "") === "admin_dg_agence";
+      const estVisiteur = state.sessionType === "visiteur" || String(c.role_membre || "") === "visiteur";
 
       document.querySelectorAll(".owner-only-el").forEach(el => {
         el.classList.toggle("hidden", !estProprietaire);
@@ -3015,7 +3497,7 @@
       const estPro = planRaw === "pro" || planRaw === "illimite" || planRaw === "illimité";
       const badgePlanHeader = document.getElementById("badge-plan-header");
       if (badgePlanHeader) {
-        badgePlanHeader.textContent = estAdmin ? "ADMIN" : (estPro ? "ILLIMITÉ" : "GRATUIT");
+        badgePlanHeader.textContent = estAdmin ? "ADMIN" : (estVisiteur ? "VISITEUR" : (estPro ? "ILLIMITÉ" : "GRATUIT"));
         badgePlanHeader.classList.toggle("pro", estPro || estAdmin);
         badgePlanHeader.classList.remove("hidden");
       }
@@ -3034,6 +3516,7 @@
       const badgeRole = document.getElementById("badge-role-session");
       const roleLabels = {
         admin_dg_agence: "DG & Chef d'agence",
+        visiteur: "Compte Visiteur",
         proprietaire: "Propriétaire", createur: "Créateur", livreur: "Livreur",
         catalogue_only: "Invité • Catalogue", catalogue_vente: "Invité • Vente", gestion_limitee: "Invité • Gestion"
       };
@@ -3048,7 +3531,7 @@
       }
       const verifSuffix = estBoutiqueVerifiee(c.est_verifie) ? " • boutique vérifiée" : "";
       document.getElementById("titre-boutique").textContent = (c.nom_activite || c.nom_complet || "Vandooz") + verifSuffix;
-      document.getElementById("sous-titre-boutique").textContent = c.adresse || c.zone || c.id_compte || "";
+      document.getElementById("sous-titre-boutique").textContent = c.adresse || c.zone || formaterTelephoneAffiche(c.telephone || "") || c.id_compte || "";
 
       const badgeDir = document.getElementById("badge-admin-direction");
       if (badgeDir && c.fonction_admin) {
@@ -3395,6 +3878,10 @@
         const res = await API.getAccueilPublic();
         state.accueilItems = res.items || [];
         renderArticlesAccueil();
+        if (estVisiteurConnecte()) {
+          renderVisiteurBoutiques();
+          renderVisiteurArticles();
+        }
       } catch (e) {}
     }
 
@@ -3487,7 +3974,7 @@
           ${heroImgSrc ? `
             <div class="boutique-hero-img-wrap">
               <img src="${escapeHtml(heroImgSrc)}" alt="${escapeHtml(b.nom_activite || "Boutique")}" />
-              <button type="button" class="img-contact-boutique-btn" onclick="ouvrirChatInterlocuteur('boutique', '${escapeHtml(b.id_compte || b.nom_activite)}', '${escapeHtml(b.nom_activite || "Boutique")}', '${escapeHtml(b.telephone || "")}', '', '${escapeHtml(b.logo || "")}')">
+              <button type="button" class="img-contact-boutique-btn" onclick="exigerCompteVisiteurAvantContact(() => ouvrirChatInterlocuteur('boutique', '${escapeHtml(b.id_compte || b.nom_activite)}', '${escapeHtml(b.nom_activite || "Boutique")}', '${escapeHtml(b.telephone || "")}', '', '${escapeHtml(b.logo || "")}'))">
                 💬 Contact boutique
               </button>
             </div>
@@ -3500,7 +3987,7 @@
             </div>
           </div>
           <div class="btn-row" style="margin-bottom:10px;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('boutique', '${escapeHtml(b.id_compte || b.nom_activite)}', '${escapeHtml(b.nom_activite || "Boutique")}', '${escapeHtml(b.telephone || "")}', '', '${escapeHtml(b.logo || "")}')">
+            <button type="button" class="btn btn-primary btn-sm" onclick="exigerCompteVisiteurAvantContact(() => ouvrirChatInterlocuteur('boutique', '${escapeHtml(b.id_compte || b.nom_activite)}', '${escapeHtml(b.nom_activite || "Boutique")}', '${escapeHtml(b.telephone || "")}', '', '${escapeHtml(b.logo || "")}'))">
               💬 Contact boutique
             </button>
           </div>
