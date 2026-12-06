@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f46e5" />
-  <title>Vandooz — Vitrine, Paiements, Vandooz Ads & Livreurs</title>
+  <title>Vandooz — Vitrine, Paiements, Promouvoir & Livreurs</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -67,18 +67,10 @@
       animation: tickerScroll 24s linear infinite;
     }
     .annonce-ticker-wrap:hover .annonce-ticker-track { animation-play-state: paused; }
-    .annonce-item-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .annonce-item-inline { display: inline-flex; align-items: center; gap: 6px; }
     .annonce-img-thumb {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      object-fit: cover;
-      border: 1px solid rgba(255,255,255,.35);
-      vertical-align: middle;
+      width: 24px; height: 24px; border-radius: 6px; object-fit: cover;
+      border: 1px solid rgba(255,255,255,.35); vertical-align: middle;
     }
     @keyframes tickerScroll {
       0% { transform: translateX(0); }
@@ -174,9 +166,7 @@
       background: #fff; color: var(--text); font-size: .76rem; font-weight: 600;
       cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
-    .cat-pill.active {
-      background: var(--primary); border-color: var(--primary); color: #fff;
-    }
+    .cat-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
     .v-select-wrap { position: relative; }
     .v-select-trigger {
@@ -187,10 +177,7 @@
       cursor: pointer; text-align: left;
       box-shadow: 0 1px 2px rgba(15,23,42,.03);
     }
-    .v-select-trigger.open {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(79,70,229,.12);
-    }
+    .v-select-trigger.open { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,.12); }
     .v-select-chevron { font-size: .78rem; color: var(--muted); transition: transform .15s; }
     .v-select-trigger.open .v-select-chevron { transform: rotate(180deg); color: var(--primary); }
     .v-select-menu {
@@ -206,9 +193,7 @@
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .v-select-option:hover { background: #f1f5f9; }
-    .v-select-option.selected {
-      background: var(--primary-soft); color: var(--primary-dark); font-weight: 700;
-    }
+    .v-select-option.selected { background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; }
     .v-select-check { color: var(--primary); font-weight: 800; font-size: .85rem; }
 
     .search-box { position: relative; margin-bottom: 10px; }
@@ -224,10 +209,10 @@
     .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     @media (min-width: 600px) { .choice-grid-3 { grid-template-columns: repeat(3, 1fr); } }
     .choice-chip {
-      padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border);
-      background: #f8fafc; color: var(--text); font-size: .82rem; font-weight: 600;
-      text-align: left; cursor: pointer; display: flex; align-items: center;
-      justify-content: space-between; gap: 6px;
+      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #f8fafc; color: var(--text); font-size: .84rem; font-weight: 600;
+      text-align: center; cursor: pointer; display: flex; align-items: center;
+      justify-content: center; gap: 6px;
     }
     .choice-chip.active {
       background: var(--primary-soft); border-color: var(--primary);
@@ -354,12 +339,11 @@
     .btn:active { transform: scale(.98); }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
-    .btn-wave { background: #1dc8ff; color: #0f172a; font-weight: 800; }
     .btn-whatsapp { background: var(--whatsapp); color: #fff; }
     .btn-danger-outline { background: transparent; border: 1px solid #fecaca; color: var(--danger); }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-    .btn-sm { padding: 7px 11px; font-size: .78rem; width: auto; border-radius: 8px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .btn-sm { padding: 8px 12px; font-size: .8rem; width: auto; border-radius: 9px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 
     .list-item {
       border: 1px solid var(--border); border-radius: 12px; padding: 12px;
@@ -382,9 +366,7 @@
       padding: 10px; max-height: 260px; overflow-y: auto;
       display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;
     }
-    .chat-msg {
-      max-width: 88%; padding: 8px 11px; border-radius: 12px; font-size: .82rem; line-height: 1.38;
-    }
+    .chat-msg { max-width: 88%; padding: 8px 11px; border-radius: 12px; font-size: .82rem; line-height: 1.38; }
     .chat-msg-self { align-self: flex-end; background: var(--primary); color: #fff; }
     .chat-msg-other { align-self: flex-start; background: #fff; border: 1px solid var(--border); color: var(--text); }
     .chat-msg-ai { align-self: flex-start; background: #eef2ff; border: 1px solid #c7d2fe; color: var(--primary-dark); }
@@ -473,25 +455,26 @@
       border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px;
       max-height: 160px; overflow-y: auto; background: #f8fafc;
     }
-    .multi-select-row {
-      display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: .82rem;
-    }
+    .multi-select-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: .82rem; }
     .multi-select-row input[type="checkbox"] { width: auto; }
   </style>
 </head>
 <body>
+  <!-- LECTEUR AUDIO POUR ENTENDRE L'APPELANT -->
+  <audio id="audio-appel-distant" autoplay playsinline></audio>
+
   <!-- BANDEAU D'ANNONCES DEFILANTES (AVEC IMAGES) -->
   <div id="bandeau-annonces-defilantes" class="annonce-ticker-wrap hidden">
     <div id="texte-annonces-defilantes" class="annonce-ticker-track"></div>
   </div>
 
-  <!-- BANNIERE APPEL ENTRANT AVEC SONNERIE FORTE -->
+  <!-- BANNIERE APPEL ENTRANT AVEC BOUTON DECROCHER CLAIR -->
   <div id="banniere-appel-entrant" class="incoming-call-banner hidden">
     <div style="font-weight:800;font-size:.95rem;margin-bottom:4px;">📞 Appel entrant sur Vandooz</div>
     <div id="texte-appel-entrant" style="font-size:.82rem;opacity:.95;margin-bottom:10px;">Un correspondant vous appelle...</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button type="button" class="btn btn-primary btn-sm" style="background:#fff;color:#065f46;" onclick="repondreAppelEntrant()">✅ Répondre sur l'app</button>
-      <button type="button" class="btn btn-danger-outline btn-sm" style="background:#dc2626;color:#fff;border:none;" onclick="arreterSonnerieAppel()">🔕 Couper la sonnerie</button>
+      <button type="button" class="btn btn-success btn-sm" style="background:#fff;color:#065f46;font-weight:800;" onclick="repondreAppelEntrant()">📞 Décrocher</button>
+      <button type="button" class="btn btn-danger-outline btn-sm" style="background:#dc2626;color:#fff;border:none;" onclick="refuserOuCouperAppelEntrant()">🔕 Refuser / Couper</button>
     </div>
   </div>
 
@@ -530,16 +513,14 @@
     </div>
   </div>
 
-  <!-- MODALE NOTIFICATIONS & TEST SONNERIE FORTE -->
+  <!-- MODALE NOTIFICATIONS -->
   <div id="modal-notifications" class="modal-backdrop hidden" onclick="fermerModaleNotifSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:10px;">
-        <h3>🔔 Notifications & Sonnerie d'appel</h3>
+        <h3>🔔 Notifications</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleNotif()">×</button>
       </div>
       <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="demarrerSonnerieAppelEntrant('Test de sonnerie Vandooz', false)">🔊 Tester la sonnerie forte</button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="arreterSonnerieAppel()">🔕 Arrêter</button>
         <button type="button" class="btn btn-success btn-sm" onclick="fermerModaleNotif(); ouvrirChatSupportIA();">📞 Contacté nous</button>
       </div>
       <div id="liste-notifications-flux">
@@ -548,7 +529,7 @@
     </div>
   </div>
 
-  <!-- MODALE CHAT DIRECT + BOUTON "CONTACTÉ NOUS" -->
+  <!-- MODALE CHAT DIRECT + APPEL VOCAL AVEC DECROCHAGE & ECOUTE -->
   <div id="modal-chat-direct" class="modal-backdrop hidden" onclick="fermerModaleChatSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:8px;">
@@ -557,10 +538,18 @@
       </div>
 
       <div class="call-panel">
-        <span id="statut-appel-inapp">📞 Ligne directe Vandooz prête</span>
-        <button type="button" class="btn btn-success btn-sm" id="btn-appel-inapp" onclick="basculerAppelDirectInApp()">
-          📞 Contacté nous
-        </button>
+        <div>
+          <div id="statut-appel-inapp">📞 Ligne directe Vandooz prête</div>
+          <div id="etat-audio-appel" style="font-size:.72rem;font-weight:500;opacity:.85;">Audio prêt</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-success btn-sm" id="btn-decrocher-inapp" onclick="decrocherAppelEnCours()">
+            ✅ Décrocher
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-appel-inapp" onclick="basculerAppelDirectInApp()">
+            📞 Contacté nous
+          </button>
+        </div>
       </div>
 
       <div id="chat-banniere-mode" class="info-banner" style="margin-bottom:8px;"></div>
@@ -639,14 +628,8 @@
         <input type="tel" id="liv-tel-proprio" placeholder="Ex. 0700000000" />
       </div>
       <div class="form-grid-2">
-        <div class="form-group">
-          <label>Prix création convenu (FCFA)</label>
-          <input type="number" id="liv-prix-creation" placeholder="Ex. 15000" />
-        </div>
-        <div class="form-group">
-          <label>Gestion mensuelle convenu (FCFA)</label>
-          <input type="number" id="liv-prix-gestion" placeholder="Ex. 5000" />
-        </div>
+        <div class="form-group"><label>Prix création convenu (FCFA)</label><input type="number" id="liv-prix-creation" placeholder="Ex. 15000" /></div>
+        <div class="form-group"><label>Gestion mensuelle convenu (FCFA)</label><input type="number" id="liv-prix-gestion" placeholder="Ex. 5000" /></div>
       </div>
       <button type="button" class="btn btn-success" id="btn-confirmer-livraison-boutique">Livrer la boutique maintenant</button>
     </div>
@@ -679,27 +662,12 @@
         <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleEdit()">×</button>
       </div>
       <input type="hidden" id="edit-id-item" />
-      <div class="form-group">
-        <label>Titre</label>
-        <input type="text" id="edit-titre" />
-      </div>
-      <div class="form-group">
-        <label>Catégorie</label>
-        <div class="v-select-wrap" id="vs-edit-categorie"></div>
-      </div>
-      <div class="form-group">
-        <label>Description du produit</label>
-        <textarea id="edit-description" placeholder="Détails, état, dimensions, garantie..."></textarea>
-      </div>
+      <div class="form-group"><label>Titre</label><input type="text" id="edit-titre" /></div>
+      <div class="form-group"><label>Catégorie</label><div class="v-select-wrap" id="vs-edit-categorie"></div></div>
+      <div class="form-group"><label>Description du produit</label><textarea id="edit-description"></textarea></div>
       <div class="form-grid-2">
-        <div class="form-group">
-          <label>Prix unitaire (FCFA)</label>
-          <input type="number" id="edit-prix" />
-        </div>
-        <div class="form-group">
-          <label>Stock (vide = illimité)</label>
-          <input type="number" id="edit-stock" placeholder="Illimité" />
-        </div>
+        <div class="form-group"><label>Prix unitaire (FCFA)</label><input type="number" id="edit-prix" /></div>
+        <div class="form-group"><label>Stock (vide = illimité)</label><input type="number" id="edit-stock" placeholder="Illimité" /></div>
       </div>
       <div class="form-group">
         <label>Visibilité</label>
@@ -721,18 +689,9 @@
       </div>
       <input type="hidden" id="edit-membre-id" />
       <input type="hidden" id="edit-membre-ancien-tel" />
-      <div class="form-group">
-        <label>Nom du membre</label>
-        <input type="text" id="edit-membre-nom" />
-      </div>
-      <div class="form-group">
-        <label>Téléphone (10 chiffres)</label>
-        <input type="tel" id="edit-membre-tel" />
-      </div>
-      <div class="form-group">
-        <label>Nouveau PIN (optionnel)</label>
-        <input type="password" id="edit-membre-pin" placeholder="Laisser vide pour garder" />
-      </div>
+      <div class="form-group"><label>Nom du membre</label><input type="text" id="edit-membre-nom" /></div>
+      <div class="form-group"><label>Téléphone (10 chiffres)</label><input type="tel" id="edit-membre-tel" /></div>
+      <div class="form-group"><label>Nouveau PIN (optionnel)</label><input type="password" id="edit-membre-pin" placeholder="Laisser vide pour garder" /></div>
       <div class="form-group">
         <label>Niveau d'accès</label>
         <div class="choice-grid choice-grid-3" id="edit-membre-role-choices">
@@ -767,7 +726,6 @@
         </div>
       </div>
 
-      <!-- VITRINE MARCHE AVEC CATEGORIES -->
       <div id="vitrine-marche-section" class="card">
         <div class="section-header-row">
           <h3 id="titre-vitrine-marche">Vitrine Vandooz</h3>
@@ -781,7 +739,6 @@
         <div id="liste-articles-accueil">Chargement...</div>
       </div>
 
-      <!-- RUBRIQUE CREATEURS DE BOUTIQUES -->
       <div id="rubrique-createurs-public" class="card">
         <div class="section-header-row">
           <h3>Créateurs de boutiques</h3>
@@ -812,7 +769,6 @@
         <div id="liste-createurs-public"><p style="color:var(--muted);font-size:.84rem;">Chargement des créateurs...</p></div>
       </div>
 
-      <!-- RUBRIQUE LIVREURS -->
       <div id="rubrique-livreurs-public" class="card">
         <div class="section-header-row">
           <h3>Livreurs Vandooz</h3>
@@ -840,10 +796,7 @@
             <div class="form-group"><label>Code PIN *</label><input type="password" id="liv-pin" placeholder="Ex. 2468" /></div>
             <div class="form-group"><label>Zone de livraison *</label><input type="text" id="liv-zone" placeholder="Ex. Port-Bouët, Gonzagueville, Abidjan" /></div>
           </div>
-          <div class="form-group">
-            <label>Type de véhicule / engin *</label>
-            <div class="v-select-wrap" id="vs-liv-engin"></div>
-          </div>
+          <div class="form-group"><label>Type de véhicule / engin *</label><div class="v-select-wrap" id="vs-liv-engin"></div></div>
           <div class="form-grid-2">
             <div class="form-group"><label>1. Pièce d'identité *</label><input type="file" accept="image/*" onchange="handleDocUpload(event, 'piece_identite')" /><div id="prev-piece_identite" class="img-preview-box hidden"></div></div>
             <div class="form-group"><label>2. Photo complète de toi *</label><input type="file" accept="image/*" onchange="handleDocUpload(event, 'photo_complete')" /><div id="prev-photo_complete" class="img-preview-box hidden"></div></div>
@@ -862,7 +815,6 @@
         <div id="liste-livreurs-public"><p style="color:var(--muted);font-size:.84rem;">Chargement des livreurs...</p></div>
       </div>
 
-      <!-- PORTAIL CONNEXION / INSCRIPTION -->
       <div id="portail-vendeur" class="card">
         <h2>Connexion & Création de compte</h2>
         <div class="auth-tabs">
@@ -871,10 +823,7 @@
         </div>
 
         <div id="form-connexion">
-          <div class="form-group">
-            <label>Profil de connexion</label>
-            <div class="v-select-wrap" id="vs-login-profil"></div>
-          </div>
+          <div class="form-group"><label>Profil de connexion</label><div class="v-select-wrap" id="vs-login-profil"></div></div>
           <div class="form-group"><label>Téléphone enregistré</label><input type="tel" id="login-telephone" placeholder="Ex. 0768485172" /></div>
           <div class="form-group"><label>Code PIN</label><input type="password" id="login-pin" placeholder="Votre code secret" /></div>
           <button class="btn btn-primary" id="btn-connexion">Se connecter</button>
@@ -906,77 +855,50 @@
           <div class="stat-box"><div class="label">Livrées</div><div class="value" id="stat-livraisons">0</div></div>
         </div>
 
-        <!-- PLAN ACTUEL + BOUTONS WAVE + ACTIVER AJOUT ILLIMITE 2500/MOIS -->
+        <!-- PLAN ACTUEL : SEULEMENT DEUX BOUTONS PROPRES -->
         <div class="card" id="carte-plan-upgrades">
           <div class="section-header-row">
             <h3>Plan actuel : <span id="titre-plan-actuel">Gratuit</span></h3>
             <span class="plan-badge" id="badge-plan-carte">GRATUIT</span>
           </div>
-          <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px;">
-            Formule Gratuit : jusqu'à 5 produits. <strong>Articles illimité</strong> : 2 500 FCFA/mois. <strong>Badge vérifié</strong> : 5 000 FCFA (paiement unique).
-          </p>
-          <div class="btn-row" style="margin-top:0;">
-            <a class="btn btn-wave btn-sm" id="btn-wave-articles-illimite" href="https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=2500" target="_blank" rel="noopener">
-              Payer Articles illimité (2 500 FCFA/mois) — Wave
+          <div class="btn-row" style="margin-top:4px;">
+            <a class="btn btn-primary btn-sm" id="btn-wave-articles-illimite" href="https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=2500" target="_blank" rel="noopener">
+              Produits illimité
             </a>
-            <button type="button" class="btn btn-success btn-sm" id="btn-activer-ajout-illimite" onclick="activerAjoutIllimite2500()">
-              ✅ Activer l'ajout illimité (2 500 FCFA/mois)
-            </button>
-            <a class="btn btn-primary btn-sm" id="btn-wave-badge-verifie" href="https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=5000" target="_blank" rel="noopener">
-              Badge vérifié (5 000 FCFA unique) — Wave
+            <a class="btn btn-outline btn-sm" id="btn-wave-badge-verifie" href="https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=5000" target="_blank" rel="noopener">
+              Badge vérifié
             </a>
           </div>
         </div>
 
-        <!-- RUBRIQUE VANDOOZ ADS (PUBLICITE BOUTIQUE & ARTICLES A 500 FCFA / JOUR) -->
+        <!-- RUBRIQUE PROMOUVOIR (BOUTIQUE OU ARTICLES) -->
         <div class="card" id="carte-vandooz-ads">
           <div class="section-header-row">
-            <h3>📣 Vandooz Ads — Sponsoriser (500 FCFA / jour)</h3>
-            <span class="badge badge-nouvelle" id="ads-resume-prix">500 FCFA (1 jour)</span>
+            <h3>Promouvoir</h3>
           </div>
-          <p style="font-size:.8rem;color:var(--muted);margin-bottom:10px;">
-            Mets en avant ta boutique, un article, plusieurs articles ou le tout (500 FCFA par jour). Le lien Wave s'adapte automatiquement à ton choix.
-          </p>
 
           <div class="form-group">
-            <label>Que veux-tu promouvoir ?</label>
             <div class="choice-grid" id="ads-cible-choices">
-              <button type="button" class="choice-chip active" data-val="boutique" onclick="choisirCibleAds('boutique', this)">🏪 Promouvoir Boutique</button>
-              <button type="button" class="choice-chip" data-val="un_article" onclick="choisirCibleAds('un_article', this)">📦 Promouvoir 1 article</button>
-              <button type="button" class="choice-chip" data-val="plusieurs_articles" onclick="choisirCibleAds('plusieurs_articles', this)">🗂️ Plusieurs articles</button>
-              <button type="button" class="choice-chip" data-val="tout" onclick="choisirCibleAds('tout', this)">🚀 Tout promouvoir</button>
+              <button type="button" class="choice-chip active" data-val="boutique" onclick="choisirCibleAds('boutique', this)">Boutique</button>
+              <button type="button" class="choice-chip" data-val="articles" onclick="choisirCibleAds('articles', this)">Articles</button>
             </div>
           </div>
 
-          <div id="ads-select-un-article" class="form-group hidden">
-            <label>Choisir l'article à promouvoir</label>
-            <select id="ads-un-article-select" onchange="mettreAJourLienVandoozAds()"></select>
-          </div>
-
-          <div id="ads-select-plusieurs-articles" class="form-group hidden">
-            <label>Cocher les articles à promouvoir</label>
+          <div id="ads-select-articles-box" class="form-group hidden">
+            <label>Choisir les articles à promouvoir</label>
             <div id="ads-plusieurs-checkboxes" class="multi-select-box"></div>
           </div>
 
           <div class="form-group">
-            <label>Durée de la campagne (jours × 500 FCFA/jour)</label>
+            <label>Nombre de jours</label>
             <input type="number" id="ads-nb-jours" value="1" min="1" max="90" oninput="mettreAJourLienVandoozAds()" />
           </div>
 
-          <div class="lien-partage" id="ads-lien-wave-apercu">
-            https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=500
-          </div>
-
           <div class="btn-row">
-            <a class="btn btn-wave btn-sm" id="btn-payer-vandooz-ads" href="https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=500" target="_blank" rel="noopener">
-              💳 Payer la promotion sur Wave
+            <a class="btn btn-primary btn-sm" id="btn-payer-vandooz-ads" href="https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=500" target="_blank" rel="noopener" onclick="enregistrerDemandePromotionDansSheet()">
+              Promouvoir
             </a>
-            <button type="button" class="btn btn-primary btn-sm" onclick="lancerCampagneVandoozAds()">
-              🚀 Activer la campagne Vandooz Ads
-            </button>
           </div>
-
-          <div id="liste-campagnes-vandooz-ads" style="margin-top:10px;"></div>
         </div>
 
         <div class="card"><h3>Paiements à valider</h3><div id="liste-paiements-attente"><p style="color:var(--muted);font-size:.86rem;">Aucun paiement en attente.</p></div></div>
@@ -1003,14 +925,8 @@
           </div>
           <div id="formulaire-ajout-catalogue" class="hidden" style="border-top:1px solid var(--border);padding-top:12px;margin-top:8px;">
             <div class="form-group"><label>Titre du produit / article *</label><input type="text" id="cat-titre" placeholder="Ex. Canapé 3 places / Toyota Corolla / Mixer" /></div>
-            <div class="form-group">
-              <label>Catégorie *</label>
-              <div class="v-select-wrap" id="vs-cat-categorie"></div>
-            </div>
-            <div class="form-group">
-              <label>Description du produit</label>
-              <textarea id="cat-description" placeholder="Décrivez le produit (matière, état, modèle, dimensions, conditions...)"></textarea>
-            </div>
+            <div class="form-group"><label>Catégorie *</label><div class="v-select-wrap" id="vs-cat-categorie"></div></div>
+            <div class="form-group"><label>Description du produit</label><textarea id="cat-description" placeholder="Décrivez le produit..."></textarea></div>
             <div class="form-grid-2">
               <div class="form-group"><label>Prix unitaire (FCFA) *</label><input type="number" id="cat-prix" placeholder="Ex. 2500" /></div>
               <div class="form-group"><label>Stock (vide = illimité)</label><input type="number" id="cat-stock" placeholder="Illimité" /></div>
@@ -1138,7 +1054,6 @@
       </nav>
     </div>
 
-    <!-- PIED DE PAGE EN BAS DU SITE -->
     <footer class="site-footer" id="pied-de-page-vandooz">
       <div class="footer-actions">
         <button type="button" class="footer-pill-btn" id="btn-filtre-verifiees" onclick="toggleFiltreBoutiquesVerifiees()">✔ Boutiques vérifiées</button>
@@ -1146,25 +1061,15 @@
         <button type="button" class="footer-pill-btn" onclick="ouvrirModaleReglement()">📜 Conditions & Règlement</button>
         <button type="button" class="footer-pill-btn" onclick="ouvrirChatSupportIA()">📞 Contacté nous</button>
       </div>
-      <div class="footer-copy">Vandooz — Vitrine, encaissements, Vandooz Ads et livreurs vérifiés.</div>
+      <div class="footer-copy">Vandooz — Vitrine, encaissements, promotions et livreurs vérifiés.</div>
     </footer>
   </main>
 
   <script>
     const CATEGORIES_VANDOOZ = [
-      "Toutes",
-      "Maison",
-      "Voiture",
-      "Électronique",
-      "Ustensile de cuisine",
-      "Art",
-      "Voyage",
-      "Meuble",
-      "Terrain",
-      "Alimentaire",
-      "Mode & Vêtements",
-      "Beauté & Santé",
-      "Services & Divers"
+      "Toutes", "Maison", "Voiture", "Électronique", "Ustensile de cuisine",
+      "Art", "Voyage", "Meuble", "Terrain", "Alimentaire", "Mode & Vêtements",
+      "Beauté & Santé", "Services & Divers"
     ];
 
     const CONFIG = {
@@ -1173,8 +1078,6 @@
       DEVISE: "FCFA",
       DEFAULT_COUNTRY_CODE: "225",
       LIMITE_GRATUITE_PRODUITS: 5,
-      PRIX_ARTICLES_ILLIMITE_MOIS: 2500,
-      PRIX_BADGE_VERIFIE: 5000,
       PRIX_ADS_PAR_JOUR: 500,
       WAVE_BASE_URL: "https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/",
       WAVE_ARTICLES_ILLIMITE_URL: "https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=2500",
@@ -1208,6 +1111,7 @@
       getAnnoncesEtReglement: () => API.request("getAnnoncesEtReglement"),
       getAdminOverview: () => API.request("getAdminOverview"),
       signalerAppel: (appel) => API.request("signalerAppel", { appel }),
+      enregistrerPromotionAds: (promotion) => API.request("enregistrerPromotionAds", { promotion }),
       creerCompte: (compte) => API.request("creerCompte", { compte }),
       connexionCompte: (telephone, pin, profil_type = "boutique") => API.request("connexionCompte", { telephone, pin, profil_type }),
       majProfilBoutique: (payload) => API.request("majProfilBoutique", payload),
@@ -1247,7 +1151,6 @@
       transferts: [],
       annonces: [],
       reglement: [],
-      campagnesAds: [],
       adsCible: "boutique",
       categorieActive: "Toutes",
       photoProfilCreateur: "",
@@ -1261,7 +1164,9 @@
       chatPollTimer: null,
       pendingAttachment: null,
       appelActifInApp: false,
+      appelDecroche: false,
       localAudioStream: null,
+      audioCtx: null,
       ringInterval: null,
       lastKnownCallId: "",
       docsLivreur: {
@@ -1286,25 +1191,22 @@
     };
 
     /* ======================================================================
-       SONNERIE FORTE D'APPEL ENTRANT (VOLUME MAX + VIBRATION)
+       SONNERIE FORTE + DECROCHAGE + ECOUTE AUDIO DE L'APPELANT
        ====================================================================== */
     function jouerCycleSonnerieForte() {
       try {
-        if (navigator.vibrate) {
-          navigator.vibrate([450, 150, 450, 150, 600]);
-        }
+        if (navigator.vibrate) navigator.vibrate([450, 150, 450, 150, 600]);
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
         const now = ctx.currentTime;
-        const pattern = [
+        [
           { freq: 987.77, start: 0.00, dur: 0.14 },
           { freq: 1318.51, start: 0.15, dur: 0.14 },
           { freq: 987.77, start: 0.30, dur: 0.14 },
           { freq: 1318.51, start: 0.45, dur: 0.22 },
           { freq: 1567.98, start: 0.72, dur: 0.28 }
-        ];
-        pattern.forEach(n => {
+        ].forEach(n => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = "sawtooth";
@@ -1342,10 +1244,87 @@
       if (ban) ban.classList.add("hidden");
     }
 
-    function repondreAppelEntrant() {
+    async function refuserOuCouperAppelEntrant() {
       arreterSonnerieAppel();
-      ouvrirChatSupportIA();
-      basculerAppelDirectInApp();
+      arreterAppelDirectInApp();
+      try {
+        await API.signalerAppel({
+          thread_key: state.activeChat?.threadKey || "support_vandooz",
+          appelant_nom: state.compte?.nom_activite || state.compte?.nom_complet || "Utilisateur",
+          appelant_role: state.compte?.role_membre || "client",
+          cible_nom: "Ligne Vandooz",
+          cible_type: "support",
+          agence: state.compte?.adresse || "Agence Centrale",
+          statut: "appel_termine"
+        });
+      } catch (e) {}
+    }
+
+    async function repondreAppelEntrant() {
+      arreterSonnerieAppel();
+      if (!state.activeChat) {
+        await ouvrirChatSupportIA();
+      } else {
+        document.getElementById("modal-chat-direct").classList.remove("hidden");
+      }
+      await decrocherAppelEnCours();
+    }
+
+    async function activerAudioEtMicro() {
+      const audioEl = document.getElementById("audio-appel-distant");
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error("Micro non supporté sur cet appareil");
+      }
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        video: false
+      });
+      state.localAudioStream = stream;
+      if (audioEl) {
+        audioEl.srcObject = stream;
+        audioEl.muted = false;
+        audioEl.volume = 1.0;
+        await audioEl.play().catch(() => {});
+      }
+    }
+
+    async function decrocherAppelEnCours() {
+      arreterSonnerieAppel();
+      const btnDec = document.getElementById("btn-decrocher-inapp");
+      const statutEl = document.getElementById("statut-appel-inapp");
+      const etatAudio = document.getElementById("etat-audio-appel");
+
+      try {
+        if (!state.localAudioStream) {
+          await activerAudioEtMicro();
+        }
+        state.appelDecroche = true;
+        state.appelActifInApp = true;
+
+        if (btnDec) btnDec.textContent = "🔊 En communication";
+        if (statutEl) statutEl.textContent = `📞 Décroché — Communication active avec ${state.activeChat?.nom || "Vandooz"}`;
+        if (etatAudio) etatAudio.textContent = "Micro & haut-parleur actifs";
+
+        const btnApp = document.getElementById("btn-appel-inapp");
+        if (btnApp) {
+          btnApp.textContent = "🔴 Raccrocher";
+          btnApp.classList.remove("btn-primary", "btn-success");
+          btnApp.classList.add("btn-danger-outline");
+        }
+
+        await API.signalerAppel({
+          thread_key: state.activeChat?.threadKey || "support_vandooz",
+          appelant_nom: document.getElementById("chat-nom-expediteur").value.trim() || "Utilisateur Vandooz",
+          appelant_role: state.compte?.role_membre || "client",
+          cible_nom: state.activeChat?.nom || "Ligne Vandooz",
+          cible_type: state.activeChat?.type || "support",
+          agence: state.compte?.adresse || "Agence Centrale",
+          statut: "appel_decroche"
+        });
+        showToast("Appel décroché — Audio actif");
+      } catch (err) {
+        showToast("Autorisez l'accès au microphone pour décrocher et entendre l'appel.");
+      }
     }
 
     async function verifierAppelsEntrants() {
@@ -1361,7 +1340,14 @@
         if (dernier.id_appel && dernier.id_appel !== state.lastKnownCallId) {
           state.lastKnownCallId = dernier.id_appel;
           const myName = state.compte?.nom_activite || state.compte?.nom_complet || "";
-          if (dernier.appelant_nom !== myName) {
+          if (dernier.statut === "appel_decroche" && state.appelActifInApp) {
+            state.appelDecroche = true;
+            const statutEl = document.getElementById("statut-appel-inapp");
+            if (statutEl) statutEl.textContent = `📞 Appel décroché par ${dernier.appelant_nom || "correspondant"}`;
+          } else if (dernier.statut === "appel_termine") {
+            arreterSonnerieAppel();
+            arreterAppelDirectInApp();
+          } else if (dernier.appelant_nom !== myName && dernier.statut !== "ligne_ouverte") {
             demarrerSonnerieAppelEntrant(`📞 Appel entrant de ${dernier.appelant_nom || "Client Vandooz"}`, true);
           }
         }
@@ -1415,7 +1401,7 @@
         ? state.reglement
         : [
             { titre: "1. Objet de la plateforme Vandooz", contenu: "Vandooz met en relation acheteurs, boutiques, créateurs de boutiques et livreurs vérifiés. Chaque boutique est responsable de la conformité et de la disponibilité de ses articles." },
-            { titre: "2. Paiements, abonnements & Vandooz Ads", contenu: "Articles illimité : 2 500 FCFA/mois. Badge vérifié : 5 000 FCFA (paiement unique). Vandooz Ads : 500 FCFA/jour selon la cible choisie." },
+            { titre: "2. Promotions, abonnements & validation", contenu: "Les demandes de promotion et d'abonnement sont enregistrées et vérifiées par l'administration Vandooz." },
             { titre: "3. Livreurs & sécurité", contenu: "Les livreurs inscrits doivent fournir des informations et photos conformes à leur identité et à leur véhicule/engin." },
             { titre: "4. Comportement & litiges", contenu: "Les échanges sur la messagerie et l'espace Contacté nous doivent rester courtois." }
           ];
@@ -1429,131 +1415,67 @@
     }
 
     /* ======================================================================
-       ABONNEMENT ARTICLES ILLIMITE (2500/MOIS) & VANDOOZ ADS (500 FCFA/JOUR)
+       PROMOUVOIR (BOUTIQUE OU ARTICLES) + ENREGISTREMENT DANS GOOGLE SHEET
        ====================================================================== */
-    async function activerAjoutIllimite2500() {
-      if (!state.compte || !state.compte.id_compte) return showToast("Connecte-toi à ta boutique.");
-      try {
-        await API.majProfilBoutique({
-          id_compte: state.compte.id_compte,
-          plan: "pro",
-          articles_illimite: true
-        });
-        state.compte.plan = "pro";
-        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ sessionType: state.sessionType, compte: state.compte }));
-        afficherHeaderCompte();
-        showToast("Ajout illimité (2 500 FCFA/mois) activé !");
-      } catch (err) {
-        showToast("Erreur : " + err.message);
-      }
-    }
-
     function choisirCibleAds(cible, btnEl) {
       state.adsCible = cible;
       if (btnEl && btnEl.parentElement) {
         btnEl.parentElement.querySelectorAll(".choice-chip").forEach(b => b.classList.toggle("active", b.dataset.val === cible));
       }
-      document.getElementById("ads-select-un-article").classList.toggle("hidden", cible !== "un_article");
-      document.getElementById("ads-select-plusieurs-articles").classList.toggle("hidden", cible !== "plusieurs_articles");
+      document.getElementById("ads-select-articles-box").classList.toggle("hidden", cible !== "articles");
       peuplerSelecteursArticlesAds();
       mettreAJourLienVandoozAds();
     }
 
     function peuplerSelecteursArticlesAds() {
-      const sel = document.getElementById("ads-un-article-select");
       const box = document.getElementById("ads-plusieurs-checkboxes");
       const items = state.catalogue || [];
-
-      if (sel) {
-        sel.innerHTML = items.length
-          ? items.map(it => `<option value="${escapeHtml(it.id_item)}">${escapeHtml(it.titre)} — ${formatMontant(it.prix_unitaire)}</option>`).join("")
-          : `<option value="">Aucun article dans le catalogue</option>`;
-      }
-
-      if (box) {
-        box.innerHTML = items.length
-          ? items.map(it => `
-              <label class="multi-select-row">
-                <input type="checkbox" class="ads-multi-cb" value="${escapeHtml(it.id_item)}" onchange="mettreAJourLienVandoozAds()" />
-                <span>${escapeHtml(it.titre)} (${formatMontant(it.prix_unitaire)})</span>
-              </label>
-            `).join("")
-          : `<p style="font-size:.78rem;color:var(--muted);">Ajoute d'abord des articles dans ton catalogue.</p>`;
-      }
+      if (!box) return;
+      box.innerHTML = items.length
+        ? items.map(it => `
+            <label class="multi-select-row">
+              <input type="checkbox" class="ads-multi-cb" value="${escapeHtml(it.id_item)}" data-titre="${escapeHtml(it.titre)}" onchange="mettreAJourLienVandoozAds()" />
+              <span>${escapeHtml(it.titre)} (${formatMontant(it.prix_unitaire)})</span>
+            </label>
+          `).join("")
+        : `<p style="font-size:.78rem;color:var(--muted);">Ajoute d'abord des articles dans ton catalogue.</p>`;
     }
 
     function calculerMontantVandoozAds() {
       const jours = Math.max(1, Number(document.getElementById("ads-nb-jours")?.value || 1));
-      let multiplicateur = 1;
-      if (state.adsCible === "plusieurs_articles") {
-        const coches = document.querySelectorAll(".ads-multi-cb:checked").length;
-        multiplicateur = Math.max(1, coches);
-      } else if (state.adsCible === "tout") {
-        multiplicateur = 2;
+      let nbCibles = 1;
+      if (state.adsCible === "articles") {
+        nbCibles = Math.max(1, document.querySelectorAll(".ads-multi-cb:checked").length);
       }
-      return jours * CONFIG.PRIX_ADS_PAR_JOUR * multiplicateur;
+      return jours * CONFIG.PRIX_ADS_PAR_JOUR * nbCibles;
     }
 
     function mettreAJourLienVandoozAds() {
-      const jours = Math.max(1, Number(document.getElementById("ads-nb-jours")?.value || 1));
       const montant = calculerMontantVandoozAds();
       const lien = construireLienWavePersonnalise(montant);
-
-      const resume = document.getElementById("ads-resume-prix");
-      if (resume) resume.textContent = `${formatMontant(montant)} (${jours} j)`;
-
-      const apercu = document.getElementById("ads-lien-wave-apercu");
-      if (apercu) apercu.textContent = lien;
-
       const btnPay = document.getElementById("btn-payer-vandooz-ads");
       if (btnPay) btnPay.href = lien;
     }
 
-    function lancerCampagneVandoozAds() {
+    async function enregistrerDemandePromotionDansSheet() {
       const jours = Math.max(1, Number(document.getElementById("ads-nb-jours")?.value || 1));
       const montant = calculerMontantVandoozAds();
-      const lien = construireLienWavePersonnalise(montant);
+      const lienWave = construireLienWavePersonnalise(montant);
+      const articlesCoches = Array.from(document.querySelectorAll(".ads-multi-cb:checked")).map(cb => cb.dataset.titre || cb.value);
 
-      let detailsCible = "Boutique entière";
-      if (state.adsCible === "un_article") {
-        const idSel = document.getElementById("ads-un-article-select")?.value;
-        const art = (state.catalogue || []).find(i => i.id_item === idSel);
-        detailsCible = `1 article : ${art?.titre || "Article"}`;
-      } else if (state.adsCible === "plusieurs_articles") {
-        const coches = Array.from(document.querySelectorAll(".ads-multi-cb:checked")).map(c => c.value);
-        detailsCible = `${Math.max(1, coches.length)} article(s) sélectionnés`;
-      } else if (state.adsCible === "tout") {
-        detailsCible = "Tout (Boutique + tous les articles)";
-      }
-
-      state.campagnesAds.unshift({
-        cible: detailsCible,
-        jours,
-        montant,
-        lien,
-        date: new Date().toLocaleDateString("fr-FR")
-      });
-
-      renderCampagnesAds();
-      showToast(`Campagne Vandooz Ads prête (${formatMontant(montant)})`);
-    }
-
-    function renderCampagnesAds() {
-      const el = document.getElementById("liste-campagnes-vandooz-ads");
-      if (!el) return;
-      if (!state.campagnesAds.length) {
-        el.innerHTML = "";
-        return;
-      }
-      el.innerHTML = state.campagnesAds.map(c => `
-        <div class="list-item">
-          <div class="list-item-header">
-            <strong>${escapeHtml(c.cible)}</strong>
-            <span class="badge badge-paye">${formatMontant(c.montant)} (${c.jours} j)</span>
-          </div>
-          <div style="font-size:.74rem;color:var(--muted);word-break:break-all;">${escapeHtml(c.lien)}</div>
-        </div>
-      `).join("");
+      try {
+        await API.enregistrerPromotionAds({
+          id_compte: state.compte?.id_compte || "",
+          nom_boutique: state.compte?.nom_activite || "",
+          telephone: state.compte?.telephone || "",
+          cible: state.adsCible,
+          articles_selectionnes: articlesCoches.join(", "),
+          jours,
+          montant_fcfa: montant,
+          lien_wave: lienWave,
+          statut: "en_attente_verification"
+        });
+      } catch (e) {}
     }
 
     /* ======================================================================
@@ -1561,18 +1483,23 @@
        ====================================================================== */
     async function basculerAppelDirectInApp() {
       const btn = document.getElementById("btn-appel-inapp");
+      const btnDec = document.getElementById("btn-decrocher-inapp");
       const statutEl = document.getElementById("statut-appel-inapp");
+      const etatAudio = document.getElementById("etat-audio-appel");
 
       if (!state.appelActifInApp) {
         try {
-          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-            state.localAudioStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
-          }
+          await activerAudioEtMicro();
           state.appelActifInApp = true;
+          state.appelDecroche = false;
+
           btn.textContent = "🔴 Raccrocher";
-          btn.classList.remove("btn-success");
+          btn.classList.remove("btn-primary", "btn-success");
           btn.classList.add("btn-danger-outline");
-          statutEl.textContent = `📞 Contacté nous actif avec ${state.activeChat?.nom || "Vandooz"}...`;
+          if (btnDec) btnDec.textContent = "✅ Décrocher";
+          statutEl.textContent = `📞 Appel émis vers ${state.activeChat?.nom || "Vandooz"}...`;
+          if (etatAudio) etatAudio.textContent = "En attente de décrochage — Audio prêt";
+
           jouerCycleSonnerieForte();
 
           await API.signalerAppel({
@@ -1584,12 +1511,12 @@
             agence: state.compte?.adresse || "Agence Centrale",
             statut: "appel_en_cours"
           });
-          showToast("Ligne Contacté nous ouverte");
+          showToast("Appel émis sur Vandooz");
         } catch (err) {
-          showToast("Autorisez le micro pour l'appel vocal sur l'app.");
+          showToast("Autorisez le micro pour émettre et recevoir l'appel.");
         }
       } else {
-        arreterAppelDirectInApp();
+        await refuserOuCouperAppelEntrant();
       }
     }
 
@@ -1598,17 +1525,25 @@
         state.localAudioStream.getTracks().forEach(t => t.stop());
         state.localAudioStream = null;
       }
+      const audioEl = document.getElementById("audio-appel-distant");
+      if (audioEl) audioEl.srcObject = null;
+
       state.appelActifInApp = false;
+      state.appelDecroche = false;
+
       const btn = document.getElementById("btn-appel-inapp");
+      const btnDec = document.getElementById("btn-decrocher-inapp");
       const statutEl = document.getElementById("statut-appel-inapp");
+      const etatAudio = document.getElementById("etat-audio-appel");
+
       if (btn) {
         btn.textContent = "📞 Contacté nous";
-        btn.classList.remove("btn-danger-outline");
-        btn.classList.add("btn-success");
+        btn.classList.remove("btn-danger-outline", "btn-success");
+        btn.classList.add("btn-primary");
       }
-      if (statutEl) {
-        statutEl.textContent = "📞 Ligne directe Vandooz prête";
-      }
+      if (btnDec) btnDec.textContent = "✅ Décrocher";
+      if (statutEl) statutEl.textContent = "📞 Ligne directe Vandooz prête";
+      if (etatAudio) etatAudio.textContent = "Audio prêt";
     }
 
     function ajouterNotificationRecue(titre, texte, threadKey = "support_vandooz") {
@@ -1775,7 +1710,7 @@
        MESSAGERIE DIRECTE + ASSISTANT IA
        ====================================================================== */
     function ouvrirChatSupportIA() {
-      ouvrirChatDirect({
+      return ouvrirChatDirect({
         threadKey: "support_vandooz",
         type: "support",
         id: "SUPPORT",
@@ -1786,7 +1721,7 @@
 
     function ouvrirChatInterlocuteur(type, id, nom) {
       const safeKey = `chat_${type}_${id || nom}`.replace(/[^a-zA-Z0-9_-]/g, "_");
-      ouvrirChatDirect({
+      return ouvrirChatDirect({
         threadKey: safeKey,
         type,
         id: id || nom,
@@ -1881,7 +1816,7 @@
           ? `<div class="chat-msg chat-msg-ai">
                <div class="chat-meta">🤖 Assistant IA Vandooz</div>
                Bonjour ! Avant tout, dis-moi :<br>
-               1. Cherches-tu à <strong>ouvrir/gérer une boutique</strong>, trouver un <strong>créateur</strong>, devenir/trouver un <strong>livreur</strong> ou gérer un <strong>paiement/Vandooz Ads</strong> ?<br>
+               1. Cherches-tu à <strong>ouvrir/gérer une boutique</strong>, trouver un <strong>créateur</strong>, devenir/trouver un <strong>livreur</strong> ou gérer un <strong>paiement/promotion</strong> ?<br>
                2. Quel est ton besoin ou ta question exacte sur l'application ?
              </div>`
           : `<div class="chat-msg chat-msg-other"><div class="chat-meta">Vandooz</div>Démarre la discussion ou clique sur Contacté nous.</div>`;
@@ -1919,8 +1854,7 @@
         mettreAJourVisibiliteBoutonsEscalade(true);
         document.getElementById("chat-banniere-mode").textContent = "⚠️ Question complexe : demande un agent Vandooz ou utilise Contacté nous.";
         return {
-          texte:
-            "Cette question demande un suivi particulier. Tu peux demander un agent Vandooz ou cliquer sur Contacté nous."
+          texte: "Cette question demande un suivi particulier. Tu peux demander un agent Vandooz ou cliquer sur Contacté nous."
         };
       }
 
@@ -2113,7 +2047,7 @@
       chargerAnnoncesEtReglement();
       bindEvents();
 
-      setInterval(verifierAppelsEntrants, 8000);
+      setInterval(verifierAppelsEntrants, 7000);
 
       const params = new URLSearchParams(window.location.search);
       if (params.get("boutique")) chargerVueVitrineClient(params.get("boutique"));
@@ -2300,9 +2234,7 @@
         document.getElementById("prev-cr-photo").classList.add("hidden");
         document.getElementById("form-inscription-createur").classList.add("hidden");
         chargerCreateursEtLivreurs();
-      } catch (err) {
-        showToast("Erreur : " + err.message);
-      }
+      } catch (err) { showToast("Erreur : " + err.message); }
     }
 
     async function handleCreerProfilLivreur() {
@@ -2338,9 +2270,7 @@
         showToast("Inscription livreur enregistrée !");
         document.getElementById("form-inscription-livreur").classList.add("hidden");
         chargerCreateursEtLivreurs();
-      } catch (err) {
-        showToast("Erreur : " + err.message);
-      }
+      } catch (err) { showToast("Erreur : " + err.message); }
     }
 
     async function chargerCreateursEtLivreurs() {
@@ -2578,7 +2508,7 @@
 
       const titrePlan = document.getElementById("titre-plan-actuel");
       const badgePlanCarte = document.getElementById("badge-plan-carte");
-      if (titrePlan) titrePlan.textContent = estPro ? "Articles illimité (Actif)" : "Gratuit";
+      if (titrePlan) titrePlan.textContent = estPro ? "Produits illimité" : "Gratuit";
       if (badgePlanCarte) {
         badgePlanCarte.textContent = estPro ? "ILLIMITÉ" : "GRATUIT";
         badgePlanCarte.classList.toggle("pro", estPro);
