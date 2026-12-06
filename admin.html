@@ -3,359 +3,391 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vandooz Admin — Direction, Tableur Sheet, Annonces & Gestion</title>
+  <title>Vandooz Admin — Direction Générale</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f8fafc;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --primary: #4f46e5;
+      --primary-dark: #3730a3;
       --primary-soft: #eef2ff;
       --success: #059669;
       --success-soft: #ecfdf5;
       --warning: #b45309;
+      --warn-soft: #fef3c7;
       --danger: #dc2626;
       --border: #e2e8f0;
       --radius: 14px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, .05);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
-      padding-bottom: 40px;
+      padding-bottom: 48px;
     }
-    @keyframes pulseRing {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(5,150,105,.55); }
-      50% { transform: scale(1.02); box-shadow: 0 0 0 12px rgba(5,150,105,0); }
+
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .spinning { animation: spin .7s linear infinite; }
+
+    @keyframes bellShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      15% { transform: rotate(18deg) scale(1.14); }
+      30% { transform: rotate(-16deg) scale(1.14); }
+      45% { transform: rotate(12deg) scale(1.08); }
+      60% { transform: rotate(-10deg) scale(1.05); }
+      75% { transform: rotate(6deg) scale(1.02); }
     }
+    .bell-ringing {
+      animation: bellShake .75s ease-in-out 4;
+      background: #fef3c7 !important;
+      border-color: #f59e0b !important;
+    }
+
     .topbar {
-      background: #0f172a; color: #fff; padding: 12px 16px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      position: sticky; top: 0; z-index: 20;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #1e293b;
     }
-    .topbar h1 { font-size: 1rem; font-weight: 800; }
-    .topbar small { color: #94a3b8; font-size: .74rem; display: block; }
-    .container { max-width: 1040px; margin: 0 auto; padding: 14px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 15px; margin-bottom: 12px;
+    .topbar-left h1 { font-size: .98rem; font-weight: 800; line-height: 1.25; }
+    .topbar-left small { font-size: .74rem; color: #cbd5e1; display: block; }
+    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .icon-btn {
+      position: relative;
+      height: 36px;
+      min-width: 36px;
+      padding: 0 9px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
     }
-    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .icon-btn:hover { background: #334155; }
+    .notif-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--danger);
+      color: #fff;
+      font-size: .64rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container { max-width: 920px; margin: 0 auto; padding: 14px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
     @media (min-width: 720px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
     .stat-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
     }
-    .stat-box .label { font-size: .74rem; color: var(--muted); }
-    .stat-box .value { font-size: 1.15rem; font-weight: 800; margin-top: 3px; color: var(--primary); }
+    .stat-box .label { font-size: .74rem; color: var(--muted); font-weight: 600; }
+    .stat-box .value { font-size: 1.18rem; font-weight: 800; margin-top: 4px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .section-header h2, .section-header h3 { font-size: .98rem; font-weight: 800; }
+
     .form-group { margin-bottom: 10px; }
     .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 8px; }
-    @media (min-width: 600px) { .form-grid-2 { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 640px) { .form-grid-2 { grid-template-columns: 1fr 1fr; } }
+
     label { display: block; font-size: .78rem; font-weight: 600; margin-bottom: 4px; color: #334155; }
-    input, select {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
-      font-size: .88rem; font-family: inherit; background: #f8fafc;
+    input, textarea, select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: .86rem;
+      font-family: inherit;
+      background: #f8fafc;
+      color: var(--text);
     }
+    textarea { min-height: 68px; resize: vertical; }
+
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 14px; border: none; border-radius: 10px; font-size: .84rem;
-      font-weight: 700; cursor: pointer; text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: .84rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-    .btn-sm { padding: 6px 10px; font-size: .76rem; border-radius: 8px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .list-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 8px; background: #fff; }
-    .list-item-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .badge { font-size: .68rem; padding: 3px 8px; border-radius: 999px; font-weight: 700; background: var(--primary-soft); color: var(--primary); }
-    .badge-ok { background: var(--success-soft); color: var(--success); }
-    .hidden { display: none !important; }
-    .toast {
-      position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 10px; font-size: .82rem; z-index: 50;
-    }
-    .call-banner {
-      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
-      padding: 10px 12px; border-radius: 10px; margin-bottom: 12px;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-      font-size: .82rem; font-weight: 600;
-    }
-    .incoming-call-banner {
-      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 24px); max-width: 480px;
-      background: #065f46; color: #fff; border: 2px solid #34d399;
-      border-radius: 16px; padding: 14px; z-index: 60;
-      animation: pulseRing 1.2s infinite;
-      box-shadow: 0 18px 40px rgba(0,0,0,.35);
-    }
+    .btn-sm { padding: 7px 11px; font-size: .78rem; border-radius: 8px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 
-    .sheet-toolbar {
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+    .list-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: .68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-info { background: var(--primary-soft); color: var(--primary-dark); }
+    .badge-ok { background: var(--success-soft); color: #047857; }
+    .badge-warn { background: var(--warn-soft); color: var(--warning); }
+
+    .chat-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 10px;
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       margin-bottom: 10px;
     }
-    .sheet-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
-    table.sheet-grid { width: 100%; border-collapse: collapse; font-size: .78rem; }
-    table.sheet-grid th, table.sheet-grid td { border: 1px solid #cbd5e1; padding: 4px 6px; min-width: 110px; }
-    table.sheet-grid th { background: #e2e8f0; color: #0f172a; font-weight: 800; text-align: left; }
-    .sheet-cell-input {
-      width: 100%; border: none; background: transparent; padding: 4px;
-      font-size: .78rem; font-family: inherit; color: #0f172a; outline: none;
+    .chat-msg { max-width: 86%; padding: 8px 11px; border-radius: 12px; font-size: .82rem; }
+    .chat-msg-admin { align-self: flex-end; background: var(--primary); color: #fff; }
+    .chat-msg-user { align-self: flex-start; background: #fff; border: 1px solid var(--border); }
+    .chat-meta { font-size: .66rem; opacity: .78; font-weight: 700; margin-bottom: 2px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, .55);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
     }
-    .sheet-cell-input:focus { background: #eef2ff; box-shadow: inset 0 0 0 1.5px var(--primary); }
-    .annonce-preview-img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); }
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, .25);
+    }
+
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: .82rem;
+      font-weight: 600;
+      z-index: 90;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .25);
+    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <audio id="adm-audio-distant" autoplay playsinline></audio>
-
-  <div id="adm-banniere-appel-entrant" class="incoming-call-banner hidden">
-    <div style="font-weight:800;font-size:.95rem;margin-bottom:4px;">📞 Appel entrant client Vandooz</div>
-    <div id="adm-texte-appel-entrant" style="font-size:.82rem;opacity:.95;margin-bottom:10px;">Un client appelle...</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button type="button" class="btn btn-sm" style="background:#fff;color:#065f46;font-weight:800;" onclick="repondreAppelEntrantAdmin()">📞 Décrocher</button>
-      <button type="button" class="btn btn-sm" style="background:#dc2626;color:#fff;" onclick="arreterSonnerieAdmin()">🔕 Couper</button>
-    </div>
-  </div>
-
   <header class="topbar">
-    <div>
-      <h1 id="admin-titre-top">Vandooz Admin</h1>
-      <small id="admin-sous-titre-top">Portail personnel & direction</small>
+    <div class="topbar-left">
+      <h1>Vandooz Admin — Direction Générale Vandooz</h1>
+      <small>Réception messages, réponses, boutiques, promotions & livreurs</small>
     </div>
-    <div style="display:flex;gap:6px;">
-      <a href="index.html" class="btn btn-outline btn-sm">Vitrine Vandooz</a>
-      <button type="button" class="btn btn-outline btn-sm hidden" id="btn-admin-logout" onclick="logoutAdmin()">Déconnexion</button>
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn" id="btn-admin-cloche" title="Messages reçus & Cloche">
+        🔔<span class="notif-badge hidden" id="admin-notif-badge">0</span>
+      </button>
+      <button type="button" class="icon-btn" id="btn-admin-refresh" title="Actualiser">↻</button>
+      <a class="icon-btn" href="index.html" title="Vitrine Vandooz">Vitrine</a>
     </div>
   </header>
 
-  <div id="toast" class="toast hidden"></div>
+  <div id="admin-toast" class="toast hidden"></div>
+
+  <!-- MODALE CLOCHE & MESSAGES REÇUS -->
+  <div id="modal-admin-messages" class="modal-backdrop hidden" onclick="fermerModaleAdminMsgSiBackdrop(event)">
+    <div class="modal-box">
+      <div class="section-header">
+        <h3>🔔 Messages reçus — Équipe Vandooz</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleAdminMsg()">×</button>
+      </div>
+      <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="sonnerClocheAdmin(true)">🔔 Tester la cloche</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="chargerMessagesAdmin(true)">↻ Recharger les messages</button>
+      </div>
+      <div id="admin-modal-messages-liste">Chargement...</div>
+    </div>
+  </div>
+
+  <!-- MODALE RÉPONSE DIRECTE -->
+  <div id="modal-admin-repondre" class="modal-backdrop hidden" onclick="fermerModaleReponseSiBackdrop(event)">
+    <div class="modal-box">
+      <div class="section-header">
+        <h3 id="admin-reponse-titre">Répondre</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleReponse()">×</button>
+      </div>
+      <div id="admin-reponse-historique" class="chat-box"></div>
+      <div class="form-group">
+        <label>Votre réponse</label>
+        <textarea id="admin-reponse-texte" placeholder="Écrire une réponse directe..."></textarea>
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-admin-envoyer-reponse" onclick="envoyerReponseAdmin()">Envoyer la réponse</button>
+    </div>
+  </div>
 
   <main class="container">
-    <section id="admin-login-section" class="card" style="max-width:440px;margin:20px auto;">
-      <h2 style="margin-bottom:10px;">Connexion Personnel Vandooz</h2>
-      <div class="form-group">
-        <label>Téléphone</label>
-        <input type="tel" id="adm-tel" placeholder="Ex. 0768485172" />
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="label">Messages reçus</div>
+        <div class="value" id="stat-admin-messages">0</div>
       </div>
-      <div class="form-group">
-        <label>Code PIN</label>
-        <input type="password" id="adm-pin" placeholder="Votre code PIN" />
+      <div class="stat-box">
+        <div class="label">Boutiques actives</div>
+        <div class="value" id="stat-admin-boutiques">0</div>
       </div>
-      <button type="button" class="btn btn-primary" style="width:100%;" onclick="loginAdmin()">Se connecter à Vandooz Admin</button>
+      <div class="stat-box">
+        <div class="label">Promotions / Demandes</div>
+        <div class="value" id="stat-admin-promotions">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Livreurs & Créateurs</div>
+        <div class="value" id="stat-admin-partenaires">0</div>
+      </div>
+    </div>
+
+    <!-- BOÎTE DE RÉCEPTION & RÉPONSE DIRECTE -->
+    <section class="card" id="bloc-messages-admin">
+      <div class="section-header">
+        <h2>💬 Messages entrants & Réponses</h2>
+        <button type="button" class="btn btn-primary btn-sm" onclick="chargerMessagesAdmin(true)">Actualiser le flux</button>
+      </div>
+      <div id="liste-messages-admin">
+        <p style="color:var(--muted);font-size:.84rem;">Chargement des messages...</p>
+      </div>
     </section>
 
-    <section id="admin-dashboard-section" class="hidden">
-      <div class="call-banner">
-        <span id="admin-call-status">📞 Ligne directe Vandooz prête (réception & appel clients)</span>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-outline btn-sm" onclick="decrocherAppelAdminDirect()">✅ Décrocher</button>
-          <button type="button" class="btn btn-success btn-sm" id="btn-admin-toggle-call" onclick="toggleAdminCall()">📞 Ouvrir ligne audio</button>
-        </div>
+    <!-- ANNONCES DÉFILANTES (TEXTE + IMAGE) -->
+    <section class="card">
+      <div class="section-header">
+        <h2>📢 Annonces défilantes (Texte + Image)</h2>
       </div>
-
-      <div id="bloc-kpis-croissance" class="hidden">
-        <div class="stats-grid">
-          <div class="stat-box"><div class="label">Volume encaissé</div><div class="value" id="adm-kpi-encaisse">0 FCFA</div></div>
-          <div class="stat-box"><div class="label">Boutiques actives</div><div class="value" id="adm-kpi-boutiques">0</div></div>
-          <div class="stat-box"><div class="label">Badges vérifiés</div><div class="value" id="adm-kpi-verifiees">0</div></div>
-          <div class="stat-box"><div class="label">Commandes totales</div><div class="value" id="adm-kpi-commandes">0</div></div>
-        </div>
+      <div class="form-group">
+        <label>Texte de l'annonce défilante</label>
+        <input type="text" id="admin-annonce-texte" placeholder="Ex. Promotion spéciale Vandooz" />
       </div>
-
-      <div id="bloc-annonces-dg" class="card hidden">
-        <h3 style="margin-bottom:10px;">📢 Annonces défilantes (Texte + Image)</h3>
-        <div class="form-grid-2">
-          <div class="form-group">
-            <label>Texte de l'annonce défilante</label>
-            <input type="text" id="ann-texte" placeholder="Ex. Promotion spéciale Vandooz" />
-          </div>
-          <div class="form-group">
-            <label>Image de l'annonce (optionnel)</label>
-            <input type="file" id="ann-image-file" accept="image/*" onchange="handleAnnonceImageUpload(event)" />
-          </div>
-        </div>
-        <div id="ann-image-apercu" class="hidden" style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-          <img id="ann-img-tag" class="annonce-preview-img" alt="Aperçu annonce" />
-          <span style="font-size:.76rem;color:var(--success);font-weight:700;">Image prête pour l'annonce</span>
-        </div>
-        <button type="button" class="btn btn-primary btn-sm" onclick="ajouterAnnonceDefilante()">Publier l'annonce défilante</button>
-        <div id="adm-liste-annonces" style="margin-top:10px;"></div>
+      <div class="form-group">
+        <label>Image de l'annonce (optionnel)</label>
+        <input type="file" id="admin-annonce-file" accept="image/*" onchange="handleAdminAnnonceImage(event)" />
       </div>
+      <button type="button" class="btn btn-primary" onclick="publierAnnonceAdmin()">Publier l'annonce défilante</button>
+    </section>
 
-      <div id="bloc-editeur-sheet-dg" class="card hidden">
-        <div class="sheet-toolbar">
-          <h3>📊 Éditeur Google Sheet (Modification directe)</h3>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-            <select id="sheet-onglet-select" style="width:auto;" onchange="renderSheetTable()">
-              <option value="comptes">comptes (Boutiques)</option>
-              <option value="promotions_ads">promotions_ads (Promotions)</option>
-              <option value="personnel_vandooz">personnel_vandooz (Équipe)</option>
-              <option value="commandes">commandes</option>
-              <option value="paiements">paiements</option>
-              <option value="annonces">annonces</option>
-            </select>
-            <button type="button" class="btn btn-outline btn-sm" onclick="ajouterLigneSheetLocale()">+ Nouvelle ligne</button>
-            <button type="button" class="btn btn-success btn-sm" onclick="enregistrerModificationsSheet()">💾 Enregistrer dans Sheet</button>
-          </div>
-        </div>
-        <div class="sheet-scroll">
-          <table class="sheet-grid" id="sheet-table-grid"></table>
-        </div>
+    <!-- BOUTIQUES, PROMOTIONS, LIVREURS & CRÉATEURS -->
+    <section class="card">
+      <div class="section-header">
+        <h2>🏪 Boutiques & Promotions enregistrées</h2>
       </div>
-
-      <div id="bloc-boutiques-badges" class="card hidden">
-        <h3 style="margin-bottom:10px;">Boutiques — Badges de vérification & Mise en avant</h3>
-        <div id="adm-liste-boutiques">Chargement...</div>
+      <div id="liste-boutiques-admin">
+        <p style="color:var(--muted);font-size:.84rem;">Chargement...</p>
       </div>
+      <div id="liste-promotions-admin" style="margin-top:10px;"></div>
+    </section>
 
-      <div id="bloc-messages-appels" class="card hidden">
-        <h3 style="margin-bottom:10px;">Messages & Appels clients Vandooz</h3>
-        <div id="adm-liste-appels" style="margin-bottom:12px;"></div>
-        <div id="adm-liste-messages"></div>
+    <section class="card">
+      <div class="section-header">
+        <h2>🛵 Livreurs & Créateurs inscrits</h2>
       </div>
-
-      <div id="bloc-gestion-personnel" class="card hidden">
-        <h3 style="margin-bottom:10px;">Équipe & Personnel Vandooz (Direction générale)</h3>
-        <div class="form-grid-2">
-          <div class="form-group"><label>Nom complet</label><input type="text" id="stf-nom" placeholder="Ex. Koné Awa" /></div>
-          <div class="form-group"><label>Téléphone</label><input type="tel" id="stf-tel" placeholder="Ex. 0700000000" /></div>
-        </div>
-        <div class="form-grid-2">
-          <div class="form-group"><label>Code PIN</label><input type="password" id="stf-pin" placeholder="Ex. 1122" /></div>
-          <div class="form-group">
-            <label>Titre / Rôle</label>
-            <select id="stf-role">
-              <option value="agent_vandooz">Agent Vandooz</option>
-              <option value="chef_agence">Chef d'agence Vandooz</option>
-              <option value="secretariat">Secrétariat Vandooz</option>
-              <option value="comptabilite">Comptabilité Vandooz</option>
-              <option value="gestionnaire">Gestionnaire Vandooz</option>
-              <option value="directeur_general">Directeur général</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group"><label>Agence</label><input type="text" id="stf-agence" placeholder="Ex. Agence Port-Bouët" /></div>
-        <button type="button" class="btn btn-success" onclick="ajouterMembrePersonnel()">Ajouter ce membre du personnel</button>
-        <div id="adm-liste-personnel" style="margin-top:12px;"></div>
+      <div id="liste-livreurs-createurs-admin">
+        <p style="color:var(--muted);font-size:.84rem;">Chargement...</p>
       </div>
     </section>
   </main>
 
   <script>
     const ADMIN_CONFIG = {
-      SCRIPT_URL: "https://script.google.com/macros/s/AKfycbz1xcsI5qxIjO1i5bMQBpmKRDt-3xMltBegKE2p1IDs3A8AcMC1QrOhTmNGYBDWUAWD/exec",
-      SESSION_KEY: "vandooz_admin_session_v1"
+      SCRIPT_URL: "https://script.google.com/macros/s/AKfycbz1xcsI5qxIjO1i5bMQBpmKRDt-3xMltBegKE2p1IDs3A8AcMC1QrOhTmNGYBDWUAWD/exec"
     };
 
-    let admState = {
-      membre: null,
-      overview: null,
-      annonceImageDataUrl: "",
-      sheetRowsCache: {},
-      callActive: false,
-      stream: null,
-      ringInterval: null,
-      lastCallId: ""
+    let adminState = {
+      messages: [],
+      boutiques: [],
+      promotions: [],
+      livreurs: [],
+      createurs: [],
+      seenIds: {},
+      unreadCount: 0,
+      activeThread: null,
+      annonceImage: ""
     };
 
-    function jouerCycleSonnerieForteAdmin() {
-      try {
-        if (navigator.vibrate) navigator.vibrate([450, 150, 450, 150, 600]);
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-        [
-          { freq: 987.77, start: 0.00, dur: 0.14 },
-          { freq: 1318.51, start: 0.15, dur: 0.14 },
-          { freq: 987.77, start: 0.30, dur: 0.14 },
-          { freq: 1318.51, start: 0.45, dur: 0.22 },
-          { freq: 1567.98, start: 0.72, dur: 0.28 }
-        ].forEach(n => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(n.freq, now + n.start);
-          gain.gain.setValueAtTime(0.001, now + n.start);
-          gain.gain.exponentialRampToValueAtTime(1.0, now + n.start + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + n.start + n.dur);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + n.start);
-          osc.stop(now + n.start + n.dur + 0.03);
-        });
-      } catch (e) {}
-    }
-
-    function demarrerSonnerieAdmin(msg = "Appel entrant client Vandooz", showBan = true) {
-      arreterSonnerieAdmin();
-      jouerCycleSonnerieForteAdmin();
-      admState.ringInterval = setInterval(jouerCycleSonnerieForteAdmin, 2100);
-      if (showBan) {
-        document.getElementById("adm-texte-appel-entrant").textContent = msg;
-        document.getElementById("adm-banniere-appel-entrant").classList.remove("hidden");
-      }
-    }
-
-    function arreterSonnerieAdmin() {
-      if (admState.ringInterval) {
-        clearInterval(admState.ringInterval);
-        admState.ringInterval = null;
-      }
-      if (navigator.vibrate) navigator.vibrate(0);
-      document.getElementById("adm-banniere-appel-entrant").classList.add("hidden");
-    }
-
-    async function activerAudioAdmin() {
-      const audioEl = document.getElementById("adm-audio-distant");
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        throw new Error("Micro non supporté");
-      }
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-        video: false
-      });
-      admState.stream = stream;
-      if (audioEl) {
-        audioEl.srcObject = stream;
-        audioEl.muted = false;
-        audioEl.volume = 1.0;
-        await audioEl.play().catch(() => {});
-      }
-    }
-
-    async function decrocherAppelAdminDirect() {
-      arreterSonnerieAdmin();
-      try {
-        if (!admState.stream) await activerAudioAdmin();
-        admState.callActive = true;
-        document.getElementById("btn-admin-toggle-call").textContent = "🔴 Raccrocher";
-        document.getElementById("admin-call-status").textContent = "📞 Appel décroché — Audio actif avec le client";
-        await admApi("signalerAppel", {
-          appel: {
-            thread_key: "support_vandooz",
-            appelant_nom: admState.membre?.nom_complet || "Personnel Vandooz",
-            appelant_role: admState.membre?.titre_role || "staff",
-            cible_nom: "Client Vandooz",
-            cible_type: "client",
-            agence: admState.membre?.agence || "Agence Centrale",
-            statut: "appel_decroche"
-          }
-        });
-        showToast("Appel décroché");
-      } catch (e) {
-        showToast("Autorisez le micro pour décrocher et écouter l'appel.");
-      }
-    }
-
-    async function repondreAppelEntrantAdmin() {
-      await decrocherAppelAdminDirect();
-    }
-
-    async function admApi(action, payload = {}) {
+    async function appelApiAdmin(action, payload = {}) {
       const res = await fetch(ADMIN_CONFIG.SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -366,364 +398,323 @@
       return data;
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      const saved = localStorage.getItem(ADMIN_CONFIG.SESSION_KEY);
-      if (saved) {
-        try {
-          admState.membre = JSON.parse(saved);
-          if (admState.membre?.titre_role) enterAdminDashboard();
-        } catch (e) {}
-      }
-    });
-
-    async function loginAdmin() {
-      const tel = document.getElementById("adm-tel").value.trim();
-      const pin = document.getElementById("adm-pin").value.trim();
-      if (!tel || !pin) return showToast("Téléphone et PIN requis.");
+    function sonnerClocheAdmin(afficherToast = false) {
       try {
-        const res = await admApi("connexionPersonnelVandooz", { telephone: tel, pin });
-        admState.membre = res.membre;
-        localStorage.setItem(ADMIN_CONFIG.SESSION_KEY, JSON.stringify(admState.membre));
-        enterAdminDashboard();
-      } catch (err) { showToast("Erreur : " + err.message); }
-    }
-
-    function logoutAdmin() {
-      localStorage.removeItem(ADMIN_CONFIG.SESSION_KEY);
-      window.location.reload();
-    }
-
-    async function enterAdminDashboard() {
-      document.getElementById("admin-login-section").classList.add("hidden");
-      document.getElementById("admin-dashboard-section").classList.remove("hidden");
-      document.getElementById("btn-admin-logout").classList.remove("hidden");
-
-      const role = admState.membre.titre_role;
-      const roleLabels = {
-        directeur_general: "Directeur général (Vue globale & Sheet)",
-        agent_vandooz: "Agent Vandooz (Messages & Appels clients)",
-        chef_agence: "Chef d'agence Vandooz (Badges & Agence)",
-        secretariat: "Secrétariat Vandooz (Chiffres & Suivi)",
-        comptabilite: "Comptabilité Vandooz (Encaissements & Croissance)",
-        gestionnaire: "Gestionnaire Vandooz (Chiffres & Croissance)"
-      };
-
-      document.getElementById("admin-titre-top").textContent = `Vandooz Admin — ${admState.membre.nom_complet}`;
-      document.getElementById("admin-sous-titre-top").textContent = `${roleLabels[role] || role} • ${admState.membre.agence || ""}`;
-
-      const voitChiffres = ["directeur_general", "secretariat", "comptabilite", "gestionnaire"].includes(role);
-      const peutBadgesEtMiseEnAvant = ["directeur_general", "chef_agence"].includes(role);
-      const voitMessagesEtAppels = ["directeur_general", "agent_vandooz", "chef_agence", "secretariat"].includes(role);
-      const estDG = role === "directeur_general";
-
-      document.getElementById("bloc-kpis-croissance").classList.toggle("hidden", !voitChiffres);
-      document.getElementById("bloc-boutiques-badges").classList.toggle("hidden", !peutBadgesEtMiseEnAvant);
-      document.getElementById("bloc-messages-appels").classList.toggle("hidden", !voitMessagesEtAppels);
-      document.getElementById("bloc-gestion-personnel").classList.toggle("hidden", !estDG);
-      document.getElementById("bloc-annonces-dg").classList.toggle("hidden", !estDG);
-      document.getElementById("bloc-editeur-sheet-dg").classList.toggle("hidden", !estDG);
-
-      await refreshAdminOverview();
-      setInterval(refreshAdminOverview, 7000);
-    }
-
-    async function refreshAdminOverview() {
-      try {
-        const res = await admApi("getAdminOverview");
-        admState.overview = res;
-
-        const appels = res.appels || [];
-        if (appels.length) {
-          const last = appels[appels.length - 1];
-          if (!admState.lastCallId) {
-            admState.lastCallId = last.id_appel || "";
-          } else if (last.id_appel && last.id_appel !== admState.lastCallId) {
-            admState.lastCallId = last.id_appel;
-            if (last.appelant_nom !== admState.membre?.nom_complet && last.statut === "appel_en_cours") {
-              demarrerSonnerieAdmin(`📞 Appel entrant de ${last.appelant_nom || "Client"} (${last.agence || ""})`, true);
-            }
-          }
+        const bell = document.getElementById("btn-admin-cloche");
+        if (bell) {
+          bell.classList.remove("bell-ringing");
+          void bell.offsetWidth;
+          bell.classList.add("bell-ringing");
         }
-        renderAdminViews();
-      } catch (err) {}
+        if (navigator.vibrate) navigator.vibrate([350, 100, 350, 100, 500]);
+
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          const notes = [
+            { f: 1174.66, t: 0.00, d: 0.14 },
+            { f: 1567.98, t: 0.14, d: 0.16 },
+            { f: 1174.66, t: 0.32, d: 0.14 },
+            { f: 1760.00, t: 0.48, d: 0.28 }
+          ];
+          notes.forEach(n => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(n.f, now + n.t);
+            gain.gain.setValueAtTime(0.001, now + n.t);
+            gain.gain.exponentialRampToValueAtTime(1.0, now + n.t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + n.t + n.d);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + n.t);
+            osc.stop(now + n.t + n.d + 0.04);
+          });
+        }
+      } catch (e) {}
+      if (afficherToast) showAdminToast("🔔 Cloche Vandooz Admin testée !");
     }
 
-    function handleAnnonceImageUpload(e) {
+    function mettreAJourBadgeClocheAdmin() {
+      const badge = document.getElementById("admin-notif-badge");
+      if (!badge) return;
+      if (adminState.unreadCount > 0) {
+        badge.textContent = String(adminState.unreadCount);
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    function ouvrirModaleAdminMsg() {
+      adminState.unreadCount = 0;
+      mettreAJourBadgeClocheAdmin();
+      renderModaleMessagesAdmin();
+      document.getElementById("modal-admin-messages").classList.remove("hidden");
+    }
+    function fermerModaleAdminMsg() { document.getElementById("modal-admin-messages").classList.add("hidden"); }
+    function fermerModaleAdminMsgSiBackdrop(e) { if (e.target.id === "modal-admin-messages") fermerModaleAdminMsg(); }
+
+    async function chargerMessagesAdmin(playAlertIfNew = true) {
+      try {
+        const [ovRes, msgRes] = await Promise.all([
+          appelApiAdmin("getAdminOverview").catch(() => ({})),
+          appelApiAdmin("getMessages", { thread_key: "" }).catch(() => ({ messages: [] }))
+        ]);
+
+        const rawMsgs = []
+          .concat(ovRes.messages || [])
+          .concat(msgRes.messages || []);
+
+        const uniqueMap = new Map();
+        rawMsgs.forEach((m, idx) => {
+          const key = String(m.id_message || `${m.thread_key || ""}_${m.expediteur_nom || ""}_${m.texte || ""}_${m.date_creation || idx}`);
+          if (!uniqueMap.has(key)) uniqueMap.set(key, Object.assign({ _key: key }, m));
+        });
+
+        const entrants = Array.from(uniqueMap.values()).filter(m => {
+          const role = String(m.expediteur_role || "");
+          return !role.startsWith("webrtc_") && role !== "assistant_ia" && role !== "admin_vandooz";
+        });
+
+        let hasNew = false;
+        entrants.forEach(m => {
+          if (!adminState.seenIds[m._key]) {
+            adminState.seenIds[m._key] = true;
+            hasNew = true;
+            adminState.unreadCount += 1;
+          }
+        });
+
+        adminState.messages = entrants.slice().reverse();
+        document.getElementById("stat-admin-messages").textContent = String(entrants.length);
+        mettreAJourBadgeClocheAdmin();
+        renderListeMessagesAdmin();
+        renderModaleMessagesAdmin();
+
+        if (hasNew && playAlertIfNew) {
+          sonnerClocheAdmin(false);
+        }
+      } catch (e) {}
+    }
+
+    function renderListeMessagesAdmin() {
+      const box = document.getElementById("liste-messages-admin");
+      if (!box) return;
+      if (!adminState.messages.length) {
+        box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun message entrant pour le moment.</p>`;
+        return;
+      }
+
+      box.innerHTML = adminState.messages.slice(0, 20).map((m, i) => {
+        const exp = m.expediteur_nom || "Utilisateur";
+        const dest = m.destinataire_nom || m.destinataire_type || "Équipe Vandooz";
+        const tKey = m.thread_key || "support_vandooz";
+        return `
+          <div class="list-item">
+            <div class="list-item-header">
+              <strong>${escapeHtml(exp)} → ${escapeHtml(dest)}</strong>
+              <span class="badge badge-info">${escapeHtml(m.expediteur_role || "message")}</span>
+            </div>
+            <div style="font-size:.84rem;color:#1e293b;margin:4px 0 6px;">${escapeHtml(m.texte || "")}</div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirFenetreReponseAdmin(${i})">
+              ↩ Répondre à ${escapeHtml(exp)}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderModaleMessagesAdmin() {
+      const box = document.getElementById("admin-modal-messages-liste");
+      if (!box) return;
+      if (!adminState.messages.length) {
+        box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun message reçu.</p>`;
+        return;
+      }
+      box.innerHTML = adminState.messages.slice(0, 25).map((m, i) => `
+        <div class="list-item">
+          <div class="list-item-header">
+            <strong>${escapeHtml(m.expediteur_nom || "Utilisateur")}</strong>
+            <span class="badge badge-info">${escapeHtml(m.destinataire_nom || "Vandooz")}</span>
+          </div>
+          <div style="font-size:.83rem;margin:4px 0 6px;">${escapeHtml(m.texte || "")}</div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="fermerModaleAdminMsg(); ouvrirFenetreReponseAdmin(${i})">
+            Répondre
+          </button>
+        </div>
+      `).join("");
+    }
+
+    async function ouvrirFenetreReponseAdmin(index) {
+      const msg = adminState.messages[index];
+      if (!msg) return;
+      adminState.activeThread = {
+        thread_key: msg.thread_key || "support_vandooz",
+        destinataire_type: "utilisateur",
+        destinataire_id: msg.expediteur_nom || "Client",
+        destinataire_nom: msg.expediteur_nom || "Client"
+      };
+      document.getElementById("admin-reponse-titre").textContent = `Répondre à ${msg.expediteur_nom || "Client"}`;
+      document.getElementById("admin-reponse-texte").value = "";
+      document.getElementById("modal-admin-repondre").classList.remove("hidden");
+
+      try {
+        const res = await appelApiAdmin("getMessages", { thread_key: adminState.activeThread.thread_key });
+        const hist = res.messages || [];
+        document.getElementById("admin-reponse-historique").innerHTML = hist.length
+          ? hist.map(h => {
+              const isAdmin = h.expediteur_role === "admin_vandooz";
+              return `<div class="chat-msg ${isAdmin ? "chat-msg-admin" : "chat-msg-user"}"><div class="chat-meta">${escapeHtml(h.expediteur_nom || "")}</div><div>${escapeHtml(h.texte || "")}</div></div>`;
+            }).join("")
+          : `<div class="chat-msg chat-msg-user"><div class="chat-meta">${escapeHtml(msg.expediteur_nom || "Client")}</div><div>${escapeHtml(msg.texte || "")}</div></div>`;
+      } catch (e) {}
+    }
+
+    function fermerModaleReponse() { document.getElementById("modal-admin-repondre").classList.add("hidden"); }
+    function fermerModaleReponseSiBackdrop(e) { if (e.target.id === "modal-admin-repondre") fermerModaleReponse(); }
+
+    async function envoyerReponseAdmin() {
+      if (!adminState.activeThread) return;
+      const texte = document.getElementById("admin-reponse-texte").value.trim();
+      if (!texte) return showAdminToast("Écris une réponse avant d'envoyer.");
+
+      try {
+        await appelApiAdmin("envoyerMessage", {
+          message: {
+            thread_key: adminState.activeThread.thread_key,
+            destinataire_type: adminState.activeThread.destinataire_type,
+            destinataire_id: adminState.activeThread.destinataire_id,
+            destinataire_nom: adminState.activeThread.destinataire_nom,
+            expediteur_nom: "Équipe Vandooz",
+            expediteur_role: "admin_vandooz",
+            texte
+          }
+        });
+        fermerModaleReponse();
+        showAdminToast("Réponse envoyée !");
+        await chargerMessagesAdmin(false);
+      } catch (e) {
+        showAdminToast("Erreur : " + e.message);
+      }
+    }
+
+    function handleAdminAnnonceImage(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
-          const maxS = 360;
+          const max = 260;
           let w = img.width, h = img.height;
-          if (w > h && w > maxS) { h = Math.round((h * maxS) / w); w = maxS; }
-          else if (h > maxS) { w = Math.round((w * maxS) / h); h = maxS; }
-          const canvas = document.createElement("canvas");
-          canvas.width = w; canvas.height = h;
-          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-          admState.annonceImageDataUrl = canvas.toDataURL("image/jpeg", 0.65);
-          document.getElementById("ann-img-tag").src = admState.annonceImageDataUrl;
-          document.getElementById("ann-image-apercu").classList.remove("hidden");
+          if (w > h && w > max) { h = Math.round((h * max) / w); w = max; }
+          else if (h > max) { w = Math.round((w * max) / h); h = max; }
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          adminState.annonceImage = c.toDataURL("image/jpeg", 0.5);
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    async function ajouterAnnonceDefilante() {
-      const texte = document.getElementById("ann-texte").value.trim();
-      const image = admState.annonceImageDataUrl || "";
-      if (!texte && !image) return showToast("Entre un texte ou choisis une image.");
-      await admApi("adminAjouterAnnonce", { annonce: { texte, image } });
-      document.getElementById("ann-texte").value = "";
-      admState.annonceImageDataUrl = "";
-      document.getElementById("ann-image-apercu").classList.add("hidden");
-      showToast("Annonce défilante publiée !");
-      refreshAdminOverview();
-    }
-
-    function getSheetDataset(sheetName) {
-      if (admState.sheetRowsCache[sheetName]) return admState.sheetRowsCache[sheetName];
-      const ov = admState.overview || {};
-      const raw = ov[sheetName] || [];
-      const copy = raw.map(row => Object.assign({}, row));
-      admState.sheetRowsCache[sheetName] = copy;
-      return copy;
-    }
-
-    function renderSheetTable() {
-      const table = document.getElementById("sheet-table-grid");
-      const sheetName = document.getElementById("sheet-onglet-select")?.value || "comptes";
-      const rows = getSheetDataset(sheetName);
-      if (!rows.length) {
-        table.innerHTML = `<tr><td style="padding:10px;color:var(--muted);">Aucune ligne dans ${escapeHtml(sheetName)}. Clique sur + Nouvelle ligne.</td></tr>`;
-        return;
-      }
-      const headers = Array.from(new Set(rows.flatMap(r => Object.keys(r))));
-      const thead = `<thead><tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>`;
-      const tbody = `<tbody>` + rows.map((r, rIdx) => `
-        <tr>
-          ${headers.map(h => `
-            <td>
-              <input class="sheet-cell-input" value="${escapeHtml(r[h] ?? "")}" onchange="majCelluleSheet('${escapeHtml(sheetName)}', ${rIdx}, '${escapeHtml(h)}', this.value)" />
-            </td>
-          `).join("")}
-        </tr>
-      `).join("") + `</tbody>`;
-      table.innerHTML = thead + tbody;
-    }
-
-    function majCelluleSheet(sheetName, rowIndex, colName, newValue) {
-      const rows = getSheetDataset(sheetName);
-      if (rows[rowIndex]) rows[rowIndex][colName] = newValue;
-    }
-
-    function ajouterLigneSheetLocale() {
-      const sheetName = document.getElementById("sheet-onglet-select")?.value || "comptes";
-      const rows = getSheetDataset(sheetName);
-      const headers = rows.length
-        ? Array.from(new Set(rows.flatMap(r => Object.keys(r))))
-        : ["id_compte", "nom_activite", "telephone", "adresse", "plan", "est_verifie"];
-      const newRow = {};
-      headers.forEach(h => { newRow[h] = ""; });
-      rows.push(newRow);
-      renderSheetTable();
-    }
-
-    async function enregistrerModificationsSheet() {
-      const sheetName = document.getElementById("sheet-onglet-select")?.value || "comptes";
-      const rows = getSheetDataset(sheetName);
+    async function publierAnnonceAdmin() {
+      const texte = document.getElementById("admin-annonce-texte").value.trim();
+      if (!texte && !adminState.annonceImage) return showAdminToast("Ajoute un texte ou une image.");
       try {
-        await admApi("adminSauvegarderFeuille", { sheet_name: sheetName, rows });
-        admState.sheetRowsCache = {};
-        showToast(`Feuille ${sheetName} enregistrée dans Google Sheets !`);
-        refreshAdminOverview();
-      } catch (err) { showToast("Erreur : " + err.message); }
+        await appelApiAdmin("ajouterAnnonce", {
+          annonce: { texte, image: adminState.annonceImage || "" }
+        });
+        document.getElementById("admin-annonce-texte").value = "";
+        adminState.annonceImage = "";
+        showAdminToast("Annonce publiée !");
+      } catch (e) {
+        showAdminToast("Erreur : " + e.message);
+      }
     }
 
-    function renderAdminViews() {
-      const ov = admState.overview;
-      if (!ov) return;
-      const role = admState.membre.titre_role;
-      const agence = String(admState.membre.agence || "").toLowerCase().trim();
+    async function chargerDonneesGlobalesAdmin() {
+      try {
+        const [accRes, partRes] = await Promise.all([
+          appelApiAdmin("getAccueilPublic").catch(() => ({ items: [] })),
+          appelApiAdmin("getCreateursEtLivreurs").catch(() => ({ createurs: [], livreurs: [] }))
+        ]);
 
-      const comptes = ov.comptes || [];
-      const paiements = ov.paiements || [];
-      const commandes = ov.commandes || [];
+        const items = accRes.items || [];
+        const shopsMap = new Map();
+        items.forEach(it => {
+          const key = it.id_compte || it.nom_activite || "";
+          if (key && !shopsMap.has(key)) shopsMap.set(key, it);
+        });
+        const boutiques = Array.from(shopsMap.values());
+        document.getElementById("stat-admin-boutiques").textContent = String(boutiques.length);
 
-      const totalEncaisse = paiements
-        .filter(p => String(p.statut_paiement || "").toLowerCase() === "paye")
-        .reduce((acc, p) => acc + Number(p.montant || 0), 0);
-
-      const verifieesCount = comptes.filter(c => c.est_verifie === true || ["true", "1", "oui"].includes(String(c.est_verifie || "").toLowerCase())).length;
-
-      document.getElementById("adm-kpi-encaisse").textContent = `${totalEncaisse.toLocaleString("fr-FR")} FCFA`;
-      document.getElementById("adm-kpi-boutiques").textContent = String(comptes.length);
-      document.getElementById("adm-kpi-verifiees").textContent = String(verifieesCount);
-      document.getElementById("adm-kpi-commandes").textContent = String(commandes.length);
-
-      const annList = ov.annonces || [];
-      document.getElementById("adm-liste-annonces").innerHTML = annList.map(a => `
-        <div class="list-item">
-          <div class="list-item-header">
-            <div style="display:flex;align-items:center;gap:8px;">
-              ${a.image ? `<img src="${escapeHtml(a.image)}" class="annonce-preview-img" alt="" />` : ""}
-              <strong>${escapeHtml(a.texte || "Annonce image")}</strong>
-            </div>
-            <span class="badge badge-ok">Actif</span>
-          </div>
-        </div>
-      `).join("");
-
-      if (role === "directeur_general") {
-        admState.sheetRowsCache = {};
-        renderSheetTable();
-      }
-
-      const boutiquesFiltrees = role === "chef_agence" && agence
-        ? comptes.filter(c => String(c.adresse || "").toLowerCase().includes(agence) || !c.adresse)
-        : comptes;
-
-      document.getElementById("adm-liste-boutiques").innerHTML = !boutiquesFiltrees.length
-        ? `<p style="color:var(--muted);font-size:.84rem;">Aucune boutique trouvée.</p>`
-        : boutiquesFiltrees.map(b => {
-            const estVerif = b.est_verifie === true || ["true", "1", "oui"].includes(String(b.est_verifie || "").toLowerCase());
-            const estAvant = ["pro", "en_avant", "illimite", "illimité"].includes(String(b.plan || "").toLowerCase());
-            return `
+        document.getElementById("liste-boutiques-admin").innerHTML = boutiques.length
+          ? boutiques.map(b => `
               <div class="list-item">
                 <div class="list-item-header">
-                  <div>
-                    <strong>${escapeHtml(b.nom_activite)}</strong> (${escapeHtml(b.id_compte)})
-                    <div style="font-size:.76rem;color:var(--muted);">📍 ${escapeHtml(b.adresse || "")} • 📞 ${escapeHtml(b.telephone || "")}</div>
-                  </div>
-                  <div style="display:flex;gap:4px;">
-                    <span class="badge ${estVerif ? "badge-ok" : ""}">${estVerif ? "✔ Vérifiée" : "Non vérifiée"}</span>
-                    <span class="badge">${estAvant ? "★ En avant" : "Standard"}</span>
-                  </div>
+                  <strong>${escapeHtml(b.nom_activite || "Boutique")}</strong>
+                  <span class="badge badge-ok">${escapeHtml(b.plan || "Gratuit")}</span>
                 </div>
-                <div class="btn-row">
-                  <button type="button" class="btn btn-success btn-sm" onclick="setBoutiqueVerifiee('${escapeHtml(b.id_compte)}', ${!estVerif})">
-                    ${estVerif ? "Retirer badge" : "Attribuer Badge vérifié"}
-                  </button>
-                  <button type="button" class="btn btn-primary btn-sm" onclick="setBoutiqueMiseEnAvant('${escapeHtml(b.id_compte)}', '${estAvant ? "gratuit" : "pro"}')">
-                    ${estAvant ? "Retirer produits illimité" : "Activer produits illimité"}
-                  </button>
-                </div>
+                <div style="font-size:.8rem;color:var(--muted);">${escapeHtml(b.adresse || "")}</div>
               </div>
-            `;
-          }).join("");
+            `).join("")
+          : `<p style="color:var(--muted);font-size:.84rem;">Aucune boutique trouvée.</p>`;
 
-      const appels = (ov.appels || []).filter(a => {
-        if (role === "chef_agence" && agence && a.agence) return String(a.agence).toLowerCase().includes(agence);
-        return true;
-      }).slice().reverse();
+        const livreurs = partRes.livreurs || [];
+        const createurs = partRes.createurs || [];
+        document.getElementById("stat-admin-partenaires").textContent = String(livreurs.length + createurs.length);
 
-      document.getElementById("adm-liste-appels").innerHTML = !appels.length
-        ? ""
-        : `<h4>Appels récents</h4>` + appels.slice(0, 8).map(ap => `
-            <div class="list-item">
-              <div class="list-item-header">
-                <strong>📞 ${escapeHtml(ap.appelant_nom || "Client")} → ${escapeHtml(ap.cible_nom || "Vandooz")}</strong>
-                <span class="badge badge-ok">${escapeHtml(ap.statut || "appel")}</span>
-              </div>
-              <div style="font-size:.76rem;color:var(--muted);">Agence : ${escapeHtml(ap.agence || "")} • ${escapeHtml(ap.date_appel || "")}</div>
-            </div>
-          `).join("");
-
-      const msgs = (ov.messages || []).slice().reverse();
-      document.getElementById("adm-liste-messages").innerHTML = `<h4>Messages reçus (${msgs.length})</h4>` + (!msgs.length
-        ? `<p style="color:var(--muted);font-size:.84rem;">Aucun message.</p>`
-        : msgs.slice(0, 20).map(m => `
-            <div class="list-item">
-              <div class="list-item-header">
-                <strong>${escapeHtml(m.expediteur_nom || "Client")} → ${escapeHtml(m.destinataire_nom || "Vandooz")}</strong>
-                <span class="badge">${escapeHtml(m.thread_key || "")}</span>
-              </div>
-              <div style="font-size:.82rem;margin-top:4px;">${escapeHtml(m.texte || "[Pièce jointe]")}</div>
-            </div>
-          `).join(""));
-
-      const staff = ov.personnel || [];
-      document.getElementById("adm-liste-personnel").innerHTML = staff.map(s => `
-        <div class="list-item">
-          <div class="list-item-header">
-            <strong>${escapeHtml(s.nom_complet)} (${escapeHtml(s.telephone || "")})</strong>
-            <span class="badge">${escapeHtml(s.titre_role)} • ${escapeHtml(s.agence || "")}</span>
+        document.getElementById("liste-livreurs-createurs-admin").innerHTML = `
+          <div style="font-size:.84rem;">
+            <strong>Livreurs inscrits :</strong> ${livreurs.length} • <strong>Créateurs inscrits :</strong> ${createurs.length}
           </div>
-        </div>
-      `).join("");
+          ${livreurs.map(lv => `
+            <div class="list-item" style="margin-top:6px;">
+              <div class="list-item-header">
+                <strong>🛵 ${escapeHtml(lv.nom_complet || "Livreur")}</strong>
+                <span class="badge badge-info">Livreur vérifié</span>
+              </div>
+              <div style="font-size:.78rem;color:var(--muted);">${escapeHtml(lv.zone || "")} • ${escapeHtml(lv.type_engin || "")}</div>
+            </div>
+          `).join("")}
+        `;
+      } catch (e) {}
     }
 
-    async function setBoutiqueVerifiee(id_compte, est_verifie) {
-      await admApi("adminMajBoutiqueStatut", { id_compte, est_verifie });
-      showToast(est_verifie ? "Badge de vérification attribué !" : "Badge retiré.");
-      refreshAdminOverview();
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    async function setBoutiqueMiseEnAvant(id_compte, plan) {
-      await admApi("adminMajBoutiqueStatut", { id_compte, plan });
-      showToast(plan === "pro" ? "Produits illimité activé !" : "Plan repassé en gratuit.");
-      refreshAdminOverview();
-    }
-
-    async function ajouterMembrePersonnel() {
-      const nom = document.getElementById("stf-nom").value.trim();
-      const tel = document.getElementById("stf-tel").value.trim();
-      const pin = document.getElementById("stf-pin").value.trim();
-      const titre_role = document.getElementById("stf-role").value;
-      const agence = document.getElementById("stf-agence").value.trim() || "Agence Centrale";
-      if (!nom || !tel || !pin) return showToast("Nom, téléphone et PIN requis.");
-      await admApi("adminAjouterPersonnel", { personnel: { nom_complet: nom, telephone: tel, pin, titre_role, agence } });
-      document.getElementById("stf-nom").value = "";
-      document.getElementById("stf-tel").value = "";
-      document.getElementById("stf-pin").value = "";
-      showToast("Membre du personnel ajouté !");
-      refreshAdminOverview();
-    }
-
-    async function toggleAdminCall() {
-      const btn = document.getElementById("btn-admin-toggle-call");
-      const statusEl = document.getElementById("admin-call-status");
-      if (!admState.callActive) {
-        try {
-          await activerAudioAdmin();
-          admState.callActive = true;
-          btn.textContent = "🔴 Raccrocher";
-          statusEl.textContent = "📞 Ligne audio active — Audio entrant & sortant prêts";
-          await admApi("signalerAppel", {
-            appel: {
-              thread_key: "support_vandooz",
-              appelant_nom: admState.membre?.nom_complet || "Personnel Vandooz",
-              appelant_role: admState.membre?.titre_role || "staff",
-              cible_nom: "Ligne Client Vandooz",
-              cible_type: "client",
-              agence: admState.membre?.agence || "Agence Centrale",
-              statut: "ligne_ouverte"
-            }
-          });
-        } catch (e) {
-          showToast("Autorisez le micro pour l'appel direct.");
-        }
-      } else {
-        if (admState.stream) admState.stream.getTracks().forEach(t => t.stop());
-        admState.stream = null;
-        const audioEl = document.getElementById("adm-audio-distant");
-        if (audioEl) audioEl.srcObject = null;
-        admState.callActive = false;
-        btn.textContent = "📞 Ouvrir ligne audio";
-        statusEl.textContent = "📞 Ligne directe Vandooz prête (réception & appel clients)";
-      }
-    }
-
-    function escapeHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-    function showToast(msg) {
-      const el = document.getElementById("toast");
+    function showAdminToast(msg) {
+      const el = document.getElementById("admin-toast");
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(window.__at);
       window.__at = setTimeout(() => el.classList.add("hidden"), 2800);
     }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("btn-admin-cloche").addEventListener("click", ouvrirModaleAdminMsg);
+      document.getElementById("btn-admin-refresh").addEventListener("click", async () => {
+        const btn = document.getElementById("btn-admin-refresh");
+        btn.classList.add("spinning");
+        await Promise.all([chargerMessagesAdmin(true), chargerDonneesGlobalesAdmin()]);
+        setTimeout(() => btn.classList.remove("spinning"), 350);
+        showAdminToast("Vandooz Admin actualisé");
+      });
+
+      chargerMessagesAdmin(false);
+      chargerDonneesGlobalesAdmin();
+      setInterval(() => chargerMessagesAdmin(true), 3500);
+    });
   </script>
 </body>
 </html>
