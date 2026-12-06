@@ -313,7 +313,6 @@
     .badge-annulee { background: #fee2e2; color: var(--danger); }
     .badge-prive { background: #f1f5f9; color: var(--muted); }
 
-    /* MESSAGERIE INTEGREE & ASSISTANT IA */
     .chat-box {
       border: 1px solid var(--border); border-radius: 12px; background: #f8fafc;
       padding: 10px; max-height: 300px; overflow-y: auto;
@@ -436,7 +435,15 @@
       </div>
       <div id="chat-banniere-mode" class="info-banner" style="margin-bottom:8px;"></div>
 
-      <div id="chat-escalade-row" class="btn-row hidden" style="margin-top:0;margin-bottom:8px;">
+      <div class="form-group" style="margin-bottom:8px;">
+        <label>Votre nom / pseudo</label>
+        <input type="text" id="chat-nom-expediteur" placeholder="Ex. Client / Boutique" />
+      </div>
+
+      <div id="chat-messages-liste" class="chat-box"></div>
+
+      <!-- BOUTONS REVELES UNIQUEMENT LORSQU'UNE QUESTION DIFFICILE PROPOSE L'AGENT / WHATSAPP -->
+      <div id="chat-escalade-row" class="btn-row hidden" style="margin-top:0;margin-bottom:10px;">
         <button type="button" class="btn btn-primary btn-sm" id="btn-parler-agent-vandooz" onclick="demanderAgentHumainVandooz()">
           👤 Parler à un agent Vandooz
         </button>
@@ -444,13 +451,6 @@
           Continuer hors app (WhatsApp)
         </a>
       </div>
-
-      <div class="form-group" style="margin-bottom:8px;">
-        <label>Votre nom / pseudo</label>
-        <input type="text" id="chat-nom-expediteur" placeholder="Ex. Client / Boutique" />
-      </div>
-
-      <div id="chat-messages-liste" class="chat-box"></div>
 
       <div class="chat-compose-row">
         <input type="text" id="chat-input-texte" placeholder="Écrire un message..." onkeydown="if(event.key==='Enter') envoyerMessageChat()" />
@@ -860,6 +860,26 @@
           <div class="stat-box"><div class="label">Commandes</div><div class="value" id="stat-commandes">0</div></div>
           <div class="stat-box"><div class="label">Livrées</div><div class="value" id="stat-livraisons">0</div></div>
         </div>
+
+        <!-- PLAN ACTUEL & OPTIONS WAVE (ARTICLES ILLIMITES / BADGE VERIFIE) -->
+        <div class="card" id="carte-plan-actuel">
+          <div class="section-header-row">
+            <h3 id="titre-plan-actuel">Plan actuel : Gratuit</h3>
+            <span class="badge badge-attente" id="badge-plan-actuel">GRATUIT</span>
+          </div>
+          <p style="font-size:.82rem;color:#334155;margin-bottom:10px;">
+            Formule Gratuit : jusqu'à <strong>5 produits</strong>. Articles illimités : <strong>2 500 FCFA/mois</strong>. Badge de vérification boutique : <strong>5 000 FCFA</strong> (paiement unique).
+          </p>
+          <div class="btn-row" style="flex-direction:column;">
+            <a class="btn btn-whatsapp" id="btn-wave-articles-illimites" href="https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=2500" target="_blank" rel="noopener">
+              Articles illimités (2 500 FCFA/mois) — Payer via Wave
+            </a>
+            <a class="btn btn-primary" id="btn-wave-badge-verifie" href="https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=5000" target="_blank" rel="noopener">
+              Badge vérifié (5 000 FCFA unique) — Payer via Wave
+            </a>
+          </div>
+        </div>
+
         <div class="card"><h3>Paiements à valider</h3><div id="liste-paiements-attente"><p style="color:var(--muted);font-size:.86rem;">Aucun paiement en attente.</p></div></div>
         <div class="card"><h3>Dernières commandes</h3><div id="liste-dernieres-commandes"><p style="color:var(--muted);font-size:.86rem;">Aucune commande.</p></div></div>
       </section>
@@ -1031,6 +1051,8 @@
       DEFAULT_COUNTRY_CODE: "225",
       LIMITE_GRATUITE_PRODUITS: 5,
       SUPPORT_WHATSAPP: "2250768485172",
+      WAVE_ARTICLES_ILLIMITES_URL: "https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=2500",
+      WAVE_BADGE_VERIFIE_URL: "https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=5000",
       STORAGE_KEY: "vandooz_session_v2"
     };
 
@@ -1145,7 +1167,6 @@
           osc.type = "triangle";
           osc.frequency.setValueAtTime(n.freq, now + n.start);
 
-          // Volume élevé (gain proche du maximum)
           gain.gain.setValueAtTime(0.001, now + n.start);
           gain.gain.exponentialRampToValueAtTime(0.95, now + n.start + 0.03);
           gain.gain.exponentialRampToValueAtTime(0.01, now + n.start + n.dur);
@@ -1209,7 +1230,7 @@
     function fermerModaleNotifSiBackdrop(e) { if (e.target.id === "modal-notifications") fermerModaleNotif(); }
 
     /* ======================================================================
-       MESSAGERIE DIRECTE + ASSISTANT IA AVANT AGENT VANDOOZ
+       MESSAGERIE DIRECTE + ASSISTANT IA GUIDÉ + ESCALADE QUESTION DIFFICILE
        ====================================================================== */
     function ouvrirChatSupportIA() {
       ouvrirChatDirect({
@@ -1234,8 +1255,28 @@
       });
     }
 
+    function mettreAJourVisibiliteBoutonsEscalade(showButtons) {
+      const escaladeRow = document.getElementById("chat-escalade-row");
+      const btnAgent = document.getElementById("btn-parler-agent-vandooz");
+      if (!escaladeRow) return;
+
+      if (showButtons) {
+        escaladeRow.classList.remove("hidden");
+        if (btnAgent) {
+          btnAgent.classList.toggle("hidden", !state.activeChat?.isSupportAI);
+        }
+      } else {
+        escaladeRow.classList.add("hidden");
+      }
+    }
+
     async function ouvrirChatDirect(cfg) {
-      state.activeChat = Object.assign({ agentDemande: false }, cfg);
+      state.activeChat = Object.assign({
+        agentDemande: false,
+        escaladeDebloquee: !cfg.isSupportAI,
+        toursQuestionDifficile: 0
+      }, cfg);
+
       document.getElementById("chat-titre-interlocuteur").textContent = cfg.nom;
 
       const expInput = document.getElementById("chat-nom-expediteur");
@@ -1243,21 +1284,19 @@
         expInput.value = state.compte?.nom_activite || state.compte?.nom_complet || "Visiteur";
       }
 
-      const escaladeRow = document.getElementById("chat-escalade-row");
       const banniere = document.getElementById("chat-banniere-mode");
       const waBtn = document.getElementById("chat-lien-whatsapp");
 
       if (cfg.isSupportAI) {
-        escaladeRow.classList.remove("hidden");
-        banniere.textContent = "🤖 Assistant IA Vandooz actif : pose ta question ou clique sur « Parler à un agent Vandooz » pour le support humain.";
+        banniere.textContent = "🤖 Assistant IA Vandooz : je commence par te poser quelques questions sur Vandooz pour t'aider.";
+        mettreAJourVisibiliteBoutonsEscalade(false);
       } else {
-        escaladeRow.classList.remove("hidden");
-        document.getElementById("btn-parler-agent-vandooz").classList.add("hidden");
-        banniere.textContent = "💬 Discussion directe sur Vandooz. Tu peux aussi continuer hors de l'application sur WhatsApp.";
+        banniere.textContent = "💬 Discussion directe sur Vandooz.";
+        mettreAJourVisibiliteBoutonsEscalade(true);
       }
 
       waBtn.href = buildWhatsAppUrl(
-        `Bonjour *${cfg.nom}*, je vous contacte via *Vandooz*.`,
+        `Bonjour Service Client *Vandooz*, je n'ai pas eu de réponse sous 2h sur l'application et je souhaite de l'aide.`,
         cfg.telephone || CONFIG.SUPPORT_WHATSAPP
       );
 
@@ -1303,8 +1342,13 @@
 
       if (!state.chatMessages.length) {
         const intro = state.activeChat?.isSupportAI
-          ? `<div class="chat-msg chat-msg-ai"><div class="chat-meta">🤖 Assistant IA Vandooz</div>Bonjour ! Je suis l'Assistant IA Vandooz. Comment puis-je t'aider ? (Boutique, créateur, livreur, paiement ou livraison de boutique). Si besoin, tu peux demander un agent Vandooz.</div>`
-          : `<div class="chat-msg chat-msg-other"><div class="chat-meta">Vandooz</div>Démarre la discussion ici ou passe sur WhatsApp.</div>`;
+          ? `<div class="chat-msg chat-msg-ai">
+               <div class="chat-meta">🤖 Assistant IA Vandooz</div>
+               Bonjour ! Je suis l'Assistant IA Vandooz. Avant tout, dis-moi :<br>
+               1. Cherches-tu à <strong>ouvrir/gérer une boutique</strong>, trouver un <strong>créateur</strong>, devenir/trouver un <strong>livreur</strong> ou gérer un <strong>paiement/reçu</strong> ?<br>
+               2. Quel est ton besoin ou ta question exacte sur l'application ?
+             </div>`
+          : `<div class="chat-msg chat-msg-other"><div class="chat-meta">Vandooz</div>Démarre la discussion ici.</div>`;
         box.innerHTML = intro;
         return;
       }
@@ -1323,18 +1367,66 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    function genererReponseAssistantIA(question) {
-      const q = String(question || "").toLowerCase();
+    function analyserEtRepondreAssistantIA(question) {
+      const q = String(question || "").toLowerCase().trim();
+      const motsDifficiles = [
+        "litige", "arnaque", "vol", "bloqué", "bloque", "bug", "erreur", "ne marche pas",
+        "marche pas", "remboursement", "perdu", "piraté", "pirate", "plainte", "urgent",
+        "agent", "humain", "supprimer mon compte", "problème grave", "probleme grave"
+      ];
+
+      const estDifficile = motsDifficiles.some(mot => q.includes(mot));
+      if (estDifficile) {
+        state.activeChat.toursQuestionDifficile = (state.activeChat.toursQuestionDifficile || 0) + 1;
+      }
+
+      if (estDifficile || state.activeChat.toursQuestionDifficile >= 1) {
+        state.activeChat.escaladeDebloquee = true;
+        mettreAJourVisibiliteBoutonsEscalade(true);
+        document.getElementById("chat-banniere-mode").textContent = "⚠️ Question complexe détectée : tu peux demander un agent Vandooz ou contacter WhatsApp si pas de réponse sous 2h.";
+
+        return {
+          texte:
+            "Cette question demande un suivi particulier. Je te propose de te mettre en relation avec un agent Vandooz. " +
+            "Si personne ne te répond sous un délai de 2h, essaie de contacter le Service Client via WhatsApp en utilisant les boutons qui viennent d'apparaître ci-dessous.",
+          debloqueBoutons: true
+        };
+      }
+
       if (q.includes("livreur")) {
-        return "Pour trouver ou devenir livreur : recherche une zone dans « Livreurs Vandooz » ou inscris-toi avec ta photo de profil, tes documents et les 5 photos de l'engin/véhicule.";
+        return {
+          texte:
+            "Pour la partie Livreur sur Vandooz : cherches-tu un livreur dans une zone précise, ou veux-tu t'inscrire comme livreur ? " +
+            "Si tu t'inscris, as-tu bien ta photo de profil (une photo de toi), tes documents et les 5 photos de l'engin/véhicule ?",
+          debloqueBoutons: false
+        };
       }
-      if (q.includes("créateur") || q.includes("createur") || q.includes("livrer") || q.includes("pin")) {
-        return "Un créateur peut te créer ta boutique puis utiliser « Livrer la boutique » ; ensuite, clique sur « Sécuriser une boutique livrée » pour définir ton propre PIN secret.";
+
+      if (q.includes("créateur") || q.includes("createur") || q.includes("livrer") || q.includes("pin") || q.includes("invité") || q.includes("invite")) {
+        return {
+          texte:
+            "Pour la création ou la livraison d'une boutique : es-tu Créateur de boutiques en train de livrer une boutique, ou propriétaire voulant sécuriser sa boutique avec son propre PIN ? " +
+            "Quel écran ou étape poses-tu problème ?",
+          debloqueBoutons: false
+        };
       }
-      if (q.includes("paiement") || q.includes("wave") || q.includes("orange") || q.includes("mtn") || q.includes("moov") || q.includes("reçu") || q.includes("recu")) {
-        return "Dans l'onglet « Encaisser », génère un lien de paiement (Wave, Orange Money, MTN ou Moov), valide le paiement dès réception et retrouve le reçu vérifiable.";
+
+      if (q.includes("paiement") || q.includes("wave") || q.includes("orange") || q.includes("mtn") || q.includes("moov") || q.includes("reçu") || q.includes("recu") || q.includes("catalogue") || q.includes("boutique")) {
+        return {
+          texte:
+            "Sur Vandooz, je peux t'aider à configurer ta boutique, ajouter des articles au catalogue, créer un lien de paiement ou vérifier un reçu. " +
+            "Quelle action veux-tu faire exactement et quel message ou résultat obtiens-tu ?",
+          debloqueBoutons: false
+        };
       }
-      return "J'ai bien noté ta demande sur Vandooz. Je peux t'aider sur l'ouverture de boutique, les créateurs, les livreurs ou les paiements. Clique sur « Parler à un agent Vandooz » si tu veux qu'un agent humain prenne le relais.";
+
+      return {
+        texte:
+          "Pour mieux t'aider sur Vandooz, précise-moi : " +
+          "1) Quel est ton profil (visiteur, acheteur, vendeur, créateur ou livreur) ? " +
+          "2) Que veux-tu faire exactement dans l'application ?",
+        debloqueBoutons: false
+      };
     }
 
     async function envoyerMessageChat() {
@@ -1356,9 +1448,8 @@
           texte
         });
 
-        // Si on est sur le support et que l'agent humain n'a pas encore été demandé, l'Assistant IA répond en premier
         if (state.activeChat.isSupportAI && !state.activeChat.agentDemande) {
-          const repIA = genererReponseAssistantIA(texte);
+          const repObj = analyserEtRepondreAssistantIA(texte);
           await API.envoyerMessage({
             thread_key: state.activeChat.threadKey,
             destinataire_type: "visiteur",
@@ -1366,9 +1457,9 @@
             destinataire_nom: expNom,
             expediteur_nom: "Assistant IA Vandooz",
             expediteur_role: "assistant_ia",
-            texte: repIA
+            texte: repObj.texte
           });
-          ajouterNotificationRecue("Assistant IA Vandooz", repIA, state.activeChat.threadKey);
+          ajouterNotificationRecue("Assistant IA Vandooz", repObj.texte, state.activeChat.threadKey);
         }
 
         await rafraichirMessagesChat(false);
@@ -1381,7 +1472,7 @@
       if (!state.activeChat) return;
       state.activeChat.agentDemande = true;
       const expNom = document.getElementById("chat-nom-expediteur").value.trim() || "Visiteur";
-      document.getElementById("chat-banniere-mode").textContent = "👤 Demande transmise à un agent Vandooz. Tu peux écrire ici ou continuer sur WhatsApp.";
+      document.getElementById("chat-banniere-mode").textContent = "👤 Demande transmise à un agent Vandooz. Si personne ne répond sous 2h, contacte le Service Client via WhatsApp.";
 
       await API.envoyerMessage({
         thread_key: state.activeChat.threadKey,
@@ -1390,9 +1481,9 @@
         destinataire_nom: "Agent Vandooz",
         expediteur_nom: expNom,
         expediteur_role: "escalade_agent",
-        texte: "Bonjour, je souhaite parler à un agent Vandooz."
+        texte: "Bonjour, je souhaite parler à un agent Vandooz. (Si aucune réponse sous 2h, je contacterai le Service Client via WhatsApp.)"
       });
-      ajouterNotificationRecue("Agent Vandooz", "Un agent Vandooz a été notifié de votre conversation.", state.activeChat.threadKey);
+      ajouterNotificationRecue("Agent Vandooz", "Demande envoyée à un agent Vandooz (délai max conseillé : 2h avant WhatsApp).", state.activeChat.threadKey);
       await rafraichirMessagesChat(false);
     }
 
@@ -1473,6 +1564,9 @@
     document.addEventListener("click", () => fermerTousLesCustomSelects());
 
     document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("btn-wave-articles-illimites").href = CONFIG.WAVE_ARTICLES_ILLIMITES_URL;
+      document.getElementById("btn-wave-badge-verifie").href = CONFIG.WAVE_BADGE_VERIFIE_URL;
+
       initCustomSelect("vs-login-profil", "loginProfil", [
         { value: "boutique", label: "Boutique / Membre invité" },
         { value: "createur", label: "Créateur de boutiques" },
@@ -2082,6 +2176,12 @@
       document.getElementById("badge-id-compte-boutique").textContent = c.id_compte || "";
       document.getElementById("edit-boutique-nom").value = c.nom_activite || "";
       document.getElementById("edit-boutique-adresse").value = c.adresse || "";
+
+      const planActuel = String(c.plan || "gratuit").toUpperCase();
+      const titrePlan = document.getElementById("titre-plan-actuel");
+      const badgePlan = document.getElementById("badge-plan-actuel");
+      if (titrePlan) titrePlan.textContent = `Plan actuel : ${planActuel === "GRATUIT" ? "Gratuit" : planActuel}`;
+      if (badgePlan) badgePlan.textContent = planActuel;
 
       const slug = c.slug_vitrine || slugifyLocal(c.nom_activite);
       const urlVitrine = `${window.location.origin}${window.location.pathname}?boutique=${encodeURIComponent(slug)}`;
