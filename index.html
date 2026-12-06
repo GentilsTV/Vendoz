@@ -268,7 +268,6 @@
       font-family: inherit; cursor: pointer; box-shadow: 0 4px 12px rgba(15, 23, 42, .3);
     }
 
-    /* Fiche détail produit */
     .detail-hero-img {
       width: 100%; max-height: 290px; object-fit: cover; border-radius: 12px;
       border: 1px solid var(--border); background: #f1f5f9; display: block; margin-bottom: 12px;
@@ -431,7 +430,6 @@
     .chat-msg { max-width: 88%; padding: 8px 11px; border-radius: 12px; font-size: .82rem; line-height: 1.38; }
     .chat-msg-self { align-self: flex-end; background: var(--primary); color: #fff; }
     .chat-msg-other { align-self: flex-start; background: #fff; border: 1px solid var(--border); color: var(--text); }
-    .chat-msg-ai { align-self: flex-start; background: #eef2ff; border: 1px solid #c7d2fe; color: var(--primary-dark); }
     .chat-meta { font-size: .66rem; opacity: .78; margin-bottom: 2px; font-weight: 700; }
     .chat-attach-toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .chat-attach-preview {
@@ -580,7 +578,7 @@
         <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleNotif()">×</button>
       </div>
       <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="fermerModaleNotif(); ouvrirChatSupportIA();">💬 Support & Équipe Vandooz</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="fermerModaleNotif(); ouvrirChatSupportEquipe();">💬 Écrire à l'équipe Vandooz</button>
         <button type="button" class="btn btn-outline btn-sm" onclick="sonnerClocheFort(true)">🔔 Tester la cloche</button>
       </div>
       <div id="liste-notifications-flux">
@@ -589,7 +587,7 @@
     </div>
   </div>
 
-  <!-- MODALE CHAT DIRECT & RÉPONSE DANS L'APPLICATION -->
+  <!-- MODALE CHAT DIRECT & RÉPONSE DANS L'APPLICATION (SANS IA) -->
   <div id="modal-chat-direct" class="modal-backdrop hidden" onclick="fermerModaleChatSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:8px;">
@@ -614,12 +612,6 @@
       </div>
 
       <div id="chat-messages-liste" class="chat-box"></div>
-
-      <div id="chat-escalade-row" class="btn-row hidden" style="margin-top:0;margin-bottom:10px;">
-        <button type="button" class="btn btn-primary btn-sm" id="btn-parler-agent-vandooz" onclick="demanderAgentHumainVandooz()">
-          👤 Parler à l'équipe Vandooz
-        </button>
-      </div>
 
       <div class="chat-attach-toolbar">
         <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('chat-file-image').click()">🖼️ Image</button>
@@ -1113,7 +1105,7 @@
         <button type="button" class="footer-pill-btn" id="btn-filtre-verifiees" onclick="toggleFiltreBoutiquesVerifiees()">✔ boutique vérifiée</button>
         <button type="button" class="footer-pill-btn owner-only-el hidden" onclick="ouvrirModaleReclamer()">🔐 Sécuriser ma boutique livrée</button>
         <button type="button" class="footer-pill-btn" onclick="ouvrirModaleReglement()">📜 Conditions & Règlement</button>
-        <button type="button" class="footer-pill-btn" onclick="ouvrirChatSupportIA()">📞 Contact boutique / Support</button>
+        <button type="button" class="footer-pill-btn" onclick="ouvrirChatSupportEquipe()">💬 Écrire à l'équipe Vandooz</button>
       </div>
       <div class="footer-copy">Vandooz — Vitrine, encaissements, promotions et livreurs vérifiés.</div>
     </footer>
@@ -1199,6 +1191,12 @@
         localStorage.setItem("vandooz_client_uid", cid);
       }
       return cid;
+    }
+
+    function estMessageIA(m) {
+      const role = String(m?.expediteur_role || "").trim().toLowerCase();
+      const nom = String(m?.expediteur_nom || "").trim().toLowerCase();
+      return role === "assistant_ia" || nom.includes("assistant ia");
     }
 
     let state = {
@@ -1627,8 +1625,8 @@
       const n = state.notificationsLog[idx];
       if (!n) return;
       fermerModaleNotif();
-      if (n.threadKey === "support_vandooz") {
-        ouvrirChatSupportIA();
+      if (n.threadKey.startsWith("support_vandooz")) {
+        ouvrirChatSupportEquipe(n.threadKey);
       } else {
         ouvrirChatDirect({
           threadKey: n.threadKey,
@@ -1636,7 +1634,7 @@
           id: n.shopId || "",
           nom: n.interlocuteurNom || "Client",
           telephone: n.telephone || "",
-          isSupportAI: false
+          isSupportTeam: false
         });
       }
     }
@@ -1679,6 +1677,7 @@
         const myShopId = String(state.compte?.id_compte || "").trim().toLowerCase();
         const mySlug = String(state.compte?.slug_vitrine || slugifyLocal(state.compte?.nom_activite || "")).trim().toLowerCase();
         const myName = String(state.compte?.nom_activite || state.compte?.nom_complet || "").trim();
+        const mySupportThread = `support_vandooz_${getClientSessionId().toLowerCase()}`;
         const isBoutique = Boolean(
           myShopId &&
           ["proprietaire", "catalogue_only", "catalogue_vente", "gestion_limitee"].includes(
@@ -1693,7 +1692,7 @@
           );
           if (state.seenMessageIds[msgKey]) continue;
 
-          if (String(m.expediteur_role || "").startsWith("webrtc_")) {
+          if (String(m.expediteur_role || "").startsWith("webrtc_") || estMessageIA(m)) {
             state.seenMessageIds[msgKey] = true;
             continue;
           }
@@ -1701,8 +1700,9 @@
           const destType = String(m.destinataire_type || "").toLowerCase().trim();
           const destId = String(m.destinataire_id || "").toLowerCase().trim();
           const destNom = String(m.destinataire_nom || "").toLowerCase().trim();
-          const tKey = String(m.thread_key || "").toLowerCase();
+          const tKey = String(m.thread_key || "").toLowerCase().trim();
           const expNom = String(m.expediteur_nom || "Client").trim();
+          const expRole = String(m.expediteur_role || "").toLowerCase().trim();
 
           const concerneMaBoutique =
             isBoutique &&
@@ -1712,11 +1712,9 @@
                 (myName && destNom === myName.toLowerCase()))) ||
               (myShopId && tKey.includes(`shop_${myShopId}_`)));
 
-          const concerneEquipeVandooz =
-            (destType === "agent_vandooz" ||
-              destType === "support" ||
-              tKey === "support_vandooz") &&
-            String(m.expediteur_role || "") !== "assistant_ia";
+          const estReponseAdminPourMoi =
+            expRole === "admin_vandooz" &&
+            (tKey === mySupportThread || tKey === "support_vandooz");
 
           if (concerneMaBoutique && expNom !== myName) {
             state.seenMessageIds[msgKey] = true;
@@ -1734,18 +1732,14 @@
             ) {
               await rafraichirMessagesChat(false);
             }
-          } else if (
-            concerneEquipeVandooz &&
-            (destType === "agent_vandooz" ||
-              String(m.expediteur_role || "") === "escalade_agent")
-          ) {
+          } else if (estReponseAdminPourMoi) {
             state.seenMessageIds[msgKey] = true;
             ajouterNotificationRecue(
-              `🛡️ Équipe Vandooz — ${expNom}`,
-              m.texte || "Demande reçue pour l'équipe Vandooz",
+              `🛡️ Réponse de l'équipe Vandooz`,
+              m.texte || "L'équipe Vandooz vous a répondu",
               m.thread_key,
               "SUPPORT",
-              expNom,
+              "Équipe Vandooz",
               ""
             );
             if (
@@ -2027,15 +2021,17 @@
       return "";
     }
 
-    function ouvrirChatSupportIA() {
+    function ouvrirChatSupportEquipe(forcedThreadKey = "") {
+      const uid = state.compte?.id_compte ? `usr_${state.compte.id_compte}` : getClientSessionId();
+      const threadKey = forcedThreadKey || `support_vandooz_${uid}`;
       return ouvrirChatDirect({
-        threadKey: "support_vandooz",
+        threadKey,
         type: "support",
-        id: "SUPPORT",
-        nom: "Support & Équipe Vandooz",
+        id: "SUPPORT_VANDOOZ",
+        nom: "Équipe Vandooz",
         telephone: "",
         logo: "",
-        isSupportAI: true
+        isSupportTeam: true
       });
     }
 
@@ -2053,28 +2049,12 @@
         nom,
         telephone,
         logo,
-        isSupportAI: false
+        isSupportTeam: false
       });
     }
 
-    function mettreAJourVisibiliteBoutonsEscalade(showButtons) {
-      const escaladeRow = document.getElementById("chat-escalade-row");
-      const btnAgent = document.getElementById("btn-parler-agent-vandooz");
-      if (!escaladeRow) return;
-      if (showButtons) {
-        escaladeRow.classList.remove("hidden");
-        if (btnAgent) btnAgent.classList.toggle("hidden", !state.activeChat?.isSupportAI);
-      } else {
-        escaladeRow.classList.add("hidden");
-      }
-    }
-
     async function ouvrirChatDirect(cfg) {
-      state.activeChat = Object.assign({
-        agentDemande: false,
-        escaladeDebloquee: !cfg.isSupportAI,
-        toursQuestionDifficile: 0
-      }, cfg);
+      state.activeChat = Object.assign({}, cfg);
 
       state.pendingAttachment = null;
       renderPendingAttachment();
@@ -2095,12 +2075,10 @@
       }
 
       const banniere = document.getElementById("chat-banniere-mode");
-      if (cfg.isSupportAI) {
-        banniere.textContent = "🤖 Assistant IA & Équipe Vandooz : pose ta question ici ou demande l'équipe Vandooz.";
-        mettreAJourVisibiliteBoutonsEscalade(true);
+      if (cfg.isSupportTeam) {
+        banniere.textContent = "💬 Équipe Vandooz : écris ton message ci-dessous, un membre de l'équipe te répondra directement ici.";
       } else {
         banniere.textContent = "💬 Discussion directe : écris ton message et clique sur Envoyer pour échanger dans l'application.";
-        mettreAJourVisibiliteBoutonsEscalade(true);
       }
 
       document.getElementById("modal-chat-direct").classList.remove("hidden");
@@ -2123,7 +2101,9 @@
       if (!state.activeChat) return;
       try {
         const res = await API.getMessages(state.activeChat.threadKey);
-        const visibleMsgs = (res.messages || []).filter(m => !String(m.expediteur_role || "").startsWith("webrtc_"));
+        const visibleMsgs = (res.messages || []).filter(m =>
+          !String(m.expediteur_role || "").startsWith("webrtc_") && !estMessageIA(m)
+        );
         const prevLen = state.chatMessages.length;
         state.chatMessages = visibleMsgs;
         renderMessagesChat();
@@ -2151,19 +2131,18 @@
       const myName = document.getElementById("chat-nom-expediteur").value.trim() || "Visiteur";
 
       if (!state.chatMessages.length) {
-        box.innerHTML = state.activeChat?.isSupportAI
-          ? `<div class="chat-msg chat-msg-ai">
-               <div class="chat-meta">🤖 Assistant & Équipe Vandooz</div>
-               Bonjour ! Comment puis-je t'aider aujourd'hui ? Tu peux écrire ton message ou cliquer sur <strong>Parler à l'équipe Vandooz</strong>.
+        box.innerHTML = state.activeChat?.isSupportTeam
+          ? `<div class="chat-msg chat-msg-other">
+               <div class="chat-meta">Équipe Vandooz</div>
+               Bonjour ! Écris ton message ci-dessous pour contacter directement l'équipe Vandooz.
              </div>`
           : `<div class="chat-msg chat-msg-other"><div class="chat-meta">Discussion directe</div>Écris un message ci-dessous pour démarrer l'échange avec ${escapeHtml(state.activeChat?.nom || "la boutique")}.</div>`;
         return;
       }
 
       box.innerHTML = state.chatMessages.map(m => {
-        const isAI = m.expediteur_role === "assistant_ia";
-        const isSelf = !isAI && String(m.expediteur_nom) === myName;
-        const cls = isAI ? "chat-msg-ai" : (isSelf ? "chat-msg-self" : "chat-msg-other");
+        const isSelf = String(m.expediteur_nom) === myName;
+        const cls = isSelf ? "chat-msg-self" : "chat-msg-other";
         const pj = parsePieceJointeMessage(m.piece_jointe_json || m.piece_jointe);
         return `
           <div class="chat-msg ${cls}">
@@ -2174,30 +2153,6 @@
         `;
       }).join("");
       box.scrollTop = box.scrollHeight;
-    }
-
-    function analyserEtRepondreAssistantIA(question) {
-      const q = String(question || "").toLowerCase().trim();
-      const motsDifficiles = [
-        "litige", "arnaque", "vol", "bloqué", "bloque", "bug", "erreur", "ne marche pas",
-        "marche pas", "remboursement", "perdu", "piraté", "pirate", "plainte", "urgent",
-        "agent", "humain", "équipe", "equipe", "supprimer mon compte", "problème grave", "probleme grave"
-      ];
-      const estDifficile = motsDifficiles.some(mot => q.includes(mot));
-      if (estDifficile) state.activeChat.toursQuestionDifficile = (state.activeChat.toursQuestionDifficile || 0) + 1;
-
-      if (estDifficile || state.activeChat.toursQuestionDifficile >= 1) {
-        state.activeChat.escaladeDebloquee = true;
-        mettreAJourVisibiliteBoutonsEscalade(true);
-        return {
-          texte: "Tu peux cliquer sur <strong>Parler à l'équipe Vandooz</strong> pour alerter directement l'équipe."
-        };
-      }
-
-      return {
-        texte:
-          "Pour mieux t'aider sur Vandooz, précise-moi ton profil (acheteur, boutique, créateur ou livreur) et ta question."
-      };
     }
 
     async function envoyerMessageChat() {
@@ -2224,41 +2179,11 @@
           piece_jointe: pj || ""
         });
 
-        if (state.activeChat.isSupportAI && !state.activeChat.agentDemande && texte) {
-          const repObj = analyserEtRepondreAssistantIA(texte);
-          await API.envoyerMessage({
-            thread_key: state.activeChat.threadKey,
-            destinataire_type: "visiteur",
-            destinataire_id: expNom,
-            destinataire_nom: expNom,
-            expediteur_nom: "Assistant IA Vandooz",
-            expediteur_role: "assistant_ia",
-            texte: repObj.texte
-          });
-        }
-
         await rafraichirMessagesChat(false);
         showToast("Message envoyé");
       } catch (err) {
         showToast("Erreur : " + err.message);
       }
-    }
-
-    async function demanderAgentHumainVandooz() {
-      if (!state.activeChat) return;
-      state.activeChat.agentDemande = true;
-      const expNom = document.getElementById("chat-nom-expediteur").value.trim() || "Visiteur";
-      await API.envoyerMessage({
-        thread_key: state.activeChat.threadKey,
-        destinataire_type: "agent_vandooz",
-        destinataire_id: "AGENT_VANDOOZ",
-        destinataire_nom: "Équipe Vandooz",
-        expediteur_nom: expNom,
-        expediteur_role: "escalade_agent",
-        texte: "Bonjour, je souhaite parler à l'équipe Vandooz."
-      });
-      sonnerClocheFort(true);
-      await rafraichirMessagesChat(false);
     }
 
     const customSelectInstances = {};
