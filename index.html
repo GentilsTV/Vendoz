@@ -44,9 +44,18 @@
     @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .spinning { animation: spin .7s linear infinite; }
 
-    @keyframes pulseRing {
-      0%, 100% { box-shadow: 0 18px 40px rgba(0,0,0,.35), 0 0 0 0 rgba(5,150,105,.65); }
-      50% { box-shadow: 0 18px 40px rgba(0,0,0,.35), 0 0 0 14px rgba(5,150,105,0); }
+    @keyframes bellShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      15% { transform: rotate(18deg) scale(1.12); }
+      30% { transform: rotate(-16deg) scale(1.12); }
+      45% { transform: rotate(12deg) scale(1.08); }
+      60% { transform: rotate(-10deg) scale(1.05); }
+      75% { transform: rotate(6deg) scale(1.02); }
+    }
+    .bell-ringing {
+      animation: bellShake .75s ease-in-out 4;
+      background: #fef3c7 !important;
+      border-color: #f59e0b !important;
     }
 
     .annonce-ticker-wrap {
@@ -391,26 +400,6 @@
       font-size: .8rem; font-weight: 600;
     }
 
-    /* BANNIERE APPEL ENTRANT PARFAITEMENT CENTREE */
-    .incoming-call-overlay {
-      position: fixed; inset: 0;
-      background: rgba(15,23,42,.55);
-      backdrop-filter: blur(3px);
-      z-index: 80;
-      display: flex; align-items: center; justify-content: center;
-      padding: 16px;
-    }
-    .incoming-call-banner {
-      width: 100%; max-width: 400px;
-      background: #065f46; color: #fff; border: 2px solid #34d399;
-      border-radius: 18px; padding: 20px 18px;
-      text-align: center;
-      animation: pulseRing 1.3s infinite;
-    }
-    .incoming-call-actions {
-      display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
-    }
-
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15,23,42,.5); backdrop-filter: blur(2px);
       z-index: 45; display: flex; align-items: center; justify-content: center; padding: 14px;
@@ -471,25 +460,9 @@
   </style>
 </head>
 <body>
-  <!-- LECTEUR AUDIO DISTANT POUR ENTENDRE L'INTERLOCUTEUR -->
-  <audio id="audio-appel-distant" autoplay playsinline></audio>
-
   <!-- BANDEAU D'ANNONCES DEFILANTES (AVEC IMAGES) -->
   <div id="bandeau-annonces-defilantes" class="annonce-ticker-wrap hidden">
     <div id="texte-annonces-defilantes" class="annonce-ticker-track"></div>
-  </div>
-
-  <!-- BANNIERE APPEL ENTRANT CENTREE (VISIBLE UNIQUEMENT PAR LA BOUTIQUE CONCERNEE) -->
-  <div id="banniere-appel-entrant" class="incoming-call-overlay hidden">
-    <div class="incoming-call-banner">
-      <div style="font-size:1.6rem;margin-bottom:4px;">📞</div>
-      <div style="font-weight:800;font-size:1.05rem;margin-bottom:6px;">Appel entrant privé</div>
-      <div id="texte-appel-entrant" style="font-size:.86rem;opacity:.95;margin-bottom:14px;">Un client souhaite contacter votre boutique...</div>
-      <div class="incoming-call-actions">
-        <button type="button" class="btn btn-success btn-sm" style="background:#fff;color:#065f46;font-weight:800;padding:10px 18px;" onclick="repondreAppelEntrant()">📞 Décrocher</button>
-        <button type="button" class="btn btn-danger-outline btn-sm" style="background:#dc2626;color:#fff;border:none;font-weight:700;padding:10px 16px;" onclick="refuserOuCouperAppelEntrant()">🔕 Refuser</button>
-      </div>
-    </div>
   </div>
 
   <header class="topbar">
@@ -506,7 +479,7 @@
       </div>
     </div>
     <div class="topbar-actions">
-      <button type="button" class="icon-btn" id="btn-notif-cloche" title="Notifications & Discussions">
+      <button type="button" class="icon-btn" id="btn-notif-cloche" title="Messages reçus & Cloche">
         🔔<span class="notif-badge hidden" id="badge-notif-count">0</span>
       </button>
       <button type="button" class="icon-btn" id="btn-refresh" title="Actualiser">↻</button>
@@ -527,23 +500,24 @@
     </div>
   </div>
 
-  <!-- MODALE NOTIFICATIONS & DISCUSSIONS PRIVÉES DE LA BOUTIQUE -->
+  <!-- MODALE NOTIFICATIONS & MESSAGES REÇUS (BOUTIQUES & ÉQUIPE VANDOOZ) -->
   <div id="modal-notifications" class="modal-backdrop hidden" onclick="fermerModaleNotifSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:10px;">
-        <h3>🔔 Notifications & Appels</h3>
+        <h3>🔔 Messages reçus & Cloche</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleNotif()">×</button>
       </div>
       <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
-        <button type="button" class="btn btn-success btn-sm" onclick="fermerModaleNotif(); ouvrirChatSupportIA();">📞 Support Vandooz</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="fermerModaleNotif(); ouvrirChatSupportIA();">💬 Support & Équipe Vandooz</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="sonnerClocheFort(true)">🔔 Tester la cloche</button>
       </div>
       <div id="liste-notifications-flux">
-        <p style="color:var(--muted);font-size:.84rem;">Aucune notification récente.</p>
+        <p style="color:var(--muted);font-size:.84rem;">Aucun message reçu pour le moment.</p>
       </div>
     </div>
   </div>
 
-  <!-- MODALE CHAT DIRECT + APPEL VOCAL PRIVÉ AVEC DÉCROCHAGE & ÉCOUTE -->
+  <!-- MODALE CHAT DIRECT & RÉPONSE DANS L'APPLICATION -->
   <div id="modal-chat-direct" class="modal-backdrop hidden" onclick="fermerModaleChatSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:8px;">
@@ -551,19 +525,12 @@
         <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleChat()">×</button>
       </div>
 
-      <div class="call-panel">
-        <div>
-          <div id="statut-appel-inapp">📞 Ligne directe privée prête</div>
-          <div id="etat-audio-appel" style="font-size:.72rem;font-weight:500;opacity:.85;">Audio prêt</div>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-success btn-sm" id="btn-decrocher-inapp" onclick="decrocherAppelEnCours()">
-            ✅ Décrocher
-          </button>
-          <button type="button" class="btn btn-primary btn-sm" id="btn-appel-inapp" onclick="basculerAppelDirectInApp()">
-            📞 Appeler
-          </button>
-        </div>
+      <!-- ZONE D'APPEL : UN SEUL BOUTON "APPELER" RELIÉ AU NUMÉRO DE LA BOUTIQUE -->
+      <div id="zone-appel-boutique" class="call-panel">
+        <div id="statut-appel-boutique">📞 Contacter la boutique par téléphone</div>
+        <a id="btn-appeler-numero-boutique" href="#" class="btn btn-primary btn-sm" onclick="handleClicBoutonAppelerBoutique(event)">
+          📞 Appeler
+        </a>
       </div>
 
       <div id="chat-banniere-mode" class="info-banner" style="margin-bottom:8px;"></div>
@@ -577,7 +544,7 @@
 
       <div id="chat-escalade-row" class="btn-row hidden" style="margin-top:0;margin-bottom:10px;">
         <button type="button" class="btn btn-primary btn-sm" id="btn-parler-agent-vandooz" onclick="demanderAgentHumainVandooz()">
-          👤 Parler à un agent Vandooz
+          👤 Parler à l'équipe Vandooz
         </button>
       </div>
 
@@ -604,7 +571,7 @@
       <div id="chat-attach-preview" class="chat-attach-preview hidden"></div>
 
       <div class="chat-compose-row">
-        <input type="text" id="chat-input-texte" placeholder="Écrire un message..." onkeydown="if(event.key==='Enter') envoyerMessageChat()" />
+        <input type="text" id="chat-input-texte" placeholder="Écrire un message ou répondre..." onkeydown="if(event.key==='Enter') envoyerMessageChat()" />
         <button type="button" class="btn btn-primary btn-sm" id="btn-envoyer-message-chat" onclick="envoyerMessageChat()">Envoyer</button>
       </div>
     </div>
@@ -682,6 +649,11 @@
       <div class="form-grid-2">
         <div class="form-group"><label>Prix unitaire (FCFA)</label><input type="number" id="edit-prix" /></div>
         <div class="form-group"><label>Stock (vide = illimité)</label><input type="number" id="edit-stock" placeholder="Illimité" /></div>
+      </div>
+      <div class="form-group">
+        <label>Photo de l'article</label>
+        <input type="file" id="edit-image-file" accept="image/*" onchange="handleEditImageSelect(event)" />
+        <div id="edit-apercu-image-box" class="img-preview-box hidden"></div>
       </div>
       <div class="form-group">
         <label>Visibilité</label>
@@ -845,7 +817,7 @@
 
         <div id="form-inscription" class="hidden">
           <div class="form-group"><label>Nom de la boutique</label><input type="text" id="inp-nom-activite" placeholder="Ex. Gentils Services" /></div>
-          <div class="form-group"><label>Lieu / Adresse</label><input type="text" id="inp-adresse-boutique" placeholder="Ex. Port-Bouët Gonzagueville, Abidjan" /></div>
+          <div class="form-group"><label>Lieu / Adresse</label><input type="text" id="inp-adresse-boutique" placeholder="Ex. Port-Bouët Gonzague Ville 2, Abidjan" /></div>
           <div class="form-group">
             <label>Logo (optionnel)</label>
             <input type="file" id="inp-logo-file" accept="image/*" />
@@ -869,7 +841,6 @@
           <div class="stat-box"><div class="label">Livrées</div><div class="value" id="stat-livraisons">0</div></div>
         </div>
 
-        <!-- PLAN ACTUEL : SEULEMENT DEUX BOUTONS PROPRES -->
         <div class="card" id="carte-plan-upgrades">
           <div class="section-header-row">
             <h3>Plan actuel : <span id="titre-plan-actuel">Gratuit</span></h3>
@@ -885,7 +856,6 @@
           </div>
         </div>
 
-        <!-- RUBRIQUE PROMOUVOIR (BOUTIQUE OU ARTICLES) -->
         <div class="card" id="carte-vandooz-ads">
           <div class="section-header-row">
             <h3>Promouvoir</h3>
@@ -938,11 +908,11 @@
             <button type="button" class="btn btn-primary btn-sm" onclick="toggleFormulaireAjoutItem()">+ Ajouter</button>
           </div>
           <div id="formulaire-ajout-catalogue" class="hidden" style="border-top:1px solid var(--border);padding-top:12px;margin-top:8px;">
-            <div class="form-group"><label>Titre du produit / article *</label><input type="text" id="cat-titre" placeholder="Ex. Canapé 3 places / Toyota Corolla / Mixer" /></div>
+            <div class="form-group"><label>Titre du produit / article *</label><input type="text" id="cat-titre" placeholder="Ex. Tee-shirt personnalisé" /></div>
             <div class="form-group"><label>Catégorie *</label><div class="v-select-wrap" id="vs-cat-categorie"></div></div>
             <div class="form-group"><label>Description du produit</label><textarea id="cat-description" placeholder="Décrivez le produit..."></textarea></div>
             <div class="form-grid-2">
-              <div class="form-group"><label>Prix unitaire (FCFA) *</label><input type="number" id="cat-prix" placeholder="Ex. 2500" /></div>
+              <div class="form-group"><label>Prix unitaire (FCFA) *</label><input type="number" id="cat-prix" placeholder="Ex. 1500" /></div>
               <div class="form-group"><label>Stock (vide = illimité)</label><input type="number" id="cat-stock" placeholder="Illimité" /></div>
             </div>
             <div class="form-group">
@@ -1152,7 +1122,6 @@
       envoyerMessage: (message) => API.request("envoyerMessage", { message })
     };
 
-    /* Identifiant unique de session client (pour isoler chaque discussion client <-> boutique) */
     function getClientSessionId() {
       let cid = localStorage.getItem("vandooz_client_uid");
       if (!cid) {
@@ -1180,22 +1149,15 @@
       photoProfilCreateur: "",
       logoNouvelleBoutique: "",
       imageNouvelItem: "",
+      imageEditionItem: "",
       filtreVerifieesSeulement: false,
       notifCount: 0,
       notificationsLog: [],
+      seenMessageIds: {},
       activeChat: null,
       chatMessages: [],
       chatPollTimer: null,
       pendingAttachment: null,
-      appelActifInApp: false,
-      appelDecroche: false,
-      localAudioStream: null,
-      peerConnection: null,
-      rtcSignalingProcessed: {},
-      incomingCallData: null,
-      audioCtx: null,
-      ringInterval: null,
-      lastKnownCallId: "",
       docsLivreur: {
         photo_profil: "", piece_identite: "", photo_complete: "", permis: "",
         carte_grise: "", photo_avant: "", photo_arriere: "", photo_gauche: "",
@@ -1218,323 +1180,221 @@
     };
 
     /* ======================================================================
-       FILTRAGE STRICT : SEUL LE PROPRIÉTAIRE OU UN MEMBRE DE LA BOUTIQUE VOIT L'APPEL
+       SONNERIE DE CLOCHE FORTE SUR CHAQUE MESSAGE ENTRANT
        ====================================================================== */
-    function estAutorisePourBoutique(targetShopId, threadKey = "") {
-      if (!state.compte) return false;
-      const role = String(state.compte.role_membre || "").toLowerCase();
-      const rolesBoutique = ["proprietaire", "catalogue_only", "catalogue_vente", "gestion_limitee"];
-      if (!rolesBoutique.includes(role)) return false;
+    function sonnerClocheFort(afficherToast = false) {
+      try {
+        const bellBtn = document.getElementById("btn-notif-cloche");
+        if (bellBtn) {
+          bellBtn.classList.remove("bell-ringing");
+          void bellBtn.offsetWidth;
+          bellBtn.classList.add("bell-ringing");
+        }
+        if (navigator.vibrate) navigator.vibrate([300, 100, 300, 100, 450]);
 
-      const myShopId = String(state.compte.id_compte || "").trim();
-      if (!myShopId) return false;
-
-      if (targetShopId && String(targetShopId).trim() === myShopId) return true;
-      if (threadKey && String(threadKey).includes(`shop_${myShopId}_`)) return true;
-      return false;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          const notes = [
+            { f: 1174.66, t: 0.00, d: 0.14 },
+            { f: 1567.98, t: 0.14, d: 0.16 },
+            { f: 1174.66, t: 0.32, d: 0.14 },
+            { f: 1760.00, t: 0.48, d: 0.28 }
+          ];
+          notes.forEach(n => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(n.f, now + n.t);
+            gain.gain.setValueAtTime(0.001, now + n.t);
+            gain.gain.exponentialRampToValueAtTime(1.0, now + n.t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + n.t + n.d);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + n.t);
+            osc.stop(now + n.t + n.d + 0.04);
+          });
+        }
+      } catch (e) {}
+      if (afficherToast) showToast("🔔 Cloche Vandooz activée !");
     }
 
-    function extraireShopIdDepuisThread(threadKey) {
-      const m = String(threadKey || "").match(/shop_([^_]+)_/);
-      return m ? m[1] : "";
+    function ajouterNotificationRecue(titre, texte, threadKey = "support_vandooz", shopId = "", interlocuteurNom = "Client", telephone = "") {
+      state.notifCount += 1;
+      state.notificationsLog.unshift({
+        titre,
+        texte,
+        threadKey,
+        shopId,
+        interlocuteurNom,
+        telephone,
+        heure: new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
+      });
+      const badge = document.getElementById("badge-notif-count");
+      if (badge) {
+        badge.textContent = String(state.notifCount);
+        badge.classList.remove("hidden");
+      }
+      renderNotificationsListe();
+      sonnerClocheFort(false);
+    }
+
+    function ouvrirDiscussionDepuisNotif(idx) {
+      const n = state.notificationsLog[idx];
+      if (!n) return;
+      fermerModaleNotif();
+      if (n.threadKey === "support_vandooz") {
+        ouvrirChatSupportIA();
+      } else {
+        ouvrirChatDirect({
+          threadKey: n.threadKey,
+          type: "boutique",
+          id: n.shopId || "",
+          nom: n.interlocuteurNom || "Client",
+          telephone: n.telephone || "",
+          isSupportAI: false
+        });
+      }
+    }
+
+    function renderNotificationsListe() {
+      const el = document.getElementById("liste-notifications-flux");
+      if (!el) return;
+      if (!state.notificationsLog.length) {
+        el.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun message reçu pour l'instant.</p>`;
+        return;
+      }
+      el.innerHTML = state.notificationsLog.map((n, idx) => `
+        <div class="list-item">
+          <div class="list-item-header">
+            <strong>${escapeHtml(n.titre)}</strong>
+            <span class="badge badge-nouvelle">${escapeHtml(n.heure)}</span>
+          </div>
+          <div style="font-size:.82rem;color:#334155;margin-bottom:6px;">${escapeHtml(n.texte)}</div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirDiscussionDepuisNotif(${idx})">Répondre dans l'application</button>
+        </div>
+      `).join("");
+    }
+
+    function ouvrirModaleNotifications() {
+      state.notifCount = 0;
+      const badge = document.getElementById("badge-notif-count");
+      if (badge) badge.classList.add("hidden");
+      renderNotificationsListe();
+      document.getElementById("modal-notifications").classList.remove("hidden");
+    }
+    function fermerModaleNotif() { document.getElementById("modal-notifications").classList.add("hidden"); }
+    function fermerModaleNotifSiBackdrop(e) { if (e.target.id === "modal-notifications") fermerModaleNotif(); }
+
+    /* ======================================================================
+       SURVEILLANCE DES NOUVEAUX MESSAGES POUR BOUTIQUES & ÉQUIPE VANDOOZ
+       ====================================================================== */
+    async function verifierNouveauxMessagesEntrants() {
+      try {
+        const res = await API.getAdminOverview();
+        const messages = res.messages || [];
+        if (!messages.length) return;
+
+        const myShopId = String(state.compte?.id_compte || "").trim();
+        const myName = String(state.compte?.nom_activite || state.compte?.nom_complet || "").trim();
+        const isBoutique = Boolean(myShopId && ["proprietaire", "catalogue_only", "catalogue_vente", "gestion_limitee"].includes(String(state.compte?.role_membre || "")));
+
+        for (const m of messages) {
+          const msgKey = String(m.id_message || `${m.thread_key}_${m.expediteur_nom}_${m.texte}_${m.date_creation || ""}`);
+          if (state.seenMessageIds[msgKey]) continue;
+
+          if (String(m.expediteur_role || "").startsWith("webrtc_")) {
+            state.seenMessageIds[msgKey] = true;
+            continue;
+          }
+
+          const destType = String(m.destinataire_type || "").toLowerCase();
+          const destId = String(m.destinataire_id || "").trim();
+          const tKey = String(m.thread_key || "");
+          const expNom = String(m.expediteur_nom || "Client").trim();
+
+          const concerneMaBoutique = isBoutique && (
+            (destType === "boutique" && destId === myShopId) ||
+            tKey.includes(`shop_${myShopId}_`)
+          );
+
+          const concerneEquipeVandooz = (
+            destType === "agent_vandooz" ||
+            destType === "support" ||
+            tKey === "support_vandooz"
+          ) && String(m.expediteur_role || "") !== "assistant_ia";
+
+          if (concerneMaBoutique && expNom !== myName) {
+            state.seenMessageIds[msgKey] = true;
+            ajouterNotificationRecue(
+              `💬 Message pour ${state.compte?.nom_activite || "Boutique"} — ${expNom}`,
+              m.texte || "Nouveau message reçu",
+              tKey,
+              myShopId,
+              expNom,
+              state.compte?.telephone || ""
+            );
+            if (state.activeChat?.threadKey === tKey) {
+              await rafraichirMessagesChat(false);
+            }
+          } else if (concerneEquipeVandooz && (destType === "agent_vandooz" || String(m.expediteur_role || "") === "escalade_agent")) {
+            state.seenMessageIds[msgKey] = true;
+            ajouterNotificationRecue(
+              `🛡️ Équipe Vandooz — ${expNom}`,
+              m.texte || "Demande reçue pour l'équipe Vandooz",
+              tKey,
+              "SUPPORT",
+              expNom,
+              ""
+            );
+            if (state.activeChat?.threadKey === tKey) {
+              await rafraichirMessagesChat(false);
+            }
+          }
+        }
+      } catch (e) {}
     }
 
     /* ======================================================================
-       SONNERIE + WEBRTC AUDIO BIDIRECTIONNEL (ENTENDRE & PARLER EN PRIVÉ)
+       BOUTON UNIQUE "APPELER" RELIÉ AU NUMÉRO DE LA BOUTIQUE
        ====================================================================== */
-    function jouerCycleSonnerieForte() {
-      try {
-        if (navigator.vibrate) navigator.vibrate([450, 150, 450, 150, 600]);
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-        [
-          { freq: 987.77, start: 0.00, dur: 0.14 },
-          { freq: 1318.51, start: 0.15, dur: 0.14 },
-          { freq: 987.77, start: 0.30, dur: 0.14 },
-          { freq: 1318.51, start: 0.45, dur: 0.22 },
-          { freq: 1567.98, start: 0.72, dur: 0.28 }
-        ].forEach(n => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(n.freq, now + n.start);
-          gain.gain.setValueAtTime(0.001, now + n.start);
-          gain.gain.exponentialRampToValueAtTime(0.95, now + n.start + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + n.start + n.dur);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + n.start);
-          osc.stop(now + n.start + n.dur + 0.03);
-        });
-      } catch (e) {}
+    function formaterLienTelHref(rawTel) {
+      const digits = normalizePhoneDigits(rawTel || "");
+      if (!digits) return "";
+      const intl = digits.startsWith(CONFIG.DEFAULT_COUNTRY_CODE) ? digits : (CONFIG.DEFAULT_COUNTRY_CODE + digits);
+      return `tel:+${intl}`;
     }
 
-    function demarrerSonnerieAppelEntrant(descriptionAppel = "Appel entrant privé", afficherBanniere = true) {
-      arreterSonnerieAppel();
-      jouerCycleSonnerieForte();
-      state.ringInterval = setInterval(jouerCycleSonnerieForte, 2100);
-      if (afficherBanniere) {
-        const ban = document.getElementById("banniere-appel-entrant");
-        const txt = document.getElementById("texte-appel-entrant");
-        if (txt) txt.textContent = descriptionAppel;
-        if (ban) ban.classList.remove("hidden");
-      }
-    }
+    function mettreAJourBoutonAppelBoutique(cfg) {
+      const zone = document.getElementById("zone-appel-boutique");
+      const btnApp = document.getElementById("btn-appeler-numero-boutique");
+      const statut = document.getElementById("statut-appel-boutique");
+      if (!zone || !btnApp || !statut) return;
 
-    function arreterSonnerieAppel() {
-      if (state.ringInterval) {
-        clearInterval(state.ringInterval);
-        state.ringInterval = null;
-      }
-      if (navigator.vibrate) navigator.vibrate(0);
-      const ban = document.getElementById("banniere-appel-entrant");
-      if (ban) ban.classList.add("hidden");
-    }
-
-    async function activerAudioEtMicro() {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        throw new Error("Micro non supporté sur cet appareil");
-      }
-      if (!state.localAudioStream) {
-        state.localAudioStream = await navigator.mediaDevices.getUserMedia({
-          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-          video: false
-        });
-      }
-      const audioEl = document.getElementById("audio-appel-distant");
-      if (audioEl) {
-        audioEl.muted = false;
-        audioEl.volume = 1.0;
-      }
-      return state.localAudioStream;
-    }
-
-    function fermerWebRTC() {
-      if (state.peerConnection) {
-        try { state.peerConnection.close(); } catch (e) {}
-        state.peerConnection = null;
-      }
-      state.rtcSignalingProcessed = {};
-    }
-
-    async function creerConnexionWebRTC(threadKey) {
-      fermerWebRTC();
-      const pc = new RTCPeerConnection({
-        iceServers: [
-          { urls: "stun:stun.l.google.com:19302" },
-          { urls: "stun:stun1.l.google.com:19302" }
-        ]
-      });
-      state.peerConnection = pc;
-
-      const stream = await activerAudioEtMicro();
-      stream.getTracks().forEach(track => pc.addTrack(track, stream));
-
-      pc.ontrack = (event) => {
-        const audioEl = document.getElementById("audio-appel-distant");
-        if (audioEl && event.streams && event.streams[0]) {
-          audioEl.srcObject = event.streams[0];
-          audioEl.muted = false;
-          audioEl.volume = 1.0;
-          audioEl.play().catch(() => {});
+      if (cfg.type === "boutique") {
+        zone.classList.remove("hidden");
+        const telHref = formaterLienTelHref(cfg.telephone || "");
+        if (telHref) {
+          btnApp.href = telHref;
+          btnApp.textContent = `📞 Appeler (${formaterTelephoneAffiche(cfg.telephone)})`;
+          statut.textContent = `📞 Appel direct vers ${cfg.nom || "la boutique"}`;
+        } else {
+          btnApp.href = "#";
+          btnApp.textContent = "📞 Appeler";
+          statut.textContent = `📞 Ligne boutique ${cfg.nom || ""}`;
         }
-        const etatAudio = document.getElementById("etat-audio-appel");
-        if (etatAudio) etatAudio.textContent = "🔊 Voix distante connectée";
-      };
-
-      pc.onicecandidate = async (event) => {
-        if (event.candidate && threadKey) {
-          try {
-            await API.envoyerMessage({
-              thread_key: threadKey,
-              destinataire_type: "webrtc_signal",
-              destinataire_id: threadKey,
-              destinataire_nom: "SignalAudio",
-              expediteur_nom: document.getElementById("chat-nom-expediteur").value.trim() || "Utilisateur",
-              expediteur_role: "webrtc_ice",
-              texte: JSON.stringify(event.candidate)
-            });
-          } catch (e) {}
-        }
-      };
-
-      return pc;
-    }
-
-    async function traiterSignauxWebRTC(messages, threadKey) {
-      if (!messages || !messages.length) return;
-      const myName = document.getElementById("chat-nom-expediteur").value.trim() || "Visiteur";
-
-      for (let i = 0; i < messages.length; i++) {
-        const m = messages[i];
-        const role = String(m.expediteur_role || "");
-        if (!role.startsWith("webrtc_")) continue;
-        if (String(m.expediteur_nom) === myName) continue;
-
-        const sigId = `${role}_${i}_${String(m.texte || "").slice(0, 24)}`;
-        if (state.rtcSignalingProcessed[sigId]) continue;
-        state.rtcSignalingProcessed[sigId] = true;
-
-        try {
-          if (role === "webrtc_offer" && state.appelDecroche) {
-            const pc = await creerConnexionWebRTC(threadKey);
-            const offer = JSON.parse(m.texte);
-            await pc.setRemoteDescription(new RTCSessionDescription(offer));
-            const answer = await pc.createAnswer();
-            await pc.setLocalDescription(answer);
-            await API.envoyerMessage({
-              thread_key: threadKey,
-              destinataire_type: "webrtc_signal",
-              destinataire_id: threadKey,
-              destinataire_nom: "SignalAudio",
-              expediteur_nom: myName,
-              expediteur_role: "webrtc_answer",
-              texte: JSON.stringify(answer)
-            });
-          } else if (role === "webrtc_answer" && state.peerConnection) {
-            const answer = JSON.parse(m.texte);
-            if (!state.peerConnection.currentRemoteDescription) {
-              await state.peerConnection.setRemoteDescription(new RTCSessionDescription(answer));
-            }
-          } else if (role === "webrtc_ice" && state.peerConnection) {
-            const cand = JSON.parse(m.texte);
-            await state.peerConnection.addIceCandidate(new RTCIceCandidate(cand));
-          }
-        } catch (e) {}
-      }
-    }
-
-    async function refuserOuCouperAppelEntrant() {
-      const targetThread = state.incomingCallData?.thread_key || state.activeChat?.threadKey || "support_vandooz";
-      const targetShopId = state.incomingCallData?.cible_id || state.activeChat?.id || "";
-      arreterSonnerieAppel();
-      arreterAppelDirectInApp();
-      state.incomingCallData = null;
-      try {
-        await API.signalerAppel({
-          thread_key: targetThread,
-          appelant_nom: state.compte?.nom_activite || state.compte?.nom_complet || "Utilisateur",
-          appelant_role: state.compte?.role_membre || "client",
-          cible_id: targetShopId,
-          cible_nom: state.activeChat?.nom || "Boutique",
-          cible_type: "boutique",
-          agence: state.compte?.adresse || "",
-          statut: "appel_termine"
-        });
-      } catch (e) {}
-    }
-
-    async function repondreAppelEntrant() {
-      const callInfo = state.incomingCallData;
-      arreterSonnerieAppel();
-
-      if (callInfo && callInfo.thread_key) {
-        const shopId = callInfo.cible_id || extraireShopIdDepuisThread(callInfo.thread_key);
-        if (!estAutorisePourBoutique(shopId, callInfo.thread_key)) {
-          showToast("Cet appel est réservé à la boutique concernée.");
-          return;
-        }
-        await ouvrirChatDirect({
-          threadKey: callInfo.thread_key,
-          type: "boutique",
-          id: shopId,
-          nom: `Client — ${callInfo.appelant_nom || "Discussion"}`,
-          isSupportAI: false
-        });
-      } else if (!state.activeChat) {
-        await ouvrirChatSupportIA();
       } else {
-        document.getElementById("modal-chat-direct").classList.remove("hidden");
-      }
-
-      await decrocherAppelEnCours();
-    }
-
-    async function decrocherAppelEnCours() {
-      arreterSonnerieAppel();
-      const btnDec = document.getElementById("btn-decrocher-inapp");
-      const statutEl = document.getElementById("statut-appel-inapp");
-      const etatAudio = document.getElementById("etat-audio-appel");
-      const threadKey = state.activeChat?.threadKey || "support_vandooz";
-
-      try {
-        await activerAudioEtMicro();
-        state.appelDecroche = true;
-        state.appelActifInApp = true;
-
-        if (btnDec) btnDec.textContent = "🔊 En communication";
-        if (statutEl) statutEl.textContent = `📞 En ligne avec ${state.activeChat?.nom || "Correspondant"}`;
-        if (etatAudio) etatAudio.textContent = "Micro & haut-parleur actifs (conversation privée)";
-
-        const btnApp = document.getElementById("btn-appel-inapp");
-        if (btnApp) {
-          btnApp.textContent = "🔴 Raccrocher";
-          btnApp.classList.remove("btn-primary", "btn-success");
-          btnApp.classList.add("btn-danger-outline");
-        }
-
-        await API.signalerAppel({
-          thread_key: threadKey,
-          appelant_nom: document.getElementById("chat-nom-expediteur").value.trim() || "Boutique",
-          appelant_role: state.compte?.role_membre || "proprietaire",
-          cible_id: state.activeChat?.id || "",
-          cible_nom: state.activeChat?.nom || "Client",
-          cible_type: state.activeChat?.type || "boutique",
-          agence: state.compte?.adresse || "",
-          statut: "appel_decroche"
-        });
-
-        await rafraichirMessagesChat(false);
-        showToast("Appel décroché — Communication privée établie");
-      } catch (err) {
-        showToast("Autorisez l'accès au microphone pour décrocher et parler.");
+        zone.classList.add("hidden");
       }
     }
 
-    async function verifierAppelsEntrants() {
-      try {
-        const res = await API.getAdminOverview();
-        const appels = res.appels || [];
-        if (!appels.length) return;
-        const dernier = appels[appels.length - 1];
-        if (!state.lastKnownCallId) {
-          state.lastKnownCallId = dernier.id_appel || "";
-          return;
-        }
-        if (dernier.id_appel && dernier.id_appel !== state.lastKnownCallId) {
-          state.lastKnownCallId = dernier.id_appel;
-          const myName = state.compte?.nom_activite || state.compte?.nom_complet || document.getElementById("chat-nom-expediteur")?.value.trim() || "";
-          const targetShopId = dernier.cible_id || extraireShopIdDepuisThread(dernier.thread_key);
-
-          if (dernier.statut === "appel_decroche" && state.appelActifInApp && state.activeChat?.threadKey === dernier.thread_key) {
-            state.appelDecroche = true;
-            const statutEl = document.getElementById("statut-appel-inapp");
-            if (statutEl) statutEl.textContent = `📞 Décroché par ${dernier.appelant_nom || "la boutique"}`;
-          } else if (dernier.statut === "appel_termine" && (!dernier.thread_key || state.activeChat?.threadKey === dernier.thread_key || state.incomingCallData?.thread_key === dernier.thread_key)) {
-            arreterSonnerieAppel();
-            arreterAppelDirectInApp();
-            state.incomingCallData = null;
-          } else if (dernier.statut === "appel_en_cours" && dernier.appelant_nom !== myName) {
-            /* UNIQUEMENT LE PROPRIÉTAIRE OU UN MEMBRE INVITÉ DE CETTE BOUTIQUE REÇOIT L'APPEL */
-            if (estAutorisePourBoutique(targetShopId, dernier.thread_key)) {
-              state.incomingCallData = dernier;
-              demarrerSonnerieAppelEntrant(
-                `📞 ${dernier.appelant_nom || "Un client"} appelle votre boutique (${state.compte?.nom_activite || ""})`,
-                true
-              );
-              ajouterNotificationRecue(
-                `Appel entrant — ${dernier.appelant_nom || "Client"}`,
-                "Clique pour ouvrir la discussion privée avec ce client.",
-                dernier.thread_key,
-                targetShopId,
-                dernier.appelant_nom || "Client"
-              );
-            }
-          }
-        }
-      } catch (e) {}
+    function handleClicBoutonAppelerBoutique(e) {
+      const href = e.currentTarget.getAttribute("href") || "";
+      if (!href || href === "#") {
+        e.preventDefault();
+        showToast("Numéro de téléphone de la boutique non renseigné.");
+      }
     }
 
     /* ======================================================================
@@ -1586,7 +1446,7 @@
             { titre: "1. Objet de la plateforme Vandooz", contenu: "Vandooz met en relation acheteurs, boutiques, créateurs de boutiques et livreurs vérifiés. Chaque boutique est responsable de la conformité et de la disponibilité de ses articles." },
             { titre: "2. Promotions, abonnements & validation", contenu: "Les demandes de promotion et d'abonnement sont enregistrées et vérifiées par l'administration Vandooz." },
             { titre: "3. Livreurs & sécurité", contenu: "Les livreurs inscrits doivent fournir des informations et photos conformes à leur identité et à leur véhicule/engin." },
-            { titre: "4. Confidentialité des échanges", contenu: "Les appels et discussions entre un client et une boutique sont strictement privés et accessibles uniquement aux membres autorisés de la boutique." }
+            { titre: "4. Confidentialité des échanges", contenu: "Les échanges entre un client et une boutique sont privés et accessibles à la boutique concernée." }
           ];
 
       el.innerHTML = articles.map(art => `
@@ -1598,7 +1458,7 @@
     }
 
     /* ======================================================================
-       PROMOUVOIR (BOUTIQUE OU ARTICLES) + ENREGISTREMENT DANS GOOGLE SHEET
+       PROMOUVOIR (BOUTIQUE OU ARTICLES)
        ====================================================================== */
     function choisirCibleAds(cible, btnEl) {
       state.adsCible = cible;
@@ -1662,164 +1522,13 @@
     }
 
     /* ======================================================================
-       APPEL DIRECT PRIVÉ DANS L'APPLICATION (AUDIO WEBRTC + SIGNALISATION)
-       ====================================================================== */
-    async function basculerAppelDirectInApp() {
-      const btn = document.getElementById("btn-appel-inapp");
-      const btnDec = document.getElementById("btn-decrocher-inapp");
-      const statutEl = document.getElementById("statut-appel-inapp");
-      const etatAudio = document.getElementById("etat-audio-appel");
-      const threadKey = state.activeChat?.threadKey || "support_vandooz";
-      const targetId = state.activeChat?.id || "";
-
-      if (!state.appelActifInApp) {
-        try {
-          const pc = await creerConnexionWebRTC(threadKey);
-          const offer = await pc.createOffer();
-          await pc.setLocalDescription(offer);
-
-          state.appelActifInApp = true;
-          state.appelDecroche = false;
-
-          btn.textContent = "🔴 Raccrocher";
-          btn.classList.remove("btn-primary", "btn-success");
-          btn.classList.add("btn-danger-outline");
-          if (btnDec) btnDec.textContent = "✅ Décrocher";
-          statutEl.textContent = `📞 Appel privé vers ${state.activeChat?.nom || "la boutique"}...`;
-          if (etatAudio) etatAudio.textContent = "Sonnerie en cours — Micro actif";
-
-          jouerCycleSonnerieForte();
-
-          const expNom = document.getElementById("chat-nom-expediteur").value.trim() || "Client Vandooz";
-          await API.envoyerMessage({
-            thread_key: threadKey,
-            destinataire_type: "webrtc_signal",
-            destinataire_id: targetId,
-            destinataire_nom: "SignalAudio",
-            expediteur_nom: expNom,
-            expediteur_role: "webrtc_offer",
-            texte: JSON.stringify(offer)
-          });
-
-          await API.signalerAppel({
-            thread_key: threadKey,
-            appelant_nom: expNom,
-            appelant_role: state.compte?.role_membre || "client",
-            cible_id: targetId,
-            cible_nom: state.activeChat?.nom || "Boutique",
-            cible_type: state.activeChat?.type || "boutique",
-            agence: state.compte?.adresse || "",
-            statut: "appel_en_cours"
-          });
-          showToast("Appel privé envoyé à la boutique");
-        } catch (err) {
-          showToast("Autorisez le micro pour appeler et entendre la boutique.");
-        }
-      } else {
-        await refuserOuCouperAppelEntrant();
-      }
-    }
-
-    function arreterAppelDirectInApp() {
-      fermerWebRTC();
-      if (state.localAudioStream) {
-        state.localAudioStream.getTracks().forEach(t => t.stop());
-        state.localAudioStream = null;
-      }
-      const audioEl = document.getElementById("audio-appel-distant");
-      if (audioEl) audioEl.srcObject = null;
-
-      state.appelActifInApp = false;
-      state.appelDecroche = false;
-
-      const btn = document.getElementById("btn-appel-inapp");
-      const btnDec = document.getElementById("btn-decrocher-inapp");
-      const statutEl = document.getElementById("statut-appel-inapp");
-      const etatAudio = document.getElementById("etat-audio-appel");
-
-      if (btn) {
-        btn.textContent = "📞 Appeler";
-        btn.classList.remove("btn-danger-outline", "btn-success");
-        btn.classList.add("btn-primary");
-      }
-      if (btnDec) btnDec.textContent = "✅ Décrocher";
-      if (statutEl) statutEl.textContent = "📞 Ligne directe privée prête";
-      if (etatAudio) etatAudio.textContent = "Audio prêt";
-    }
-
-    function ajouterNotificationRecue(titre, texte, threadKey = "support_vandooz", shopId = "", interlocuteurNom = "Client") {
-      state.notifCount += 1;
-      state.notificationsLog.unshift({
-        titre,
-        texte,
-        threadKey,
-        shopId,
-        interlocuteurNom,
-        heure: new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
-      });
-      const badge = document.getElementById("badge-notif-count");
-      if (badge) {
-        badge.textContent = String(state.notifCount);
-        badge.classList.remove("hidden");
-      }
-      renderNotificationsListe();
-      jouerCycleSonnerieForte();
-    }
-
-    function ouvrirDiscussionDepuisNotif(idx) {
-      const n = state.notificationsLog[idx];
-      if (!n) return;
-      fermerModaleNotif();
-      if (n.threadKey === "support_vandooz") {
-        ouvrirChatSupportIA();
-      } else {
-        ouvrirChatDirect({
-          threadKey: n.threadKey,
-          type: "boutique",
-          id: n.shopId || extraireShopIdDepuisThread(n.threadKey),
-          nom: n.interlocuteurNom || "Client",
-          isSupportAI: false
-        });
-      }
-    }
-
-    function renderNotificationsListe() {
-      const el = document.getElementById("liste-notifications-flux");
-      if (!el) return;
-      if (!state.notificationsLog.length) {
-        el.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucune notification reçue pour l'instant.</p>`;
-        return;
-      }
-      el.innerHTML = state.notificationsLog.map((n, idx) => `
-        <div class="list-item">
-          <div class="list-item-header">
-            <strong>${escapeHtml(n.titre)}</strong>
-            <span class="badge badge-nouvelle">${escapeHtml(n.heure)}</span>
-          </div>
-          <div style="font-size:.82rem;color:#334155;margin-bottom:6px;">${escapeHtml(n.texte)}</div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirDiscussionDepuisNotif(${idx})">Ouvrir la discussion</button>
-        </div>
-      `).join("");
-    }
-
-    function ouvrirModaleNotifications() {
-      state.notifCount = 0;
-      const badge = document.getElementById("badge-notif-count");
-      if (badge) badge.classList.add("hidden");
-      renderNotificationsListe();
-      document.getElementById("modal-notifications").classList.remove("hidden");
-    }
-    function fermerModaleNotif() { document.getElementById("modal-notifications").classList.add("hidden"); }
-    function fermerModaleNotifSiBackdrop(e) { if (e.target.id === "modal-notifications") fermerModaleNotif(); }
-
-    /* ======================================================================
        PIECES JOINTES CHAT : IMAGE, DOCUMENT & CONTACT
        ====================================================================== */
     function handleChatImageSelect(e) {
       compressImageFile(e, (dataUrl, file) => {
         state.pendingAttachment = { kind: "image", name: file?.name || "image.jpg", dataUrl };
         renderPendingAttachment();
-      }, 520);
+      }, 360);
       e.target.value = "";
     }
 
@@ -1928,31 +1637,32 @@
     }
 
     /* ======================================================================
-       MESSAGERIE DIRECTE PRIVÉE + ATTRIBUTION STRICTEMENT À LA BOUTIQUE
+       MESSAGERIE DIRECTE & RÉPONSE DANS L'APPLICATION
        ====================================================================== */
     function ouvrirChatSupportIA() {
       return ouvrirChatDirect({
         threadKey: "support_vandooz",
         type: "support",
         id: "SUPPORT",
-        nom: "Support Vandooz & Assistant IA",
+        nom: "Support & Équipe Vandooz",
+        telephone: "",
         isSupportAI: true
       });
     }
 
-    function ouvrirChatInterlocuteur(type, id, nom) {
+    function ouvrirChatInterlocuteur(type, id, nom, telephone = "", forcedThreadKey = "") {
       const cleanId = String(id || nom).replace(/[^a-zA-Z0-9_-]/g, "_");
       const clientUid = state.compte?.id_compte ? `usr_${state.compte.id_compte}` : getClientSessionId();
-      /* Clé unique privée entre CE client et CETTE boutique */
-      const safeKey = type === "boutique"
+      const safeKey = forcedThreadKey || (type === "boutique"
         ? `shop_${cleanId}_${clientUid}`
-        : `chat_${type}_${cleanId}_${clientUid}`;
+        : `chat_${type}_${cleanId}_${clientUid}`);
 
       return ouvrirChatDirect({
         threadKey: safeKey,
         type,
         id: String(id || ""),
         nom,
+        telephone,
         isSupportAI: false
       });
     }
@@ -1970,17 +1680,6 @@
     }
 
     async function ouvrirChatDirect(cfg) {
-      /* Vérification de confidentialité si c'est un fil de boutique */
-      if (cfg.type === "boutique" && state.compte) {
-        const isShopStaff = estAutorisePourBoutique(cfg.id, cfg.threadKey);
-        const isTheClient = String(cfg.threadKey).includes(`usr_${state.compte.id_compte}`);
-        if (!isShopStaff && !isTheClient) {
-          showToast("Accès refusé : discussion privée réservée à cette boutique.");
-          return;
-        }
-      }
-
-      arreterAppelDirectInApp();
       state.activeChat = Object.assign({
         agentDemande: false,
         escaladeDebloquee: !cfg.isSupportAI,
@@ -1990,6 +1689,7 @@
       state.pendingAttachment = null;
       renderPendingAttachment();
       fermerFormulaireContactChat();
+      mettreAJourBoutonAppelBoutique(state.activeChat);
 
       document.getElementById("chat-titre-interlocuteur").textContent = cfg.nom;
 
@@ -2000,10 +1700,10 @@
 
       const banniere = document.getElementById("chat-banniere-mode");
       if (cfg.isSupportAI) {
-        banniere.textContent = "🤖 Assistant IA Vandooz : je commence par te poser quelques questions sur Vandooz pour t'aider.";
-        mettreAJourVisibiliteBoutonsEscalade(false);
+        banniere.textContent = "🤖 Assistant IA & Équipe Vandooz : pose ta question ici ou demande l'équipe Vandooz.";
+        mettreAJourVisibiliteBoutonsEscalade(true);
       } else {
-        banniere.textContent = "🔒 Discussion privée attribuée uniquement à cette boutique (seuls le propriétaire et ses membres autorisés y ont accès).";
+        banniere.textContent = "💬 Discussion directe : écris ton message et clique sur Envoyer pour échanger dans l'application.";
         mettreAJourVisibiliteBoutonsEscalade(true);
       }
 
@@ -2011,11 +1711,10 @@
       await rafraichirMessagesChat(false);
 
       if (state.chatPollTimer) clearInterval(state.chatPollTimer);
-      state.chatPollTimer = setInterval(() => rafraichirMessagesChat(true), 3500);
+      state.chatPollTimer = setInterval(() => rafraichirMessagesChat(true), 3000);
     }
 
     function fermerModaleChat() {
-      arreterAppelDirectInApp();
       document.getElementById("modal-chat-direct").classList.add("hidden");
       if (state.chatPollTimer) {
         clearInterval(state.chatPollTimer);
@@ -2028,13 +1727,7 @@
       if (!state.activeChat) return;
       try {
         const res = await API.getMessages(state.activeChat.threadKey);
-        const allMsgs = res.messages || [];
-
-        /* Traiter les signaux audio WebRTC en arrière-plan */
-        await traiterSignauxWebRTC(allMsgs, state.activeChat.threadKey);
-
-        /* Filtrer les messages techniques WebRTC pour ne garder que le chat visible */
-        const visibleMsgs = allMsgs.filter(m => !String(m.expediteur_role || "").startsWith("webrtc_"));
+        const visibleMsgs = (res.messages || []).filter(m => !String(m.expediteur_role || "").startsWith("webrtc_"));
         const prevLen = state.chatMessages.length;
         state.chatMessages = visibleMsgs;
         renderMessagesChat();
@@ -2048,7 +1741,8 @@
               last.texte || "Pièce jointe reçue",
               state.activeChat.threadKey,
               state.activeChat.id,
-              last.expediteur_nom
+              last.expediteur_nom,
+              state.activeChat.telephone || ""
             );
           }
         }
@@ -2063,12 +1757,10 @@
       if (!state.chatMessages.length) {
         box.innerHTML = state.activeChat?.isSupportAI
           ? `<div class="chat-msg chat-msg-ai">
-               <div class="chat-meta">🤖 Assistant IA Vandooz</div>
-               Bonjour ! Avant tout, dis-moi :<br>
-               1. Cherches-tu à <strong>ouvrir/gérer une boutique</strong>, trouver un <strong>créateur</strong>, devenir/trouver un <strong>livreur</strong> ou gérer un <strong>paiement/promotion</strong> ?<br>
-               2. Quel est ton besoin ou ta question exacte sur l'application ?
+               <div class="chat-meta">🤖 Assistant & Équipe Vandooz</div>
+               Bonjour ! Comment puis-je t'aider aujourd'hui ? Tu peux écrire ton message ou cliquer sur <strong>Parler à l'équipe Vandooz</strong>.
              </div>`
-          : `<div class="chat-msg chat-msg-other"><div class="chat-meta">Ligne privée boutique</div>Démarre la discussion ou clique sur Appeler pour parler directement à la boutique.</div>`;
+          : `<div class="chat-msg chat-msg-other"><div class="chat-meta">Discussion directe</div>Écris un message ci-dessous pour démarrer l'échange avec ${escapeHtml(state.activeChat?.nom || "la boutique")}.</div>`;
         return;
       }
 
@@ -2093,7 +1785,7 @@
       const motsDifficiles = [
         "litige", "arnaque", "vol", "bloqué", "bloque", "bug", "erreur", "ne marche pas",
         "marche pas", "remboursement", "perdu", "piraté", "pirate", "plainte", "urgent",
-        "agent", "humain", "supprimer mon compte", "problème grave", "probleme grave"
+        "agent", "humain", "équipe", "equipe", "supprimer mon compte", "problème grave", "probleme grave"
       ];
       const estDifficile = motsDifficiles.some(mot => q.includes(mot));
       if (estDifficile) state.activeChat.toursQuestionDifficile = (state.activeChat.toursQuestionDifficile || 0) + 1;
@@ -2101,17 +1793,14 @@
       if (estDifficile || state.activeChat.toursQuestionDifficile >= 1) {
         state.activeChat.escaladeDebloquee = true;
         mettreAJourVisibiliteBoutonsEscalade(true);
-        document.getElementById("chat-banniere-mode").textContent = "⚠️ Question complexe : demande un agent Vandooz.";
         return {
-          texte: "Cette question demande un suivi particulier. Tu peux demander un agent Vandooz ci-dessous."
+          texte: "Tu peux cliquer sur <strong>Parler à l'équipe Vandooz</strong> pour alerter directement l'équipe."
         };
       }
 
       return {
         texte:
-          "Pour mieux t'aider sur Vandooz, précise-moi : " +
-          "1) Quel est ton profil (visiteur, acheteur, vendeur, créateur ou livreur) ? " +
-          "2) Quelle catégorie, boutique, paiement ou étape concerne ta question ?"
+          "Pour mieux t'aider sur Vandooz, précise-moi ton profil (acheteur, boutique, créateur ou livreur) et ta question."
       };
     }
 
@@ -2139,20 +1828,6 @@
           piece_jointe: pj || ""
         });
 
-        /* Alerter uniquement la boutique concernée lors du premier message client */
-        if (state.activeChat.type === "boutique" && !state.compte) {
-          API.signalerAppel({
-            thread_key: state.activeChat.threadKey,
-            appelant_nom: expNom,
-            appelant_role: "client",
-            cible_id: state.activeChat.id,
-            cible_nom: state.activeChat.nom,
-            cible_type: "boutique",
-            agence: "",
-            statut: "nouveau_message_boutique"
-          }).catch(() => {});
-        }
-
         if (state.activeChat.isSupportAI && !state.activeChat.agentDemande && texte) {
           const repObj = analyserEtRepondreAssistantIA(texte);
           await API.envoyerMessage({
@@ -2164,10 +1839,10 @@
             expediteur_role: "assistant_ia",
             texte: repObj.texte
           });
-          ajouterNotificationRecue("Assistant IA Vandooz", repObj.texte, state.activeChat.threadKey);
         }
 
         await rafraichirMessagesChat(false);
+        showToast("Message envoyé");
       } catch (err) {
         showToast("Erreur : " + err.message);
       }
@@ -2177,17 +1852,16 @@
       if (!state.activeChat) return;
       state.activeChat.agentDemande = true;
       const expNom = document.getElementById("chat-nom-expediteur").value.trim() || "Visiteur";
-      document.getElementById("chat-banniere-mode").textContent = "👤 Demande transmise à un agent Vandooz.";
       await API.envoyerMessage({
         thread_key: state.activeChat.threadKey,
         destinataire_type: "agent_vandooz",
         destinataire_id: "AGENT_VANDOOZ",
-        destinataire_nom: "Agent Vandooz",
+        destinataire_nom: "Équipe Vandooz",
         expediteur_nom: expNom,
         expediteur_role: "escalade_agent",
-        texte: "Bonjour, je souhaite parler à un agent Vandooz."
+        texte: "Bonjour, je souhaite parler à l'équipe Vandooz."
       });
-      ajouterNotificationRecue("Agent Vandooz", "Demande envoyée à un agent Vandooz.", state.activeChat.threadKey);
+      sonnerClocheFort(true);
       await rafraichirMessagesChat(false);
     }
 
@@ -2310,8 +1984,8 @@
       chargerAnnoncesEtReglement();
       bindEvents();
 
-      /* Vérification rapide des appels entrants pour le propriétaire et ses membres */
-      setInterval(verifierAppelsEntrants, 4000);
+      /* Vérification régulière des messages entrants pour boutiques & équipe Vandooz */
+      setInterval(verifierNouveauxMessagesEntrants, 4000);
 
       const params = new URLSearchParams(window.location.search);
       if (params.get("boutique")) chargerVueVitrineClient(params.get("boutique"));
@@ -2337,6 +2011,7 @@
         btn.classList.add("spinning");
         try {
           await chargerAnnoncesEtReglement();
+          await verifierNouveauxMessagesEntrants();
           if (state.compte) await Promise.all([chargerTout(), chargerCreateursEtLivreurs()]);
           else await Promise.all([chargerAccueilPublic(), chargerCreateursEtLivreurs()]);
           showToast("Données actualisées");
@@ -2366,7 +2041,7 @@
         const box = document.getElementById("apercu-image-box");
         box.innerHTML = `<img src="${url}" class="img-preview" alt="Article" />`;
         box.classList.remove("hidden");
-      }, 460));
+      }, 360));
 
       document.getElementById("btn-deconnexion").addEventListener("click", handleDeconnexion);
       document.getElementById("btn-connexion").addEventListener("click", handleConnexion);
@@ -2454,10 +2129,10 @@
           box.innerHTML = `<img src="${url}" class="img-preview" style="${isAvatar ? "border-radius:999px;" : ""}" alt="${champ}" /><span style="font-size:.7rem;color:var(--success);font-weight:700;">OK</span>`;
           box.classList.remove("hidden");
         }
-      }, 420);
+      }, 360);
     }
 
-    function compressImageFile(e, onDone, maxSize = 480) {
+    function compressImageFile(e, onDone, maxSize = 360) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -2470,7 +2145,18 @@
           const canvas = document.createElement("canvas");
           canvas.width = w; canvas.height = h;
           canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-          onDone(canvas.toDataURL("image/jpeg", 0.62), file);
+
+          let quality = 0.52;
+          let dataUrl = canvas.toDataURL("image/jpeg", quality);
+          while (dataUrl.length > 44000 && quality > 0.2) {
+            quality -= 0.08;
+            dataUrl = canvas.toDataURL("image/jpeg", quality);
+          }
+          if (dataUrl.length > 48000) {
+            showToast("Image trop lourde pour Google Sheets, choisis une photo plus légère.");
+            return;
+          }
+          onDone(dataUrl, file);
         };
         img.src = ev.target.result;
       };
@@ -2578,7 +2264,7 @@
             ${cr.bio ? `<p style="font-size:.8rem;color:#334155;margin:6px 0;">${escapeHtml(cr.bio)}</p>` : ""}
             <div style="font-size:.82rem;"><strong>Création :</strong> ${formatMontant(cr.tarif_creation || 0)} • <strong>Gestion :</strong> ${formatMontant(cr.tarif_gestion_mensuel || 0)}/mois</div>
             <div class="btn-row">
-              <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('createur', '${escapeHtml(cr.id_createur || cr.nom_complet)}', '${escapeHtml(cr.nom_complet)}')">Écrire / Contacté nous</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('createur', '${escapeHtml(cr.id_createur || cr.nom_complet)}', '${escapeHtml(cr.nom_complet)}', '${escapeHtml(cr.telephone || "")}')">Écrire / Contacté nous</button>
             </div>
           </div>
         `;
@@ -2618,7 +2304,7 @@
             </div>
             ${docsHtml}
             <div class="btn-row">
-              <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('livreur', '${escapeHtml(lv.id_livreur || lv.nom_complet)}', '${escapeHtml(lv.nom_complet)}')">Écrire / Contacté nous</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('livreur', '${escapeHtml(lv.id_livreur || lv.nom_complet)}', '${escapeHtml(lv.nom_complet)}', '${escapeHtml(lv.telephone || "")}')">Écrire / Contacté nous</button>
             </div>
           </div>
         `;
@@ -2698,6 +2384,7 @@
             afficherHeaderCompte();
             chargerTout();
             chargerCreateursEtLivreurs();
+            verifierNouveauxMessagesEntrants();
             return;
           }
         } catch (e) {}
@@ -2995,7 +2682,7 @@
       const titre = document.getElementById("cat-titre").value.trim();
       const categorie = state.selectValues.catCategorie || "Maison";
       const description = document.getElementById("cat-description").value.trim();
-      const prix = Number(document.getElementById("cat-prix").value);
+      const prix = Number(String(document.getElementById("cat-prix").value || "0").replace(/[^\d.-]/g, ""));
       const stockRaw = document.getElementById("cat-stock").value;
       if (!titre || isNaN(prix) || prix <= 0) return showToast("Titre et prix requis.");
 
@@ -3023,14 +2710,46 @@
       } catch (err) { showToast("Erreur : " + err.message); }
     }
 
+    function handleEditImageSelect(e) {
+      compressImageFile(e, (url) => {
+        state.imageEditionItem = url;
+        renderApercuEditionImage(url);
+      }, 360);
+      e.target.value = "";
+    }
+
+    function renderApercuEditionImage(url) {
+      const box = document.getElementById("edit-apercu-image-box");
+      if (!box) return;
+      if (!url) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = `
+        <img src="${escapeHtml(url)}" class="img-preview" alt="Aperçu article" />
+        <button type="button" class="btn btn-danger-outline btn-sm" onclick="retirerImageEdition()">Retirer</button>
+      `;
+      box.classList.remove("hidden");
+    }
+
+    function retirerImageEdition() {
+      state.imageEditionItem = "";
+      renderApercuEditionImage("");
+    }
+
     function ouvrirModaleEdit(idItem) {
       const it = state.catalogue.find(c => c.id_item === idItem);
       if (!it) return;
       document.getElementById("edit-id-item").value = it.id_item;
-      document.getElementById("edit-titre").value = it.titre;
+      document.getElementById("edit-titre").value = it.titre || "";
       document.getElementById("edit-description").value = it.description || "";
-      document.getElementById("edit-prix").value = it.prix_unitaire;
+      const prixNum = Number(String(it.prix_unitaire ?? "").replace(/[^\d.-]/g, ""));
+      document.getElementById("edit-prix").value = isNaN(prixNum) ? "" : prixNum;
       document.getElementById("edit-stock").value = it.stock_actuel ?? "";
+
+      state.imageEditionItem = it.image || "";
+      renderApercuEditionImage(state.imageEditionItem);
 
       const catOpts = CATEGORIES_VANDOOZ.filter(c => c !== "Toutes").map(c => ({ value: c, label: c }));
       const curCat = it.categorie || "Maison";
@@ -3046,6 +2765,9 @@
     async function sauvegarderModificationItem() {
       const id_item = document.getElementById("edit-id-item").value;
       const it = state.catalogue.find(c => c.id_item === id_item) || {};
+      const prix = Number(String(document.getElementById("edit-prix").value || "0").replace(/[^\d.-]/g, ""));
+      if (!prix || isNaN(prix) || prix <= 0) return showToast("Prix invalide.");
+
       await API.modifierItem({
         id_item,
         id_compte: state.compte.id_compte,
@@ -3053,9 +2775,9 @@
         categorie: state.selectValues.editCategorie || "Maison",
         titre: document.getElementById("edit-titre").value.trim(),
         description: document.getElementById("edit-description").value.trim(),
-        prix_unitaire: Number(document.getElementById("edit-prix").value),
+        prix_unitaire: prix,
         stock_actuel: document.getElementById("edit-stock").value === "" ? null : Number(document.getElementById("edit-stock").value),
-        image: it.image || "",
+        image: state.imageEditionItem || "",
         est_public: state.selection["edit-public"] === "true"
       });
       fermerModaleEdit();
@@ -3164,8 +2886,8 @@
           <h3>${escapeHtml(b.nom_activite || "Boutique")} ${estBoutiqueVerifiee(b.est_verifie) ? `<span class="verified-pill">✔ Vérifiée</span>` : ""}</h3>
           <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px;">📍 ${escapeHtml(b.adresse || "")}</p>
           <div class="btn-row" style="margin-bottom:10px;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('boutique', '${escapeHtml(b.id_compte || b.nom_activite)}', '${escapeHtml(b.nom_activite || "Boutique")}')">
-              📞 Contacté la boutique
+            <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('boutique', '${escapeHtml(b.id_compte || b.nom_activite)}', '${escapeHtml(b.nom_activite || "Boutique")}', '${escapeHtml(b.telephone || "")}')">
+              💬 Contacté la boutique
             </button>
           </div>
           <div class="products-grid">` + items.map(it => `
@@ -3220,7 +2942,10 @@
       else if (d.length > 10) phone = d;
       return (phone ? `https://wa.me/${phone}` : "https://wa.me/") + `?text=${encodeURIComponent(texte)}`;
     }
-    function formatMontant(v) { return Number(v || 0).toLocaleString("fr-FR") + " " + CONFIG.DEVISE; }
+    function formatMontant(v) {
+      const n = Number(String(v ?? 0).replace(/[^\d.-]/g, ""));
+      return (isNaN(n) ? 0 : n).toLocaleString("fr-FR") + " " + CONFIG.DEVISE;
+    }
     function escapeHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function showToast(msg) {
       const el = document.getElementById("toast");
