@@ -137,6 +137,18 @@
     }
     .section-header h2, .section-header h3 { font-size: .98rem; font-weight: 800; }
 
+    .toolbar-msg {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .toolbar-msg input {
+      flex: 1;
+      min-width: 180px;
+    }
+
     .form-group { margin-bottom: 10px; }
     label { display: block; font-size: .78rem; font-weight: 600; margin-bottom: 4px; color: #334155; }
     input, textarea, select {
@@ -170,6 +182,90 @@
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
     .btn-sm { padding: 7px 11px; font-size: .78rem; border-radius: 8px; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+    /* ACCORDÉON MESSAGES ENTRANTS AVEC FLÈCHE DÉROULANTE */
+    .msg-accordion {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .msg-accordion-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      background: #f8fafc;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      font-family: inherit;
+    }
+    .msg-accordion-btn:hover { background: #f1f5f9; }
+    .msg-accordion-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .msg-arrow {
+      display: inline-block;
+      font-size: .82rem;
+      color: var(--primary);
+      font-weight: 800;
+      transition: transform .2s ease;
+      flex-shrink: 0;
+    }
+    .msg-accordion.open .msg-arrow {
+      transform: rotate(90deg);
+    }
+    .msg-accordion-title {
+      font-size: .86rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .msg-accordion-preview {
+      font-size: .78rem;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .msg-accordion-body {
+      display: none;
+      padding: 12px 13px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .msg-accordion.open .msg-accordion-body {
+      display: block;
+    }
+    .msg-entry {
+      background: #f8fafc;
+      border: 1px solid #eef2f6;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+    .msg-entry-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: .7rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .msg-entry-text {
+      font-size: .84rem;
+      color: #1e293b;
+      white-space: pre-line;
+      word-break: break-word;
+    }
 
     .list-item {
       border: 1px solid var(--border);
@@ -225,7 +321,7 @@
     }
     .modal-box {
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       max-height: 90vh;
       overflow-y: auto;
       background: #fff;
@@ -255,10 +351,10 @@
   <header class="topbar">
     <div class="topbar-left">
       <h1>Vandooz Admin — Direction Générale Vandooz</h1>
-      <small>Réception messages, réponses, boutiques, promotions & livreurs</small>
+      <small>Réception messages, réponses, boutiques, promotions &amp; livreurs</small>
     </div>
     <div class="topbar-actions">
-      <button type="button" class="icon-btn" id="btn-admin-cloche" title="Messages reçus & Cloche">
+      <button type="button" class="icon-btn" id="btn-admin-cloche" title="Messages reçus &amp; Cloche">
         🔔<span class="notif-badge hidden" id="admin-notif-badge">0</span>
       </button>
       <button type="button" class="icon-btn" id="btn-admin-refresh" title="Actualiser">↻</button>
@@ -314,16 +410,23 @@
         <div class="value" id="stat-admin-promotions">0</div>
       </div>
       <div class="stat-box">
-        <div class="label">Livreurs & Créateurs</div>
+        <div class="label">Livreurs &amp; Créateurs</div>
         <div class="value" id="stat-admin-partenaires">0</div>
       </div>
     </div>
 
-    <!-- BOÎTE DE RÉCEPTION & RÉPONSE DIRECTE -->
+    <!-- BOÎTE DE RÉCEPTION & RÉPONSE DIRECTE (RANGÉE PAR FLÈCHES DÉROULANTES) -->
     <section class="card" id="bloc-messages-admin">
       <div class="section-header">
-        <h2>💬 Messages entrants & Réponses</h2>
-        <button type="button" class="btn btn-primary btn-sm" onclick="chargerMessagesAdmin(true)">Actualiser le flux</button>
+        <h2>💬 Messages entrants &amp; Réponses</h2>
+        <div class="btn-row" style="margin-top:0;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="toutPlierDeplierAdmin(true)">▾ Tout ouvrir</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="toutPlierDeplierAdmin(false)">▸ Tout replier</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="chargerMessagesAdmin(true)">Actualiser le flux</button>
+        </div>
+      </div>
+      <div class="toolbar-msg">
+        <input type="text" id="admin-filtre-messages" placeholder="Rechercher un expéditeur, fil ou message..." oninput="renderListeMessagesAdmin()" />
       </div>
       <div id="liste-messages-admin">
         <p style="color:var(--muted);font-size:.84rem;">Chargement des messages...</p>
@@ -349,7 +452,7 @@
     <!-- BOUTIQUES, PROMOTIONS, LIVREURS & CRÉATEURS -->
     <section class="card">
       <div class="section-header">
-        <h2>🏪 Boutiques & Promotions enregistrées</h2>
+        <h2>🏪 Boutiques &amp; Promotions enregistrées</h2>
       </div>
       <div id="liste-boutiques-admin">
         <p style="color:var(--muted);font-size:.84rem;">Chargement...</p>
@@ -359,7 +462,7 @@
 
     <section class="card">
       <div class="section-header">
-        <h2>🛵 Livreurs & Créateurs inscrits</h2>
+        <h2>🛵 Livreurs &amp; Créateurs inscrits</h2>
       </div>
       <div id="liste-livreurs-createurs-admin">
         <p style="color:var(--muted);font-size:.84rem;">Chargement...</p>
@@ -380,6 +483,8 @@
       createurs: [],
       seenIds: {},
       unreadCount: 0,
+      openGroups: new Set(),
+      initializedGroups: false,
       activeThread: null,
       annonceImage: ""
     };
@@ -393,6 +498,12 @@
       const data = await res.json();
       if (!data.success) throw new Error(data.error || "Erreur serveur");
       return data;
+    }
+
+    function estMessageExcluAdmin(m) {
+      const role = String(m?.expediteur_role || "").trim().toLowerCase();
+      const nom = String(m?.expediteur_nom || "").trim().toLowerCase();
+      return role.startsWith("webrtc_") || role === "assistant_ia" || nom.includes("assistant ia");
     }
 
     function sonnerClocheAdmin(afficherToast = false) {
@@ -453,6 +564,65 @@
     function fermerModaleAdminMsg() { document.getElementById("modal-admin-messages").classList.add("hidden"); }
     function fermerModaleAdminMsgSiBackdrop(e) { if (e.target.id === "modal-admin-messages") fermerModaleAdminMsg(); }
 
+    function grouperMessagesAdmin(liste) {
+      const filtre = (document.getElementById("admin-filtre-messages")?.value || "").trim().toLowerCase();
+      const filtrés = (Array.isArray(liste) ? liste : []).filter(m => {
+        if (!filtre) return true;
+        const hay = [
+          m.expediteur_nom,
+          m.expediteur_role,
+          m.destinataire_nom,
+          m.thread_key,
+          m.texte
+        ].join(" ").toLowerCase();
+        return hay.includes(filtre);
+      });
+
+      const groupesMap = new Map();
+      filtrés.forEach((m, idx) => {
+        const cle = String(m.thread_key || m.expediteur_nom || `fil_${idx}`).trim();
+        if (!groupesMap.has(cle)) {
+          groupesMap.set(cle, {
+            cle,
+            expediteurNom: m.expediteur_nom || "Utilisateur",
+            destinataireNom: m.destinataire_nom || m.destinataire_type || "Équipe Vandooz",
+            role: m.expediteur_role || "message",
+            items: []
+          });
+        }
+        groupesMap.get(cle).items.push(m);
+      });
+
+      return Array.from(groupesMap.values()).map(g => {
+        const itemsChrono = g.items.slice().reverse();
+        const dernier = itemsChrono[itemsChrono.length - 1] || {};
+        return Object.assign({}, g, {
+          itemsChrono,
+          dernierMsg: dernier,
+          apercu: String(dernier.texte || "").trim() || "(Pièce jointe)"
+        });
+      });
+    }
+
+    function basculerAccordéonAdmin(domId, cleGroupe) {
+      const el = document.getElementById(domId);
+      if (!el) return;
+      const vaOuvrir = !el.classList.contains("open");
+      el.classList.toggle("open", vaOuvrir);
+      if (vaOuvrir) adminState.openGroups.add(cleGroupe);
+      else adminState.openGroups.delete(cleGroupe);
+    }
+
+    function toutPlierDeplierAdmin(ouvrir) {
+      const cartes = document.querySelectorAll("#liste-messages-admin .msg-accordion");
+      adminState.openGroups.clear();
+      cartes.forEach(carte => {
+        carte.classList.toggle("open", ouvrir);
+        const cle = carte.dataset.groupKey;
+        if (ouvrir && cle) adminState.openGroups.add(cle);
+      });
+    }
+
     async function chargerMessagesAdmin(playAlertIfNew = true) {
       try {
         const [ovRes, msgRes] = await Promise.allSettled([
@@ -479,10 +649,7 @@
           }
         });
 
-        const entrants = Array.from(uniqueMap.values()).filter(m => {
-          const role = String(m.expediteur_role || "").trim();
-          return !role.startsWith("webrtc_") && role !== "assistant_ia" && role !== "admin_vandooz";
-        });
+        const entrants = Array.from(uniqueMap.values()).filter(m => !estMessageExcluAdmin(m));
 
         let hasNew = false;
         entrants.forEach(m => {
@@ -510,24 +677,47 @@
     function renderListeMessagesAdmin() {
       const box = document.getElementById("liste-messages-admin");
       if (!box) return;
-      if (!adminState.messages.length) {
+
+      const groupes = grouperMessagesAdmin(adminState.messages);
+      if (!groupes.length) {
         box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun message entrant pour le moment.</p>`;
         return;
       }
 
-      box.innerHTML = adminState.messages.slice(0, 25).map((m, i) => {
-        const exp = m.expediteur_nom || "Utilisateur";
-        const dest = m.destinataire_nom || m.destinataire_type || "Équipe Vandooz";
-        return `
-          <div class="list-item">
-            <div class="list-item-header">
-              <strong>${escapeHtml(exp)} → ${escapeHtml(dest)}</strong>
-              <span class="badge badge-info">${escapeHtml(m.expediteur_role || "message")}</span>
+      if (!adminState.initializedGroups && groupes.length) {
+        adminState.openGroups.add(groupes[0].cle);
+        adminState.initializedGroups = true;
+      }
+
+      box.innerHTML = groupes.map((g, idx) => {
+        const domId = `acc-page-${idx}`;
+        const isOpen = adminState.openGroups.has(g.cle);
+        const entriesHtml = g.itemsChrono.map(m => `
+          <div class="msg-entry">
+            <div class="msg-entry-meta">
+              <strong>${escapeHtml(m.expediteur_nom || "Utilisateur")}</strong>
+              <span>${escapeHtml(m.date_creation || "")}</span>
             </div>
-            <div style="font-size:.84rem;color:#1e293b;margin:4px 0 6px;white-space:pre-line;">${escapeHtml(m.texte || "")}</div>
-            <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirFenetreReponseAdmin(${i})">
-              ↩ Répondre à ${escapeHtml(exp)}
+            <div class="msg-entry-text">${escapeHtml(m.texte || "")}</div>
+          </div>
+        `).join("");
+
+        return `
+          <div class="msg-accordion ${isOpen ? "open" : ""}" id="${domId}" data-group-key="${escapeHtml(g.cle)}">
+            <button type="button" class="msg-accordion-btn" onclick="basculerAccordéonAdmin('${domId}', '${escapeHtml(g.cle)}')">
+              <span class="msg-accordion-left">
+                <span class="msg-arrow">▸</span>
+                <span class="msg-accordion-title">${escapeHtml(g.expediteurNom)}</span>
+                <span class="msg-accordion-preview">— ${escapeHtml(g.apercu)}</span>
+              </span>
+              <span class="badge badge-info">${g.items.length} msg</span>
             </button>
+            <div class="msg-accordion-body">
+              ${entriesHtml}
+              <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirFenetreReponseParCle('${escapeHtml(g.cle)}')">
+                ↩ Répondre à ${escapeHtml(g.expediteurNom)}
+              </button>
+            </div>
           </div>
         `;
       }).join("");
@@ -536,26 +726,54 @@
     function renderModaleMessagesAdmin() {
       const box = document.getElementById("admin-modal-messages-liste");
       if (!box) return;
-      if (!adminState.messages.length) {
+
+      const groupes = grouperMessagesAdmin(adminState.messages);
+      if (!groupes.length) {
         box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun message reçu.</p>`;
         return;
       }
-      box.innerHTML = adminState.messages.slice(0, 30).map((m, i) => `
-        <div class="list-item">
-          <div class="list-item-header">
-            <strong>${escapeHtml(m.expediteur_nom || "Utilisateur")}</strong>
-            <span class="badge badge-info">${escapeHtml(m.destinataire_nom || "Vandooz")}</span>
+
+      box.innerHTML = groupes.map((g, idx) => {
+        const domId = `acc-modal-${idx}`;
+        const isOpen = idx === 0 || adminState.openGroups.has(g.cle);
+        const entriesHtml = g.itemsChrono.map(m => `
+          <div class="msg-entry">
+            <div class="msg-entry-meta">
+              <strong>${escapeHtml(m.expediteur_nom || "Utilisateur")}</strong>
+              <span>${escapeHtml(m.date_creation || "")}</span>
+            </div>
+            <div class="msg-entry-text">${escapeHtml(m.texte || "")}</div>
           </div>
-          <div style="font-size:.83rem;margin:4px 0 6px;white-space:pre-line;">${escapeHtml(m.texte || "")}</div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="fermerModaleAdminMsg(); ouvrirFenetreReponseAdmin(${i})">
-            Répondre
-          </button>
-        </div>
-      `).join("");
+        `).join("");
+
+        return `
+          <div class="msg-accordion ${isOpen ? "open" : ""}" id="${domId}" data-group-key="${escapeHtml(g.cle)}">
+            <button type="button" class="msg-accordion-btn" onclick="basculerAccordéonAdmin('${domId}', '${escapeHtml(g.cle)}')">
+              <span class="msg-accordion-left">
+                <span class="msg-arrow">▸</span>
+                <span class="msg-accordion-title">${escapeHtml(g.expediteurNom)}</span>
+                <span class="msg-accordion-preview">— ${escapeHtml(g.apercu)}</span>
+              </span>
+              <span class="badge badge-info">${g.items.length} msg</span>
+            </button>
+            <div class="msg-accordion-body">
+              ${entriesHtml}
+              <button type="button" class="btn btn-primary btn-sm" onclick="fermerModaleAdminMsg(); ouvrirFenetreReponseParCle('${escapeHtml(g.cle)}')">
+                ↩ Répondre à ${escapeHtml(g.expediteurNom)}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
-    async function ouvrirFenetreReponseAdmin(index) {
-      const msg = adminState.messages[index];
+    function ouvrirFenetreReponseParCle(cleGroupe) {
+      const msg = adminState.messages.find(m => String(m.thread_key || m.expediteur_nom || "").trim() === String(cleGroupe).trim());
+      if (!msg) return;
+      ouvrirFenetreReponseObjet(msg);
+    }
+
+    async function ouvrirFenetreReponseObjet(msg) {
       if (!msg) return;
       adminState.activeThread = {
         thread_key: msg.thread_key || "support_vandooz",
@@ -563,13 +781,14 @@
         destinataire_id: msg.expediteur_nom || "Client",
         destinataire_nom: msg.expediteur_nom || "Client"
       };
+      adminState.openGroups.add(String(adminState.activeThread.thread_key).trim());
       document.getElementById("admin-reponse-titre").textContent = `Répondre à ${msg.expediteur_nom || "Client"}`;
       document.getElementById("admin-reponse-texte").value = "";
       document.getElementById("modal-admin-repondre").classList.remove("hidden");
 
       try {
         const res = await appelApiAdmin("getMessages", { thread_key: adminState.activeThread.thread_key });
-        const hist = res.messages || [];
+        const hist = (res.messages || []).filter(h => !estMessageExcluAdmin(h));
         document.getElementById("admin-reponse-historique").innerHTML = hist.length
           ? hist.map(h => {
               const isAdmin = h.expediteur_role === "admin_vandooz";
@@ -605,6 +824,85 @@
       } catch (e) {
         showAdminToast("Erreur : " + e.message);
       }
+    }
+
+    async function chargerDonneesSecondairesAdmin() {
+      try {
+        const [accRes, partRes] = await Promise.allSettled([
+          appelApiAdmin("getAccueilPublic"),
+          appelApiAdmin("getCreateursEtLivreurs")
+        ]);
+
+        if (accRes.status === "fulfilled" && Array.isArray(accRes.value.items)) {
+          const mapBoutiques = new Map();
+          accRes.value.items.forEach(it => {
+            const id = String(it.id_compte || it.nom_activite || "");
+            if (id && !mapBoutiques.has(id)) {
+              mapBoutiques.set(id, {
+                nom_activite: it.nom_activite || "Boutique",
+                adresse: it.adresse || "",
+                plan: it.plan || "gratuit",
+                est_verifie: Boolean(it.est_verifie)
+              });
+            }
+          });
+          adminState.boutiques = Array.from(mapBoutiques.values());
+          const statB = document.getElementById("stat-admin-boutiques");
+          if (statB) statB.textContent = String(adminState.boutiques.length);
+
+          const boxB = document.getElementById("liste-boutiques-admin");
+          if (boxB) {
+            boxB.innerHTML = adminState.boutiques.length
+              ? adminState.boutiques.map(b => `
+                  <div class="list-item">
+                    <div class="list-item-header">
+                      <strong>${escapeHtml(b.nom_activite)}</strong>
+                      <span class="badge ${b.est_verifie ? "badge-ok" : "badge-info"}">${b.est_verifie ? "Vérifiée" : escapeHtml(b.plan)}</span>
+                    </div>
+                    <div style="font-size:.78rem;color:var(--muted);">${escapeHtml(b.adresse || "Adresse non précisée")}</div>
+                  </div>
+                `).join("")
+              : `<p style="color:var(--muted);font-size:.84rem;">Aucune boutique enregistrée.</p>`;
+          }
+        }
+
+        if (partRes.status === "fulfilled") {
+          adminState.livreurs = Array.isArray(partRes.value.livreurs) ? partRes.value.livreurs : [];
+          adminState.createurs = Array.isArray(partRes.value.createurs) ? partRes.value.createurs : [];
+          const statP = document.getElementById("stat-admin-partenaires");
+          if (statP) statP.textContent = String(adminState.livreurs.length + adminState.createurs.length);
+
+          const boxP = document.getElementById("liste-livreurs-createurs-admin");
+          if (boxP) {
+            const lignes = [];
+            adminState.createurs.forEach(c => {
+              lignes.push(`
+                <div class="list-item">
+                  <div class="list-item-header">
+                    <strong>${escapeHtml(c.nom_complet || "Créateur")}</strong>
+                    <span class="badge badge-info">Créateur</span>
+                  </div>
+                  <div style="font-size:.78rem;color:var(--muted);">Zone : ${escapeHtml(c.zone || "-")} • Tél : ${escapeHtml(c.telephone || "-")}</div>
+                </div>
+              `);
+            });
+            adminState.livreurs.forEach(l => {
+              lignes.push(`
+                <div class="list-item">
+                  <div class="list-item-header">
+                    <strong>${escapeHtml(l.nom_complet || "Livreur")}</strong>
+                    <span class="badge badge-ok">Livreur (${escapeHtml(l.type_engin || "Moto")})</span>
+                  </div>
+                  <div style="font-size:.78rem;color:var(--muted);">Zone : ${escapeHtml(l.zone || "-")} • Tél : ${escapeHtml(l.telephone || "-")}</div>
+                </div>
+              `);
+            });
+            boxP.innerHTML = lignes.length
+              ? lignes.join("")
+              : `<p style="color:var(--muted);font-size:.84rem;">Aucun livreur ou créateur inscrit.</p>`;
+          }
+        }
+      } catch (e) {}
     }
 
     function handleAdminAnnonceImage(e) {
@@ -664,12 +962,13 @@
       document.getElementById("btn-admin-refresh").addEventListener("click", async () => {
         const btn = document.getElementById("btn-admin-refresh");
         btn.classList.add("spinning");
-        await chargerMessagesAdmin(true);
+        await Promise.all([chargerMessagesAdmin(true), chargerDonneesSecondairesAdmin()]);
         setTimeout(() => btn.classList.remove("spinning"), 350);
         showAdminToast("Vandooz Admin actualisé");
       });
 
       chargerMessagesAdmin(false);
+      chargerDonneesSecondairesAdmin();
       setInterval(() => chargerMessagesAdmin(true), 3500);
     });
   </script>
