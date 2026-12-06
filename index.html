@@ -59,16 +59,6 @@
       width: 36px; height: 36px; border-radius: 10px; object-fit: cover;
       border: 1px solid var(--border); background: var(--primary-soft); flex-shrink: 0;
     }
-    .shop-logo-banner {
-      width: 54px; height: 54px; border-radius: 14px; object-fit: cover;
-      border: 1px solid var(--border); background: var(--primary-soft); flex-shrink: 0;
-    }
-    .shop-logo-fallback {
-      width: 54px; height: 54px; border-radius: 14px;
-      background: linear-gradient(135deg, var(--primary), #7c3aed);
-      color: #fff; font-weight: 800; font-size: 1.15rem;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
     .icon-btn {
       width: 36px; height: 36px; border-radius: 10px;
       border: 1px solid var(--border); background: #fff; color: var(--text);
@@ -150,7 +140,6 @@
       background: var(--primary-soft); border-color: var(--primary);
       color: var(--primary-dark); font-weight: 700;
     }
-    .choice-chip-sub { font-size: .72rem; color: var(--muted); font-weight: 600; }
 
     .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     @media (min-width: 560px) { .products-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
@@ -165,11 +154,6 @@
     .shop-img-placeholder {
       width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
       background: var(--primary-soft); color: var(--primary-dark); font-weight: 800; font-size: 1.25rem;
-    }
-    .quick-add-btn {
-      position: absolute; right: 8px; bottom: 8px; width: 30px; height: 30px; border-radius: 50%;
-      border: none; background: rgba(15,23,42,.85); color: #fff; font-size: 1.1rem; font-weight: 700;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .shop-card-body { padding: 9px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
     .shop-title {
@@ -201,12 +185,12 @@
     .section-header-row h3 { margin-bottom: 0; }
 
     .auth-tabs {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 4px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px;
       background: #f1f5f9; padding: 4px; border-radius: 10px; margin-bottom: 14px;
     }
     .auth-tab-btn {
       padding: 8px 6px; border: none; border-radius: 8px; background: transparent;
-      font-weight: 600; font-size: .78rem; color: var(--muted); cursor: pointer;
+      font-weight: 600; font-size: .8rem; color: var(--muted); cursor: pointer;
     }
     .auth-tab-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 2px rgba(15,23,42,.08); }
 
@@ -270,7 +254,6 @@
       margin-bottom: 10px; background: #fff;
     }
     .list-item-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
-    .order-items-list { margin: 6px 0; padding: 8px 10px; background: var(--primary-soft); border-radius: 8px; font-size: .82rem; }
 
     .info-banner { background: var(--primary-soft); border: 1px solid #c7d2fe; color: var(--primary-dark); padding: 10px 12px; border-radius: 10px; font-size: .8rem; margin-bottom: 12px; }
     .warn-banner { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 10px 12px; border-radius: 10px; font-size: .8rem; margin-bottom: 12px; }
@@ -291,7 +274,6 @@
       background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 20px 45px rgba(15,23,42,.25);
     }
 
-    /* NAVIGATION BASSE 6 ONGLETS COMPACTE */
     .bottom-nav {
       position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%);
       width: calc(100% - 16px); max-width: 620px;
@@ -339,6 +321,30 @@
   </header>
 
   <div id="toast" class="toast hidden"></div>
+
+  <!-- MODALE ASSIGNER UN LIVREUR A UNE COMMANDE -->
+  <div id="modal-assigner-livreur" class="modal-backdrop hidden" onclick="fermerModaleAssignerLivreurSiBackdrop(event)">
+    <div class="modal-box">
+      <div class="list-item-header" style="margin-bottom:10px;">
+        <h3>Assigner un livreur</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleAssignerLivreur()">×</button>
+      </div>
+      <input type="hidden" id="assign-id-commande" />
+      <div class="form-group">
+        <label>Choisir un livreur inscrit</label>
+        <select id="assign-select-livreur">
+          <option value="">-- Sélectionner un livreur --</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tarif de livraison convenu (FCFA)</label>
+        <input type="number" id="assign-tarif-livraison" placeholder="Ex. 1500" min="0" />
+      </div>
+      <button type="button" class="btn btn-success" id="btn-confirmer-assignation-livreur">
+        Valider l'assignation
+      </button>
+    </div>
+  </div>
 
   <!-- MODALE LIVRAISON DE BOUTIQUE PAR UN CREATEUR -->
   <div id="modal-livraison-boutique" class="modal-backdrop hidden" onclick="fermerModaleLivraisonSiBackdrop(event)">
@@ -496,7 +502,7 @@
         <div id="liste-articles-accueil">Chargement...</div>
       </div>
 
-      <!-- RUBRIQUE CREATEURS DE BOUTIQUES (PUBLIC + INSCRIPTION CREATEUR) -->
+      <!-- RUBRIQUE CREATEURS DE BOUTIQUES -->
       <div id="rubrique-createurs-public" class="card">
         <div class="section-header-row">
           <h3>Créateurs de boutiques</h3>
@@ -548,7 +554,7 @@
         <div id="liste-createurs-public"><p style="color:var(--muted);font-size:.84rem;">Chargement des créateurs...</p></div>
       </div>
 
-      <!-- RUBRIQUE LIVREURS (RECHERCHE PAR ZONE + INSCRIPTION SECURISEE COMPLETE) -->
+      <!-- RUBRIQUE LIVREURS -->
       <div id="rubrique-livreurs-public" class="card">
         <div class="section-header-row">
           <h3>Livreurs Vandooz</h3>
@@ -657,7 +663,7 @@
         <div id="liste-livreurs-public"><p style="color:var(--muted);font-size:.84rem;">Chargement des livreurs...</p></div>
       </div>
 
-      <!-- PORTAIL CONNEXION / INSCRIPTION MULTI-ROLES -->
+      <!-- PORTAIL CONNEXION / INSCRIPTION -->
       <div id="portail-vendeur" class="card">
         <h2>Connexion & Création de compte</h2>
         <div class="auth-tabs">
@@ -712,7 +718,7 @@
       </div>
     </section>
 
-    <!-- ESPACE CONNECTE (BOUTIQUE / CREATEUR / LIVREUR) -->
+    <!-- ESPACE CONNECTE -->
     <div id="espace-vendeur" class="hidden">
       <!-- ONGLET 1 : ACCUEIL -->
       <section id="tab-dashboard" class="tab-content">
@@ -840,7 +846,7 @@
         </div>
       </section>
 
-      <!-- ONGLET 4 : INVITES (DEDIE AUX MEMBRES QUI GERENT LA BOUTIQUE) -->
+      <!-- ONGLET 4 : INVITES -->
       <section id="tab-invites" class="tab-content hidden">
         <div class="card">
           <div class="section-header-row">
@@ -984,16 +990,16 @@
       majStatutCommande: (id_commande, statut_commande) => API.request("majStatutCommande", { id_commande, statut_commande }),
       validerPaiement: (id_paiement, canal) => API.request("validerPaiement", { id_paiement, canal }),
       getRecu: (code_verification) => API.request("getRecu", { code_verification }),
-      // Nouveaux endpoints Créateurs & Livreurs
       getCreateursEtLivreurs: () => API.request("getCreateursEtLivreurs"),
       inscrireCreateur: (createur) => API.request("inscrireCreateur", { createur }),
       livrerBoutiqueProprietaire: (payload) => API.request("livrerBoutiqueProprietaire", payload),
       reclamerBoutiqueLivree: (payload) => API.request("reclamerBoutiqueLivree", payload),
-      inscrireLivreur: (livreur) => API.request("inscrireLivreur", { livreur })
+      inscrireLivreur: (livreur) => API.request("inscrireLivreur", { livreur }),
+      assignerLivreurCommande: (payload) => API.request("assignerLivreurCommande", payload)
     };
 
     let state = {
-      sessionType: "boutique", // "boutique" | "createur" | "livreur"
+      sessionType: "boutique",
       compte: null,
       createurProfil: null,
       livreurProfil: null,
@@ -1047,7 +1053,7 @@
       });
 
       document.getElementById("btn-refresh").addEventListener("click", () => {
-        if (state.compte) { chargerTout(); showToast("Actualisé"); }
+        if (state.compte) { chargerTout(); chargerCreateursEtLivreurs(); showToast("Actualisé"); }
         else { chargerAccueilPublic(); chargerCreateursEtLivreurs(); }
       });
 
@@ -1077,6 +1083,7 @@
       document.getElementById("btn-creer-profil-livreur").addEventListener("click", handleCreerProfilLivreur);
       document.getElementById("btn-confirmer-livraison-boutique").addEventListener("click", handleLivrerBoutique);
       document.getElementById("btn-confirmer-securisation-proprio").addEventListener("click", handleReclamerBoutique);
+      document.getElementById("btn-confirmer-assignation-livreur").addEventListener("click", handleConfirmerAssignationLivreur);
 
       document.getElementById("btn-copier-vitrine").addEventListener("click", () => {
         const url = document.getElementById("url-vitrine-vendeur").textContent;
@@ -1085,6 +1092,59 @@
       document.getElementById("btn-ouvrir-vitrine").addEventListener("click", () => {
         window.location.href = document.getElementById("url-vitrine-vendeur").textContent;
       });
+    }
+
+    function ouvrirModaleAssignerLivreur(idCommande) {
+      document.getElementById("assign-id-commande").value = idCommande;
+      document.getElementById("assign-tarif-livraison").value = "";
+      const sel = document.getElementById("assign-select-livreur");
+      const optionsHtml = [`<option value="">-- Sélectionner un livreur --</option>`].concat(
+        (state.livreurs || []).map((lv, idx) => {
+          const zoneTxt = lv.zone ? ` (${lv.zone})` : "";
+          const enginTxt = lv.type_engin ? ` • ${lv.type_engin}` : "";
+          return `<option value="${idx}">${escapeHtml(lv.nom_complet || "Livreur")}${escapeHtml(zoneTxt)}${escapeHtml(enginTxt)}</option>`;
+        })
+      );
+      sel.innerHTML = optionsHtml.join("");
+      document.getElementById("modal-assigner-livreur").classList.remove("hidden");
+    }
+
+    function fermerModaleAssignerLivreur() {
+      document.getElementById("modal-assigner-livreur").classList.add("hidden");
+    }
+
+    function fermerModaleAssignerLivreurSiBackdrop(e) {
+      if (e.target.id === "modal-assigner-livreur") fermerModaleAssignerLivreur();
+    }
+
+    async function handleConfirmerAssignationLivreur() {
+      const idCommande = document.getElementById("assign-id-commande").value.trim();
+      const idxRaw = document.getElementById("assign-select-livreur").value;
+      const tarifLivraison = Number(document.getElementById("assign-tarif-livraison").value || 0);
+
+      if (!idCommande) return showToast("Commande introuvable.");
+      if (idxRaw === "") return showToast("Choisis un livreur.");
+
+      const lv = state.livreurs[Number(idxRaw)];
+      if (!lv) return showToast("Livreur introuvable.");
+
+      try {
+        showToast("Assignation en cours...");
+        await API.assignerLivreurCommande({
+          id_compte: state.compte?.id_compte || "",
+          id_commande: idCommande,
+          id_livreur: lv.id_livreur || "",
+          nom_livreur: lv.nom_complet || "",
+          tel_livreur: lv.telephone || "",
+          tarif_livraison: tarifLivraison
+        });
+        fermerModaleAssignerLivreur();
+        showToast(`Livreur ${lv.nom_complet} assigné (${formatMontant(tarifLivraison)})`);
+        chargerTout();
+        chargerCreateursEtLivreurs();
+      } catch (err) {
+        showToast("Erreur : " + err.message);
+      }
     }
 
     function allerSection(id) {
@@ -1230,7 +1290,6 @@
         renderLivreursListe();
         renderTransfertsListe();
       } catch (err) {
-        // Fallback gracieux si les feuilles ne sont pas encore créées côté Apps Script
         renderCreateursListe();
         renderLivreursListe();
       }
@@ -1368,22 +1427,15 @@
       `).join("");
     }
 
-    function ouvrirModaleLivraison() {
-      document.getElementById("modal-livraison-boutique").classList.remove("hidden");
-    }
-    function fermerModaleLivraison() {
-      document.getElementById("modal-livraison-boutique").classList.add("hidden");
-    }
-    function fermerModaleLivraisonSiBackdrop(e) {
-      if (e.target.id === "modal-livraison-boutique") fermerModaleLivraison();
-    }
+    function ouvrirModaleLivraison() { document.getElementById("modal-livraison-boutique").classList.remove("hidden"); }
+    function fermerModaleLivraison() { document.getElementById("modal-livraison-boutique").classList.add("hidden"); }
+    function fermerModaleLivraisonSiBackdrop(e) { if (e.target.id === "modal-livraison-boutique") fermerModaleLivraison(); }
 
     async function handleLivrerBoutique() {
       if (!state.compte) return showToast("Connecte-toi d'abord à la boutique à livrer.");
       const telProprio = normalizePhoneDigits(document.getElementById("liv-tel-proprio").value.trim());
       const prixCreation = Number(document.getElementById("liv-prix-creation").value || 0);
       const prixGestion = Number(document.getElementById("liv-prix-gestion").value || 0);
-
       if (!telProprio) return showToast("Entre le téléphone du propriétaire.");
 
       try {
@@ -1403,15 +1455,9 @@
       }
     }
 
-    function ouvrirModaleReclamer() {
-      document.getElementById("modal-reclamer-boutique").classList.remove("hidden");
-    }
-    function fermerModaleReclamer() {
-      document.getElementById("modal-reclamer-boutique").classList.add("hidden");
-    }
-    function fermerModaleReclamerSiBackdrop(e) {
-      if (e.target.id === "modal-reclamer-boutique") fermerModaleReclamer();
-    }
+    function ouvrirModaleReclamer() { document.getElementById("modal-reclamer-boutique").classList.remove("hidden"); }
+    function fermerModaleReclamer() { document.getElementById("modal-reclamer-boutique").classList.add("hidden"); }
+    function fermerModaleReclamerSiBackdrop(e) { if (e.target.id === "modal-reclamer-boutique") fermerModaleReclamer(); }
 
     async function handleReclamerBoutique() {
       const tel = normalizePhoneDigits(document.getElementById("rec-tel-proprio").value.trim());
@@ -1420,10 +1466,7 @@
 
       try {
         showToast("Sécurisation de la boutique...");
-        const res = await API.reclamerBoutiqueLivree({
-          telephone: tel,
-          nouveau_pin: nouveauPin
-        });
+        const res = await API.reclamerBoutiqueLivree({ telephone: tel, nouveau_pin: nouveauPin });
         if (res.compte) {
           res.compte.role_membre = "proprietaire";
           localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ sessionType: "boutique", compte: res.compte }));
@@ -1592,12 +1635,23 @@
       const cmds = data.dernieres_commandes || [];
       document.getElementById("liste-dernieres-commandes").innerHTML = !cmds.length
         ? "<p style='color:var(--muted);font-size:.86rem;'>Aucune commande.</p>"
-        : cmds.slice(0, 6).map(c => `
-            <div class="list-item">
-              <div class="list-item-header"><strong>${escapeHtml(c.numero_commande || c.id_commande)}</strong><span class="badge badge-nouvelle">${escapeHtml(c.statut_commande || "nouvelle")}</span></div>
-              <div>${escapeHtml(c.nom_client || "Client")} — <strong>${formatMontant(c.montant_total)}</strong></div>
-            </div>
-          `).join("");
+        : cmds.slice(0, 8).map(c => {
+            const livreurInfo = c.livreur_nom
+              ? `<div style="font-size:.78rem;color:var(--success);font-weight:600;margin-top:3px;">🛵 Livreur : ${escapeHtml(c.livreur_nom)} ${c.tarif_livraison ? `(${formatMontant(c.tarif_livraison)})` : ""}</div>`
+              : "";
+            return `
+              <div class="list-item">
+                <div class="list-item-header"><strong>${escapeHtml(c.numero_commande || c.id_commande)}</strong><span class="badge badge-nouvelle">${escapeHtml(c.statut_commande || "nouvelle")}</span></div>
+                <div>${escapeHtml(c.nom_client || "Client")} — <strong>${formatMontant(c.montant_total)}</strong></div>
+                ${livreurInfo}
+                <div class="btn-row">
+                  <button class="btn btn-primary btn-sm" onclick="ouvrirModaleAssignerLivreur('${escapeHtml(c.id_commande)}')">
+                    Assigner livreur
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("");
     }
 
     function renderCatalogue(items) {
