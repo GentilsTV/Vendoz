@@ -80,6 +80,7 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
+      text-decoration: none;
     }
     .icon-btn:hover { background: #334155; }
     .notif-badge {
@@ -137,9 +138,6 @@
     .section-header h2, .section-header h3 { font-size: .98rem; font-weight: 800; }
 
     .form-group { margin-bottom: 10px; }
-    .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 8px; }
-    @media (min-width: 640px) { .form-grid-2 { grid-template-columns: 1fr 1fr; } }
-
     label { display: block; font-size: .78rem; font-weight: 600; margin-bottom: 4px; color: #334155; }
     input, textarea, select {
       width: 100%;
@@ -197,7 +195,6 @@
     }
     .badge-info { background: var(--primary-soft); color: var(--primary-dark); }
     .badge-ok { background: var(--success-soft); color: #047857; }
-    .badge-warn { background: var(--warn-soft); color: var(--warning); }
 
     .chat-box {
       border: 1px solid var(--border);
@@ -458,23 +455,32 @@
 
     async function chargerMessagesAdmin(playAlertIfNew = true) {
       try {
-        const [ovRes, msgRes] = await Promise.all([
-          appelApiAdmin("getAdminOverview").catch(() => ({})),
-          appelApiAdmin("getMessages", { thread_key: "" }).catch(() => ({ messages: [] }))
+        const [ovRes, msgRes] = await Promise.allSettled([
+          appelApiAdmin("getAdminOverview"),
+          appelApiAdmin("getMessages", { thread_key: "" })
         ]);
 
-        const rawMsgs = []
-          .concat(ovRes.messages || [])
-          .concat(msgRes.messages || []);
+        const listOv = ovRes.status === "fulfilled" && Array.isArray(ovRes.value.messages) ? ovRes.value.messages : [];
+        const listMsg = msgRes.status === "fulfilled" && Array.isArray(msgRes.value.messages) ? msgRes.value.messages : [];
+        const rawMsgs = listOv.concat(listMsg);
+
+        if (!rawMsgs.length && adminState.messages.length > 0) {
+          return;
+        }
 
         const uniqueMap = new Map();
         rawMsgs.forEach((m, idx) => {
-          const key = String(m.id_message || `${m.thread_key || ""}_${m.expediteur_nom || ""}_${m.texte || ""}_${m.date_creation || idx}`);
-          if (!uniqueMap.has(key)) uniqueMap.set(key, Object.assign({ _key: key }, m));
+          const key = String(
+            m.id_message ||
+            `${m.thread_key || ""}_${m.expediteur_nom || ""}_${m.texte || ""}_${m.date_creation || idx}`
+          );
+          if (!uniqueMap.has(key)) {
+            uniqueMap.set(key, Object.assign({ _key: key }, m));
+          }
         });
 
         const entrants = Array.from(uniqueMap.values()).filter(m => {
-          const role = String(m.expediteur_role || "");
+          const role = String(m.expediteur_role || "").trim();
           return !role.startsWith("webrtc_") && role !== "assistant_ia" && role !== "admin_vandooz";
         });
 
@@ -488,7 +494,9 @@
         });
 
         adminState.messages = entrants.slice().reverse();
-        document.getElementById("stat-admin-messages").textContent = String(entrants.length);
+        const statEl = document.getElementById("stat-admin-messages");
+        if (statEl) statEl.textContent = String(entrants.length);
+
         mettreAJourBadgeClocheAdmin();
         renderListeMessagesAdmin();
         renderModaleMessagesAdmin();
@@ -507,17 +515,16 @@
         return;
       }
 
-      box.innerHTML = adminState.messages.slice(0, 20).map((m, i) => {
+      box.innerHTML = adminState.messages.slice(0, 25).map((m, i) => {
         const exp = m.expediteur_nom || "Utilisateur";
         const dest = m.destinataire_nom || m.destinataire_type || "Équipe Vandooz";
-        const tKey = m.thread_key || "support_vandooz";
         return `
           <div class="list-item">
             <div class="list-item-header">
               <strong>${escapeHtml(exp)} → ${escapeHtml(dest)}</strong>
               <span class="badge badge-info">${escapeHtml(m.expediteur_role || "message")}</span>
             </div>
-            <div style="font-size:.84rem;color:#1e293b;margin:4px 0 6px;">${escapeHtml(m.texte || "")}</div>
+            <div style="font-size:.84rem;color:#1e293b;margin:4px 0 6px;white-space:pre-line;">${escapeHtml(m.texte || "")}</div>
             <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirFenetreReponseAdmin(${i})">
               ↩ Répondre à ${escapeHtml(exp)}
             </button>
@@ -533,13 +540,13 @@
         box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun message reçu.</p>`;
         return;
       }
-      box.innerHTML = adminState.messages.slice(0, 25).map((m, i) => `
+      box.innerHTML = adminState.messages.slice(0, 30).map((m, i) => `
         <div class="list-item">
           <div class="list-item-header">
             <strong>${escapeHtml(m.expediteur_nom || "Utilisateur")}</strong>
             <span class="badge badge-info">${escapeHtml(m.destinataire_nom || "Vandooz")}</span>
           </div>
-          <div style="font-size:.83rem;margin:4px 0 6px;">${escapeHtml(m.texte || "")}</div>
+          <div style="font-size:.83rem;margin:4px 0 6px;white-space:pre-line;">${escapeHtml(m.texte || "")}</div>
           <button type="button" class="btn btn-primary btn-sm" onclick="fermerModaleAdminMsg(); ouvrirFenetreReponseAdmin(${i})">
             Répondre
           </button>
@@ -566,9 +573,9 @@
         document.getElementById("admin-reponse-historique").innerHTML = hist.length
           ? hist.map(h => {
               const isAdmin = h.expediteur_role === "admin_vandooz";
-              return `<div class="chat-msg ${isAdmin ? "chat-msg-admin" : "chat-msg-user"}"><div class="chat-meta">${escapeHtml(h.expediteur_nom || "")}</div><div>${escapeHtml(h.texte || "")}</div></div>`;
+              return `<div class="chat-msg ${isAdmin ? "chat-msg-admin" : "chat-msg-user"}"><div class="chat-meta">${escapeHtml(h.expediteur_nom || "")}</div><div style="white-space:pre-line;">${escapeHtml(h.texte || "")}</div></div>`;
             }).join("")
-          : `<div class="chat-msg chat-msg-user"><div class="chat-meta">${escapeHtml(msg.expediteur_nom || "Client")}</div><div>${escapeHtml(msg.texte || "")}</div></div>`;
+          : `<div class="chat-msg chat-msg-user"><div class="chat-meta">${escapeHtml(msg.expediteur_nom || "Client")}</div><div style="white-space:pre-line;">${escapeHtml(msg.texte || "")}</div></div>`;
       } catch (e) {}
     }
 
@@ -636,55 +643,6 @@
       }
     }
 
-    async function chargerDonneesGlobalesAdmin() {
-      try {
-        const [accRes, partRes] = await Promise.all([
-          appelApiAdmin("getAccueilPublic").catch(() => ({ items: [] })),
-          appelApiAdmin("getCreateursEtLivreurs").catch(() => ({ createurs: [], livreurs: [] }))
-        ]);
-
-        const items = accRes.items || [];
-        const shopsMap = new Map();
-        items.forEach(it => {
-          const key = it.id_compte || it.nom_activite || "";
-          if (key && !shopsMap.has(key)) shopsMap.set(key, it);
-        });
-        const boutiques = Array.from(shopsMap.values());
-        document.getElementById("stat-admin-boutiques").textContent = String(boutiques.length);
-
-        document.getElementById("liste-boutiques-admin").innerHTML = boutiques.length
-          ? boutiques.map(b => `
-              <div class="list-item">
-                <div class="list-item-header">
-                  <strong>${escapeHtml(b.nom_activite || "Boutique")}</strong>
-                  <span class="badge badge-ok">${escapeHtml(b.plan || "Gratuit")}</span>
-                </div>
-                <div style="font-size:.8rem;color:var(--muted);">${escapeHtml(b.adresse || "")}</div>
-              </div>
-            `).join("")
-          : `<p style="color:var(--muted);font-size:.84rem;">Aucune boutique trouvée.</p>`;
-
-        const livreurs = partRes.livreurs || [];
-        const createurs = partRes.createurs || [];
-        document.getElementById("stat-admin-partenaires").textContent = String(livreurs.length + createurs.length);
-
-        document.getElementById("liste-livreurs-createurs-admin").innerHTML = `
-          <div style="font-size:.84rem;">
-            <strong>Livreurs inscrits :</strong> ${livreurs.length} • <strong>Créateurs inscrits :</strong> ${createurs.length}
-          </div>
-          ${livreurs.map(lv => `
-            <div class="list-item" style="margin-top:6px;">
-              <div class="list-item-header">
-                <strong>🛵 ${escapeHtml(lv.nom_complet || "Livreur")}</strong>
-                <span class="badge badge-info">Livreur vérifié</span>
-              </div>
-              <div style="font-size:.78rem;color:var(--muted);">${escapeHtml(lv.zone || "")} • ${escapeHtml(lv.type_engin || "")}</div>
-            </div>
-          `).join("")}
-        `;
-      } catch (e) {}
-    }
-
     function escapeHtml(s) {
       return String(s || "")
         .replace(/&/g, "&amp;")
@@ -706,13 +664,12 @@
       document.getElementById("btn-admin-refresh").addEventListener("click", async () => {
         const btn = document.getElementById("btn-admin-refresh");
         btn.classList.add("spinning");
-        await Promise.all([chargerMessagesAdmin(true), chargerDonneesGlobalesAdmin()]);
+        await chargerMessagesAdmin(true);
         setTimeout(() => btn.classList.remove("spinning"), 350);
         showAdminToast("Vandooz Admin actualisé");
       });
 
       chargerMessagesAdmin(false);
-      chargerDonneesGlobalesAdmin();
       setInterval(() => chargerMessagesAdmin(true), 3500);
     });
   </script>
