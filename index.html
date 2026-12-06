@@ -253,9 +253,14 @@
       font-size: .72rem; color: var(--muted); line-height: 1.3;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .shop-seller-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .shop-seller-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .shop-seller { font-size: .7rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .shop-logo-mini { width: 16px; height: 16px; border-radius: 4px; object-fit: cover; border: 1px solid var(--border); }
+    .shop-logo-mini { width: 18px; height: 18px; border-radius: 5px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
+    .shop-logo-mini-placeholder {
+      width: 18px; height: 18px; border-radius: 5px; background: var(--primary-soft);
+      color: var(--primary-dark); font-size: .58rem; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
     .shop-footer { margin-top: auto; padding-top: 6px; display: flex; flex-direction: column; gap: 5px; }
     .shop-price { font-size: .88rem; font-weight: 800; color: var(--accent-dark); }
     .shop-link-btn {
@@ -521,7 +526,9 @@
   <div id="modal-chat-direct" class="modal-backdrop hidden" onclick="fermerModaleChatSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:8px;">
-        <h3 id="chat-titre-interlocuteur">Discussion</h3>
+        <div id="chat-header-interlocuteur" class="profile-head-row">
+          <h3 id="chat-titre-interlocuteur">Discussion</h3>
+        </div>
         <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleChat()">×</button>
       </div>
 
@@ -1040,7 +1047,7 @@
 
     <footer class="site-footer" id="pied-de-page-vandooz">
       <div class="footer-actions">
-        <button type="button" class="footer-pill-btn" id="btn-filtre-verifiees" onclick="toggleFiltreBoutiquesVerifiees()">✔ Boutiques vérifiées</button>
+        <button type="button" class="footer-pill-btn" id="btn-filtre-verifiees" onclick="toggleFiltreBoutiquesVerifiees()">✔ boutiques vérifiées</button>
         <button type="button" class="footer-pill-btn owner-only-el hidden" onclick="ouvrirModaleReclamer()">🔐 Sécuriser ma boutique livrée</button>
         <button type="button" class="footer-pill-btn" onclick="ouvrirModaleReglement()">📜 Conditions & Règlement</button>
         <button type="button" class="footer-pill-btn" onclick="ouvrirChatSupportIA()">📞 Contacté nous</button>
@@ -1190,7 +1197,7 @@
           void bellBtn.offsetWidth;
           bellBtn.classList.add("bell-ringing");
         }
-        if (navigator.vibrate) navigator.vibrate([300, 100, 300, 100, 450]);
+        if (navigator.vibrate) navigator.vibrate([350, 100, 350, 100, 500]);
 
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (AudioCtx) {
@@ -1200,7 +1207,8 @@
             { f: 1174.66, t: 0.00, d: 0.14 },
             { f: 1567.98, t: 0.14, d: 0.16 },
             { f: 1174.66, t: 0.32, d: 0.14 },
-            { f: 1760.00, t: 0.48, d: 0.28 }
+            { f: 1760.00, t: 0.48, d: 0.28 },
+            { f: 1567.98, t: 0.78, d: 0.22 }
           ];
           notes.forEach(n => {
             const osc = ctx.createOscillator();
@@ -1296,12 +1304,21 @@
         const messages = res.messages || [];
         if (!messages.length) return;
 
-        const myShopId = String(state.compte?.id_compte || "").trim();
+        const myShopId = String(state.compte?.id_compte || "").trim().toLowerCase();
+        const mySlug = String(state.compte?.slug_vitrine || slugifyLocal(state.compte?.nom_activite || "")).trim().toLowerCase();
         const myName = String(state.compte?.nom_activite || state.compte?.nom_complet || "").trim();
-        const isBoutique = Boolean(myShopId && ["proprietaire", "catalogue_only", "catalogue_vente", "gestion_limitee"].includes(String(state.compte?.role_membre || "")));
+        const isBoutique = Boolean(
+          myShopId &&
+          ["proprietaire", "catalogue_only", "catalogue_vente", "gestion_limitee"].includes(
+            String(state.compte?.role_membre || "")
+          )
+        );
 
         for (const m of messages) {
-          const msgKey = String(m.id_message || `${m.thread_key}_${m.expediteur_nom}_${m.texte}_${m.date_creation || ""}`);
+          const msgKey = String(
+            m.id_message ||
+              `${m.thread_key}_${m.expediteur_nom}_${m.texte}_${m.date_creation || ""}`
+          );
           if (state.seenMessageIds[msgKey]) continue;
 
           if (String(m.expediteur_role || "").startsWith("webrtc_")) {
@@ -1309,46 +1326,60 @@
             continue;
           }
 
-          const destType = String(m.destinataire_type || "").toLowerCase();
-          const destId = String(m.destinataire_id || "").trim();
-          const tKey = String(m.thread_key || "");
+          const destType = String(m.destinataire_type || "").toLowerCase().trim();
+          const destId = String(m.destinataire_id || "").toLowerCase().trim();
+          const destNom = String(m.destinataire_nom || "").toLowerCase().trim();
+          const tKey = String(m.thread_key || "").toLowerCase();
           const expNom = String(m.expediteur_nom || "Client").trim();
 
-          const concerneMaBoutique = isBoutique && (
-            (destType === "boutique" && destId === myShopId) ||
-            tKey.includes(`shop_${myShopId}_`)
-          );
+          const concerneMaBoutique =
+            isBoutique &&
+            ((destType === "boutique" &&
+              (destId === myShopId ||
+                (mySlug && destId === mySlug) ||
+                (myName && destNom === myName.toLowerCase()))) ||
+              (myShopId && tKey.includes(`shop_${myShopId}_`)));
 
-          const concerneEquipeVandooz = (
-            destType === "agent_vandooz" ||
-            destType === "support" ||
-            tKey === "support_vandooz"
-          ) && String(m.expediteur_role || "") !== "assistant_ia";
+          const concerneEquipeVandooz =
+            (destType === "agent_vandooz" ||
+              destType === "support" ||
+              tKey === "support_vandooz") &&
+            String(m.expediteur_role || "") !== "assistant_ia";
 
           if (concerneMaBoutique && expNom !== myName) {
             state.seenMessageIds[msgKey] = true;
             ajouterNotificationRecue(
               `💬 Message pour ${state.compte?.nom_activite || "Boutique"} — ${expNom}`,
               m.texte || "Nouveau message reçu",
-              tKey,
-              myShopId,
+              m.thread_key,
+              state.compte?.id_compte || "",
               expNom,
               state.compte?.telephone || ""
             );
-            if (state.activeChat?.threadKey === tKey) {
+            if (
+              state.activeChat &&
+              String(state.activeChat.threadKey || "").toLowerCase() === tKey
+            ) {
               await rafraichirMessagesChat(false);
             }
-          } else if (concerneEquipeVandooz && (destType === "agent_vandooz" || String(m.expediteur_role || "") === "escalade_agent")) {
+          } else if (
+            concerneEquipeVandooz &&
+            (destType === "agent_vandooz" ||
+              String(m.expediteur_role || "") === "escalade_agent")
+          ) {
             state.seenMessageIds[msgKey] = true;
             ajouterNotificationRecue(
               `🛡️ Équipe Vandooz — ${expNom}`,
               m.texte || "Demande reçue pour l'équipe Vandooz",
-              tKey,
+              m.thread_key,
               "SUPPORT",
               expNom,
               ""
             );
-            if (state.activeChat?.threadKey === tKey) {
+            if (
+              state.activeChat &&
+              String(state.activeChat.threadKey || "").toLowerCase() === tKey
+            ) {
               await rafraichirMessagesChat(false);
             }
           }
@@ -1646,11 +1677,12 @@
         id: "SUPPORT",
         nom: "Support & Équipe Vandooz",
         telephone: "",
+        logo: "",
         isSupportAI: true
       });
     }
 
-    function ouvrirChatInterlocuteur(type, id, nom, telephone = "", forcedThreadKey = "") {
+    function ouvrirChatInterlocuteur(type, id, nom, telephone = "", forcedThreadKey = "", logo = "") {
       const cleanId = String(id || nom).replace(/[^a-zA-Z0-9_-]/g, "_");
       const clientUid = state.compte?.id_compte ? `usr_${state.compte.id_compte}` : getClientSessionId();
       const safeKey = forcedThreadKey || (type === "boutique"
@@ -1663,6 +1695,7 @@
         id: String(id || ""),
         nom,
         telephone,
+        logo,
         isSupportAI: false
       });
     }
@@ -1691,7 +1724,13 @@
       fermerFormulaireContactChat();
       mettreAJourBoutonAppelBoutique(state.activeChat);
 
-      document.getElementById("chat-titre-interlocuteur").textContent = cfg.nom;
+      const headerBox = document.getElementById("chat-header-interlocuteur");
+      if (headerBox) {
+        const logoHtml = cfg.logo
+          ? `<img src="${escapeHtml(cfg.logo)}" class="shop-logo-avatar" alt="${escapeHtml(cfg.nom)}" />`
+          : `<div class="profile-avatar-placeholder" style="width:32px;height:32px;font-size:.75rem;">${cfg.type === "livreur" ? "LV" : "VZ"}</div>`;
+        headerBox.innerHTML = `${logoHtml}<h3 id="chat-titre-interlocuteur" style="margin-bottom:0;">${escapeHtml(cfg.nom)}</h3>`;
+      }
 
       const expInput = document.getElementById("chat-nom-expediteur");
       if (!expInput.value.trim()) {
@@ -1984,8 +2023,7 @@
       chargerAnnoncesEtReglement();
       bindEvents();
 
-      /* Vérification régulière des messages entrants pour boutiques & équipe Vandooz */
-      setInterval(verifierNouveauxMessagesEntrants, 4000);
+      setInterval(verifierNouveauxMessagesEntrants, 3500);
 
       const params = new URLSearchParams(window.location.search);
       if (params.get("boutique")) chargerVueVitrineClient(params.get("boutique"));
@@ -2264,7 +2302,7 @@
             ${cr.bio ? `<p style="font-size:.8rem;color:#334155;margin:6px 0;">${escapeHtml(cr.bio)}</p>` : ""}
             <div style="font-size:.82rem;"><strong>Création :</strong> ${formatMontant(cr.tarif_creation || 0)} • <strong>Gestion :</strong> ${formatMontant(cr.tarif_gestion_mensuel || 0)}/mois</div>
             <div class="btn-row">
-              <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('createur', '${escapeHtml(cr.id_createur || cr.nom_complet)}', '${escapeHtml(cr.nom_complet)}', '${escapeHtml(cr.telephone || "")}')">Écrire / Contacté nous</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('createur', '${escapeHtml(cr.id_createur || cr.nom_complet)}', '${escapeHtml(cr.nom_complet)}', '${escapeHtml(cr.telephone || "")}', '', '${escapeHtml(cr.photo_profil || "")}')">Écrire / Contacté nous</button>
             </div>
           </div>
         `;
@@ -2296,7 +2334,7 @@
               <div class="profile-head-row">
                 ${avatarHtml}
                 <div>
-                  <strong>${escapeHtml(lv.nom_complet)} <span class="verified-pill">✔ Vérifié</span></strong>
+                  <strong>${escapeHtml(lv.nom_complet)} <span class="verified-pill">✔ Livreur vérifié</span></strong>
                   <div style="font-size:.76rem;color:#334155;">📍 ${escapeHtml(lv.zone || "")}</div>
                 </div>
               </div>
@@ -2304,7 +2342,7 @@
             </div>
             ${docsHtml}
             <div class="btn-row">
-              <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('livreur', '${escapeHtml(lv.id_livreur || lv.nom_complet)}', '${escapeHtml(lv.nom_complet)}', '${escapeHtml(lv.telephone || "")}')">Écrire / Contacté nous</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('livreur', '${escapeHtml(lv.id_livreur || lv.nom_complet)}', '${escapeHtml(lv.nom_complet)}', '${escapeHtml(lv.telephone || "")}', '', '${escapeHtml(avatarSrc)}')">Écrire / Contacté nous</button>
             </div>
           </div>
         `;
@@ -2477,12 +2515,13 @@
       badgeRole.classList.remove("hidden");
 
       const avatar = c.logo || c.photo_profil_img || c.photo_profil || "";
-      if (avatar) {
-        const logoEl = document.getElementById("logo-boutique-header");
+      const logoEl = document.getElementById("logo-boutique-header");
+      if (avatar && logoEl) {
         logoEl.src = avatar;
         logoEl.classList.remove("hidden");
       }
-      document.getElementById("titre-boutique").textContent = c.nom_activite || c.nom_complet || "Vandooz";
+      const verifSuffix = estBoutiqueVerifiee(c.est_verifie) ? " • boutique vérifiée" : "";
+      document.getElementById("titre-boutique").textContent = (c.nom_activite || c.nom_complet || "Vandooz") + verifSuffix;
       document.getElementById("sous-titre-boutique").textContent = c.adresse || c.zone || c.id_compte || "";
       document.getElementById("badge-id-compte-boutique").textContent = c.id_compte || "";
       document.getElementById("edit-boutique-nom").value = c.nom_activite || "";
@@ -2850,6 +2889,13 @@
         const slug = it.slug_vitrine || slugifyLocal(it.nom_activite);
         const urlBoutique = `${window.location.origin}${window.location.pathname}?boutique=${encodeURIComponent(slug)}`;
         const enAvant = estBoutiqueMiseEnAvant(it.plan);
+        const logoMini = it.logo
+          ? `<img class="shop-logo-mini" src="${escapeHtml(it.logo)}" alt="${escapeHtml(it.nom_activite || "Boutique")}" />`
+          : `<span class="shop-logo-mini-placeholder">VZ</span>`;
+        const verifMini = estBoutiqueVerifiee(it.est_verifie)
+          ? `<span class="verified-pill">✔ boutique vérifiée</span>`
+          : "";
+
         return `
           <div class="shop-card ${enAvant ? "featured" : ""}">
             <div class="shop-img-wrap">
@@ -2863,8 +2909,9 @@
               <div class="shop-title">${escapeHtml(it.titre)}</div>
               ${it.description ? `<div class="shop-desc">${escapeHtml(it.description)}</div>` : ""}
               <div class="shop-seller-row">
-                ${it.logo ? `<img class="shop-logo-mini" src="${escapeHtml(it.logo)}" alt="" />` : ""}
+                ${logoMini}
                 <span class="shop-seller">${escapeHtml(it.nom_activite || "Boutique")}</span>
+                ${verifMini}
               </div>
               <div class="shop-footer">
                 <div class="shop-price">${formatMontant(it.prix_unitaire)}</div>
@@ -2881,12 +2928,32 @@
       const res = await API.getVitrine(slug);
       const b = res.boutique || {};
       const items = res.catalogue || [];
+      const logoHtml = b.logo
+        ? `<img src="${escapeHtml(b.logo)}" class="profile-avatar" alt="${escapeHtml(b.nom_activite || "Boutique")}" />`
+        : `<div class="profile-avatar-placeholder">VZ</div>`;
+      const badgeVerif = estBoutiqueVerifiee(b.est_verifie)
+        ? `<span class="verified-pill">✔ boutique vérifiée</span>`
+        : "";
+
+      const headerLogo = document.getElementById("logo-boutique-header");
+      if (b.logo && headerLogo) {
+        headerLogo.src = b.logo;
+        headerLogo.classList.remove("hidden");
+      }
+      document.getElementById("titre-boutique").textContent = b.nom_activite || "Boutique";
+      document.getElementById("sous-titre-boutique").textContent = b.adresse || "Vitrine Vandooz";
+
       document.getElementById("contenu-client").innerHTML = `
         <div class="card">
-          <h3>${escapeHtml(b.nom_activite || "Boutique")} ${estBoutiqueVerifiee(b.est_verifie) ? `<span class="verified-pill">✔ Vérifiée</span>` : ""}</h3>
-          <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px;">📍 ${escapeHtml(b.adresse || "")}</p>
+          <div class="profile-head-row" style="margin-bottom:8px;">
+            ${logoHtml}
+            <div>
+              <h3>${escapeHtml(b.nom_activite || "Boutique")} ${badgeVerif}</h3>
+              <p style="font-size:.82rem;color:var(--muted);">📍 ${escapeHtml(b.adresse || "")}</p>
+            </div>
+          </div>
           <div class="btn-row" style="margin-bottom:10px;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('boutique', '${escapeHtml(b.id_compte || b.nom_activite)}', '${escapeHtml(b.nom_activite || "Boutique")}', '${escapeHtml(b.telephone || "")}')">
+            <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('boutique', '${escapeHtml(b.id_compte || b.nom_activite)}', '${escapeHtml(b.nom_activite || "Boutique")}', '${escapeHtml(b.telephone || "")}', '', '${escapeHtml(b.logo || "")}')">
               💬 Contacté la boutique
             </button>
           </div>
