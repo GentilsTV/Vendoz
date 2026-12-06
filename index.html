@@ -42,13 +42,19 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spinning { animation: spin .7s linear infinite; }
+
     .topbar {
       background: rgba(255,255,255,.95);
       backdrop-filter: saturate(180%) blur(12px);
       -webkit-backdrop-filter: saturate(180%) blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 10px 14px;
-      position: sticky; top: 0; z-index: 15;
+      position: sticky; top: 0; z-index: 25;
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       min-height: 58px;
     }
@@ -73,12 +79,6 @@
       background: var(--primary); color: #fff; font-weight: 800; font-size: .6rem;
       letter-spacing: .08em; padding: 2px 7px; border-radius: 999px;
     }
-    .plan-pill {
-      display: inline-block; font-weight: 700; font-size: .6rem;
-      padding: 2px 7px; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em;
-    }
-    .plan-gratuit { background: #f1f5f9; color: #475569; }
-    .plan-pro { background: var(--pro-bg); color: var(--pro-text); }
     .verified-pill {
       display: inline-flex; align-items: center; gap: 3px;
       background: var(--verified-bg); color: var(--verified-text);
@@ -110,13 +110,42 @@
     .btn-vendez { background: #fff; color: var(--primary-dark); width: 100%; font-weight: 700; }
     .btn-createur { background: #a855f7; color: #fff; width: 100%; font-weight: 700; }
     .btn-livreur { background: #10b981; color: #fff; width: 100%; font-weight: 700; }
-    .hero-actions-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
-    .hero-pill-btn {
-      background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.25); color: #fff;
-      padding: 5px 10px; border-radius: 999px; font-size: .72rem; font-weight: 600;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+
+    /* COMPOSANT SELECTEUR DEROULANT PROFESSIONNEL */
+    .v-select-wrap { position: relative; }
+    .v-select-trigger {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      font-size: .88rem; font-weight: 600; font-family: inherit;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; text-align: left;
+      box-shadow: 0 1px 2px rgba(15,23,42,.03);
+      transition: border-color .15s, box-shadow .15s;
     }
-    .hero-pill-btn:hover, .hero-pill-btn.active { background: #fff; color: var(--primary-dark); }
+    .v-select-trigger:hover { border-color: #cbd5e1; }
+    .v-select-trigger.open {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79,70,229,.12);
+    }
+    .v-select-chevron { font-size: .78rem; color: var(--muted); transition: transform .15s; }
+    .v-select-trigger.open .v-select-chevron { transform: rotate(180deg); color: var(--primary); }
+    .v-select-menu {
+      position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(15,23,42,.14); padding: 5px; z-index: 35;
+      max-height: 240px; overflow-y: auto;
+    }
+    .v-select-option {
+      width: 100%; padding: 9px 11px; border: none; border-radius: 8px;
+      background: transparent; color: var(--text); font-size: .86rem; font-weight: 500;
+      font-family: inherit; text-align: left; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .v-select-option:hover { background: #f1f5f9; }
+    .v-select-option.selected {
+      background: var(--primary-soft); color: var(--primary-dark); font-weight: 700;
+    }
+    .v-select-check { color: var(--primary); font-weight: 800; font-size: .85rem; }
 
     .search-box { position: relative; margin-bottom: 12px; }
     .search-input {
@@ -211,13 +240,13 @@
     @media (min-width: 600px) { .form-grid-3 { grid-template-columns: repeat(3, 1fr); } }
 
     label { display: block; font-size: .78rem; font-weight: 600; margin-bottom: 5px; color: #334155; }
-    input, textarea, select {
+    input, textarea {
       width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
       font-size: .88rem; font-family: inherit; color: var(--text); background: #f8fafc;
       outline: none;
     }
     textarea { min-height: 70px; resize: vertical; }
-    input:focus, textarea:focus, select:focus {
+    input:focus, textarea:focus {
       border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(79,70,229,.1);
     }
 
@@ -274,6 +303,25 @@
       background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 20px 45px rgba(15,23,42,.25);
     }
 
+    /* PIED DE PAGE EN BAS DU SITE */
+    .site-footer {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; margin-top: 16px; margin-bottom: 10px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .footer-actions {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    }
+    .footer-pill-btn {
+      background: #f8fafc; border: 1px solid var(--border); color: var(--text);
+      padding: 7px 12px; border-radius: 999px; font-size: .76rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .footer-pill-btn:hover, .footer-pill-btn.active {
+      background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark);
+    }
+    .footer-copy { font-size: .74rem; color: var(--muted); }
+
     .bottom-nav {
       position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%);
       width: calc(100% - 16px); max-width: 620px;
@@ -306,8 +354,6 @@
       <div class="topbar-title-wrap">
         <div class="brand-row">
           <span class="brand-badge">VANDOOZ</span>
-          <span id="badge-plan-header" class="plan-pill plan-gratuit hidden">Gratuit</span>
-          <span id="badge-verifie-header" class="verified-pill hidden">✔ Vérifiée</span>
           <span id="badge-role-session" class="badge badge-nouvelle hidden"></span>
         </div>
         <h1 id="titre-boutique">Vandooz</h1>
@@ -315,8 +361,8 @@
       </div>
     </div>
     <div class="topbar-actions">
-      <button class="icon-btn" id="btn-refresh" title="Actualiser">↻</button>
-      <button class="icon-btn icon-btn-danger hidden" id="btn-deconnexion" title="Déconnexion">⎋</button>
+      <button type="button" class="icon-btn" id="btn-refresh" title="Actualiser">↻</button>
+      <button type="button" class="icon-btn icon-btn-danger hidden" id="btn-deconnexion" title="Déconnexion">⎋</button>
     </div>
   </header>
 
@@ -332,9 +378,7 @@
       <input type="hidden" id="assign-id-commande" />
       <div class="form-group">
         <label>Choisir un livreur inscrit</label>
-        <select id="assign-select-livreur">
-          <option value="">-- Sélectionner un livreur --</option>
-        </select>
+        <div class="v-select-wrap" id="vs-assign-livreur"></div>
       </div>
       <div class="form-group">
         <label>Tarif de livraison convenu (FCFA)</label>
@@ -482,11 +526,6 @@
           <button type="button" class="btn btn-createur" onclick="allerSection('rubrique-createurs-public')">Créateurs boutiques</button>
           <button type="button" class="btn btn-livreur" onclick="allerSection('rubrique-livreurs-public')">Trouver un livreur</button>
         </div>
-        <div class="hero-actions-pills">
-          <button type="button" class="hero-pill-btn" id="btn-filtre-verifiees" onclick="toggleFiltreBoutiquesVerifiees()">✔ Boutiques vérifiées</button>
-          <button type="button" class="hero-pill-btn" onclick="ouvrirModaleReclamer()">🔐 Sécuriser une boutique livrée</button>
-          <a class="hero-pill-btn" id="btn-hero-service-client" href="#" target="_blank" rel="noopener">💬 Support</a>
-        </div>
       </div>
 
       <!-- VITRINE MARCHE -->
@@ -597,12 +636,7 @@
           </div>
           <div class="form-group">
             <label>Type de véhicule / engin *</label>
-            <select id="liv-engin">
-              <option value="Moto">Moto</option>
-              <option value="Tricycle">Tricycle</option>
-              <option value="Voiture">Voiture</option>
-              <option value="Camionnette / Fourgon">Camionnette / Fourgon</option>
-            </select>
+            <div class="v-select-wrap" id="vs-liv-engin"></div>
           </div>
 
           <div class="form-grid-2">
@@ -674,11 +708,7 @@
         <div id="form-connexion">
           <div class="form-group">
             <label>Profil de connexion</label>
-            <select id="login-profil-type">
-              <option value="boutique">Boutique / Membre invité</option>
-              <option value="createur">Créateur de boutiques</option>
-              <option value="livreur">Livreur</option>
-            </select>
+            <div class="v-select-wrap" id="vs-login-profil"></div>
           </div>
           <div class="form-group">
             <label>Téléphone enregistré</label>
@@ -943,6 +973,16 @@
         <button class="nav-btn" data-tab="tab-livreurs">Livreurs</button>
       </nav>
     </div>
+
+    <!-- PIED DE PAGE EN BAS DU SITE -->
+    <footer class="site-footer" id="pied-de-page-vandooz">
+      <div class="footer-actions">
+        <button type="button" class="footer-pill-btn" id="btn-filtre-verifiees" onclick="toggleFiltreBoutiquesVerifiees()">✔ Boutiques vérifiées</button>
+        <button type="button" class="footer-pill-btn" onclick="ouvrirModaleReclamer()">🔐 Sécuriser une boutique livrée</button>
+        <a class="footer-pill-btn" id="btn-footer-service-client" href="#" target="_blank" rel="noopener">💬 Support</a>
+      </div>
+      <div class="footer-copy">Vandooz — Vitrine, encaissements, créateurs de boutiques et livreurs vérifiés.</div>
+    </footer>
   </main>
 
   <script>
@@ -1023,6 +1063,11 @@
         photo_droite: "",
         photo_interieur: ""
       },
+      selectValues: {
+        loginProfil: "boutique",
+        livEngin: "Moto",
+        assignLivreurIdx: ""
+      },
       selection: {
         "cat-public": "true",
         "edit-public": "true",
@@ -1032,8 +1077,98 @@
       }
     };
 
+    const customSelectInstances = {};
+
+    function initCustomSelect(containerId, key, options, initialValue, onChange) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      customSelectInstances[key] = { containerId, options, onChange };
+
+      const currentVal = state.selectValues[key] !== undefined ? state.selectValues[key] : initialValue;
+      const selectedOpt = options.find(o => String(o.value) === String(currentVal)) || options[0];
+      if (selectedOpt) state.selectValues[key] = selectedOpt.value;
+
+      container.innerHTML = `
+        <button type="button" class="v-select-trigger" id="${containerId}-trigger" aria-expanded="false">
+          <span id="${containerId}-label">${escapeHtml(selectedOpt ? selectedOpt.label : "")}</span>
+          <span class="v-select-chevron">▾</span>
+        </button>
+        <div class="v-select-menu hidden" id="${containerId}-menu">
+          ${options.map(opt => {
+            const isSel = String(opt.value) === String(state.selectValues[key]);
+            return `
+              <button type="button" class="v-select-option ${isSel ? "selected" : ""}" data-val="${escapeHtml(String(opt.value))}">
+                <span>${escapeHtml(opt.label)}</span>
+                <span class="v-select-check">${isSel ? "✓" : ""}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      const trigger = document.getElementById(`${containerId}-trigger`);
+      const menu = document.getElementById(`${containerId}-menu`);
+
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = menu.classList.contains("hidden");
+        fermerTousLesCustomSelects();
+        if (willOpen) {
+          menu.classList.remove("hidden");
+          trigger.classList.add("open");
+          trigger.setAttribute("aria-expanded", "true");
+        }
+      });
+
+      menu.querySelectorAll(".v-select-option").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const val = btn.dataset.val;
+          state.selectValues[key] = val;
+          const chosen = options.find(o => String(o.value) === String(val));
+          document.getElementById(`${containerId}-label`).textContent = chosen ? chosen.label : "";
+          menu.querySelectorAll(".v-select-option").forEach(item => {
+            const active = String(item.dataset.val) === String(val);
+            item.classList.toggle("selected", active);
+            item.querySelector(".v-select-check").textContent = active ? "✓" : "";
+          });
+          menu.classList.add("hidden");
+          trigger.classList.remove("open");
+          trigger.setAttribute("aria-expanded", "false");
+          if (typeof onChange === "function") onChange(val);
+        });
+      });
+    }
+
+    function fermerTousLesCustomSelects() {
+      document.querySelectorAll(".v-select-menu").forEach(m => m.classList.add("hidden"));
+      document.querySelectorAll(".v-select-trigger").forEach(t => {
+        t.classList.remove("open");
+        t.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    document.addEventListener("click", () => fermerTousLesCustomSelects());
+
     document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("btn-hero-service-client").href = getUrlServiceClientWhatsApp("Accueil");
+      document.getElementById("btn-footer-service-client").href = getUrlServiceClientWhatsApp("Accueil");
+      initCustomSelect("vs-login-profil", "loginProfil", [
+        { value: "boutique", label: "Boutique / Membre invité" },
+        { value: "createur", label: "Créateur de boutiques" },
+        { value: "livreur", label: "Livreur" }
+      ], "boutique");
+
+      initCustomSelect("vs-liv-engin", "livEngin", [
+        { value: "Moto", label: "Moto" },
+        { value: "Tricycle", label: "Tricycle" },
+        { value: "Voiture", label: "Voiture" },
+        { value: "Camionnette / Fourgon", label: "Camionnette / Fourgon" }
+      ], "Moto");
+
+      initCustomSelect("vs-assign-livreur", "assignLivreurIdx", [
+        { value: "", label: "-- Sélectionner un livreur --" }
+      ], "");
+
       bindEvents();
       const params = new URLSearchParams(window.location.search);
       if (params.get("boutique")) chargerVueVitrineClient(params.get("boutique"));
@@ -1052,9 +1187,21 @@
         });
       });
 
-      document.getElementById("btn-refresh").addEventListener("click", () => {
-        if (state.compte) { chargerTout(); chargerCreateursEtLivreurs(); showToast("Actualisé"); }
-        else { chargerAccueilPublic(); chargerCreateursEtLivreurs(); }
+      document.getElementById("btn-refresh").addEventListener("click", async () => {
+        const btn = document.getElementById("btn-refresh");
+        btn.classList.add("spinning");
+        try {
+          if (state.compte) {
+            await Promise.all([chargerTout(), chargerCreateursEtLivreurs()]);
+          } else {
+            await Promise.all([chargerAccueilPublic(), chargerCreateursEtLivreurs()]);
+          }
+          showToast("Données actualisées");
+        } catch (err) {
+          showToast("Actualisation : " + err.message);
+        } finally {
+          setTimeout(() => btn.classList.remove("spinning"), 350);
+        }
       });
 
       document.getElementById("inp-logo-file").addEventListener("change", (e) => compressImageFile(e, (url) => {
@@ -1097,33 +1244,28 @@
     function ouvrirModaleAssignerLivreur(idCommande) {
       document.getElementById("assign-id-commande").value = idCommande;
       document.getElementById("assign-tarif-livraison").value = "";
-      const sel = document.getElementById("assign-select-livreur");
-      const optionsHtml = [`<option value="">-- Sélectionner un livreur --</option>`].concat(
+      state.selectValues.assignLivreurIdx = "";
+      const opts = [{ value: "", label: "-- Sélectionner un livreur --" }].concat(
         (state.livreurs || []).map((lv, idx) => {
           const zoneTxt = lv.zone ? ` (${lv.zone})` : "";
           const enginTxt = lv.type_engin ? ` • ${lv.type_engin}` : "";
-          return `<option value="${idx}">${escapeHtml(lv.nom_complet || "Livreur")}${escapeHtml(zoneTxt)}${escapeHtml(enginTxt)}</option>`;
+          return { value: String(idx), label: `${lv.nom_complet || "Livreur"}${zoneTxt}${enginTxt}` };
         })
       );
-      sel.innerHTML = optionsHtml.join("");
+      initCustomSelect("vs-assign-livreur", "assignLivreurIdx", opts, "");
       document.getElementById("modal-assigner-livreur").classList.remove("hidden");
     }
 
-    function fermerModaleAssignerLivreur() {
-      document.getElementById("modal-assigner-livreur").classList.add("hidden");
-    }
-
-    function fermerModaleAssignerLivreurSiBackdrop(e) {
-      if (e.target.id === "modal-assigner-livreur") fermerModaleAssignerLivreur();
-    }
+    function fermerModaleAssignerLivreur() { document.getElementById("modal-assigner-livreur").classList.add("hidden"); }
+    function fermerModaleAssignerLivreurSiBackdrop(e) { if (e.target.id === "modal-assigner-livreur") fermerModaleAssignerLivreur(); }
 
     async function handleConfirmerAssignationLivreur() {
       const idCommande = document.getElementById("assign-id-commande").value.trim();
-      const idxRaw = document.getElementById("assign-select-livreur").value;
+      const idxRaw = state.selectValues.assignLivreurIdx;
       const tarifLivraison = Number(document.getElementById("assign-tarif-livraison").value || 0);
 
       if (!idCommande) return showToast("Commande introuvable.");
-      if (idxRaw === "") return showToast("Choisis un livreur.");
+      if (idxRaw === "" || idxRaw === undefined) return showToast("Choisis un livreur.");
 
       const lv = state.livreurs[Number(idxRaw)];
       if (!lv) return showToast("Livreur introuvable.");
@@ -1152,21 +1294,10 @@
       if (el) el.scrollIntoView({ behavior: "smooth" });
     }
 
-    function toggleFormInscriptionCreateur() {
-      document.getElementById("form-inscription-createur").classList.toggle("hidden");
-    }
-
-    function toggleFormInscriptionLivreur() {
-      document.getElementById("form-inscription-livreur").classList.toggle("hidden");
-    }
-
-    function toggleFormulaireAjoutItem() {
-      document.getElementById("formulaire-ajout-catalogue").classList.toggle("hidden");
-    }
-
-    function toggleFormulaireAjoutMembre() {
-      document.getElementById("formulaire-ajout-membre").classList.toggle("hidden");
-    }
+    function toggleFormInscriptionCreateur() { document.getElementById("form-inscription-createur").classList.toggle("hidden"); }
+    function toggleFormInscriptionLivreur() { document.getElementById("form-inscription-livreur").classList.toggle("hidden"); }
+    function toggleFormulaireAjoutItem() { document.getElementById("formulaire-ajout-catalogue").classList.toggle("hidden"); }
+    function toggleFormulaireAjoutMembre() { document.getElementById("formulaire-ajout-membre").classList.toggle("hidden"); }
 
     function handleDocUpload(e, champ) {
       compressImageFile(e, (url) => {
@@ -1234,7 +1365,7 @@
       const tel = normalizePhoneDigits(document.getElementById("liv-tel").value.trim());
       const pin = document.getElementById("liv-pin").value.trim();
       const zone = document.getElementById("liv-zone").value.trim();
-      const engin = document.getElementById("liv-engin").value;
+      const engin = state.selectValues.livEngin || "Moto";
       const d = state.docsLivreur;
 
       if (!nom || !tel || !pin || !zone) return showToast("Nom, téléphone, PIN et zone requis.");
@@ -1513,7 +1644,7 @@
     }
 
     async function handleConnexion() {
-      const profilType = document.getElementById("login-profil-type").value;
+      const profilType = state.selectValues.loginProfil || "boutique";
       const tel = normalizePhoneDigits(document.getElementById("login-telephone").value.trim());
       const pin = document.getElementById("login-pin").value.trim();
       if (!tel || !pin) return showToast("Téléphone et PIN requis.");
