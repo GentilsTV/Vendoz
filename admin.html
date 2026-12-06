@@ -92,43 +92,31 @@
       box-shadow: 0 18px 40px rgba(0,0,0,.35);
     }
 
-    /* TABLEUR TYPE GOOGLE SHEET */
     .sheet-toolbar {
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
       margin-bottom: 10px;
     }
-    .sheet-scroll {
-      overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff;
-    }
-    table.sheet-grid {
-      width: 100%; border-collapse: collapse; font-size: .78rem;
-    }
-    table.sheet-grid th, table.sheet-grid td {
-      border: 1px solid #cbd5e1; padding: 4px 6px; min-width: 110px;
-    }
-    table.sheet-grid th {
-      background: #e2e8f0; color: #0f172a; font-weight: 800; text-align: left; position: sticky; top: 0;
-    }
+    .sheet-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+    table.sheet-grid { width: 100%; border-collapse: collapse; font-size: .78rem; }
+    table.sheet-grid th, table.sheet-grid td { border: 1px solid #cbd5e1; padding: 4px 6px; min-width: 110px; }
+    table.sheet-grid th { background: #e2e8f0; color: #0f172a; font-weight: 800; text-align: left; }
     .sheet-cell-input {
       width: 100%; border: none; background: transparent; padding: 4px;
       font-size: .78rem; font-family: inherit; color: #0f172a; outline: none;
     }
-    .sheet-cell-input:focus {
-      background: #eef2ff; box-shadow: inset 0 0 0 1.5px var(--primary);
-    }
-    .annonce-preview-img {
-      width: 48px; height: 48px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border);
-    }
+    .sheet-cell-input:focus { background: #eef2ff; box-shadow: inset 0 0 0 1.5px var(--primary); }
+    .annonce-preview-img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); }
   </style>
 </head>
 <body>
-  <!-- BANNIERE APPEL ENTRANT SONNERIE FORTE -->
+  <audio id="adm-audio-distant" autoplay playsinline></audio>
+
   <div id="adm-banniere-appel-entrant" class="incoming-call-banner hidden">
     <div style="font-weight:800;font-size:.95rem;margin-bottom:4px;">📞 Appel entrant client Vandooz</div>
     <div id="adm-texte-appel-entrant" style="font-size:.82rem;opacity:.95;margin-bottom:10px;">Un client appelle...</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button type="button" class="btn btn-sm" style="background:#fff;color:#065f46;" onclick="repondreAppelEntrantAdmin()">✅ Décrocher l'appel</button>
-      <button type="button" class="btn btn-sm" style="background:#dc2626;color:#fff;" onclick="arreterSonnerieAdmin()">🔕 Couper la sonnerie</button>
+      <button type="button" class="btn btn-sm" style="background:#fff;color:#065f46;font-weight:800;" onclick="repondreAppelEntrantAdmin()">📞 Décrocher</button>
+      <button type="button" class="btn btn-sm" style="background:#dc2626;color:#fff;" onclick="arreterSonnerieAdmin()">🔕 Couper</button>
     </div>
   </div>
 
@@ -146,12 +134,8 @@
   <div id="toast" class="toast hidden"></div>
 
   <main class="container">
-    <!-- CONNEXION PERSONNEL VANDOQZ -->
     <section id="admin-login-section" class="card" style="max-width:440px;margin:20px auto;">
       <h2 style="margin-bottom:10px;">Connexion Personnel Vandooz</h2>
-      <p style="font-size:.8rem;color:var(--muted);margin-bottom:12px;">
-        Accès adapté au titre : Directeur général, Agent Vandooz, Chef d'agence Vandooz, Secrétariat, Comptabilité ou Gestionnaire.
-      </p>
       <div class="form-group">
         <label>Téléphone</label>
         <input type="tel" id="adm-tel" placeholder="Ex. 0768485172" />
@@ -163,12 +147,11 @@
       <button type="button" class="btn btn-primary" style="width:100%;" onclick="loginAdmin()">Se connecter à Vandooz Admin</button>
     </section>
 
-    <!-- ESPACE PERSONNEL CONNECTE -->
     <section id="admin-dashboard-section" class="hidden">
       <div class="call-banner">
         <span id="admin-call-status">📞 Ligne directe Vandooz prête (réception & appel clients)</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-outline btn-sm" onclick="demarrerSonnerieAdmin('Test de sonnerie forte', false)">🔊 Tester sonnerie</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="decrocherAppelAdminDirect()">✅ Décrocher</button>
           <button type="button" class="btn btn-success btn-sm" id="btn-admin-toggle-call" onclick="toggleAdminCall()">📞 Ouvrir ligne audio</button>
         </div>
       </div>
@@ -182,13 +165,12 @@
         </div>
       </div>
 
-      <!-- ANNONCES DEFILANTES AVEC IMAGE (DIRECTEUR GENERAL) -->
       <div id="bloc-annonces-dg" class="card hidden">
         <h3 style="margin-bottom:10px;">📢 Annonces défilantes (Texte + Image)</h3>
         <div class="form-grid-2">
           <div class="form-group">
             <label>Texte de l'annonce défilante</label>
-            <input type="text" id="ann-texte" placeholder="Ex. Promotion spéciale Vandooz : 500 FCFA/jour !" />
+            <input type="text" id="ann-texte" placeholder="Ex. Promotion spéciale Vandooz" />
           </div>
           <div class="form-group">
             <label>Image de l'annonce (optionnel)</label>
@@ -203,13 +185,13 @@
         <div id="adm-liste-annonces" style="margin-top:10px;"></div>
       </div>
 
-      <!-- TABLEUR TYPE GOOGLE SHEET (DIRECTEUR GENERAL) -->
       <div id="bloc-editeur-sheet-dg" class="card hidden">
         <div class="sheet-toolbar">
           <h3>📊 Éditeur Google Sheet (Modification directe)</h3>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <select id="sheet-onglet-select" style="width:auto;" onchange="renderSheetTable()">
               <option value="comptes">comptes (Boutiques)</option>
+              <option value="promotions_ads">promotions_ads (Promotions)</option>
               <option value="personnel_vandooz">personnel_vandooz (Équipe)</option>
               <option value="commandes">commandes</option>
               <option value="paiements">paiements</option>
@@ -327,9 +309,50 @@
       document.getElementById("adm-banniere-appel-entrant").classList.add("hidden");
     }
 
-    function repondreAppelEntrantAdmin() {
+    async function activerAudioAdmin() {
+      const audioEl = document.getElementById("adm-audio-distant");
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error("Micro non supporté");
+      }
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        video: false
+      });
+      admState.stream = stream;
+      if (audioEl) {
+        audioEl.srcObject = stream;
+        audioEl.muted = false;
+        audioEl.volume = 1.0;
+        await audioEl.play().catch(() => {});
+      }
+    }
+
+    async function decrocherAppelAdminDirect() {
       arreterSonnerieAdmin();
-      if (!admState.callActive) toggleAdminCall();
+      try {
+        if (!admState.stream) await activerAudioAdmin();
+        admState.callActive = true;
+        document.getElementById("btn-admin-toggle-call").textContent = "🔴 Raccrocher";
+        document.getElementById("admin-call-status").textContent = "📞 Appel décroché — Audio actif avec le client";
+        await admApi("signalerAppel", {
+          appel: {
+            thread_key: "support_vandooz",
+            appelant_nom: admState.membre?.nom_complet || "Personnel Vandooz",
+            appelant_role: admState.membre?.titre_role || "staff",
+            cible_nom: "Client Vandooz",
+            cible_type: "client",
+            agence: admState.membre?.agence || "Agence Centrale",
+            statut: "appel_decroche"
+          }
+        });
+        showToast("Appel décroché");
+      } catch (e) {
+        showToast("Autorisez le micro pour décrocher et écouter l'appel.");
+      }
+    }
+
+    async function repondreAppelEntrantAdmin() {
+      await decrocherAppelAdminDirect();
     }
 
     async function admApi(action, payload = {}) {
@@ -348,9 +371,7 @@
       if (saved) {
         try {
           admState.membre = JSON.parse(saved);
-          if (admState.membre?.titre_role) {
-            enterAdminDashboard();
-          }
+          if (admState.membre?.titre_role) enterAdminDashboard();
         } catch (e) {}
       }
     });
@@ -364,9 +385,7 @@
         admState.membre = res.membre;
         localStorage.setItem(ADMIN_CONFIG.SESSION_KEY, JSON.stringify(admState.membre));
         enterAdminDashboard();
-      } catch (err) {
-        showToast("Erreur : " + err.message);
-      }
+      } catch (err) { showToast("Erreur : " + err.message); }
     }
 
     function logoutAdmin() {
@@ -420,12 +439,11 @@
             admState.lastCallId = last.id_appel || "";
           } else if (last.id_appel && last.id_appel !== admState.lastCallId) {
             admState.lastCallId = last.id_appel;
-            if (last.appelant_nom !== admState.membre?.nom_complet) {
+            if (last.appelant_nom !== admState.membre?.nom_complet && last.statut === "appel_en_cours") {
               demarrerSonnerieAdmin(`📞 Appel entrant de ${last.appelant_nom || "Client"} (${last.agence || ""})`, true);
             }
           }
         }
-
         renderAdminViews();
       } catch (err) {}
     }
@@ -465,9 +483,6 @@
       refreshAdminOverview();
     }
 
-    /* ======================================================================
-       TABLEUR TYPE GOOGLE SHEET (MODIFICATION DIRECTE PAR LE DG)
-       ====================================================================== */
     function getSheetDataset(sheetName) {
       if (admState.sheetRowsCache[sheetName]) return admState.sheetRowsCache[sheetName];
       const ov = admState.overview || {};
@@ -485,7 +500,6 @@
         table.innerHTML = `<tr><td style="padding:10px;color:var(--muted);">Aucune ligne dans ${escapeHtml(sheetName)}. Clique sur + Nouvelle ligne.</td></tr>`;
         return;
       }
-
       const headers = Array.from(new Set(rows.flatMap(r => Object.keys(r))));
       const thead = `<thead><tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>`;
       const tbody = `<tbody>` + rows.map((r, rIdx) => `
@@ -497,15 +511,12 @@
           `).join("")}
         </tr>
       `).join("") + `</tbody>`;
-
       table.innerHTML = thead + tbody;
     }
 
     function majCelluleSheet(sheetName, rowIndex, colName, newValue) {
       const rows = getSheetDataset(sheetName);
-      if (rows[rowIndex]) {
-        rows[rowIndex][colName] = newValue;
-      }
+      if (rows[rowIndex]) rows[rowIndex][colName] = newValue;
     }
 
     function ajouterLigneSheetLocale() {
@@ -528,9 +539,7 @@
         admState.sheetRowsCache = {};
         showToast(`Feuille ${sheetName} enregistrée dans Google Sheets !`);
         refreshAdminOverview();
-      } catch (err) {
-        showToast("Erreur : " + err.message);
-      }
+      } catch (err) { showToast("Erreur : " + err.message); }
     }
 
     function renderAdminViews() {
@@ -554,7 +563,6 @@
       document.getElementById("adm-kpi-verifiees").textContent = String(verifieesCount);
       document.getElementById("adm-kpi-commandes").textContent = String(commandes.length);
 
-      // Liste annonces DG
       const annList = ov.annonces || [];
       document.getElementById("adm-liste-annonces").innerHTML = annList.map(a => `
         <div class="list-item">
@@ -599,7 +607,7 @@
                     ${estVerif ? "Retirer badge" : "Attribuer Badge vérifié"}
                   </button>
                   <button type="button" class="btn btn-primary btn-sm" onclick="setBoutiqueMiseEnAvant('${escapeHtml(b.id_compte)}', '${estAvant ? "gratuit" : "pro"}')">
-                    ${estAvant ? "Retirer mise en avant" : "Mettre en avant (Abonnement)"}
+                    ${estAvant ? "Retirer produits illimité" : "Activer produits illimité"}
                   </button>
                 </div>
               </div>
@@ -607,9 +615,7 @@
           }).join("");
 
       const appels = (ov.appels || []).filter(a => {
-        if (role === "chef_agence" && agence && a.agence) {
-          return String(a.agence).toLowerCase().includes(agence);
-        }
+        if (role === "chef_agence" && agence && a.agence) return String(a.agence).toLowerCase().includes(agence);
         return true;
       }).slice().reverse();
 
@@ -657,7 +663,7 @@
 
     async function setBoutiqueMiseEnAvant(id_compte, plan) {
       await admApi("adminMajBoutiqueStatut", { id_compte, plan });
-      showToast(plan === "pro" ? "Boutique mise en avant !" : "Mise en avant retirée.");
+      showToast(plan === "pro" ? "Produits illimité activé !" : "Plan repassé en gratuit.");
       refreshAdminOverview();
     }
 
@@ -681,12 +687,10 @@
       const statusEl = document.getElementById("admin-call-status");
       if (!admState.callActive) {
         try {
-          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-            admState.stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
-          }
+          await activerAudioAdmin();
           admState.callActive = true;
           btn.textContent = "🔴 Raccrocher";
-          statusEl.textContent = "📞 Ligne audio active — Vous pouvez parler avec les clients Vandooz";
+          statusEl.textContent = "📞 Ligne audio active — Audio entrant & sortant prêts";
           await admApi("signalerAppel", {
             appel: {
               thread_key: "support_vandooz",
@@ -704,6 +708,8 @@
       } else {
         if (admState.stream) admState.stream.getTracks().forEach(t => t.stop());
         admState.stream = null;
+        const audioEl = document.getElementById("adm-audio-distant");
+        if (audioEl) audioEl.srcObject = null;
         admState.callActive = false;
         btn.textContent = "📞 Ouvrir ligne audio";
         statusEl.textContent = "📞 Ligne directe Vandooz prête (réception & appel clients)";
