@@ -27,6 +27,10 @@
       line-height: 1.45;
       padding-bottom: 40px;
     }
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(5,150,105,.55); }
+      50% { transform: scale(1.02); box-shadow: 0 0 0 12px rgba(5,150,105,0); }
+    }
     .topbar {
       background: #0f172a; color: #fff; padding: 12px 16px;
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
@@ -79,9 +83,27 @@
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
       font-size: .82rem; font-weight: 600;
     }
+    .incoming-call-banner {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 24px); max-width: 480px;
+      background: #065f46; color: #fff; border: 2px solid #34d399;
+      border-radius: 16px; padding: 14px; z-index: 60;
+      animation: pulseRing 1.2s infinite;
+      box-shadow: 0 18px 40px rgba(0,0,0,.35);
+    }
   </style>
 </head>
 <body>
+  <!-- BANNIERE APPEL ENTRANT SONNERIE FORTE -->
+  <div id="adm-banniere-appel-entrant" class="incoming-call-banner hidden">
+    <div style="font-weight:800;font-size:.95rem;margin-bottom:4px;">📞 Appel entrant client Vandooz</div>
+    <div id="adm-texte-appel-entrant" style="font-size:.82rem;opacity:.95;margin-bottom:10px;">Un client appelle...</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-sm" style="background:#fff;color:#065f46;" onclick="repondreAppelEntrantAdmin()">✅ Décrocher l'appel</button>
+      <button type="button" class="btn btn-sm" style="background:#dc2626;color:#fff;" onclick="arreterSonnerieAdmin()">🔕 Couper la sonnerie</button>
+    </div>
+  </div>
+
   <header class="topbar">
     <div>
       <h1 id="admin-titre-top">Vandooz Admin</h1>
@@ -117,10 +139,12 @@
     <section id="admin-dashboard-section" class="hidden">
       <div class="call-banner">
         <span id="admin-call-status">📞 Ligne directe Vandooz prête (réception & appel clients)</span>
-        <button type="button" class="btn btn-success btn-sm" id="btn-admin-toggle-call" onclick="toggleAdminCall()">📞 Ouvrir ligne audio</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="demarrerSonnerieAdmin('Test de sonnerie forte', false)">🔊 Tester sonnerie</button>
+          <button type="button" class="btn btn-success btn-sm" id="btn-admin-toggle-call" onclick="toggleAdminCall()">📞 Ouvrir ligne audio</button>
+        </div>
       </div>
 
-      <!-- KPIs & CROISSANCE (DG, SECRETARIAT, COMPTABILITE, GESTIONNAIRE) -->
       <div id="bloc-kpis-croissance" class="hidden">
         <div class="stats-grid">
           <div class="stat-box"><div class="label">Volume encaissé</div><div class="value" id="adm-kpi-encaisse">0 FCFA</div></div>
@@ -130,20 +154,17 @@
         </div>
       </div>
 
-      <!-- GESTION BOUTIQUES : BADGE VERIFIE & MISE EN AVANT (DG & CHEF D'AGENCE) -->
       <div id="bloc-boutiques-badges" class="card hidden">
         <h3 style="margin-bottom:10px;">Boutiques — Badges de vérification & Mise en avant</h3>
         <div id="adm-liste-boutiques">Chargement...</div>
       </div>
 
-      <!-- MESSAGES & APPELS REÇUS (DG, AGENT VANDOQZ, CHEF D'AGENCE, SECRETARIAT) -->
       <div id="bloc-messages-appels" class="card hidden">
         <h3 style="margin-bottom:10px;">Messages & Appels clients Vandooz</h3>
         <div id="adm-liste-appels" style="margin-bottom:12px;"></div>
         <div id="adm-liste-messages"></div>
       </div>
 
-      <!-- CREATION PERSONNEL (RESERVE DIRECTEUR GENERAL) -->
       <div id="bloc-gestion-personnel" class="card hidden">
         <h3 style="margin-bottom:10px;">Équipe & Personnel Vandooz (Direction générale)</h3>
         <div class="form-grid-2">
@@ -181,8 +202,63 @@
       membre: null,
       overview: null,
       callActive: false,
-      stream: null
+      stream: null,
+      ringInterval: null,
+      lastCallId: ""
     };
+
+    function jouerCycleSonnerieForteAdmin() {
+      try {
+        if (navigator.vibrate) navigator.vibrate([450, 150, 450, 150, 600]);
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [
+          { freq: 987.77, start: 0.00, dur: 0.14 },
+          { freq: 1318.51, start: 0.15, dur: 0.14 },
+          { freq: 987.77, start: 0.30, dur: 0.14 },
+          { freq: 1318.51, start: 0.45, dur: 0.22 },
+          { freq: 1567.98, start: 0.72, dur: 0.28 }
+        ].forEach(n => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(n.freq, now + n.start);
+          gain.gain.setValueAtTime(0.001, now + n.start);
+          gain.gain.exponentialRampToValueAtTime(1.0, now + n.start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + n.start + n.dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + n.start);
+          osc.stop(now + n.start + n.dur + 0.03);
+        });
+      } catch (e) {}
+    }
+
+    function demarrerSonnerieAdmin(msg = "Appel entrant client Vandooz", showBan = true) {
+      arreterSonnerieAdmin();
+      jouerCycleSonnerieForteAdmin();
+      admState.ringInterval = setInterval(jouerCycleSonnerieForteAdmin, 2100);
+      if (showBan) {
+        document.getElementById("adm-texte-appel-entrant").textContent = msg;
+        document.getElementById("adm-banniere-appel-entrant").classList.remove("hidden");
+      }
+    }
+
+    function arreterSonnerieAdmin() {
+      if (admState.ringInterval) {
+        clearInterval(admState.ringInterval);
+        admState.ringInterval = null;
+      }
+      if (navigator.vibrate) navigator.vibrate(0);
+      document.getElementById("adm-banniere-appel-entrant").classList.add("hidden");
+    }
+
+    function repondreAppelEntrantAdmin() {
+      arreterSonnerieAdmin();
+      if (!admState.callActive) toggleAdminCall();
+    }
 
     async function admApi(action, payload = {}) {
       const res = await fetch(ADMIN_CONFIG.SCRIPT_URL, {
@@ -244,7 +320,6 @@
       document.getElementById("admin-titre-top").textContent = `Vandooz Admin — ${admState.membre.nom_complet}`;
       document.getElementById("admin-sous-titre-top").textContent = `${roleLabels[role] || role} • ${admState.membre.agence || ""}`;
 
-      // VUES RESTREINTES SELON LE TITRE
       const voitChiffres = ["directeur_general", "secretariat", "comptabilite", "gestionnaire"].includes(role);
       const peutBadgesEtMiseEnAvant = ["directeur_general", "chef_agence"].includes(role);
       const voitMessagesEtAppels = ["directeur_general", "agent_vandooz", "chef_agence", "secretariat"].includes(role);
@@ -256,16 +331,29 @@
       document.getElementById("bloc-gestion-personnel").classList.toggle("hidden", !estDG);
 
       await refreshAdminOverview();
+      setInterval(refreshAdminOverview, 7000);
     }
 
     async function refreshAdminOverview() {
       try {
         const res = await admApi("getAdminOverview");
         admState.overview = res;
+
+        const appels = res.appels || [];
+        if (appels.length) {
+          const last = appels[appels.length - 1];
+          if (!admState.lastCallId) {
+            admState.lastCallId = last.id_appel || "";
+          } else if (last.id_appel && last.id_appel !== admState.lastCallId) {
+            admState.lastCallId = last.id_appel;
+            if (last.appelant_nom !== admState.membre?.nom_complet) {
+              demarrerSonnerieAdmin(`📞 Appel entrant de ${last.appelant_nom || "Client"} (${last.agence || ""})`, true);
+            }
+          }
+        }
+
         renderAdminViews();
-      } catch (err) {
-        showToast("Erreur : " + err.message);
-      }
+      } catch (err) {}
     }
 
     function renderAdminViews() {
@@ -289,7 +377,6 @@
       document.getElementById("adm-kpi-verifiees").textContent = String(verifieesCount);
       document.getElementById("adm-kpi-commandes").textContent = String(commandes.length);
 
-      // BOUTIQUES : BADGE VERIFIE & MISE EN AVANT APRES ABONNEMENT
       const boutiquesFiltrees = role === "chef_agence" && agence
         ? comptes.filter(c => String(c.adresse || "").toLowerCase().includes(agence) || !c.adresse)
         : comptes;
@@ -323,7 +410,6 @@
             `;
           }).join("");
 
-      // APPELS & MESSAGES
       const appels = (ov.appels || []).filter(a => {
         if (role === "chef_agence" && agence && a.agence) {
           return String(a.agence).toLowerCase().includes(agence);
@@ -356,7 +442,6 @@
             </div>
           `).join(""));
 
-      // PERSONNEL (DG)
       const staff = ov.personnel || [];
       document.getElementById("adm-liste-personnel").innerHTML = staff.map(s => `
         <div class="list-item">
