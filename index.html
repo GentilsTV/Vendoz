@@ -87,6 +87,11 @@
       background: var(--primary); color: #fff; font-weight: 800; font-size: .6rem;
       letter-spacing: .08em; padding: 2px 7px; border-radius: 999px;
     }
+    .plan-badge {
+      font-size: .62rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: #e2e8f0; color: #334155;
+    }
+    .plan-badge.pro { background: var(--pro-bg); color: var(--pro-text); }
     .verified-pill {
       display: inline-flex; align-items: center; gap: 3px;
       background: var(--verified-bg); color: var(--verified-text);
@@ -291,6 +296,7 @@
     .btn:active { transform: scale(.98); }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
+    .btn-wave { background: #1dc8ff; color: #0f172a; font-weight: 800; }
     .btn-whatsapp { background: var(--whatsapp); color: #fff; }
     .btn-danger-outline { background: transparent; border: 1px solid #fecaca; color: var(--danger); }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
@@ -313,13 +319,14 @@
     .badge-annulee { background: #fee2e2; color: var(--danger); }
     .badge-prive { background: #f1f5f9; color: var(--muted); }
 
+    /* MESSAGERIE INTEGREE, PIECES JOINTES & ASSISTANT IA */
     .chat-box {
       border: 1px solid var(--border); border-radius: 12px; background: #f8fafc;
-      padding: 10px; max-height: 300px; overflow-y: auto;
+      padding: 10px; max-height: 280px; overflow-y: auto;
       display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;
     }
     .chat-msg {
-      max-width: 86%; padding: 8px 11px; border-radius: 12px; font-size: .82rem; line-height: 1.38;
+      max-width: 88%; padding: 8px 11px; border-radius: 12px; font-size: .82rem; line-height: 1.38;
     }
     .chat-msg-self {
       align-self: flex-end; background: var(--primary); color: #fff;
@@ -331,6 +338,25 @@
       align-self: flex-start; background: #eef2ff; border: 1px solid #c7d2fe; color: var(--primary-dark);
     }
     .chat-meta { font-size: .66rem; opacity: .78; margin-bottom: 2px; font-weight: 700; }
+    .chat-attach-toolbar {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;
+    }
+    .chat-attach-preview {
+      border: 1px solid var(--border); border-radius: 10px; background: #fff;
+      padding: 8px 10px; margin-bottom: 8px; font-size: .78rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .chat-attach-img {
+      max-width: 100%; max-height: 160px; border-radius: 8px; margin-top: 6px; display: block;
+    }
+    .chat-attach-doc {
+      margin-top: 6px; padding: 7px 9px; border-radius: 8px;
+      background: rgba(15,23,42,.06); font-size: .76rem;
+    }
+    .chat-attach-contact {
+      margin-top: 6px; padding: 7px 9px; border-radius: 8px;
+      background: rgba(15,23,42,.06); font-size: .78rem;
+    }
     .chat-compose-row { display: flex; gap: 6px; align-items: center; }
 
     .modal-backdrop {
@@ -392,6 +418,7 @@
       <div class="topbar-title-wrap">
         <div class="brand-row">
           <span class="brand-badge">VANDOOZ</span>
+          <span class="plan-badge hidden" id="badge-plan-header">GRATUIT</span>
           <span id="badge-role-session" class="badge badge-nouvelle hidden"></span>
         </div>
         <h1 id="titre-boutique">Vandooz</h1>
@@ -426,7 +453,7 @@
     </div>
   </div>
 
-  <!-- MODALE CHAT DIRECT (CREATEUR, LIVREUR OU SUPPORT VANDOOZ + ASSISTANT IA) -->
+  <!-- MODALE CHAT DIRECT (CREATEUR, LIVREUR OU SUPPORT VANDOOZ + ASSISTANT IA + PIECES JOINTES) -->
   <div id="modal-chat-direct" class="modal-backdrop hidden" onclick="fermerModaleChatSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:8px;">
@@ -451,6 +478,31 @@
           Continuer hors app (WhatsApp)
         </a>
       </div>
+
+      <!-- BARRE D'ENVOI : IMAGE, DOCUMENT, CONTACT -->
+      <div class="chat-attach-toolbar">
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('chat-file-image').click()">🖼️ Image</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('chat-file-doc').click()">📄 Document</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="ouvrirFormulaireContactChat()">👤 Contact</button>
+        <input type="file" id="chat-file-image" accept="image/*" class="hidden" onchange="handleChatImageSelect(event)" />
+        <input type="file" id="chat-file-doc" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.ppt,.pptx,application/pdf,text/plain" class="hidden" onchange="handleChatDocSelect(event)" />
+      </div>
+
+      <!-- FORMULAIRE SAISIE RAPIDE CONTACT -->
+      <div id="chat-contact-form" class="hidden" style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:8px;background:#f8fafc;">
+        <div class="form-grid-2" style="margin-bottom:6px;">
+          <input type="text" id="chat-contact-nom" placeholder="Nom du contact" />
+          <input type="tel" id="chat-contact-tel" placeholder="Téléphone du contact" />
+        </div>
+        <div class="btn-row" style="margin-top:0;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="validerContactManuelChat()">Joindre ce contact</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="choisirContactTelephone()">Carnet téléphone</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="fermerFormulaireContactChat()">Annuler</button>
+        </div>
+      </div>
+
+      <!-- APERCU PIECE JOINTE PRETE A ENVOYER -->
+      <div id="chat-attach-preview" class="chat-attach-preview hidden"></div>
 
       <div class="chat-compose-row">
         <input type="text" id="chat-input-texte" placeholder="Écrire un message..." onkeydown="if(event.key==='Enter') envoyerMessageChat()" />
@@ -861,21 +913,24 @@
           <div class="stat-box"><div class="label">Livrées</div><div class="value" id="stat-livraisons">0</div></div>
         </div>
 
-        <!-- PLAN ACTUEL & OPTIONS WAVE (ARTICLES ILLIMITES / BADGE VERIFIE) -->
-        <div class="card" id="carte-plan-actuel">
+        <!-- PLAN ACTUEL + BOUTONS WAVE ARTICLES ILLIMITE & BADGE VERIFIE -->
+        <div class="card" id="carte-plan-upgrades">
           <div class="section-header-row">
-            <h3 id="titre-plan-actuel">Plan actuel : Gratuit</h3>
-            <span class="badge badge-attente" id="badge-plan-actuel">GRATUIT</span>
+            <h3>Plan actuel : <span id="titre-plan-actuel">Gratuit</span></h3>
+            <span class="plan-badge" id="badge-plan-carte">GRATUIT</span>
           </div>
-          <p style="font-size:.82rem;color:#334155;margin-bottom:10px;">
-            Formule Gratuit : jusqu'à <strong>5 produits</strong>. Articles illimités : <strong>2 500 FCFA/mois</strong>. Badge de vérification boutique : <strong>5 000 FCFA</strong> (paiement unique).
+          <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px;">
+            Formule Gratuit : jusqu'à 5 produits. <strong>Articles illimité</strong> : 2 500 FCFA/mois. <strong>Badge vérifié</strong> : 5 000 FCFA (paiement unique). Service Client : 0173110743.
           </p>
-          <div class="btn-row" style="flex-direction:column;">
-            <a class="btn btn-whatsapp" id="btn-wave-articles-illimites" href="https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=2500" target="_blank" rel="noopener">
-              Articles illimités (2 500 FCFA/mois) — Payer via Wave
+          <div class="btn-row" style="margin-top:0;">
+            <a class="btn btn-wave btn-sm" id="btn-wave-articles-illimite" href="https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=2500" target="_blank" rel="noopener">
+              Articles illimité (2 500 FCFA/mois) — Wave
             </a>
-            <a class="btn btn-primary" id="btn-wave-badge-verifie" href="https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=5000" target="_blank" rel="noopener">
-              Badge vérifié (5 000 FCFA unique) — Payer via Wave
+            <a class="btn btn-primary btn-sm" id="btn-wave-badge-verifie" href="https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=5000" target="_blank" rel="noopener">
+              Badge vérifié (5 000 FCFA unique) — Wave
+            </a>
+            <a class="btn btn-whatsapp btn-sm" id="btn-wa-service-client" href="https://wa.me/2250173110743" target="_blank" rel="noopener">
+              Service Client WhatsApp (0173110743)
             </a>
           </div>
         </div>
@@ -1050,9 +1105,9 @@
       DEVISE: "FCFA",
       DEFAULT_COUNTRY_CODE: "225",
       LIMITE_GRATUITE_PRODUITS: 5,
-      SUPPORT_WHATSAPP: "2250768485172",
-      WAVE_ARTICLES_ILLIMITES_URL: "https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=2500",
+      WAVE_ARTICLES_ILLIMITE_URL: "https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=2500",
       WAVE_BADGE_VERIFIE_URL: "https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=5000",
+      SUPPORT_WHATSAPP: "2250173110743",
       STORAGE_KEY: "vandooz_session_v2"
     };
 
@@ -1120,6 +1175,7 @@
       activeChat: null,
       chatMessages: [],
       chatPollTimer: null,
+      pendingAttachment: null,
       docsLivreur: {
         photo_profil: "",
         piece_identite: "",
@@ -1230,6 +1286,167 @@
     function fermerModaleNotifSiBackdrop(e) { if (e.target.id === "modal-notifications") fermerModaleNotif(); }
 
     /* ======================================================================
+       PIECES JOINTES CHAT : IMAGE, DOCUMENT & CONTACT
+       ====================================================================== */
+    function handleChatImageSelect(e) {
+      compressImageFile(e, (dataUrl, file) => {
+        state.pendingAttachment = {
+          kind: "image",
+          name: file?.name || "image.jpg",
+          dataUrl
+        };
+        renderPendingAttachment();
+      }, 520);
+      e.target.value = "";
+    }
+
+    function handleChatDocSelect(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (file.size > 1500000) {
+        showToast("Document trop lourd (max 1.5 Mo).");
+        e.target.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        state.pendingAttachment = {
+          kind: "document",
+          name: file.name,
+          mimeType: file.type || "application/octet-stream",
+          sizeKb: Math.max(1, Math.round(file.size / 1024)),
+          dataUrl: ev.target.result
+        };
+        renderPendingAttachment();
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    }
+
+    function ouvrirFormulaireContactChat() {
+      document.getElementById("chat-contact-form").classList.remove("hidden");
+      if ("contacts" in navigator && typeof navigator.contacts?.select === "function") {
+        choisirContactTelephone();
+      }
+    }
+
+    function fermerFormulaireContactChat() {
+      document.getElementById("chat-contact-form").classList.add("hidden");
+    }
+
+    async function choisirContactTelephone() {
+      try {
+        if (!("contacts" in navigator) || typeof navigator.contacts?.select !== "function") {
+          showToast("Saisis le nom et le téléphone du contact ci-dessus.");
+          return;
+        }
+        const picked = await navigator.contacts.select(["name", "tel"], { multiple: false });
+        if (picked && picked.length) {
+          const c = picked[0];
+          const nom = Array.isArray(c.name) ? (c.name[0] || "") : (c.name || "");
+          const tel = Array.isArray(c.tel) ? (c.tel[0] || "") : (c.tel || "");
+          state.pendingAttachment = {
+            kind: "contact",
+            name: nom || "Contact",
+            phone: formaterTelephoneAffiche(tel)
+          };
+          fermerFormulaireContactChat();
+          renderPendingAttachment();
+        }
+      } catch (err) {
+        showToast("Saisis le nom et le téléphone du contact ci-dessus.");
+      }
+    }
+
+    function validerContactManuelChat() {
+      const nom = document.getElementById("chat-contact-nom").value.trim();
+      const tel = formaterTelephoneAffiche(document.getElementById("chat-contact-tel").value.trim());
+      if (!nom && !tel) {
+        return showToast("Entre au moins un nom ou un numéro de téléphone.");
+      }
+      state.pendingAttachment = {
+        kind: "contact",
+        name: nom || "Contact",
+        phone: tel || ""
+      };
+      document.getElementById("chat-contact-nom").value = "";
+      document.getElementById("chat-contact-tel").value = "";
+      fermerFormulaireContactChat();
+      renderPendingAttachment();
+    }
+
+    function supprimerPieceJointeEnCours() {
+      state.pendingAttachment = null;
+      renderPendingAttachment();
+    }
+
+    function renderPendingAttachment() {
+      const box = document.getElementById("chat-attach-preview");
+      if (!box) return;
+      const att = state.pendingAttachment;
+      if (!att) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+
+      let desc = "";
+      if (att.kind === "image") {
+        desc = `🖼️ <strong>Image :</strong> ${escapeHtml(att.name)}`;
+      } else if (att.kind === "document") {
+        desc = `📄 <strong>Document :</strong> ${escapeHtml(att.name)} (${att.sizeKb || 1} Ko)`;
+      } else if (att.kind === "contact") {
+        desc = `👤 <strong>Contact :</strong> ${escapeHtml(att.name)} — ${escapeHtml(att.phone || "")}`;
+      }
+
+      box.innerHTML = `
+        <div>${desc}</div>
+        <button type="button" class="btn btn-danger-outline btn-sm" onclick="supprimerPieceJointeEnCours()">✕</button>
+      `;
+      box.classList.remove("hidden");
+    }
+
+    function parsePieceJointeMessage(rawJson) {
+      if (!rawJson) return null;
+      try {
+        return typeof rawJson === "string" ? JSON.parse(rawJson) : rawJson;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function renderPieceJointeDansMessage(pj) {
+      if (!pj || !pj.kind) return "";
+      if (pj.kind === "image" && pj.dataUrl) {
+        return `<img src="${escapeHtml(pj.dataUrl)}" class="chat-attach-img" alt="${escapeHtml(pj.name || "Image")}" />`;
+      }
+      if (pj.kind === "document") {
+        const dlAttr = pj.dataUrl
+          ? `<a href="${escapeHtml(pj.dataUrl)}" download="${escapeHtml(pj.name || "document")}" style="display:inline-block;margin-top:4px;font-weight:700;text-decoration:underline;color:inherit;">Télécharger (${escapeHtml(pj.name || "fichier")})</a>`
+          : "";
+        return `
+          <div class="chat-attach-doc">
+            📄 <strong>${escapeHtml(pj.name || "Document")}</strong>${pj.sizeKb ? ` • ${pj.sizeKb} Ko` : ""}
+            ${dlAttr}
+          </div>
+        `;
+      }
+      if (pj.kind === "contact") {
+        const telClean = normalizePhoneDigits(pj.phone || "");
+        const telLink = telClean
+          ? `<a href="tel:${escapeHtml(telClean)}" style="display:inline-block;margin-top:4px;font-weight:700;text-decoration:underline;color:inherit;">Appeler ${escapeHtml(pj.phone)}</a>`
+          : "";
+        return `
+          <div class="chat-attach-contact">
+            👤 <strong>${escapeHtml(pj.name || "Contact")}</strong>${pj.phone ? ` — ${escapeHtml(pj.phone)}` : ""}
+            ${telLink ? `<br>${telLink}` : ""}
+          </div>
+        `;
+      }
+      return "";
+    }
+
+    /* ======================================================================
        MESSAGERIE DIRECTE + ASSISTANT IA GUIDÉ + ESCALADE QUESTION DIFFICILE
        ====================================================================== */
     function ouvrirChatSupportIA() {
@@ -1277,6 +1494,10 @@
         toursQuestionDifficile: 0
       }, cfg);
 
+      state.pendingAttachment = null;
+      renderPendingAttachment();
+      fermerFormulaireContactChat();
+
       document.getElementById("chat-titre-interlocuteur").textContent = cfg.nom;
 
       const expInput = document.getElementById("chat-nom-expediteur");
@@ -1291,7 +1512,7 @@
         banniere.textContent = "🤖 Assistant IA Vandooz : je commence par te poser quelques questions sur Vandooz pour t'aider.";
         mettreAJourVisibiliteBoutonsEscalade(false);
       } else {
-        banniere.textContent = "💬 Discussion directe sur Vandooz.";
+        banniere.textContent = "💬 Discussion directe sur Vandooz (images, documents et contacts autorisés).";
         mettreAJourVisibiliteBoutonsEscalade(true);
       }
 
@@ -1329,7 +1550,7 @@
           const last = msgs[msgs.length - 1];
           const myName = document.getElementById("chat-nom-expediteur").value.trim();
           if (last && last.expediteur_nom !== myName) {
-            ajouterNotificationRecue(`Message de ${last.expediteur_nom}`, last.texte, state.activeChat.threadKey);
+            ajouterNotificationRecue(`Message de ${last.expediteur_nom}`, last.texte || "Pièce jointe reçue", state.activeChat.threadKey);
           }
         }
       } catch (e) {}
@@ -1357,10 +1578,12 @@
         const isAI = m.expediteur_role === "assistant_ia";
         const isSelf = !isAI && String(m.expediteur_nom) === myName;
         const cls = isAI ? "chat-msg-ai" : (isSelf ? "chat-msg-self" : "chat-msg-other");
+        const pj = parsePieceJointeMessage(m.piece_jointe_json || m.piece_jointe);
         return `
           <div class="chat-msg ${cls}">
             <div class="chat-meta">${escapeHtml(m.expediteur_nom || "Utilisateur")}</div>
-            <div>${escapeHtml(m.texte || "")}</div>
+            ${m.texte ? `<div>${escapeHtml(m.texte)}</div>` : ""}
+            ${renderPieceJointeDansMessage(pj)}
           </div>
         `;
       }).join("");
@@ -1411,10 +1634,10 @@
         };
       }
 
-      if (q.includes("paiement") || q.includes("wave") || q.includes("orange") || q.includes("mtn") || q.includes("moov") || q.includes("reçu") || q.includes("recu") || q.includes("catalogue") || q.includes("boutique")) {
+      if (q.includes("paiement") || q.includes("wave") || q.includes("orange") || q.includes("mtn") || q.includes("moov") || q.includes("reçu") || q.includes("recu") || q.includes("catalogue") || q.includes("boutique") || q.includes("illimité") || q.includes("badge")) {
         return {
           texte:
-            "Sur Vandooz, je peux t'aider à configurer ta boutique, ajouter des articles au catalogue, créer un lien de paiement ou vérifier un reçu. " +
+            "Sur Vandooz, tu peux activer Articles illimité (2 500 FCFA/mois via Wave) ou le Badge vérifié (5 000 FCFA unique via Wave) depuis l'onglet Accueil. " +
             "Quelle action veux-tu faire exactement et quel message ou résultat obtiens-tu ?",
           debloqueBoutons: false
         };
@@ -1434,9 +1657,14 @@
       const inp = document.getElementById("chat-input-texte");
       const texte = inp.value.trim();
       const expNom = document.getElementById("chat-nom-expediteur").value.trim() || "Visiteur";
-      if (!texte) return;
+      const pj = state.pendingAttachment;
+
+      if (!texte && !pj) return;
 
       inp.value = "";
+      state.pendingAttachment = null;
+      renderPendingAttachment();
+
       try {
         await API.envoyerMessage({
           thread_key: state.activeChat.threadKey,
@@ -1445,10 +1673,11 @@
           destinataire_nom: state.activeChat.nom,
           expediteur_nom: expNom,
           expediteur_role: state.compte?.role_membre || "visiteur",
-          texte
+          texte: texte || (pj?.kind === "image" ? "[Image]" : pj?.kind === "document" ? `[Document: ${pj.name}]` : pj?.kind === "contact" ? `[Contact: ${pj.name}]` : ""),
+          piece_jointe: pj || ""
         });
 
-        if (state.activeChat.isSupportAI && !state.activeChat.agentDemande) {
+        if (state.activeChat.isSupportAI && !state.activeChat.agentDemande && texte) {
           const repObj = analyserEtRepondreAssistantIA(texte);
           await API.envoyerMessage({
             thread_key: state.activeChat.threadKey,
@@ -1564,9 +1793,6 @@
     document.addEventListener("click", () => fermerTousLesCustomSelects());
 
     document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("btn-wave-articles-illimites").href = CONFIG.WAVE_ARTICLES_ILLIMITES_URL;
-      document.getElementById("btn-wave-badge-verifie").href = CONFIG.WAVE_BADGE_VERIFIE_URL;
-
       initCustomSelect("vs-login-profil", "loginProfil", [
         { value: "boutique", label: "Boutique / Membre invité" },
         { value: "createur", label: "Créateur de boutiques" },
@@ -1748,7 +1974,7 @@
           const canvas = document.createElement("canvas");
           canvas.width = w; canvas.height = h;
           canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-          onDone(canvas.toDataURL("image/jpeg", 0.62));
+          onDone(canvas.toDataURL("image/jpeg", 0.62), file);
         };
         img.src = ev.target.result;
       };
@@ -2153,6 +2379,30 @@
 
     function afficherHeaderCompte() {
       const c = state.compte;
+      const planRaw = String(c.plan || "gratuit").toLowerCase();
+      const estPro = planRaw === "pro" || planRaw === "illimite" || planRaw === "illimité";
+      const badgePlanHeader = document.getElementById("badge-plan-header");
+      if (badgePlanHeader) {
+        badgePlanHeader.textContent = estPro ? "PRO" : "GRATUIT";
+        badgePlanHeader.classList.toggle("pro", estPro);
+        badgePlanHeader.classList.remove("hidden");
+      }
+
+      const titrePlan = document.getElementById("titre-plan-actuel");
+      const badgePlanCarte = document.getElementById("badge-plan-carte");
+      if (titrePlan) titrePlan.textContent = estPro ? "Pro" : "Gratuit";
+      if (badgePlanCarte) {
+        badgePlanCarte.textContent = estPro ? "PRO" : "GRATUIT";
+        badgePlanCarte.classList.toggle("pro", estPro);
+      }
+
+      document.getElementById("btn-wave-articles-illimite").href = CONFIG.WAVE_ARTICLES_ILLIMITE_URL;
+      document.getElementById("btn-wave-badge-verifie").href = CONFIG.WAVE_BADGE_VERIFIE_URL;
+      document.getElementById("btn-wa-service-client").href = buildWhatsAppUrl(
+        `Bonjour Service Client *Vandooz*, je souhaite activer *Articles illimité* ou *Badge vérifié* pour la boutique *${c.nom_activite || ""}* (${c.id_compte || ""}).`,
+        CONFIG.SUPPORT_WHATSAPP
+      );
+
       const badgeRole = document.getElementById("badge-role-session");
       const roleLabels = {
         proprietaire: "Propriétaire",
@@ -2176,12 +2426,6 @@
       document.getElementById("badge-id-compte-boutique").textContent = c.id_compte || "";
       document.getElementById("edit-boutique-nom").value = c.nom_activite || "";
       document.getElementById("edit-boutique-adresse").value = c.adresse || "";
-
-      const planActuel = String(c.plan || "gratuit").toUpperCase();
-      const titrePlan = document.getElementById("titre-plan-actuel");
-      const badgePlan = document.getElementById("badge-plan-actuel");
-      if (titrePlan) titrePlan.textContent = `Plan actuel : ${planActuel === "GRATUIT" ? "Gratuit" : planActuel}`;
-      if (badgePlan) badgePlan.textContent = planActuel;
 
       const slug = c.slug_vitrine || slugifyLocal(c.nom_activite);
       const urlVitrine = `${window.location.origin}${window.location.pathname}?boutique=${encodeURIComponent(slug)}`;
