@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vandooz Admin — Direction, Agences, Agents & Gestion</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #4f46e5;
+      --primary-soft: #eef2ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #b45309;
+      --danger: #dc2626;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 40px;
+    }
+    .topbar {
+      background: #0f172a; color: #fff; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .topbar h1 { font-size: 1rem; font-weight: 800; }
+    .topbar small { color: #94a3b8; font-size: .74rem; display: block; }
+    .container { max-width: 960px; margin: 0 auto; padding: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 15px; margin-bottom: 12px;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    @media (min-width: 720px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+    }
+    .stat-box .label { font-size: .74rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.15rem; font-weight: 800; margin-top: 3px; color: var(--primary); }
+    .form-group { margin-bottom: 10px; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 600px) { .form-grid-2 { grid-template-columns: 1fr 1fr; } }
+    label { display: block; font-size: .78rem; font-weight: 600; margin-bottom: 4px; color: #334155; }
+    input, select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+      font-size: .88rem; font-family: inherit; background: #f8fafc;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border: none; border-radius: 10px; font-size: .84rem;
+      font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-sm { padding: 6px 10px; font-size: .76rem; border-radius: 8px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .list-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 8px; background: #fff; }
+    .list-item-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge { font-size: .68rem; padding: 3px 8px; border-radius: 999px; font-weight: 700; background: var(--primary-soft); color: var(--primary); }
+    .badge-ok { background: var(--success-soft); color: var(--success); }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 10px; font-size: .82rem; z-index: 50;
+    }
+    .call-banner {
+      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+      padding: 10px 12px; border-radius: 10px; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: .82rem; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1 id="admin-titre-top">Vandooz Admin</h1>
+      <small id="admin-sous-titre-top">Portail personnel & direction</small>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <a href="index.html" class="btn btn-outline btn-sm">Vitrine Vandooz</a>
+      <button type="button" class="btn btn-outline btn-sm hidden" id="btn-admin-logout" onclick="logoutAdmin()">Déconnexion</button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <main class="container">
+    <!-- CONNEXION PERSONNEL VANDOQZ -->
+    <section id="admin-login-section" class="card" style="max-width:440px;margin:20px auto;">
+      <h2 style="margin-bottom:10px;">Connexion Personnel Vandooz</h2>
+      <p style="font-size:.8rem;color:var(--muted);margin-bottom:12px;">
+        Accès adapté au titre : Directeur général, Agent Vandooz, Chef d'agence Vandooz, Secrétariat, Comptabilité ou Gestionnaire.
+      </p>
+      <div class="form-group">
+        <label>Téléphone</label>
+        <input type="tel" id="adm-tel" placeholder="Ex. 0768485172" />
+      </div>
+      <div class="form-group">
+        <label>Code PIN</label>
+        <input type="password" id="adm-pin" placeholder="Votre code PIN" />
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="loginAdmin()">Se connecter à Vandooz Admin</button>
+    </section>
+
+    <!-- ESPACE PERSONNEL CONNECTE -->
+    <section id="admin-dashboard-section" class="hidden">
+      <div class="call-banner">
+        <span id="admin-call-status">📞 Ligne directe Vandooz prête (réception & appel clients)</span>
+        <button type="button" class="btn btn-success btn-sm" id="btn-admin-toggle-call" onclick="toggleAdminCall()">📞 Ouvrir ligne audio</button>
+      </div>
+
+      <!-- KPIs & CROISSANCE (DG, SECRETARIAT, COMPTABILITE, GESTIONNAIRE) -->
+      <div id="bloc-kpis-croissance" class="hidden">
+        <div class="stats-grid">
+          <div class="stat-box"><div class="label">Volume encaissé</div><div class="value" id="adm-kpi-encaisse">0 FCFA</div></div>
+          <div class="stat-box"><div class="label">Boutiques actives</div><div class="value" id="adm-kpi-boutiques">0</div></div>
+          <div class="stat-box"><div class="label">Badges vérifiés</div><div class="value" id="adm-kpi-verifiees">0</div></div>
+          <div class="stat-box"><div class="label">Commandes totales</div><div class="value" id="adm-kpi-commandes">0</div></div>
+        </div>
+      </div>
+
+      <!-- GESTION BOUTIQUES : BADGE VERIFIE & MISE EN AVANT (DG & CHEF D'AGENCE) -->
+      <div id="bloc-boutiques-badges" class="card hidden">
+        <h3 style="margin-bottom:10px;">Boutiques — Badges de vérification & Mise en avant</h3>
+        <div id="adm-liste-boutiques">Chargement...</div>
+      </div>
+
+      <!-- MESSAGES & APPELS REÇUS (DG, AGENT VANDOQZ, CHEF D'AGENCE, SECRETARIAT) -->
+      <div id="bloc-messages-appels" class="card hidden">
+        <h3 style="margin-bottom:10px;">Messages & Appels clients Vandooz</h3>
+        <div id="adm-liste-appels" style="margin-bottom:12px;"></div>
+        <div id="adm-liste-messages"></div>
+      </div>
+
+      <!-- CREATION PERSONNEL (RESERVE DIRECTEUR GENERAL) -->
+      <div id="bloc-gestion-personnel" class="card hidden">
+        <h3 style="margin-bottom:10px;">Équipe & Personnel Vandooz (Direction générale)</h3>
+        <div class="form-grid-2">
+          <div class="form-group"><label>Nom complet</label><input type="text" id="stf-nom" placeholder="Ex. Koné Awa" /></div>
+          <div class="form-group"><label>Téléphone</label><input type="tel" id="stf-tel" placeholder="Ex. 0700000000" /></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group"><label>Code PIN</label><input type="password" id="stf-pin" placeholder="Ex. 1122" /></div>
+          <div class="form-group">
+            <label>Titre / Rôle</label>
+            <select id="stf-role">
+              <option value="agent_vandooz">Agent Vandooz</option>
+              <option value="chef_agence">Chef d'agence Vandooz</option>
+              <option value="secretariat">Secrétariat Vandooz</option>
+              <option value="comptabilite">Comptabilité Vandooz</option>
+              <option value="gestionnaire">Gestionnaire Vandooz</option>
+              <option value="directeur_general">Directeur général</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Agence</label><input type="text" id="stf-agence" placeholder="Ex. Agence Port-Bouët" /></div>
+        <button type="button" class="btn btn-success" onclick="ajouterMembrePersonnel()">Ajouter ce membre du personnel</button>
+        <div id="adm-liste-personnel" style="margin-top:12px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ADMIN_CONFIG = {
+      SCRIPT_URL: "https://script.google.com/macros/s/AKfycbz1xcsI5qxIjO1i5bMQBpmKRDt-3xMltBegKE2p1IDs3A8AcMC1QrOhTmNGYBDWUAWD/exec",
+      SESSION_KEY: "vandooz_admin_session_v1"
+    };
+
+    let admState = {
+      membre: null,
+      overview: null,
+      callActive: false,
+      stream: null
+    };
+
+    async function admApi(action, payload = {}) {
+      const res = await fetch(ADMIN_CONFIG.SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action, ...payload })
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error || "Erreur serveur");
+      return data;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const saved = localStorage.getItem(ADMIN_CONFIG.SESSION_KEY);
+      if (saved) {
+        try {
+          admState.membre = JSON.parse(saved);
+          if (admState.membre?.titre_role) {
+            enterAdminDashboard();
+          }
+        } catch (e) {}
+      }
+    });
+
+    async function loginAdmin() {
+      const tel = document.getElementById("adm-tel").value.trim();
+      const pin = document.getElementById("adm-pin").value.trim();
+      if (!tel || !pin) return showToast("Téléphone et PIN requis.");
+      try {
+        const res = await admApi("connexionPersonnelVandooz", { telephone: tel, pin });
+        admState.membre = res.membre;
+        localStorage.setItem(ADMIN_CONFIG.SESSION_KEY, JSON.stringify(admState.membre));
+        enterAdminDashboard();
+      } catch (err) {
+        showToast("Erreur : " + err.message);
+      }
+    }
+
+    function logoutAdmin() {
+      localStorage.removeItem(ADMIN_CONFIG.SESSION_KEY);
+      window.location.reload();
+    }
+
+    async function enterAdminDashboard() {
+      document.getElementById("admin-login-section").classList.add("hidden");
+      document.getElementById("admin-dashboard-section").classList.remove("hidden");
+      document.getElementById("btn-admin-logout").classList.remove("hidden");
+
+      const role = admState.membre.titre_role;
+      const roleLabels = {
+        directeur_general: "Directeur général (Vue globale)",
+        agent_vandooz: "Agent Vandooz (Messages & Appels clients)",
+        chef_agence: "Chef d'agence Vandooz (Badges & Agence)",
+        secretariat: "Secrétariat Vandooz (Chiffres & Suivi)",
+        comptabilite: "Comptabilité Vandooz (Encaissements & Croissance)",
+        gestionnaire: "Gestionnaire Vandooz (Chiffres & Croissance)"
+      };
+
+      document.getElementById("admin-titre-top").textContent = `Vandooz Admin — ${admState.membre.nom_complet}`;
+      document.getElementById("admin-sous-titre-top").textContent = `${roleLabels[role] || role} • ${admState.membre.agence || ""}`;
+
+      // VUES RESTREINTES SELON LE TITRE
+      const voitChiffres = ["directeur_general", "secretariat", "comptabilite", "gestionnaire"].includes(role);
+      const peutBadgesEtMiseEnAvant = ["directeur_general", "chef_agence"].includes(role);
+      const voitMessagesEtAppels = ["directeur_general", "agent_vandooz", "chef_agence", "secretariat"].includes(role);
+      const estDG = role === "directeur_general";
+
+      document.getElementById("bloc-kpis-croissance").classList.toggle("hidden", !voitChiffres);
+      document.getElementById("bloc-boutiques-badges").classList.toggle("hidden", !peutBadgesEtMiseEnAvant);
+      document.getElementById("bloc-messages-appels").classList.toggle("hidden", !voitMessagesEtAppels);
+      document.getElementById("bloc-gestion-personnel").classList.toggle("hidden", !estDG);
+
+      await refreshAdminOverview();
+    }
+
+    async function refreshAdminOverview() {
+      try {
+        const res = await admApi("getAdminOverview");
+        admState.overview = res;
+        renderAdminViews();
+      } catch (err) {
+        showToast("Erreur : " + err.message);
+      }
+    }
+
+    function renderAdminViews() {
+      const ov = admState.overview;
+      if (!ov) return;
+      const role = admState.membre.titre_role;
+      const agence = String(admState.membre.agence || "").toLowerCase().trim();
+
+      const comptes = ov.comptes || [];
+      const paiements = ov.paiements || [];
+      const commandes = ov.commandes || [];
+
+      const totalEncaisse = paiements
+        .filter(p => String(p.statut_paiement || "").toLowerCase() === "paye")
+        .reduce((acc, p) => acc + Number(p.montant || 0), 0);
+
+      const verifieesCount = comptes.filter(c => c.est_verifie === true || ["true", "1", "oui"].includes(String(c.est_verifie || "").toLowerCase())).length;
+
+      document.getElementById("adm-kpi-encaisse").textContent = `${totalEncaisse.toLocaleString("fr-FR")} FCFA`;
+      document.getElementById("adm-kpi-boutiques").textContent = String(comptes.length);
+      document.getElementById("adm-kpi-verifiees").textContent = String(verifieesCount);
+      document.getElementById("adm-kpi-commandes").textContent = String(commandes.length);
+
+      // BOUTIQUES : BADGE VERIFIE & MISE EN AVANT APRES ABONNEMENT
+      const boutiquesFiltrees = role === "chef_agence" && agence
+        ? comptes.filter(c => String(c.adresse || "").toLowerCase().includes(agence) || !c.adresse)
+        : comptes;
+
+      document.getElementById("adm-liste-boutiques").innerHTML = !boutiquesFiltrees.length
+        ? `<p style="color:var(--muted);font-size:.84rem;">Aucune boutique trouvée.</p>`
+        : boutiquesFiltrees.map(b => {
+            const estVerif = b.est_verifie === true || ["true", "1", "oui"].includes(String(b.est_verifie || "").toLowerCase());
+            const estAvant = ["pro", "en_avant", "illimite", "illimité"].includes(String(b.plan || "").toLowerCase());
+            return `
+              <div class="list-item">
+                <div class="list-item-header">
+                  <div>
+                    <strong>${escapeHtml(b.nom_activite)}</strong> (${escapeHtml(b.id_compte)})
+                    <div style="font-size:.76rem;color:var(--muted);">📍 ${escapeHtml(b.adresse || "")} • 📞 ${escapeHtml(b.telephone || "")}</div>
+                  </div>
+                  <div style="display:flex;gap:4px;">
+                    <span class="badge ${estVerif ? "badge-ok" : ""}">${estVerif ? "✔ Vérifiée" : "Non vérifiée"}</span>
+                    <span class="badge">${estAvant ? "★ En avant" : "Standard"}</span>
+                  </div>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-success btn-sm" onclick="setBoutiqueVerifiee('${escapeHtml(b.id_compte)}', ${!estVerif})">
+                    ${estVerif ? "Retirer badge" : "Attribuer Badge vérifié"}
+                  </button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="setBoutiqueMiseEnAvant('${escapeHtml(b.id_compte)}', '${estAvant ? "gratuit" : "pro"}')">
+                    ${estAvant ? "Retirer mise en avant" : "Mettre en avant (Abonnement)"}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+      // APPELS & MESSAGES
+      const appels = (ov.appels || []).filter(a => {
+        if (role === "chef_agence" && agence && a.agence) {
+          return String(a.agence).toLowerCase().includes(agence);
+        }
+        return true;
+      }).slice().reverse();
+
+      document.getElementById("adm-liste-appels").innerHTML = !appels.length
+        ? ""
+        : `<h4>Appels récents</h4>` + appels.slice(0, 8).map(ap => `
+            <div class="list-item">
+              <div class="list-item-header">
+                <strong>📞 ${escapeHtml(ap.appelant_nom || "Client")} → ${escapeHtml(ap.cible_nom || "Vandooz")}</strong>
+                <span class="badge badge-ok">${escapeHtml(ap.statut || "appel")}</span>
+              </div>
+              <div style="font-size:.76rem;color:var(--muted);">Agence : ${escapeHtml(ap.agence || "")} • ${escapeHtml(ap.date_appel || "")}</div>
+            </div>
+          `).join("");
+
+      const msgs = (ov.messages || []).slice().reverse();
+      document.getElementById("adm-liste-messages").innerHTML = `<h4>Messages reçus (${msgs.length})</h4>` + (!msgs.length
+        ? `<p style="color:var(--muted);font-size:.84rem;">Aucun message.</p>`
+        : msgs.slice(0, 20).map(m => `
+            <div class="list-item">
+              <div class="list-item-header">
+                <strong>${escapeHtml(m.expediteur_nom || "Client")} → ${escapeHtml(m.destinataire_nom || "Vandooz")}</strong>
+                <span class="badge">${escapeHtml(m.thread_key || "")}</span>
+              </div>
+              <div style="font-size:.82rem;margin-top:4px;">${escapeHtml(m.texte || "[Pièce jointe]")}</div>
+            </div>
+          `).join(""));
+
+      // PERSONNEL (DG)
+      const staff = ov.personnel || [];
+      document.getElementById("adm-liste-personnel").innerHTML = staff.map(s => `
+        <div class="list-item">
+          <div class="list-item-header">
+            <strong>${escapeHtml(s.nom_complet)} (${escapeHtml(s.telephone || "")})</strong>
+            <span class="badge">${escapeHtml(s.titre_role)} • ${escapeHtml(s.agence || "")}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function setBoutiqueVerifiee(id_compte, est_verifie) {
+      await admApi("adminMajBoutiqueStatut", { id_compte, est_verifie });
+      showToast(est_verifie ? "Badge de vérification attribué !" : "Badge retiré.");
+      refreshAdminOverview();
+    }
+
+    async function setBoutiqueMiseEnAvant(id_compte, plan) {
+      await admApi("adminMajBoutiqueStatut", { id_compte, plan });
+      showToast(plan === "pro" ? "Boutique mise en avant !" : "Mise en avant retirée.");
+      refreshAdminOverview();
+    }
+
+    async function ajouterMembrePersonnel() {
+      const nom = document.getElementById("stf-nom").value.trim();
+      const tel = document.getElementById("stf-tel").value.trim();
+      const pin = document.getElementById("stf-pin").value.trim();
+      const titre_role = document.getElementById("stf-role").value;
+      const agence = document.getElementById("stf-agence").value.trim() || "Agence Centrale";
+      if (!nom || !tel || !pin) return showToast("Nom, téléphone et PIN requis.");
+      await admApi("adminAjouterPersonnel", { personnel: { nom_complet: nom, telephone: tel, pin, titre_role, agence } });
+      document.getElementById("stf-nom").value = "";
+      document.getElementById("stf-tel").value = "";
+      document.getElementById("stf-pin").value = "";
+      showToast("Membre du personnel ajouté !");
+      refreshAdminOverview();
+    }
+
+    async function toggleAdminCall() {
+      const btn = document.getElementById("btn-admin-toggle-call");
+      const statusEl = document.getElementById("admin-call-status");
+      if (!admState.callActive) {
+        try {
+          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            admState.stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+          }
+          admState.callActive = true;
+          btn.textContent = "🔴 Raccrocher";
+          statusEl.textContent = "📞 Ligne audio active — Vous pouvez parler avec les clients Vandooz";
+          await admApi("signalerAppel", {
+            appel: {
+              thread_key: "support_vandooz",
+              appelant_nom: admState.membre?.nom_complet || "Personnel Vandooz",
+              appelant_role: admState.membre?.titre_role || "staff",
+              cible_nom: "Ligne Client Vandooz",
+              cible_type: "client",
+              agence: admState.membre?.agence || "Agence Centrale",
+              statut: "ligne_ouverte"
+            }
+          });
+        } catch (e) {
+          showToast("Autorisez le micro pour l'appel direct.");
+        }
+      } else {
+        if (admState.stream) admState.stream.getTracks().forEach(t => t.stop());
+        admState.stream = null;
+        admState.callActive = false;
+        btn.textContent = "📞 Ouvrir ligne audio";
+        statusEl.textContent = "📞 Ligne directe Vandooz prête (réception & appel clients)";
+      }
+    }
+
+    function escapeHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__at);
+      window.__at = setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+  </script>
+</body>
+</html>
