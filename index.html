@@ -44,7 +44,11 @@
     @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .spinning { animation: spin .7s linear infinite; }
 
-    /* ANNONCES DEFILANTES (PILOTEES PAR GOOGLE SHEETS) */
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(5,150,105,.55); }
+      50% { transform: scale(1.02); box-shadow: 0 0 0 12px rgba(5,150,105,0); }
+    }
+
     .annonce-ticker-wrap {
       background: #0f172a;
       color: #fff;
@@ -146,7 +150,6 @@
     .btn-createur { background: #a855f7; color: #fff; width: 100%; font-weight: 700; }
     .btn-livreur { background: #10b981; color: #fff; width: 100%; font-weight: 700; }
 
-    /* BARRE DE CATEGORIES */
     .categories-strip {
       display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px;
       scrollbar-width: thin;
@@ -359,7 +362,6 @@
     .badge-annulee { background: #fee2e2; color: var(--danger); }
     .badge-prive { background: #f1f5f9; color: var(--muted); }
 
-    /* MESSAGERIE & APPEL DIRECT IN-APP */
     .chat-box {
       border: 1px solid var(--border); border-radius: 12px; background: #f8fafc;
       padding: 10px; max-height: 260px; overflow-y: auto;
@@ -390,6 +392,16 @@
       border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
       font-size: .8rem; font-weight: 600;
+    }
+
+    /* BANNIERE APPEL ENTRANT SONNERIE FORTE */
+    .incoming-call-banner {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 24px); max-width: 480px;
+      background: #065f46; color: #fff; border: 2px solid #34d399;
+      border-radius: 16px; padding: 14px; z-index: 60;
+      animation: pulseRing 1.2s infinite;
+      box-shadow: 0 18px 40px rgba(0,0,0,.35);
     }
 
     .modal-backdrop {
@@ -445,9 +457,19 @@
   </style>
 </head>
 <body>
-  <!-- BANDEAU D'ANNONCES DEFILANTES (MODIFIABLE / SUPPRIMABLE DANS GOOGLE SHEETS) -->
+  <!-- BANDEAU D'ANNONCES DEFILANTES -->
   <div id="bandeau-annonces-defilantes" class="annonce-ticker-wrap hidden">
     <div id="texte-annonces-defilantes" class="annonce-ticker-track"></div>
+  </div>
+
+  <!-- BANNIERE APPEL ENTRANT AVEC SONNERIE FORTE -->
+  <div id="banniere-appel-entrant" class="incoming-call-banner hidden">
+    <div style="font-weight:800;font-size:.95rem;margin-bottom:4px;">📞 Appel entrant sur Vandooz</div>
+    <div id="texte-appel-entrant" style="font-size:.82rem;opacity:.95;margin-bottom:10px;">Un correspondant vous appelle...</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary btn-sm" style="background:#fff;color:#065f46;" onclick="repondreAppelEntrant()">✅ Répondre sur l'app</button>
+      <button type="button" class="btn btn-danger-outline btn-sm" style="background:#dc2626;color:#fff;border:none;" onclick="arreterSonnerieAppel()">🔕 Couper la sonnerie</button>
+    </div>
   </div>
 
   <header class="topbar">
@@ -464,7 +486,7 @@
       </div>
     </div>
     <div class="topbar-actions">
-      <button type="button" class="icon-btn" id="btn-notif-cloche" title="Notifications & Messages">
+      <button type="button" class="icon-btn" id="btn-notif-cloche" title="Notifications & Sonnerie">
         🔔<span class="notif-badge hidden" id="badge-notif-count">0</span>
       </button>
       <button type="button" class="icon-btn" id="btn-refresh" title="Actualiser">↻</button>
@@ -474,29 +496,27 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <!-- MODALE CONDITIONS D'UTILISATION & REGLEMENT (PILOTE PAR GOOGLE SHEETS) -->
+  <!-- MODALE CONDITIONS D'UTILISATION & REGLEMENT -->
   <div id="modal-reglement" class="modal-backdrop hidden" onclick="fermerModaleReglementSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:10px;">
         <h3>📜 Conditions d'utilisation & Règlement</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleReglement()">×</button>
       </div>
-      <p style="font-size:.76rem;color:var(--muted);margin-bottom:10px;">
-        Modifiable directement dans votre feuille Google Sheets <strong>reglement_vandooz</strong>.
-      </p>
       <div id="contenu-reglement-liste">Chargement...</div>
     </div>
   </div>
 
-  <!-- MODALE NOTIFICATIONS & CENTRE DE DISCUSSIONS -->
+  <!-- MODALE NOTIFICATIONS & TEST SONNERIE FORTE -->
   <div id="modal-notifications" class="modal-backdrop hidden" onclick="fermerModaleNotifSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:10px;">
-        <h3>🔔 Notifications & Messages</h3>
+        <h3>🔔 Notifications & Sonnerie d'appel</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleNotif()">×</button>
       </div>
       <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="testerSonNotification(true)">🔊 Tester son fort</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="demarrerSonnerieAppelEntrant('Test de sonnerie Vandooz', false)">🔊 Tester la sonnerie forte</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="arreterSonnerieAppel()">🔕 Arrêter</button>
         <button type="button" class="btn btn-success btn-sm" onclick="fermerModaleNotif(); ouvrirChatSupportIA();">🤖 Support & Appel</button>
       </div>
       <div id="liste-notifications-flux">
@@ -505,7 +525,7 @@
     </div>
   </div>
 
-  <!-- MODALE CHAT DIRECT + APPEL DIRECT DANS L'APPLICATION + PIECES JOINTES -->
+  <!-- MODALE CHAT DIRECT + APPEL DIRECT -->
   <div id="modal-chat-direct" class="modal-backdrop hidden" onclick="fermerModaleChatSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:8px;">
@@ -513,15 +533,14 @@
         <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleChat()">×</button>
       </div>
 
-      <!-- APPEL DIRECT DANS L'APPLICATION -->
       <div class="call-panel">
-        <span id="statut-appel-inapp">📞 Appel direct dans l'application prêt</span>
+        <span id="statut-appel-inapp">📞 Appel direct prêt</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button type="button" class="btn btn-success btn-sm" id="btn-appel-inapp" onclick="basculerAppelDirectInApp()">
             📞 Appeler sur l'app
           </button>
-          <a class="btn btn-outline btn-sm" id="btn-appel-tel-direct" href="tel:0173110743">
-            📱 Téléphone
+          <a class="btn btn-primary btn-sm" id="btn-appel-tel-direct" href="tel:0173110743">
+            📱 Appel direct (téléphone)
           </a>
         </div>
       </div>
@@ -539,8 +558,8 @@
         <button type="button" class="btn btn-primary btn-sm" id="btn-parler-agent-vandooz" onclick="demanderAgentHumainVandooz()">
           👤 Parler à un agent Vandooz
         </button>
-        <a class="btn btn-whatsapp btn-sm" id="chat-lien-whatsapp" href="#" target="_blank" rel="noopener">
-          Continuer hors app (WhatsApp)
+        <a class="btn btn-success btn-sm" href="tel:0173110743">
+          📞 Appel direct Service Client (0173110743)
         </a>
       </div>
 
@@ -618,11 +637,11 @@
     </div>
   </div>
 
-  <!-- MODALE PROPRIETAIRE : SECURISER / RECLAMER UNE BOUTIQUE LIVREE -->
+  <!-- MODALE PROPRIETAIRE : SECURISER / RECLAMER UNE BOUTIQUE LIVREE (UNIQUEMENT PROPRIETAIRE) -->
   <div id="modal-reclamer-boutique" class="modal-backdrop hidden" onclick="fermerModaleReclamerSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:10px;">
-        <h3>Sécuriser ma boutique livrée</h3>
+        <h3>🔐 Sécuriser ma boutique livrée</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleReclamer()">×</button>
       </div>
       <div class="form-group">
@@ -637,7 +656,7 @@
     </div>
   </div>
 
-  <!-- MODALE EDITION ARTICLE (AVEC CATEGORIE & DESCRIPTION) -->
+  <!-- MODALE EDITION ARTICLE -->
   <div id="modal-edit-item" class="modal-backdrop hidden" onclick="fermerModaleEditSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:10px;">
@@ -733,7 +752,7 @@
         </div>
       </div>
 
-      <!-- VITRINE MARCHE AVEC TOUTES LES CATEGORIES -->
+      <!-- VITRINE MARCHE AVEC CATEGORIES -->
       <div id="vitrine-marche-section" class="card">
         <div class="section-header-row">
           <h3 id="titre-vitrine-marche">Vitrine Vandooz</h3>
@@ -791,7 +810,7 @@
         <div id="form-inscription-livreur" class="hidden" style="border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;background:#f8fafc;">
           <h4>Inscription sécurisée Livreur</h4>
           <div class="warn-banner">
-            <strong>Sécurité obligatoire :</strong> votre photo de profil (une vraie photo de vous), pièce d'identité, photo complète de vous, permis de conduire, carte grise, et photos avant, arrière, gauche, droite et intérieur du véhicule/engin + zone.
+            <strong>Sécurité obligatoire :</strong> photo de profil (une vraie photo de vous), pièce d'identité, photo complète de vous, permis de conduire, carte grise, et photos avant, arrière, gauche, droite et intérieur du véhicule/engin + zone.
           </div>
           <div class="form-group">
             <label>Photo de profil du livreur (une photo de vous) *</label>
@@ -800,7 +819,7 @@
           </div>
           <div class="form-grid-2">
             <div class="form-group"><label>Nom complet du livreur *</label><input type="text" id="liv-nom" placeholder="Ex. Koné Moussa" /></div>
-            <div class="form-group"><label>Téléphone WhatsApp (10 chiffres) *</label><input type="tel" id="liv-tel" placeholder="Ex. 0700000000" /></div>
+            <div class="form-group"><label>Téléphone (10 chiffres) *</label><input type="tel" id="liv-tel" placeholder="Ex. 0700000000" /></div>
           </div>
           <div class="form-grid-2">
             <div class="form-group"><label>Code PIN *</label><input type="password" id="liv-pin" placeholder="Ex. 2468" /></div>
@@ -872,7 +891,7 @@
           <div class="stat-box"><div class="label">Livrées</div><div class="value" id="stat-livraisons">0</div></div>
         </div>
 
-        <!-- PLAN ACTUEL + BOUTONS WAVE ARTICLES ILLIMITE & BADGE VERIFIE -->
+        <!-- PLAN ACTUEL + BOUTONS WAVE + APPEL DIRECT SERVICE CLIENT (SANS WHATSAPP) -->
         <div class="card" id="carte-plan-upgrades">
           <div class="section-header-row">
             <h3>Plan actuel : <span id="titre-plan-actuel">Gratuit</span></h3>
@@ -888,8 +907,8 @@
             <a class="btn btn-primary btn-sm" id="btn-wave-badge-verifie" href="https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=5000" target="_blank" rel="noopener">
               Badge vérifié (5 000 FCFA unique) — Wave
             </a>
-            <a class="btn btn-whatsapp btn-sm" id="btn-wa-service-client" href="https://wa.me/2250173110743" target="_blank" rel="noopener">
-              Service Client WhatsApp (0173110743)
+            <a class="btn btn-success btn-sm" id="btn-appel-service-client" href="tel:0173110743">
+              📞 Appeler Service Client (0173110743)
             </a>
           </div>
         </div>
@@ -1006,7 +1025,10 @@
         <div class="card">
           <div class="section-header-row">
             <h3>Créateurs de boutiques & Livraison</h3>
-            <button type="button" class="btn btn-success btn-sm" id="btn-ouvrir-modale-livraison" onclick="ouvrirModaleLivraison()">Livrer la boutique</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm owner-only-el hidden" onclick="ouvrirModaleReclamer()">🔐 Sécuriser ma boutique livrée</button>
+              <button type="button" class="btn btn-success btn-sm" id="btn-ouvrir-modale-livraison" onclick="ouvrirModaleLivraison()">Livrer la boutique</button>
+            </div>
           </div>
           <div id="liste-createurs-connecte">Chargement...</div>
         </div>
@@ -1033,7 +1055,10 @@
           </div>
           <div class="form-group"><label>Nom de la boutique</label><input type="text" id="edit-boutique-nom" /></div>
           <div class="form-group"><label>Lieu / Adresse</label><input type="text" id="edit-boutique-adresse" /></div>
-          <button type="button" class="btn btn-primary" id="btn-enregistrer-profil-boutique">Enregistrer la boutique</button>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-enregistrer-profil-boutique">Enregistrer la boutique</button>
+            <button type="button" class="btn btn-outline btn-sm owner-only-el hidden" onclick="ouvrirModaleReclamer()">🔐 Sécuriser une boutique livrée</button>
+          </div>
         </div>
       </section>
 
@@ -1047,14 +1072,14 @@
       </nav>
     </div>
 
-    <!-- PIED DE PAGE EN BAS DU SITE -->
+    <!-- PIED DE PAGE EN BAS DU SITE (VANDOOZ ADMIN MASQUE, SECURISER MASQUE AU PUBLIC) -->
     <footer class="site-footer" id="pied-de-page-vandooz">
       <div class="footer-actions">
         <button type="button" class="footer-pill-btn" id="btn-filtre-verifiees" onclick="toggleFiltreBoutiquesVerifiees()">✔ Boutiques vérifiées</button>
-        <button type="button" class="footer-pill-btn" onclick="ouvrirModaleReclamer()">🔐 Sécuriser une boutique livrée</button>
+        <button type="button" class="footer-pill-btn owner-only-el hidden" onclick="ouvrirModaleReclamer()">🔐 Sécuriser ma boutique livrée</button>
         <button type="button" class="footer-pill-btn" onclick="ouvrirModaleReglement()">📜 Conditions & Règlement</button>
         <button type="button" class="footer-pill-btn" onclick="ouvrirChatSupportIA()">💬 Support & Appel</button>
-        <a class="footer-pill-btn" href="admin.html">🛡️ Vandooz Admin</a>
+        <a class="footer-pill-btn" href="tel:0173110743">📞 Appeler (0173110743)</a>
       </div>
       <div class="footer-copy">Vandooz — Vitrine, encaissements, créateurs de boutiques et livreurs vérifiés.</div>
     </footer>
@@ -1108,6 +1133,7 @@
         return data;
       },
       getAnnoncesEtReglement: () => API.request("getAnnoncesEtReglement"),
+      getAdminOverview: () => API.request("getAdminOverview"),
       signalerAppel: (appel) => API.request("signalerAppel", { appel }),
       creerCompte: (compte) => API.request("creerCompte", { compte }),
       connexionCompte: (telephone, pin, profil_type = "boutique") => API.request("connexionCompte", { telephone, pin, profil_type }),
@@ -1161,6 +1187,8 @@
       pendingAttachment: null,
       appelActifInApp: false,
       localAudioStream: null,
+      ringInterval: null,
+      lastKnownCallId: "",
       docsLivreur: {
         photo_profil: "", piece_identite: "", photo_complete: "", permis: "",
         carte_grise: "", photo_avant: "", photo_arriere: "", photo_gauche: "",
@@ -1183,7 +1211,90 @@
     };
 
     /* ======================================================================
-       ANNONCES DEFILANTES & REGLEMENT (DEPUIS GOOGLE SHEETS)
+       SONNERIE FORTE D'APPEL ENTRANT (VOLUME MAX + VIBRATION)
+       ====================================================================== */
+    function jouerCycleSonnerieForte() {
+      try {
+        if (navigator.vibrate) {
+          navigator.vibrate([450, 150, 450, 150, 600]);
+        }
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const pattern = [
+          { freq: 987.77, start: 0.00, dur: 0.14 },
+          { freq: 1318.51, start: 0.15, dur: 0.14 },
+          { freq: 987.77, start: 0.30, dur: 0.14 },
+          { freq: 1318.51, start: 0.45, dur: 0.22 },
+          { freq: 1567.98, start: 0.72, dur: 0.28 }
+        ];
+        pattern.forEach(n => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(n.freq, now + n.start);
+          gain.gain.setValueAtTime(0.001, now + n.start);
+          gain.gain.exponentialRampToValueAtTime(1.0, now + n.start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + n.start + n.dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + n.start);
+          osc.stop(now + n.start + n.dur + 0.03);
+        });
+      } catch (e) {}
+    }
+
+    function demarrerSonnerieAppelEntrant(descriptionAppel = "Appel entrant sur Vandooz", afficherBanniere = true) {
+      arreterSonnerieAppel();
+      jouerCycleSonnerieForte();
+      state.ringInterval = setInterval(jouerCycleSonnerieForte, 2100);
+      if (afficherBanniere) {
+        const ban = document.getElementById("banniere-appel-entrant");
+        const txt = document.getElementById("texte-appel-entrant");
+        if (txt) txt.textContent = descriptionAppel;
+        if (ban) ban.classList.remove("hidden");
+      }
+    }
+
+    function arreterSonnerieAppel() {
+      if (state.ringInterval) {
+        clearInterval(state.ringInterval);
+        state.ringInterval = null;
+      }
+      if (navigator.vibrate) navigator.vibrate(0);
+      const ban = document.getElementById("banniere-appel-entrant");
+      if (ban) ban.classList.add("hidden");
+    }
+
+    function repondreAppelEntrant() {
+      arreterSonnerieAppel();
+      ouvrirChatSupportIA();
+      basculerAppelDirectInApp();
+    }
+
+    async function verifierAppelsEntrants() {
+      try {
+        const res = await API.getAdminOverview();
+        const appels = res.appels || [];
+        if (!appels.length) return;
+        const dernier = appels[appels.length - 1];
+        if (!state.lastKnownCallId) {
+          state.lastKnownCallId = dernier.id_appel || "";
+          return;
+        }
+        if (dernier.id_appel && dernier.id_appel !== state.lastKnownCallId) {
+          state.lastKnownCallId = dernier.id_appel;
+          const myName = state.compte?.nom_activite || state.compte?.nom_complet || "";
+          if (dernier.appelant_nom !== myName) {
+            demarrerSonnerieAppelEntrant(`📞 Appel entrant de ${dernier.appelant_nom || "Client Vandooz"}`, true);
+          }
+        }
+      } catch (e) {}
+    }
+
+    /* ======================================================================
+       ANNONCES DEFILANTES & REGLEMENT
        ====================================================================== */
     async function chargerAnnoncesEtReglement() {
       try {
@@ -1226,9 +1337,9 @@
         ? state.reglement
         : [
             { titre: "1. Objet de la plateforme Vandooz", contenu: "Vandooz met en relation acheteurs, boutiques, créateurs de boutiques et livreurs vérifiés. Chaque boutique est responsable de la conformité et de la disponibilité de ses articles." },
-            { titre: "2. Paiements, abonnements & badges", contenu: "Les formules Articles illimité (2 500 FCFA/mois) et Badge vérifié (5 000 FCFA paiement unique) sont gérées par la direction et l'équipe Vandooz. Tout reçu généré fait foi de validation." },
-            { titre: "3. Livreurs & sécurité", contenu: "Les livreurs inscrits doivent fournir des informations et photos conformes à leur identité et à leur véhicule/engin. Tout manquement entraîne la suspension du compte." },
-            { titre: "4. Comportement & litiges", contenu: "Les échanges sur la messagerie et les appels directs doivent rester courtois et loyaux. En cas de litige, contactez le support ou un agent Vandooz." }
+            { titre: "2. Paiements, abonnements & badges", contenu: "Les formules Articles illimité (2 500 FCFA/mois) et Badge vérifié (5 000 FCFA paiement unique) sont gérées par la direction et l'équipe Vandooz." },
+            { titre: "3. Livreurs & sécurité", contenu: "Les livreurs inscrits doivent fournir des informations et photos conformes à leur identité et à leur véhicule/engin." },
+            { titre: "4. Comportement & litiges", contenu: "Les échanges sur la messagerie et les appels directs doivent rester courtois. Service Client : 0173110743." }
           ];
 
       el.innerHTML = articles.map(art => `
@@ -1240,7 +1351,7 @@
     }
 
     /* ======================================================================
-       APPEL DIRECT DANS L'APPLICATION (MICRO + SIGNALEMENT SHEET)
+       APPEL DIRECT DANS L'APPLICATION
        ====================================================================== */
     async function basculerAppelDirectInApp() {
       const btn = document.getElementById("btn-appel-inapp");
@@ -1256,7 +1367,7 @@
           btn.classList.remove("btn-success");
           btn.classList.add("btn-danger-outline");
           statutEl.textContent = `📞 Appel en cours avec ${state.activeChat?.nom || "Vandooz"}...`;
-          jouerSonFortNotification();
+          jouerCycleSonnerieForte();
 
           await API.signalerAppel({
             thread_key: state.activeChat?.threadKey || "support_vandooz",
@@ -1290,39 +1401,8 @@
         btn.classList.add("btn-success");
       }
       if (statutEl) {
-        statutEl.textContent = "📞 Appel direct dans l'application prêt";
+        statutEl.textContent = "📞 Appel direct prêt";
       }
-    }
-
-    /* ======================================================================
-       SON DE NOTIFICATION FORT
-       ====================================================================== */
-    function jouerSonFortNotification() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-        const notes = [{ freq: 880, start: 0, dur: 0.18 }, { freq: 1174.66, start: 0.2, dur: 0.26 }];
-        notes.forEach(n => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(n.freq, now + n.start);
-          gain.gain.setValueAtTime(0.001, now + n.start);
-          gain.gain.exponentialRampToValueAtTime(0.95, now + n.start + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + n.start + n.dur);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + n.start);
-          osc.stop(now + n.start + n.dur + 0.02);
-        });
-      } catch (e) {}
-    }
-
-    function testerSonNotification(withToast = true) {
-      jouerSonFortNotification();
-      if (withToast) showToast("🔊 Son de notification activé !");
     }
 
     function ajouterNotificationRecue(titre, texte, threadKey = "support_vandooz") {
@@ -1339,7 +1419,7 @@
         badge.classList.remove("hidden");
       }
       renderNotificationsListe();
-      jouerSonFortNotification();
+      jouerCycleSonnerieForte();
     }
 
     function renderNotificationsListe() {
@@ -1486,7 +1566,7 @@
     }
 
     /* ======================================================================
-       MESSAGERIE DIRECTE + ASSISTANT IA + ESCALADE
+       MESSAGERIE DIRECTE + ASSISTANT IA
        ====================================================================== */
     function ouvrirChatSupportIA() {
       ouvrirChatDirect({
@@ -1494,7 +1574,6 @@
         type: "support",
         id: "SUPPORT",
         nom: "Support Vandooz & Assistant IA",
-        telephone: CONFIG.SUPPORT_WHATSAPP,
         phoneDirect: CONFIG.SUPPORT_PHONE,
         isSupportAI: true
       });
@@ -1507,7 +1586,6 @@
         type,
         id: id || nom,
         nom,
-        telephone: telephone || CONFIG.SUPPORT_WHATSAPP,
         phoneDirect: formaterTelephoneAffiche(telephone || CONFIG.SUPPORT_PHONE),
         isSupportAI: false
       });
@@ -1547,8 +1625,6 @@
       }
 
       const banniere = document.getElementById("chat-banniere-mode");
-      const waBtn = document.getElementById("chat-lien-whatsapp");
-
       if (cfg.isSupportAI) {
         banniere.textContent = "🤖 Assistant IA Vandooz : je commence par te poser quelques questions sur Vandooz pour t'aider.";
         mettreAJourVisibiliteBoutonsEscalade(false);
@@ -1556,11 +1632,6 @@
         banniere.textContent = "💬 Discussion & appel direct sur Vandooz (images, documents et contacts autorisés).";
         mettreAJourVisibiliteBoutonsEscalade(true);
       }
-
-      waBtn.href = buildWhatsAppUrl(
-        `Bonjour Service Client *Vandooz*, je n'ai pas eu de réponse sous 2h sur l'application et je souhaite de l'aide.`,
-        cfg.telephone || CONFIG.SUPPORT_WHATSAPP
-      );
 
       document.getElementById("modal-chat-direct").classList.remove("hidden");
       await rafraichirMessagesChat(false);
@@ -1644,11 +1715,10 @@
       if (estDifficile || state.activeChat.toursQuestionDifficile >= 1) {
         state.activeChat.escaladeDebloquee = true;
         mettreAJourVisibiliteBoutonsEscalade(true);
-        document.getElementById("chat-banniere-mode").textContent = "⚠️ Question complexe détectée : tu peux demander un agent Vandooz ou contacter WhatsApp si pas de réponse sous 2h.";
+        document.getElementById("chat-banniere-mode").textContent = "⚠️ Question complexe : demande un agent Vandooz ou appelle directement le Service Client (0173110743).";
         return {
           texte:
-            "Cette question demande un suivi particulier. Je te propose de te mettre en relation avec un agent Vandooz. " +
-            "Si personne ne te répond sous un délai de 2h, essaie de contacter le Service Client via WhatsApp en utilisant les boutons qui viennent d'apparaître ci-dessous."
+            "Cette question demande un suivi particulier. Tu peux demander un agent Vandooz ou lancer un appel direct au Service Client (0173110743) via les boutons ci-dessous."
         };
       }
 
@@ -1708,7 +1778,7 @@
       if (!state.activeChat) return;
       state.activeChat.agentDemande = true;
       const expNom = document.getElementById("chat-nom-expediteur").value.trim() || "Visiteur";
-      document.getElementById("chat-banniere-mode").textContent = "👤 Demande transmise à un agent Vandooz. Si personne ne répond sous 2h, contacte le Service Client via WhatsApp.";
+      document.getElementById("chat-banniere-mode").textContent = "👤 Demande transmise à un agent Vandooz. Tu peux aussi appeler directement le 0173110743.";
       await API.envoyerMessage({
         thread_key: state.activeChat.threadKey,
         destinataire_type: "agent_vandooz",
@@ -1716,9 +1786,9 @@
         destinataire_nom: "Agent Vandooz",
         expediteur_nom: expNom,
         expediteur_role: "escalade_agent",
-        texte: "Bonjour, je souhaite parler à un agent Vandooz. (Si aucune réponse sous 2h, je contacterai le Service Client via WhatsApp.)"
+        texte: "Bonjour, je souhaite parler à un agent Vandooz."
       });
-      ajouterNotificationRecue("Agent Vandooz", "Demande envoyée à un agent Vandooz (délai max conseillé : 2h avant WhatsApp).", state.activeChat.threadKey);
+      ajouterNotificationRecue("Agent Vandooz", "Demande envoyée à un agent Vandooz.", state.activeChat.threadKey);
       await rafraichirMessagesChat(false);
     }
 
@@ -1840,6 +1910,10 @@
 
       chargerAnnoncesEtReglement();
       bindEvents();
+
+      // Surveillance des appels entrants toutes les 8s
+      setInterval(verifierAppelsEntrants, 8000);
+
       const params = new URLSearchParams(window.location.search);
       if (params.get("boutique")) chargerVueVitrineClient(params.get("boutique"));
       else if (params.get("recu")) chargerVueRecuClient(params.get("recu"));
@@ -2110,7 +2184,7 @@
             <div style="font-size:.82rem;"><strong>Création :</strong> ${formatMontant(cr.tarif_creation || 0)} • <strong>Gestion :</strong> ${formatMontant(cr.tarif_gestion_mensuel || 0)}/mois</div>
             <div class="btn-row">
               <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('createur', '${escapeHtml(cr.id_createur || cr.nom_complet)}', '${escapeHtml(cr.nom_complet)}', '${escapeHtml(cr.telephone || "")}')">Écrire / Appeler sur l'app</button>
-              <a class="btn btn-whatsapp btn-sm" href="${buildWhatsAppUrl(`Bonjour *${cr.nom_complet}*, je vous contacte via *Vandooz*.`, cr.telephone)}" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="btn btn-success btn-sm" href="tel:${escapeHtml(normalizePhoneDigits(cr.telephone || ""))}">📞 Appeler</a>
             </div>
           </div>
         `;
@@ -2151,7 +2225,7 @@
             ${docsHtml}
             <div class="btn-row">
               <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('livreur', '${escapeHtml(lv.id_livreur || lv.nom_complet)}', '${escapeHtml(lv.nom_complet)}', '${escapeHtml(lv.telephone || "")}')">Écrire / Appeler sur l'app</button>
-              <a class="btn btn-whatsapp btn-sm" href="${buildWhatsAppUrl(`Bonjour *${lv.nom_complet}*, je vous contacte via *Vandooz* pour une livraison (${lv.zone || ""}).`, lv.telephone)}" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="btn btn-success btn-sm" href="tel:${escapeHtml(normalizePhoneDigits(lv.telephone || ""))}">📞 Appeler</a>
             </div>
           </div>
         `;
@@ -2195,7 +2269,12 @@
       } catch (err) { showToast("Erreur : " + err.message); }
     }
 
-    function ouvrirModaleReclamer() { document.getElementById("modal-reclamer-boutique").classList.remove("hidden"); }
+    function ouvrirModaleReclamer() {
+      if (state.compte?.telephone) {
+        document.getElementById("rec-tel-proprio").value = formaterTelephoneAffiche(state.compte.telephone);
+      }
+      document.getElementById("modal-reclamer-boutique").classList.remove("hidden");
+    }
     function fermerModaleReclamer() { document.getElementById("modal-reclamer-boutique").classList.add("hidden"); }
     function fermerModaleReclamerSiBackdrop(e) { if (e.target.id === "modal-reclamer-boutique") fermerModaleReclamer(); }
 
@@ -2283,6 +2362,13 @@
 
     function afficherHeaderCompte() {
       const c = state.compte;
+      const estProprietaire = String(c.role_membre || "proprietaire") === "proprietaire";
+
+      // Affiche "Sécuriser ma boutique livrée" UNIQUEMENT pour le propriétaire connecté
+      document.querySelectorAll(".owner-only-el").forEach(el => {
+        el.classList.toggle("hidden", !estProprietaire);
+      });
+
       const planRaw = String(c.plan || "gratuit").toLowerCase();
       const estPro = planRaw === "pro" || planRaw === "illimite" || planRaw === "illimité";
       const badgePlanHeader = document.getElementById("badge-plan-header");
@@ -2302,10 +2388,7 @@
 
       document.getElementById("btn-wave-articles-illimite").href = CONFIG.WAVE_ARTICLES_ILLIMITE_URL;
       document.getElementById("btn-wave-badge-verifie").href = CONFIG.WAVE_BADGE_VERIFIE_URL;
-      document.getElementById("btn-wa-service-client").href = buildWhatsAppUrl(
-        `Bonjour Service Client *Vandooz*, je souhaite activer *Articles illimité* ou *Badge vérifié* pour la boutique *${c.nom_activite || ""}* (${c.id_compte || ""}).`,
-        CONFIG.SUPPORT_WHATSAPP
-      );
+      document.getElementById("btn-appel-service-client").href = `tel:${CONFIG.SUPPORT_PHONE}`;
 
       const badgeRole = document.getElementById("badge-role-session");
       const roleLabels = {
@@ -2686,8 +2769,8 @@
             <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('boutique', '${escapeHtml(b.id_compte || b.nom_activite)}', '${escapeHtml(b.nom_activite || "Boutique")}', '${escapeHtml(b.telephone || "")}')">
               Écrire / Appeler sur l'app
             </button>
-            <a class="btn btn-whatsapp btn-sm" href="${buildWhatsAppUrl(`Bonjour *${b.nom_activite}*, je souhaite commander via *Vandooz*.`, b.telephone || "")}" target="_blank" rel="noopener">
-              WhatsApp boutique
+            <a class="btn btn-success btn-sm" href="tel:${escapeHtml(normalizePhoneDigits(b.telephone || ""))}">
+              📞 Appeler la boutique
             </a>
           </div>
           <div class="products-grid">` + items.map(it => `
