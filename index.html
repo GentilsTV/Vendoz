@@ -237,6 +237,44 @@
     .footer-pill-btn:hover,.footer-pill-btn.active{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark)}
     .footer-copy{font-size:.74rem;color:var(--muted)}
 
+    .vandooz-footer {
+      padding: 24px 16px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      margin-top: 4px;
+    }
+    .vandooz-app-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .vandooz-app-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+    }
+    .btn-download-apk {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background-color: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn-download-apk:hover {
+      background-color: #15803d;
+    }
+    .link-drive-folder {
+      text-decoration: underline;
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
     .bottom-nav{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);width:calc(100% - 16px);max-width:620px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border:1px solid rgba(232,234,242,.9);border-radius:22px;box-shadow:0 14px 36px rgba(17,24,39,.18);display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:5px;z-index:20}
     .nav-btn{padding:8px 2px;border:none;background:transparent;border-radius:16px;font-size:.67rem;font-weight:600;font-family:inherit;color:var(--muted);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all .2s}
     .nav-btn.active{color:#fff;background:var(--grad);box-shadow:0 6px 14px rgba(91,76,240,.35)}
@@ -795,6 +833,29 @@
         <button type="button" class="footer-pill-btn" onclick="exigerCompteVisiteurAvantAction(() => ouvrirChatSupportEquipe())">💬 Écrire à l'équipe Vandooz</button>
       </div>
       <div class="footer-copy">Vandooz (www.vandooz.online) — Vitrine, encaissements, promotions et livreurs vérifiés.</div>
+
+      <div class="vandooz-footer">
+        <div class="vandooz-app-box">
+          <p><strong>Vandooz Application Android</strong></p>
+          <div class="vandooz-app-actions">
+            <a
+              href="https://drive.google.com/uc?export=download&id=1SVQVPcsfJJvRpswTzWQaqkthGT_srVEa"
+              class="btn-download-apk"
+              download="Vandooz.apk"
+            >
+              Télécharger Vandooz.apk
+            </a>
+            <a
+              href="https://drive.google.com/drive/folders/1D3Wj_9NpB7YI60ngWbmt0MfVlTqMQtQS"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-drive-folder"
+            >
+              Ouvrir le dossier Google Drive
+            </a>
+          </div>
+        </div>
+      </div>
     </footer>
   </main>
 
