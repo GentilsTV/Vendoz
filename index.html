@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f46e5" />
   <meta name="description" content="Vitrine, liens de paiement et reçus vérifiables pour vendeurs." />
+  <meta property="og:title" content="Vandooz — Vitrine, Paiements, Promouvoir & Livreurs" />
+  <meta property="og:description" content="Vitrine, liens de paiement et reçus vérifiables pour vendeurs." />
+  <meta property="og:url" content="https://www.vandooz.online/" />
+  <link rel="canonical" href="https://www.vandooz.online/" />
   <title>Vandooz — Vitrine, Paiements, Promouvoir & Livreurs</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="https://www.vandooz.online/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="https://www.vandooz.online/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="https://www.vandooz.online/apple-touch-icon.png" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -1306,7 +1310,7 @@
         <button type="button" class="footer-pill-btn" onclick="ouvrirModaleReglement()">📜 Conditions & Règlement</button>
         <button type="button" class="footer-pill-btn" onclick="exigerCompteVisiteurAvantAction(() => ouvrirChatSupportEquipe())">💬 Écrire à l'équipe Vandooz</button>
       </div>
-      <div class="footer-copy">Vandooz — Vitrine, encaissements, promotions et livreurs vérifiés.</div>
+      <div class="footer-copy">Vandooz (www.vandooz.online) — Vitrine, encaissements, promotions et livreurs vérifiés.</div>
     </footer>
   </main>
 
@@ -1319,6 +1323,7 @@
 
     const CONFIG = {
       APP_NAME: "Vandooz",
+      SITE_URL: "https://www.vandooz.online",
       SCRIPT_URL: "https://script.google.com/macros/s/AKfycbz1xcsI5qxIjO1i5bMQBpmKRDt-3xMltBegKE2p1IDs3A8AcMC1QrOhTmNGYBDWUAWD/exec",
       DEVISE: "FCFA",
       DEFAULT_COUNTRY_CODE: "225",
@@ -1330,6 +1335,14 @@
       STORAGE_KEY: "vandooz_session_v2",
       CART_KEY: "vandooz_panier_v1"
     };
+
+    function getBaseSiteUrl() {
+      const host = (window.location.hostname || "").toLowerCase();
+      if (host === "vandooz.online" || host === "www.vandooz.online") {
+        return `${window.location.origin}${window.location.pathname}`;
+      }
+      return CONFIG.SITE_URL + "/";
+    }
 
     function construireLienWavePersonnalise(montantFcfa) {
       const m = Math.max(500, Number(montantFcfa || 500));
@@ -1458,9 +1471,6 @@
       blocPied.classList.toggle("hidden", !estVisiteurConnecte());
     }
 
-    /* ======================================================================
-       FORMULAIRE D'INSCRIPTION : CONTACT VENDEUR & APPEL
-       ====================================================================== */
     function estVisiteurConnecte() {
       return Boolean(state.compte && (state.sessionType === "visiteur" || String(state.compte.role_membre || "") === "visiteur"));
     }
@@ -1823,9 +1833,6 @@
       }).join("") + `</div>`;
     }
 
-    /* ======================================================================
-       APPEL DIRECT (EXIGE UN COMPTE -> AFFICHE LE FORMULAIRE D'INSCRIPTION)
-       ====================================================================== */
     function formaterLienTelHref(rawTel) {
       const digits = normalizePhoneDigits(rawTel || "");
       if (!digits) return "";
@@ -1995,9 +2002,6 @@
       }
     }
 
-    /* ======================================================================
-       FICHE DÉTAIL PRODUIT ("CONTACTER LE VENDEUR" & "APPELER" -> INSCRIPTION)
-       ====================================================================== */
     function trouverProduitParId(idItem, sourceListe = "vitrine") {
       const pool = sourceListe === "vitrine" && window.__vitrineItems
         ? window.__vitrineItems
@@ -2101,9 +2105,6 @@
       if (e.target.id === "modal-detail-produit") fermerModaleDetailProduit();
     }
 
-    /* ======================================================================
-       PANIER CLIENT (COMPTE REQUIS POUR PASSER COMMANDE)
-       ====================================================================== */
     function sauvegarderPanier() {
       localStorage.setItem(CONFIG.CART_KEY, JSON.stringify(state.panier || []));
       mettreAJourBadgePanier();
@@ -2345,9 +2346,6 @@
       }
     }
 
-    /* ======================================================================
-       SONNERIE DE CLOCHE FORTE SUR CHAQUE MESSAGE ENTRANT
-       ====================================================================== */
     function sonnerClocheFort(afficherToast = false) {
       try {
         const bellBtn = document.getElementById("btn-notif-cloche");
@@ -3564,7 +3562,7 @@
 
     function handleDeconnexion() {
       localStorage.removeItem(CONFIG.STORAGE_KEY);
-      window.location.href = window.location.pathname;
+      window.location.href = getBaseSiteUrl();
     }
 
     async function handleConnexion() {
@@ -3672,7 +3670,7 @@
       document.getElementById("edit-boutique-adresse").value = c.adresse || "";
 
       const slug = c.slug_vitrine || slugifyLocal(c.nom_activite);
-      const urlVitrine = `${window.location.origin}${window.location.pathname}?boutique=${encodeURIComponent(slug)}`;
+      const urlVitrine = `${getBaseSiteUrl()}?boutique=${encodeURIComponent(slug)}`;
       document.getElementById("url-vitrine-vendeur").textContent = urlVitrine;
       document.getElementById("btn-wa-vitrine").href = buildWhatsAppUrl(`Découvrez *${c.nom_activite}* sur Vandooz : ${urlVitrine}`);
     }
@@ -3981,7 +3979,7 @@
       const canal = state.selection["vente-canal"] || "wave";
       if (!montant || montant <= 0) return showToast("Montant invalide.");
       const res = await API.creerCommandeEtLien({ id_compte: state.compte.id_compte, montant_total: montant, canal, nom_client: client });
-      const url = `${window.location.origin}${window.location.pathname}?lien=${encodeURIComponent(res.reference_lien)}`;
+      const url = `${getBaseSiteUrl()}?lien=${encodeURIComponent(res.reference_lien)}`;
       const box = document.getElementById("resultat-lien");
       box.classList.remove("hidden");
       box.innerHTML = `<div><strong>${escapeHtml(res.reference_lien)}</strong> — ${formatMontant(montant)}</div><div class="lien-partage">${escapeHtml(url)}</div>`;
@@ -4035,7 +4033,7 @@
 
       el.innerHTML = `<div class="products-grid">` + filtered.map(it => {
         const slug = it.slug_vitrine || slugifyLocal(it.nom_activite);
-        const urlBoutique = `${window.location.origin}${window.location.pathname}?boutique=${encodeURIComponent(slug)}`;
+        const urlBoutique = `${getBaseSiteUrl()}?boutique=${encodeURIComponent(slug)}`;
         const enAvant = estBoutiqueMiseEnAvant(it.plan);
         const logoMini = it.logo
           ? `<img class="shop-logo-mini" src="${escapeHtml(it.logo)}" alt="${escapeHtml(it.nom_activite || "Boutique")}" />`
@@ -4158,7 +4156,7 @@
       if (parent) parent.querySelectorAll(".choice-chip").forEach(b => b.classList.toggle("active", b.dataset.val === String(val)));
     }
 
-    function retourModeVendeur() { window.location.href = window.location.pathname; }
+    function retourModeVendeur() { window.location.href = getBaseSiteUrl(); }
     function slugifyLocal(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
     function formaterTelephoneAffiche(raw) {
       let d = String(raw || "").replace(/\D/g, "");
