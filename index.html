@@ -117,8 +117,15 @@
       border: 1px solid var(--border); background: #fff; color: var(--text);
       display: inline-flex; align-items: center; justify-content: center;
       font-size: 1rem; font-weight: 700; cursor: pointer; flex-shrink: 0;
+      text-decoration: none;
     }
     .icon-btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+    .icon-btn-apk {
+      width: auto; padding: 0 10px; gap: 5px;
+      background: var(--whatsapp); border-color: var(--whatsapp); color: #fff;
+      font-size: .74rem; font-weight: 700;
+    }
+    .icon-btn-apk:hover { background: #15803d; border-color: #15803d; }
     .icon-btn-danger { color: var(--danger); border-color: #fecaca; }
     .notif-badge {
       position: absolute; top: -5px; right: -5px;
@@ -521,6 +528,12 @@
     .footer-pill-btn:hover, .footer-pill-btn.active {
       background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark);
     }
+    .footer-pill-btn.apk-download {
+      background: var(--whatsapp); border-color: var(--whatsapp); color: #fff; font-weight: 700;
+    }
+    .footer-pill-btn.apk-download:hover {
+      background: #15803d; border-color: #15803d; color: #fff;
+    }
     .footer-copy { font-size: .74rem; color: var(--muted); }
 
     .bottom-nav {
@@ -574,6 +587,15 @@
       </div>
     </div>
     <div class="topbar-actions">
+      <a
+        href="https://github.com/GentilsTV/Vendoz/releases/download/v1.0.0/Vandooz.apk"
+        download="Vandooz.apk"
+        rel="noopener noreferrer"
+        class="icon-btn icon-btn-apk"
+        title="Télécharger l'application Android Vandooz (.APK)"
+      >
+        📲 App
+      </a>
       <button type="button" class="icon-btn" id="btn-notif-cloche" title="Messages reçus & Cloche">
         🔔<span class="notif-badge hidden" id="badge-notif-count">0</span>
       </button>
@@ -1288,6 +1310,14 @@
         </button>
       </div>
       <div class="footer-actions">
+        <a
+          href="https://github.com/GentilsTV/Vendoz/releases/download/v1.0.0/Vandooz.apk"
+          download="Vandooz.apk"
+          rel="noopener noreferrer"
+          class="footer-pill-btn apk-download"
+        >
+          📲 Télécharger l'application Android (.APK)
+        </a>
         <button type="button" class="footer-pill-btn" id="btn-filtre-verifiees" onclick="toggleFiltreBoutiquesVerifiees()">✔ boutique vérifiée</button>
         <button type="button" class="footer-pill-btn owner-only-el hidden" onclick="ouvrirModaleReclamer()">🔐 Sécuriser ma boutique livrée</button>
         <button type="button" class="footer-pill-btn" onclick="ouvrirModaleReglement()">📜 Conditions & Règlement</button>
