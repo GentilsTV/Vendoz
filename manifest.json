@@ -1,18 +1,39 @@
 {
-  "name": "Vendoz — Vendez, encaissez, prouvez",
-  "short_name": "Vendoz",
+  "name": "Vandooz — Vendez, encaissez, prouvez",
+  "short_name": "Vandooz",
   "description": "Vitrine, liens de paiement et reçus vérifiables pour vendeurs.",
   "lang": "fr",
-  "start_url": "./",
-  "scope": "./",
+  "id": "https://www.vandooz.online/",
+  "start_url": "https://www.vandooz.online/",
+  "scope": "https://www.vandooz.online/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f6f7fb",
   "theme_color": "#4f46e5",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "https://www.vandooz.online/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://www.vandooz.online/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://www.vandooz.online/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "https://www.vandooz.online/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
