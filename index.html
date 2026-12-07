@@ -64,7 +64,6 @@
     .topbar h1{font-size:.96rem;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .topbar small{color:var(--muted);display:block;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-    /* Pouces de notation */
     .thumb-rating-row{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px}
     .thumb-btn{
       display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:999px;
@@ -399,7 +398,7 @@
         <button type="button" class="btn btn-outline btn-sm" onclick="fermerModale('modal-notifications')">×</button>
       </div>
       <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="fermerModale('modal-notifications'); exigerCompteVisiteurAvantAction(() => ouvrirChatSupportEquipe());">💬 Écrire à l'équipe Vandooz</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="fermerModale('modal-notifications'); exigerCompteVisiteurAvantAction(() => ouvrirChatSupportVandooz());">💬 Écrire à l'équipe Vandooz</button>
         <button type="button" class="btn btn-outline btn-sm" onclick="sonnerClocheFort(true)">🔔 Tester la cloche</button>
       </div>
       <div id="liste-notifications-flux"><p style="color:var(--muted);font-size:.84rem;">Aucun message reçu pour le moment.</p></div>
@@ -441,6 +440,44 @@
       <div class="chat-compose-row">
         <input type="text" id="chat-input-texte" placeholder="Écrire un message ou répondre..." onkeydown="if(event.key==='Enter') envoyerMessageChat()" />
         <button type="button" class="btn btn-primary btn-sm" id="btn-envoyer-message-chat" onclick="envoyerMessageChat()">Envoyer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE SUPPORT ÉQUIPE VANDOOZ (SANS IA) -->
+  <div id="modal-support-vandooz" class="modal-backdrop hidden" onclick="fermerModaleSiBackdrop(event,'modal-support-vandooz')">
+    <div class="modal-box" style="display:flex;flex-direction:column;gap:10px;">
+      <div class="list-item-header" style="margin-bottom:0;">
+        <div class="profile-head-row">
+          <span class="brand-badge">VZ</span>
+          <strong style="font-size:1rem;">Support &amp; Équipe Vandooz</strong>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="fermerChatSupportVandooz()">✕</button>
+      </div>
+
+      <div id="chat-bandeau-info" class="info-banner" style="margin-bottom:0;">
+        💬 Écris directement à l'<strong>équipe Vandooz</strong> : un membre de l'équipe te répondra ici dans la discussion.
+      </div>
+
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="chat-support-nom-expediteur">Votre nom / pseudo</label>
+        <input id="chat-support-nom-expediteur" type="text" placeholder="Ex. Client ou nom de boutique" />
+      </div>
+
+      <div id="chat-messages-box" class="chat-box" style="min-height:220px;max-height:320px;margin-bottom:0;"></div>
+
+      <div id="chat-pending-attachment" class="chat-attach-preview hidden" style="margin-bottom:0;"></div>
+
+      <div class="chat-attach-toolbar" style="margin-bottom:0;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="declencherPieceJointeSupport('image')">🖼️ Image</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="declencherPieceJointeSupport('document')">📄 Document</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="ajouterContactRapideSupport()">👤 Contact</button>
+        <input id="chat-file-input" type="file" class="hidden" onchange="gererFichierJointSupport(event)" />
+      </div>
+
+      <div class="chat-compose-row">
+        <input id="chat-support-input-texte" type="text" placeholder="Écrire un message à l'équipe Vandooz..." onkeydown="if(event.key==='Enter'){event.preventDefault();envoyerMessageSupportVandooz();}" />
+        <button type="button" class="btn btn-primary btn-sm" onclick="envoyerMessageSupportVandooz()">Envoyer</button>
       </div>
     </div>
   </div>
@@ -680,7 +717,6 @@
       </div>
     </section>
 
-    <!-- Espace personnel Livreur / Créateur (Abonnement 3500 FCFA) -->
     <section id="espace-pro-abonnement" class="hidden">
       <div class="card" id="carte-profil-abonnement-pro"></div>
     </section>
@@ -867,7 +903,7 @@
         <button type="button" class="footer-pill-btn" id="btn-filtre-verifiees" onclick="toggleFiltreBoutiquesVerifiees()">✔ boutique vérifiée</button>
         <button type="button" class="footer-pill-btn owner-only-el hidden" onclick="ouvrirModaleReclamer()">🔐 Sécuriser ma boutique livrée</button>
         <button type="button" class="footer-pill-btn" onclick="ouvrirModaleReglement()">📜 Conditions & Règlement</button>
-        <button type="button" class="footer-pill-btn" onclick="exigerCompteVisiteurAvantAction(() => ouvrirChatSupportEquipe())">💬 Écrire à l'équipe Vandooz</button>
+        <button type="button" class="footer-pill-btn" onclick="exigerCompteVisiteurAvantAction(() => ouvrirChatSupportVandooz())">💬 Écrire à l'équipe Vandooz</button>
       </div>
       <div class="footer-copy">Vandooz (www.vandooz.online) — Vitrine, encaissements, promotions et livreurs vérifiés.</div>
 
@@ -1006,7 +1042,6 @@
       selection:{"cat-public":"true","edit-public":"true","vente-canal":"wave","membre-role":"catalogue_only","edit-membre-role":"catalogue_only"}
     };
 
-    /* --- ABONNEMENT MENSUEL 3 500 FCFA (LIVREURS & CRÉATEURS) --- */
     function getSubRecord(typeProfil, dossier) {
       const tel = normalizePhoneDigits(dossier?.telephone || "");
       const id = String(dossier?.id_livreur || dossier?.id_createur || tel || dossier?.nom_complet || "").trim();
@@ -1133,7 +1168,6 @@
       sec.classList.remove("hidden");
     }
 
-    /* --- POUCES DE NOTATION (BON / MAUVAIS) --- */
     function getPoucesKey(categorie, nomOuId) {
       return `${categorie}__${String(nomOuId || "").trim().toLowerCase()}`;
     }
@@ -1231,6 +1265,7 @@
 
     function fermerToutesModalesOuvertes() {
       fermerModaleChat();
+      if (typeof window.fermerChatSupportVandooz === "function") window.fermerChatSupportVandooz();
       ["modal-detail-produit","modal-panier","modal-compte-visiteur","modal-notifications","modal-reglement","modal-assigner-livreur","modal-livraison-boutique","modal-reclamer-boutique","modal-edit-item","modal-edit-membre"].forEach(fermerModale);
     }
 
@@ -1725,7 +1760,7 @@
       if (!n) return;
       exigerCompteVisiteurAvantAction(() => {
         fermerModale("modal-notifications");
-        n.threadKey.startsWith("support_vandooz") ? ouvrirChatSupportEquipe(n.threadKey) : ouvrirChatDirect({ threadKey:n.threadKey, type:"boutique", id:n.shopId||"", nom:n.interlocuteurNom||"Client", telephone:n.telephone||"", isSupportTeam:false });
+        n.threadKey.startsWith("support_vandooz") ? ouvrirChatSupportVandooz({ threadKey: n.threadKey }) : ouvrirChatDirect({ threadKey:n.threadKey, type:"boutique", id:n.shopId||"", nom:n.interlocuteurNom||"Client", telephone:n.telephone||"", isSupportTeam:false });
       });
     }
 
@@ -1891,11 +1926,6 @@
       return "";
     }
 
-    function ouvrirChatSupportEquipe(forcedThreadKey = "") {
-      if (!aUnCompteActif()) return exigerCompteVisiteurAvantAction(() => ouvrirChatSupportEquipe(forcedThreadKey), "inscrivez-vous pour écrire au support Vandooz.");
-      const uid = state.compte?.id_compte ? `usr_${state.compte.id_compte}` : getClientSessionId();
-      return ouvrirChatDirect({ threadKey:forcedThreadKey||`support_vandooz_${uid}`, type:"support", id:"SUPPORT_VANDOOZ", nom:"Équipe Vandooz", telephone:"", logo:"", isSupportTeam:true });
-    }
     function ouvrirChatInterlocuteur(type, id, nom, telephone="", forcedThreadKey="", logo="") {
       if (!aUnCompteActif()) return exigerCompteVisiteurAvantAction(() => ouvrirChatInterlocuteur(type, id, nom, telephone, forcedThreadKey, logo), "inscrivez-vous pour contacter ce vendeur.");
       const cleanId = String(id||nom).replace(/[^a-zA-Z0-9_-]/g,"_"), clientUid = state.compte?.id_compte ? `usr_${state.compte.id_compte}` : getClientSessionId();
@@ -2139,7 +2169,6 @@
         const res = await API.getCreateursEtLivreurs();
         const srvCr = res.createurs || [];
         const srvLv = res.livreurs || [];
-        // Préserver les dossiers créés localement si le serveur ne les a pas encore renvoyés
         const mergeByPhoneOrId = (srvList, localList, idField) => {
           const map = new Map();
           srvList.forEach(item => {
@@ -2262,7 +2291,6 @@
       const profilType = state.selectValues.loginProfil || "boutique", tel = normalizePhoneDigits($("login-telephone").value.trim()), pin = $("login-pin").value.trim();
       if (!tel || !pin) return showToast("Téléphone et PIN requis.");
 
-      // Reconnexion visiteur fiable (serveur + répertoire local de secours)
       if (profilType === "visiteur") {
         let compteVis = null;
         try {
@@ -2298,7 +2326,6 @@
         else if (!c.role_membre) c.role_membre="proprietaire";
         localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ sessionType:profilType, compte:c })); location.reload();
       } catch (err) {
-        // Secours local pour un livreur ou créateur inscrit localement
         if (profilType === "livreur" || profilType === "createur") {
           const liste = profilType === "livreur" ? state.livreurs : state.createurs;
           const match = (liste || []).find(d => normalizePhoneDigits(d.telephone) === tel && (!d.pin || String(d.pin) === String(pin)));
@@ -2598,6 +2625,163 @@
     function formatMontant(v) { const n = Number(String(v??0).replace(/[^\d.-]/g,"")); return (isNaN(n)?0:n).toLocaleString("fr-FR")+" "+CONFIG.DEVISE; }
     const escapeHtml = s => String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     function showToast(msg) { const el = $("toast"); el.textContent = msg; el.classList.remove("hidden"); clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.add("hidden"), 2800); }
+  </script>
+
+  <!-- SCRIPT SUPPORT ÉQUIPE VANDOOZ (SANS IA) -->
+  <script>
+  (() => {
+    const apiUrl = typeof CONFIG !== "undefined" && CONFIG.SCRIPT_URL ? CONFIG.SCRIPT_URL : (typeof API_URL !== "undefined" ? API_URL : "");
+    let chatSupportPollingTimer = null;
+
+    async function appelApiSupport(action, payload = {}) {
+      if (!apiUrl) throw new Error("URL API non définie.");
+      const resp = await fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(Object.assign({ action }, payload))
+      });
+      const data = await resp.json();
+      if (!data || data.success === false) throw new Error(data?.error || "Erreur réseau");
+      return data;
+    }
+
+    window.ouvrirChatSupportVandooz = function(opts = {}) {
+      const uid = state?.compte?.id_compte ? `usr_${state.compte.id_compte}` : (typeof getClientSessionId === "function" ? getClientSessionId() : "client");
+      const pseudoDefaut = opts.pseudo || state?.compte?.nom_activite || state?.compte?.nom_complet || localStorage.getItem("vandooz_client_nom") || $("chat-support-nom-expediteur")?.value || "Client";
+
+      state.activeChat = {
+        threadKey: opts.threadKey || `support_vandooz_${uid}`,
+        type: opts.type || "support",
+        id: opts.id || "SUPPORT_VANDOOZ",
+        nom: opts.nom || "Équipe Vandooz"
+      };
+
+      const inpNom = $("chat-support-nom-expediteur");
+      if (inpNom && !inpNom.value.trim()) inpNom.value = pseudoDefaut;
+
+      ouvrirModale("modal-support-vandooz");
+      rafraichirMessagesSupport(true);
+
+      if (chatSupportPollingTimer) clearInterval(chatSupportPollingTimer);
+      chatSupportPollingTimer = setInterval(() => {
+        const m = $("modal-support-vandooz");
+        if (m && !m.classList.contains("hidden")) rafraichirMessagesSupport(false);
+      }, 4000);
+    };
+
+    window.fermerChatSupportVandooz = function() {
+      fermerModale("modal-support-vandooz");
+      if (chatSupportPollingTimer) { clearInterval(chatSupportPollingTimer); chatSupportPollingTimer = null; }
+    };
+
+    window.declencherPieceJointeSupport = function(kind) {
+      const input = $("chat-file-input");
+      if (!input) return;
+      input.dataset.kind = kind;
+      input.accept = kind === "image" ? "image/*" : ".pdf,.doc,.docx,.xls,.xlsx,.txt,.csv,image/*";
+      input.click();
+    };
+
+    window.gererFichierJointSupport = function(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const kind = event.target.dataset.kind || (file.type.startsWith("image/") ? "image" : "document");
+      if (file.size > 1500000) { showToast("Fichier trop lourd (max 1,5 Mo)."); event.target.value = ""; return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.pendingAttachment = { kind, name: file.name, dataUrl: reader.result };
+        renderPendingAttachmentSupport();
+      };
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    };
+
+    window.ajouterContactRapideSupport = function() {
+      const tel = prompt("Numéro de téléphone à partager :");
+      if (!tel) return;
+      state.pendingAttachment = { kind: "contact", name: tel.trim(), phone: tel.trim() };
+      renderPendingAttachmentSupport();
+    };
+
+    function renderPendingAttachmentSupport() {
+      const box = $("chat-pending-attachment");
+      if (!box) return;
+      const pj = state.pendingAttachment;
+      if (!pj) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+      box.classList.remove("hidden");
+      box.innerHTML = `<span>Pièce jointe : <strong>${escapeHtml(pj.name || pj.kind)}</strong></span><button type="button" class="btn btn-danger-outline btn-sm" onclick="state.pendingAttachment=null;renderPendingAttachmentSupport();">✕</button>`;
+    }
+
+    function renderMessagesChatSupport(messages, scrollBottom = true) {
+      const box = $("chat-messages-box");
+      if (!box) return;
+      const expNomCourant = ($("chat-support-nom-expediteur")?.value || "").trim().toLowerCase();
+      const propres = (Array.isArray(messages) ? messages : []).filter(m => !estMessageIA(m));
+
+      if (!propres.length) {
+        box.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:.82rem;padding:24px 10px;">Aucun message pour le moment. Écris ton message ci-dessous pour joindre l'équipe Vandooz.</div>`;
+        return;
+      }
+
+      box.innerHTML = propres.map(m => {
+        const estMoi = expNomCourant && String(m.expediteur_nom || "").trim().toLowerCase() === expNomCourant;
+        const pj = parsePieceJointeMessage(m.piece_jointe_json || m.piece_jointe);
+        return `<div class="chat-msg ${estMoi ? "chat-msg-self" : "chat-msg-other"}">
+          <div class="chat-meta">${escapeHtml(m.expediteur_nom || "Utilisateur")}</div>
+          ${m.texte ? `<div style="white-space:pre-line;word-break:break-word;">${escapeHtml(m.texte)}</div>` : ""}
+          ${renderPieceJointeDansMessage(pj)}
+        </div>`;
+      }).join("");
+
+      if (scrollBottom) box.scrollTop = box.scrollHeight;
+    }
+
+    async function rafraichirMessagesSupport(scrollBottom = true) {
+      const threadKey = state?.activeChat?.threadKey || "support_vandooz";
+      try {
+        const res = await appelApiSupport("getMessages", { thread_key: threadKey });
+        renderMessagesChatSupport(res.messages || [], scrollBottom);
+      } catch (err) {
+        const box = $("chat-messages-box");
+        if (box && !box.innerHTML.trim()) {
+          box.innerHTML = `<div style="color:var(--danger);font-size:.8rem;padding:12px;">Impossible de charger les messages : ${escapeHtml(err.message)}</div>`;
+        }
+      }
+    }
+
+    window.envoyerMessageSupportVandooz = async function() {
+      const inp = $("chat-support-input-texte");
+      const nomInp = $("chat-support-nom-expediteur");
+      const texte = (inp?.value || "").trim();
+      const expNom = (nomInp?.value || "").trim() || "Client";
+      const pj = state.pendingAttachment;
+      if (!texte && !pj) return;
+
+      const active = state.activeChat || { threadKey: "support_vandooz", type: "support", id: "SUPPORT_VANDOOZ", nom: "Équipe Vandooz" };
+      if (inp) inp.value = "";
+      state.pendingAttachment = null;
+      renderPendingAttachmentSupport();
+
+      try {
+        await appelApiSupport("envoyerMessage", {
+          message: {
+            thread_key: active.threadKey,
+            destinataire_type: active.type,
+            destinataire_id: active.id,
+            destinataire_nom: active.nom,
+            expediteur_nom: expNom,
+            expediteur_role: state?.compte?.role_membre || "visiteur",
+            texte: texte || (pj?.kind === "image" ? "[Image]" : pj?.kind === "document" ? `[Document: ${pj.name}]` : pj?.kind === "contact" ? `[Contact: ${pj.name}]` : ""),
+            piece_jointe: pj || ""
+          }
+        });
+        await rafraichirMessagesSupport(true);
+        showToast("Message envoyé à l'équipe Vandooz");
+      } catch (err) {
+        showToast("Erreur : " + err.message);
+      }
+    };
+  })();
   </script>
 </body>
 </html>
