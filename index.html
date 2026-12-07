@@ -129,19 +129,22 @@
     .choice-chip{padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:#f8fafc;color:var(--text);font-size:.84rem;font-weight:600;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .18s}
     .choice-chip.active{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark);font-weight:700}
 
-    .products-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-    @media(min-width:600px){.products-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
-    @media(min-width:900px){.products-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}}
-    @media(min-width:1200px){.products-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}}
+    /* Grille d'articles aérée : description et bouton Panier masqués sur les cartes */
+    .products-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    @media(min-width:600px){.products-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+    @media(min-width:900px){.products-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}}
+    @media(min-width:1200px){.products-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}}
 
-    .shop-card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
-    .shop-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(91,76,240,.16)}
-    .shop-card.featured{border-color:#ffb347;box-shadow:0 8px 22px rgba(255,122,26,.18)}
+    .shop-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+    .shop-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(91,76,240,.14)}
+    .shop-card.featured{border-color:#ffb347;box-shadow:0 8px 20px rgba(255,122,26,.14)}
     .shop-img-wrap{position:relative;width:100%;aspect-ratio:1/1;background:#f1f5f9;overflow:hidden}
     .shop-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
-    .shop-card:hover .shop-img{transform:scale(1.06)}
+    .shop-card:hover .shop-img{transform:scale(1.05)}
     .shop-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--primary-soft);color:var(--primary-dark);font-weight:800;font-size:1.1rem}
 
+    /* Masqué sur les cartes de la grille pour garder l'image propre */
+    .shop-card .img-overlay-btn{display:none!important}
     .img-overlay-btn{position:absolute;bottom:5px;left:5px;right:5px;padding:4px 5px;border:none;border-radius:8px;font-size:.62rem;font-weight:700;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:3px;background:rgba(17,24,39,.82);color:#fff;backdrop-filter:blur(4px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .img-overlay-btn:hover{background:var(--primary)}
     @media(min-width:600px){.img-overlay-btn{bottom:8px;left:8px;right:8px;padding:6px 8px;border-radius:10px;font-size:.72rem}}
@@ -157,26 +160,27 @@
     .detail-shop-box{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:#f8fafc;margin-bottom:14px;flex-wrap:wrap}
     .detail-actions-bar{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}
 
-    .shop-card-body{padding:6px;display:flex;flex-direction:column;gap:2px;flex:1}
-    @media(min-width:600px){.shop-card-body{padding:9px;gap:3px}}
-    .shop-cat-tag{font-size:.58rem;font-weight:700;color:var(--primary-dark);background:var(--primary-soft);padding:1px 5px;border-radius:5px;align-self:flex-start}
-    .shop-title{font-size:.74rem;font-weight:700;color:var(--text);line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .shop-card-body{padding:9px;display:flex;flex-direction:column;gap:5px;flex:1}
+    @media(min-width:600px){.shop-card-body{padding:11px;gap:6px}}
+    .shop-cat-tag{font-size:.6rem;font-weight:700;color:var(--primary-dark);background:var(--primary-soft);padding:2px 6px;border-radius:6px;align-self:flex-start}
+    .shop-title{font-size:.78rem;font-weight:700;color:var(--text);line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    /* Description masquée sur les cartes de la grille */
+    .shop-card .shop-desc{display:none!important}
     .shop-desc{font-size:.66rem;color:var(--muted);line-height:1.25;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
     .shop-seller-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-    .shop-seller{font-size:.64rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-    .shop-logo-mini{width:14px;height:14px;border-radius:4px;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
-    .shop-logo-mini-placeholder{width:14px;height:14px;border-radius:4px;background:var(--primary-soft);color:var(--primary-dark);font-size:.5rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
-    .shop-footer{margin-top:auto;padding-top:4px;display:flex;flex-direction:column;gap:4px}
-    .shop-price{font-size:.82rem;font-weight:800;color:var(--accent-dark)}
-    .shop-link-btn{width:100%;padding:4px 5px;border-radius:8px;border:1px solid transparent;background:var(--primary-soft);color:var(--primary-dark);font-size:.64rem;font-weight:700;text-align:center;text-decoration:none;display:inline-block}
+    .shop-seller{font-size:.66rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    .shop-logo-mini{width:15px;height:15px;border-radius:4px;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
+    .shop-logo-mini-placeholder{width:15px;height:15px;border-radius:4px;background:var(--primary-soft);color:var(--primary-dark);font-size:.52rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+    .shop-footer{margin-top:auto;padding-top:4px;display:flex;flex-direction:column;gap:5px}
+    .shop-price{font-size:.84rem;font-weight:800;color:var(--accent-dark)}
+    .shop-link-btn{width:100%;padding:6px 6px;border-radius:9px;border:1px solid transparent;background:var(--primary-soft);color:var(--primary-dark);font-size:.68rem;font-weight:700;text-align:center;text-decoration:none;display:inline-block}
     @media(min-width:600px){
-      .shop-cat-tag{font-size:.64rem;padding:1px 6px}
-      .shop-title{font-size:.82rem}
-      .shop-desc{font-size:.72rem;-webkit-line-clamp:2}
+      .shop-cat-tag{font-size:.64rem;padding:2px 7px}
+      .shop-title{font-size:.84rem}
       .shop-seller{font-size:.7rem}
       .shop-logo-mini,.shop-logo-mini-placeholder{width:18px;height:18px;border-radius:5px}
       .shop-price{font-size:.95rem}
-      .shop-link-btn{padding:5px 8px;border-radius:10px;font-size:.72rem}
+      .shop-link-btn{padding:6px 8px;border-radius:10px;font-size:.72rem}
     }
 
     .card,.site-footer{background:rgba(255,255,255,.92);border:1px solid var(--border);border-radius:var(--radius);padding:15px;margin-bottom:12px;box-shadow:var(--shadow);animation:vzRise .5s ease both}
@@ -1447,14 +1451,11 @@
         <div class="shop-card ${enAvant?"featured":""}" onclick="ouvrirDetailProduit('${escapeHtml(it.id_item)}','accueil')">
           <div class="shop-img-wrap">
             ${it.image?`<img class="shop-img" src="${escapeHtml(it.image)}" alt="" loading="lazy" />`:`<div class="shop-img-placeholder">VZ</div>`}
-            <button type="button" class="img-overlay-btn" onclick="event.stopPropagation(); ajouterAuPanierParId('${escapeHtml(it.id_item)}','accueil')">🛒 Panier</button>
           </div>
           <div class="shop-card-body">
-            <div style="display:flex;gap:3px;flex-wrap:wrap;align-items:center;"><span class="shop-cat-tag">${escapeHtml(it.categorie||"Autres")}</span>${enAvant?`<span class="featured-badge">★</span>`:""}</div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;"><span class="shop-cat-tag">${escapeHtml(it.categorie||"Autres")}</span>${enAvant?`<span class="featured-badge">★</span>`:""}</div>
             <div class="shop-title">${escapeHtml(it.titre)}</div>
-            ${it.description?`<div class="shop-desc">${escapeHtml(it.description)}</div>`:""}
             <div class="shop-seller-row">${logoMini}<span class="shop-seller">${escapeHtml(it.nom_activite||"Boutique")}</span>${verifMini}</div>
-            ${renderPoucesHtml("boutique", it.nom_activite || "Boutique", it)}
             <div class="shop-footer"><div class="shop-price">${formatMontant(it.prix_unitaire)}</div>${btnBoutique}</div>
           </div>
         </div>`;
@@ -2599,7 +2600,7 @@
           </div>
         </div>
         <div class="btn-row" style="margin-bottom:10px;"><button type="button" class="btn btn-primary btn-sm" onclick="${chatCall}">💬 Contact boutique</button></div>
-        <div class="products-grid">${items.map(it=>`<div class="shop-card" onclick="ouvrirDetailProduit('${escapeHtml(it.id_item)}','vitrine')"><div class="shop-img-wrap">${it.image?`<img class="shop-img" src="${escapeHtml(it.image)}" alt="" />`:`<div class="shop-img-placeholder">VZ</div>`}<button type="button" class="img-overlay-btn" onclick="event.stopPropagation(); ajouterAuPanierParId('${escapeHtml(it.id_item)}','vitrine')">🛒 Panier</button></div><div class="shop-card-body"><span class="shop-cat-tag">${escapeHtml(it.categorie||"Autres")}</span><div class="shop-title">${escapeHtml(it.titre)}</div>${it.description?`<div class="shop-desc">${escapeHtml(it.description)}</div>`:""}<div class="shop-footer"><div class="shop-price">${formatMontant(it.prix_unitaire)}</div></div></div></div>`).join("")}</div></div>`;
+        <div class="products-grid">${items.map(it=>`<div class="shop-card" onclick="ouvrirDetailProduit('${escapeHtml(it.id_item)}','vitrine')"><div class="shop-img-wrap">${it.image?`<img class="shop-img" src="${escapeHtml(it.image)}" alt="" />`:`<div class="shop-img-placeholder">VZ</div>`}</div><div class="shop-card-body"><span class="shop-cat-tag">${escapeHtml(it.categorie||"Autres")}</span><div class="shop-title">${escapeHtml(it.titre)}</div><div class="shop-footer"><div class="shop-price">${formatMontant(it.prix_unitaire)}</div></div></div></div>`).join("")}</div></div>`;
     }
 
     async function chargerVueRecuClient(code) { ouvrirModale("vue-client"); const res = await API.getRecu(code); $("contenu-client").innerHTML = `<div class="card"><div class="recu-box"><strong>REÇU ${escapeHtml(res.recu.numero_recu)}</strong></div></div>`; }
