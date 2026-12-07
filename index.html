@@ -582,15 +582,15 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <!-- MODALE COMPTE VISITEUR RAPIDE (SANS BLOQUER LES BOUTONS D'OUVERTURE DE COMPTE) -->
+  <!-- MODALE OBLIGATOIRE DE CRÉATION DE COMPTE VISITEUR (COMMANDE / SUPPORT / BOUTIQUE / LIVREUR / CRÉATEUR) -->
   <div id="modal-compte-visiteur" class="modal-backdrop hidden" onclick="fermerModaleCompteVisiteurSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:8px;">
-        <h3>👤 Compte Visiteur Vandooz</h3>
+        <h3>🔐 Créer un compte pour continuer</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleCompteVisiteur()">×</button>
       </div>
-      <div class="info-banner">
-        Renseignez vos informations pour continuer ou validez directement avec un compte visiteur.
+      <div class="warn-banner">
+        <strong>Compte requis :</strong> créez votre compte visiteur pour passer une commande ou écrire au support, à une boutique, à un livreur ou à un créateur de boutique.
       </div>
       <div class="form-group">
         <label>Votre nom complet *</label>
@@ -607,7 +607,7 @@
         </div>
       </div>
       <button type="button" class="btn btn-primary" id="btn-valider-compte-visiteur" onclick="handleCreerOuConnecterVisiteurModal()">
-        Créer mon compte visiteur & continuer
+        Créer mon compte & continuer
       </button>
     </div>
   </div>
@@ -648,7 +648,7 @@
         <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleNotif()">×</button>
       </div>
       <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="fermerModaleNotif(); ouvrirChatSupportEquipe();">💬 Écrire à l'équipe Vandooz</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="fermerModaleNotif(); exigerCompteVisiteurAvantAction(() => ouvrirChatSupportEquipe());">💬 Écrire à l'équipe Vandooz</button>
         <button type="button" class="btn btn-outline btn-sm" onclick="sonnerClocheFort(true)">🔔 Tester la cloche</button>
       </div>
       <div id="liste-notifications-flux">
@@ -845,7 +845,7 @@
         </p>
       </div>
 
-      <!-- 3 BOUTONS ISOLÉS DEMANDÉS (OUVERTURE DIRECTE SANS BLOCAGE) -->
+      <!-- 3 BOUTONS ISOLÉS (OUVERTURE DIRECTE SANS BLOCAGE) -->
       <div class="visitor-isolated-actions">
         <button type="button" class="btn btn-isolated-livreur" data-open-account="livreur" onclick="ouvrirFluxCompteDirect('livreur')">
           🛵 Trouver un livreur
@@ -1032,7 +1032,7 @@
 
         <div id="form-visiteur" class="hidden">
           <div class="info-banner">
-            Créez votre compte visiteur pour parcourir les boutiques et articles, ou contacter un vendeur.
+            Créez votre compte visiteur pour parcourir les boutiques et articles, passer commande ou contacter un vendeur.
           </div>
           <div class="form-group"><label>Votre nom complet *</label><input type="text" id="vis-nom" placeholder="Ex. Kouassi Jean" /></div>
           <div class="form-grid-2">
@@ -1302,7 +1302,7 @@
         <button type="button" class="footer-pill-btn" id="btn-filtre-verifiees" onclick="toggleFiltreBoutiquesVerifiees()">✔ boutique vérifiée</button>
         <button type="button" class="footer-pill-btn owner-only-el hidden" onclick="ouvrirModaleReclamer()">🔐 Sécuriser ma boutique livrée</button>
         <button type="button" class="footer-pill-btn" onclick="ouvrirModaleReglement()">📜 Conditions & Règlement</button>
-        <button type="button" class="footer-pill-btn" onclick="ouvrirChatSupportEquipe()">💬 Écrire à l'équipe Vandooz</button>
+        <button type="button" class="footer-pill-btn" onclick="exigerCompteVisiteurAvantAction(() => ouvrirChatSupportEquipe())">💬 Écrire à l'équipe Vandooz</button>
       </div>
       <div class="footer-copy">Vandooz — Vitrine, encaissements, promotions et livreurs vérifiés.</div>
     </footer>
@@ -1451,14 +1451,15 @@
     };
 
     /* ======================================================================
-       OUVERTURE DIRECTE UNIFIÉE DE TOUS LES BOUTONS DE COMPTE / INSCRIPTION
+       1. OUVERTURE DIRECTE DES BOUTONS D'OUVERTURE DE COMPTE / INSCRIPTION
+       2. OBLIGATION DE COMPTE POUR COMMANDER & ÉCRIRE (SUPPORT / BOUTIQUE / LIVREUR / CRÉATEUR)
        ====================================================================== */
     function estVisiteurConnecte() {
       return Boolean(state.compte && (state.sessionType === "visiteur" || String(state.compte.role_membre || "") === "visiteur"));
     }
 
     function aUnCompteActif() {
-      return Boolean(state.compte && (state.compte.id_compte || state.compte.telephone || state.compte.nom_complet));
+      return Boolean(state.compte && (state.compte.id_compte || state.compte.telephone || state.compte.nom_complet || state.compte.nom_activite));
     }
 
     function fermerToutesModalesOuvertes() {
@@ -1485,7 +1486,6 @@
         document.getElementById("inp-recherche-livreur-connecte")?.value?.trim() ||
         "";
 
-      // Si l'utilisateur était dans une session visiteur locale, on repasse sur l'accueil public pour afficher le bon formulaire
       if (state.sessionType === "visiteur" && roleCible !== "visiteur") {
         localStorage.removeItem(CONFIG.STORAGE_KEY);
         state.sessionType = "boutique";
@@ -1530,7 +1530,6 @@
         return;
       }
 
-      // Par défaut : Nouvelle boutique / Devenir vendeur
       basculerOngletAuth("inscription");
       allerSection("portail-vendeur");
       setTimeout(() => document.getElementById("inp-nom-activite")?.focus({ preventScroll: true }), 220);
@@ -1545,6 +1544,7 @@
       if (inpNom && !inpNom.value) inpNom.value = nomSave;
       if (inpTel && !inpTel.value) inpTel.value = telSave;
       document.getElementById("modal-compte-visiteur").classList.remove("hidden");
+      setTimeout(() => inpNom?.focus({ preventScroll: true }), 150);
     }
 
     function fermerModaleCompteVisiteur() {
@@ -1559,7 +1559,7 @@
       const nomClean = String(nom || "").trim();
       const telClean = normalizePhoneDigits(tel || "");
       if (!nomClean || !telClean) {
-        showToast("Nom et numéro de téléphone requis pour créer votre compte visiteur.");
+        showToast("Nom et numéro de téléphone requis pour créer votre compte.");
         return false;
       }
 
@@ -1623,7 +1623,7 @@
       const ok = await enregistrerSessionVisiteur(nom, tel, pin);
       if (!ok) return;
       fermerModaleCompteVisiteur();
-      showToast("Compte visiteur activé !");
+      showToast("Compte créé ! Poursuite de votre action...");
       const cb = state.pendingActionAfterAuth;
       state.pendingActionAfterAuth = null;
       if (typeof cb === "function") cb();
@@ -1633,6 +1633,7 @@
       if (aUnCompteActif()) {
         actionFn();
       } else {
+        showToast("Veuillez créer un compte pour continuer.");
         ouvrirModaleCompteVisiteur(actionFn);
       }
     }
@@ -1767,26 +1768,6 @@
       }).join("") + `</div>`;
     }
 
-    function visiteurActionTrouverLivreur() {
-      const bloc = document.getElementById("visiteur-bloc-livreur");
-      if (!bloc) return;
-      bloc.classList.remove("hidden");
-      renderLivreursListe();
-      bloc.scrollIntoView({ behavior: "smooth" });
-    }
-
-    function visiteurActionTrouverCreateur() {
-      const bloc = document.getElementById("visiteur-bloc-createur");
-      if (!bloc) return;
-      bloc.classList.remove("hidden");
-      renderCreateursListe();
-      bloc.scrollIntoView({ behavior: "smooth" });
-    }
-
-    function visiteurActionDevenirVendeur() {
-      ouvrirFluxCompteDirect("boutique");
-    }
-
     /* ======================================================================
        APPEL DIRECT & APPROBATION ADMIN (DG / CHEF D'AGENCE)
        ====================================================================== */
@@ -1907,7 +1888,7 @@
                   ? `<button type="button" class="btn btn-success btn-sm" onclick="basculerApprobationDossier('livreur', '${escapeHtml(idDossier)}', true)">✓ Approuver (Badge vérifié)</button>`
                   : `<button type="button" class="btn btn-danger-outline btn-sm" onclick="basculerApprobationDossier('livreur', '${escapeHtml(idDossier)}', false)">✕ Retirer badge vérifié</button>`}
                 <button type="button" class="btn btn-outline btn-sm" onclick="appelerDirectementNumero('${escapeHtml(lv.telephone || "")}', '${escapeHtml(lv.nom_complet || "ce livreur")}')">📞 Appeler</button>
-                <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('livreur', '${escapeHtml(idDossier)}', '${escapeHtml(lv.nom_complet || "Livreur")}', '${escapeHtml(lv.telephone || "")}', '', '${escapeHtml(avatarSrc)}')">💬 Écrire au livreur</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="exigerCompteVisiteurAvantAction(() => ouvrirChatInterlocuteur('livreur', '${escapeHtml(idDossier)}', '${escapeHtml(lv.nom_complet || "Livreur")}', '${escapeHtml(lv.telephone || "")}', '', '${escapeHtml(avatarSrc)}'))">💬 Écrire au livreur</button>
               </div>
             </div>
           `;
@@ -1949,7 +1930,7 @@
                   ? `<button type="button" class="btn btn-success btn-sm" onclick="basculerApprobationDossier('createur', '${escapeHtml(idDossier)}', true)">✓ Approuver (Badge vérifié)</button>`
                   : `<button type="button" class="btn btn-danger-outline btn-sm" onclick="basculerApprobationDossier('createur', '${escapeHtml(idDossier)}', false)">✕ Retirer badge vérifié</button>`}
                 <button type="button" class="btn btn-outline btn-sm" onclick="appelerDirectementNumero('${escapeHtml(cr.telephone || "")}', '${escapeHtml(cr.nom_complet || "ce créateur")}')">📞 Appeler</button>
-                <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('createur', '${escapeHtml(idDossier)}', '${escapeHtml(cr.nom_complet || "Créateur")}', '${escapeHtml(cr.telephone || "")}', '', '${escapeHtml(cr.photo_profil || "")}')">💬 Écrire au créateur</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="exigerCompteVisiteurAvantAction(() => ouvrirChatInterlocuteur('createur', '${escapeHtml(idDossier)}', '${escapeHtml(cr.nom_complet || "Créateur")}', '${escapeHtml(cr.telephone || "")}', '', '${escapeHtml(cr.photo_profil || "")}'))">💬 Écrire au créateur</button>
               </div>
             </div>
           `;
@@ -1958,7 +1939,7 @@
     }
 
     /* ======================================================================
-       FICHE DÉTAIL PRODUIT (OUVERTURE DIRECTE DU CHAT SANS BLOCAGE)
+       FICHE DÉTAIL PRODUIT (COMPTE REQUIS POUR ÉCRIRE À LA BOUTIQUE)
        ====================================================================== */
     function trouverProduitParId(idItem, sourceListe = "vitrine") {
       const pool = sourceListe === "vitrine" && window.__vitrineItems
@@ -1972,22 +1953,24 @@
     }
 
     function contacterVendeurDepuisProduit(idItem, sourceListe = "vitrine") {
-      const prod = trouverProduitParId(idItem, sourceListe);
-      if (!prod) return showToast("Produit introuvable.");
-      const b = (sourceListe === "vitrine" && window.__vitrineBoutique) ? window.__vitrineBoutique : {};
-      const nomBoutique = prod.nom_activite || b.nom_activite || "Boutique";
-      const telRaw = prod.telephone || b.telephone || "";
-      const logoBoutique = prod.logo || b.logo || "";
+      exigerCompteVisiteurAvantAction(() => {
+        const prod = trouverProduitParId(idItem, sourceListe);
+        if (!prod) return showToast("Produit introuvable.");
+        const b = (sourceListe === "vitrine" && window.__vitrineBoutique) ? window.__vitrineBoutique : {};
+        const nomBoutique = prod.nom_activite || b.nom_activite || "Boutique";
+        const telRaw = prod.telephone || b.telephone || "";
+        const logoBoutique = prod.logo || b.logo || "";
 
-      fermerModaleDetailProduit();
-      ouvrirChatInterlocuteur(
-        "boutique",
-        prod.id_compte || b.id_compte || nomBoutique,
-        nomBoutique,
-        telRaw,
-        "",
-        logoBoutique
-      );
+        fermerModaleDetailProduit();
+        ouvrirChatInterlocuteur(
+          "boutique",
+          prod.id_compte || b.id_compte || nomBoutique,
+          nomBoutique,
+          telRaw,
+          "",
+          logoBoutique
+        );
+      });
     }
 
     function ouvrirDetailProduit(idItem, sourceListe = "vitrine") {
@@ -2063,7 +2046,7 @@
     }
 
     /* ======================================================================
-       PANIER CLIENT & ENVOI VERS GOOGLE SHEETS + CHAT AUTOMATIQUE
+       PANIER CLIENT (COMPTE REQUIS POUR PASSER COMMANDE)
        ====================================================================== */
     function sauvegarderPanier() {
       localStorage.setItem(CONFIG.CART_KEY, JSON.stringify(state.panier || []));
@@ -2181,7 +2164,7 @@
           <strong style="color:var(--accent-dark);font-size:1rem;">${formatMontant(total)}</strong>
         </div>
         <div class="btn-row" style="margin-top:0;">
-          <button type="button" class="btn btn-primary btn-sm" id="btn-envoyer-commande-sheets" onclick="envoyerPanierDansChatBoutique('${escapeHtml(premier.boutique_id || "")}', '${escapeHtml(premier.boutique_nom || "Boutique")}', '${escapeHtml(premier.boutique_tel || "")}', ${total})">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-envoyer-commande-sheets" onclick="demanderComptePuisEnvoyerPanier('${escapeHtml(premier.boutique_id || "")}', '${escapeHtml(premier.boutique_nom || "Boutique")}', '${escapeHtml(premier.boutique_tel || "")}', ${total})">
             Envoyer commande à la boutique
           </button>
           <button type="button" class="btn btn-outline btn-sm" onclick="viderPanier()">Vider</button>
@@ -2189,11 +2172,37 @@
       `;
     }
 
+    function demanderComptePuisEnvoyerPanier(boutiqueId, boutiqueNom, boutiqueTel, totalMontant) {
+      if (!state.panier || !state.panier.length) return showToast("Votre panier est vide.");
+
+      const nomSaisi = (document.getElementById("panier-nom-client")?.value || "").trim();
+      const telSaisi = normalizePhoneDigits((document.getElementById("panier-tel-client")?.value || "").trim());
+
+      if (nomSaisi) {
+        localStorage.setItem("vandooz_client_nom", nomSaisi);
+        const inpModalNom = document.getElementById("vis-modal-nom");
+        if (inpModalNom && !inpModalNom.value) inpModalNom.value = nomSaisi;
+      }
+      if (telSaisi) {
+        localStorage.setItem("vandooz_client_tel", telSaisi);
+        const inpModalTel = document.getElementById("vis-modal-tel");
+        if (inpModalTel && !inpModalTel.value) inpModalTel.value = telSaisi;
+      }
+
+      exigerCompteVisiteurAvantAction(() => {
+        envoyerPanierDansChatBoutique(boutiqueId, boutiqueNom, boutiqueTel, totalMontant);
+      });
+    }
+
     async function envoyerPanierDansChatBoutique(boutiqueId, boutiqueNom, boutiqueTel, totalMontant) {
       if (!state.panier || !state.panier.length) return showToast("Votre panier est vide.");
 
-      const nomClient = (document.getElementById("panier-nom-client")?.value || state.compte?.nom_complet || "").trim() || `Visiteur (${getClientSessionId().slice(-4)})`;
-      const telClient = normalizePhoneDigits((document.getElementById("panier-tel-client")?.value || state.compte?.telephone || "").trim()) || "0000000000";
+      const nomClient = (document.getElementById("panier-nom-client")?.value || state.compte?.nom_complet || localStorage.getItem("vandooz_client_nom") || "").trim();
+      const telClient = normalizePhoneDigits((document.getElementById("panier-tel-client")?.value || state.compte?.telephone || localStorage.getItem("vandooz_client_tel") || "").trim());
+      if (!nomClient || !telClient) {
+        ouvrirModaleCompteVisiteur(() => envoyerPanierDansChatBoutique(boutiqueId, boutiqueNom, boutiqueTel, totalMontant));
+        return showToast("Renseignez votre nom et téléphone pour valider la commande.");
+      }
 
       localStorage.setItem("vandooz_client_nom", nomClient);
       localStorage.setItem("vandooz_client_tel", telClient);
@@ -2345,19 +2354,21 @@
     function ouvrirDiscussionDepuisNotif(idx) {
       const n = state.notificationsLog[idx];
       if (!n) return;
-      fermerModaleNotif();
-      if (n.threadKey.startsWith("support_vandooz")) {
-        ouvrirChatSupportEquipe(n.threadKey);
-      } else {
-        ouvrirChatDirect({
-          threadKey: n.threadKey,
-          type: "boutique",
-          id: n.shopId || "",
-          nom: n.interlocuteurNom || "Client",
-          telephone: n.telephone || "",
-          isSupportTeam: false
-        });
-      }
+      exigerCompteVisiteurAvantAction(() => {
+        fermerModaleNotif();
+        if (n.threadKey.startsWith("support_vandooz")) {
+          ouvrirChatSupportEquipe(n.threadKey);
+        } else {
+          ouvrirChatDirect({
+            threadKey: n.threadKey,
+            type: "boutique",
+            id: n.shopId || "",
+            nom: n.interlocuteurNom || "Client",
+            telephone: n.telephone || "",
+            isSupportTeam: false
+          });
+        }
+      });
     }
 
     function renderNotificationsListe() {
@@ -2731,6 +2742,9 @@
     }
 
     function ouvrirChatSupportEquipe(forcedThreadKey = "") {
+      if (!aUnCompteActif()) {
+        return exigerCompteVisiteurAvantAction(() => ouvrirChatSupportEquipe(forcedThreadKey));
+      }
       const uid = state.compte?.id_compte ? `usr_${state.compte.id_compte}` : getClientSessionId();
       const threadKey = forcedThreadKey || `support_vandooz_${uid}`;
       return ouvrirChatDirect({
@@ -2745,6 +2759,9 @@
     }
 
     function ouvrirChatInterlocuteur(type, id, nom, telephone = "", forcedThreadKey = "", logo = "") {
+      if (!aUnCompteActif()) {
+        return exigerCompteVisiteurAvantAction(() => ouvrirChatInterlocuteur(type, id, nom, telephone, forcedThreadKey, logo));
+      }
       const cleanId = String(id || nom).replace(/[^a-zA-Z0-9_-]/g, "_");
       const clientUid = state.compte?.id_compte ? `usr_${state.compte.id_compte}` : getClientSessionId();
       const safeKey = forcedThreadKey || (type === "boutique"
@@ -2763,6 +2780,9 @@
     }
 
     async function ouvrirChatDirect(cfg) {
+      if (!aUnCompteActif()) {
+        return exigerCompteVisiteurAvantAction(() => ouvrirChatDirect(cfg));
+      }
       state.activeChat = Object.assign({}, cfg);
 
       state.pendingAttachment = null;
@@ -2867,6 +2887,9 @@
     }
 
     async function envoyerMessageChat() {
+      if (!aUnCompteActif()) {
+        return exigerCompteVisiteurAvantAction(() => envoyerMessageChat());
+      }
       if (!state.activeChat) return;
       const inp = document.getElementById("chat-input-texte");
       const texte = inp.value.trim();
@@ -3163,8 +3186,6 @@
       if (el) el.scrollIntoView({ behavior: "smooth" });
     }
 
-    function toggleFormInscriptionCreateur() { ouvrirFluxCompteDirect("createur"); }
-    function toggleFormInscriptionLivreur() { ouvrirFluxCompteDirect("livreur"); }
     function toggleFormulaireAjoutItem() { document.getElementById("formulaire-ajout-catalogue").classList.toggle("hidden"); }
     function toggleFormulaireAjoutMembre() { document.getElementById("formulaire-ajout-membre").classList.toggle("hidden"); }
 
@@ -3322,7 +3343,7 @@
             <div style="font-size:.82rem;"><strong>Création :</strong> ${formatMontant(cr.tarif_creation || 0)} • <strong>Gestion :</strong> ${formatMontant(cr.tarif_gestion_mensuel || 0)}/mois</div>
             <div class="btn-row">
               <button type="button" class="btn btn-outline btn-sm" onclick="appelerDirectementNumero('${escapeHtml(cr.telephone || "")}', '${escapeHtml(cr.nom_complet || "ce créateur")}')">📞 Appeler</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('createur', '${escapeHtml(cr.id_createur || cr.nom_complet)}', '${escapeHtml(cr.nom_complet)}', '${escapeHtml(cr.telephone || "")}', '', '${escapeHtml(cr.photo_profil || "")}')">💬 Écrire au créateur</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="exigerCompteVisiteurAvantAction(() => ouvrirChatInterlocuteur('createur', '${escapeHtml(cr.id_createur || cr.nom_complet)}', '${escapeHtml(cr.nom_complet)}', '${escapeHtml(cr.telephone || "")}', '', '${escapeHtml(cr.photo_profil || "")}'))">💬 Écrire au créateur</button>
             </div>
           </div>
         `;
@@ -3364,7 +3385,7 @@
             </div>
             <div class="btn-row">
               <button type="button" class="btn btn-outline btn-sm" onclick="appelerDirectementNumero('${escapeHtml(lv.telephone || "")}', '${escapeHtml(lv.nom_complet || "ce livreur")}')">📞 Appeler</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('livreur', '${escapeHtml(lv.id_livreur || lv.nom_complet)}', '${escapeHtml(lv.nom_complet)}', '${escapeHtml(lv.telephone || "")}', '', '${escapeHtml(avatarSrc)}')">💬 Écrire au livreur</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="exigerCompteVisiteurAvantAction(() => ouvrirChatInterlocuteur('livreur', '${escapeHtml(lv.id_livreur || lv.nom_complet)}', '${escapeHtml(lv.nom_complet)}', '${escapeHtml(lv.telephone || "")}', '', '${escapeHtml(avatarSrc)}'))">💬 Écrire au livreur</button>
             </div>
           </div>
         `;
@@ -4021,7 +4042,7 @@
           ${heroImgSrc ? `
             <div class="boutique-hero-img-wrap">
               <img src="${escapeHtml(heroImgSrc)}" alt="${escapeHtml(b.nom_activite || "Boutique")}" />
-              <button type="button" class="img-contact-boutique-btn" onclick="ouvrirChatInterlocuteur('boutique', '${escapeHtml(b.id_compte || b.nom_activite)}', '${escapeHtml(b.nom_activite || "Boutique")}', '${escapeHtml(b.telephone || "")}', '', '${escapeHtml(b.logo || "")}')">
+              <button type="button" class="img-contact-boutique-btn" onclick="exigerCompteVisiteurAvantAction(() => ouvrirChatInterlocuteur('boutique', '${escapeHtml(b.id_compte || b.nom_activite)}', '${escapeHtml(b.nom_activite || "Boutique")}', '${escapeHtml(b.telephone || "")}', '', '${escapeHtml(b.logo || "")}'))">
                 💬 Contact boutique
               </button>
             </div>
@@ -4034,7 +4055,7 @@
             </div>
           </div>
           <div class="btn-row" style="margin-bottom:10px;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirChatInterlocuteur('boutique', '${escapeHtml(b.id_compte || b.nom_activite)}', '${escapeHtml(b.nom_activite || "Boutique")}', '${escapeHtml(b.telephone || "")}', '', '${escapeHtml(b.logo || "")}')">
+            <button type="button" class="btn btn-primary btn-sm" onclick="exigerCompteVisiteurAvantAction(() => ouvrirChatInterlocuteur('boutique', '${escapeHtml(b.id_compte || b.nom_activite)}', '${escapeHtml(b.nom_activite || "Boutique")}', '${escapeHtml(b.telephone || "")}', '', '${escapeHtml(b.logo || "")}'))">
               💬 Contact boutique
             </button>
           </div>
