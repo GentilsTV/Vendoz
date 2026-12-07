@@ -57,11 +57,23 @@
     .plan-badge{font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:999px;background:#e2e8f0;color:#334155}
     .plan-badge.pro{background:var(--pro-bg);color:var(--pro-text)}
     .featured-badge{font-size:.62rem;font-weight:800;padding:2px 7px;border-radius:999px;background:linear-gradient(135deg,#ffe7c2,#fff3d6);color:#b45309}
-    .verified-pill,.pending-pill{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-size:.62rem;padding:2px 6px;border-radius:999px;white-space:nowrap}
+    .verified-pill,.pending-pill,.expired-pill{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-size:.62rem;padding:2px 6px;border-radius:999px;white-space:nowrap}
     .verified-pill{background:linear-gradient(135deg,#e0ecff,#eef4ff);border:1px solid #c7dbff;color:var(--verified-text)}
     .pending-pill{background:#fef3c7;color:#92400e}
+    .expired-pill{background:#fee2e2;color:#b91c1c}
     .topbar h1{font-size:.96rem;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .topbar small{color:var(--muted);display:block;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+    /* Pouces de notation */
+    .thumb-rating-row{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px}
+    .thumb-btn{
+      display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:999px;
+      border:1px solid var(--border);background:#f8fafc;color:var(--text);
+      font-size:.68rem;font-weight:700;font-family:inherit;cursor:pointer;transition:all .15s;
+    }
+    .thumb-btn:hover{border-color:var(--primary);background:var(--primary-soft)}
+    .thumb-btn.active-up{background:#ecfdf5;border-color:#10b981;color:#047857}
+    .thumb-btn.active-down{background:#fef2f2;border-color:#ef4444;color:#b91c1c}
 
     .container{max-width:1240px;margin:0 auto;padding:14px}
     .hero{position:relative;overflow:hidden;border-radius:26px;padding:30px 22px;margin-bottom:14px;color:#fff;background:var(--grad);box-shadow:var(--shadow-lg);animation:vzRise .6s ease both}
@@ -77,7 +89,6 @@
     .btn-vendez{background:#fff;color:var(--primary-dark);width:100%}
     .btn-createur,.btn-livreur{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(6px);color:#fff;width:100%}
 
-    /* Boutons compacts Espace Visiteur */
     .visitor-footer-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
     .btn-compact-livreur,.btn-compact-createur,.btn-compact-vendeur{
       width:auto;padding:5px 10px;font-size:.72rem;font-weight:700;line-height:1.2;border-radius:999px;
@@ -93,7 +104,7 @@
 
     .boutiques-strip,.categories-strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
     .categories-strip{gap:6px;margin-bottom:10px}
-    .boutique-pill-card{min-width:190px;max-width:220px;flex-shrink:0;background:#fff;border:1px solid var(--border);border-radius:16px;padding:10px;cursor:pointer;transition:border-color .15s,transform .12s}
+    .boutique-pill-card{min-width:205px;max-width:235px;flex-shrink:0;background:#fff;border:1px solid var(--border);border-radius:16px;padding:10px;cursor:pointer;transition:border-color .15s,transform .12s}
     .boutique-pill-card:hover{border-color:var(--primary);transform:translateY(-1px)}
     .cat-pill{padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:.76rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .18s}
     .cat-pill:hover{border-color:var(--primary);color:var(--primary-dark)}
@@ -119,7 +130,6 @@
     .choice-chip{padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:#f8fafc;color:var(--text);font-size:.84rem;font-weight:600;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .18s}
     .choice-chip.active{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark);font-weight:700}
 
-    /* Grille responsive : 3 sur smartphone, 4 sur tablette, 5-6 sur ordinateur */
     .products-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
     @media(min-width:600px){.products-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
     @media(min-width:900px){.products-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}}
@@ -259,7 +269,6 @@
     .footer-pill-btn:hover,.footer-pill-btn.active{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark)}
     .footer-copy{font-size:.74rem;color:var(--muted)}
 
-    /* Bloc APK compact + lien Drive masqué */
     .vandooz-footer {
       padding-top: 10px;
       border-top: 1px solid var(--border);
@@ -590,7 +599,7 @@
         </div>
         <div id="form-inscription-createur" class="hidden" style="border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;background:#f8fafc;">
           <h4>Inscription Créateur de boutiques</h4>
-          <div class="warn-banner"><strong>Validation Vandooz Admin :</strong> votre profil sera vérifié et approuvé par le DG / Chef d'agence avant attribution du badge vérifié.</div>
+          <div class="warn-banner"><strong>Abonnement mensuel 3 500 FCFA & Validation Admin :</strong> votre profil reste verrouillé au public tant que l'abonnement mensuel de 3 500 FCFA n'est pas actif (et approuvé par Vandooz Admin). Une fois souscrit, vous pourrez payer ou renouveler depuis votre profil.</div>
           <div class="form-group"><label>Photo de profil (Créateur / Studio) *</label><input type="file" id="cr-photo-file" accept="image/*" /><div id="prev-cr-photo" class="img-preview-box hidden"></div></div>
           <div class="form-group"><label>Pièce justificative / Dossier studio (réservé Vandooz Admin)</label><input type="file" id="cr-piece-file" accept="image/*" /><div id="prev-cr-piece" class="img-preview-box hidden"></div></div>
           <div class="form-grid-2">
@@ -608,7 +617,7 @@
           <div class="form-group"><label>Présentation / Expérience</label><textarea id="cr-bio" placeholder="Ex. Création de vitrines, mise en ligne des produits..."></textarea></div>
           <button type="button" class="btn btn-primary" id="btn-creer-profil-createur">Enregistrer mon profil Créateur</button>
         </div>
-        <div id="liste-createurs-public"><p style="color:var(--muted);font-size:.84rem;">Chargement des créateurs...</p></div>
+        <div id="liste-createurs-public"><p style="color:var(--muted);font-size:.84rem;">Aucun créateur actif pour le moment.</p></div>
       </div>
 
       <div id="rubrique-livreurs-public" class="card">
@@ -619,7 +628,7 @@
         <div class="search-box"><span class="search-icon">🛵</span><input type="search" id="inp-recherche-livreur-zone" class="search-input" placeholder="Trouver un livreur par zone (ex. Port-Bouët, Cocody, Yopougon...)" oninput="renderLivreursListe()" /></div>
         <div id="form-inscription-livreur" class="hidden" style="border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;background:#f8fafc;">
           <h4>Inscription sécurisée Livreur</h4>
-          <div class="warn-banner"><strong>Dossier confidentiel & validation DG / Chef d'agence :</strong> vos documents et photos d'engin sont transmis uniquement au tableau de bord <strong>Vandooz Admin</strong>. Le badge vérifié est attribué après approbation manuelle.</div>
+          <div class="warn-banner"><strong>Abonnement mensuel 3 500 FCFA & Dossier confidentiel :</strong> votre profil reste masqué au public tant que l'abonnement mensuel de 3 500 FCFA n'est pas souscrit/actif. Le lien de paiement de 3 500 FCFA est disponible dans votre profil.</div>
           <div class="form-group"><label>Photo de profil du livreur (une photo de vous) *</label><input type="file" accept="image/*" onchange="handleDocUpload(event,'photo_profil')" /><div id="prev-photo_profil" class="img-preview-box hidden"></div></div>
           <div class="form-grid-2">
             <div class="form-group"><label>Nom complet du livreur *</label><input type="text" id="liv-nom" placeholder="Ex. Koné Moussa" /></div>
@@ -634,7 +643,7 @@
           <div class="form-grid-3" id="grid-docs-livreur-2"></div>
           <button type="button" class="btn btn-success" id="btn-creer-profil-livreur">Soumettre mon inscription Livreur</button>
         </div>
-        <div id="liste-livreurs-public"><p style="color:var(--muted);font-size:.84rem;">Chargement des livreurs...</p></div>
+        <div id="liste-livreurs-public"><p style="color:var(--muted);font-size:.84rem;">Aucun livreur actif pour le moment.</p></div>
       </div>
 
       <div id="portail-vendeur" class="card">
@@ -671,18 +680,23 @@
       </div>
     </section>
 
+    <!-- Espace personnel Livreur / Créateur (Abonnement 3500 FCFA) -->
+    <section id="espace-pro-abonnement" class="hidden">
+      <div class="card" id="carte-profil-abonnement-pro"></div>
+    </section>
+
     <section id="espace-vandooz-admin" class="hidden">
       <div class="card">
         <div class="section-header-row"><h3>🛡️ Vandooz Admin — DG & Chef d'agence</h3><span class="badge badge-nouvelle" id="badge-admin-direction">DG / Chef d'agence</span></div>
-        <div class="info-banner">Contrôle complet des dossiers <strong>Livreurs</strong> et <strong>Créateurs</strong> : consultez toutes les pièces et photos, puis approuvez ou retirez le badge vérifié.</div>
+        <div class="info-banner">Contrôle complet des dossiers <strong>Livreurs</strong> et <strong>Créateurs</strong> : consultez toutes les pièces et photos, approuvez le badge vérifié et gérez l'abonnement mensuel (3 500 FCFA / 30 jours).</div>
         <div class="search-box"><span class="search-icon">🔎</span><input type="search" id="inp-recherche-admin-dossiers" class="search-input" placeholder="Filtrer par nom, zone, téléphone ou engin..." oninput="renderAdminDossiers()" /></div>
       </div>
       <div class="card">
-        <div class="section-header-row"><h3>🛵 Dossiers Livreurs (Pièces complètes & Approbation)</h3><span class="badge badge-attente" id="compteur-admin-livreurs">0 dossier</span></div>
+        <div class="section-header-row"><h3>🛵 Dossiers Livreurs (Pièces complètes, Abonnement 3 500 FCFA & Approbation)</h3><span class="badge badge-attente" id="compteur-admin-livreurs">0 dossier</span></div>
         <div id="liste-admin-livreurs"><p style="color:var(--muted);font-size:.84rem;">Chargement...</p></div>
       </div>
       <div class="card">
-        <div class="section-header-row"><h3>🎨 Dossiers Créateurs de boutiques (Approbation)</h3><span class="badge badge-nouvelle" id="compteur-admin-createurs">0 dossier</span></div>
+        <div class="section-header-row"><h3>🎨 Dossiers Créateurs de boutiques (Abonnement 3 500 FCFA & Approbation)</h3><span class="badge badge-nouvelle" id="compteur-admin-createurs">0 dossier</span></div>
         <div id="liste-admin-createurs"><p style="color:var(--muted);font-size:.84rem;">Chargement...</p></div>
       </div>
     </section>
@@ -891,10 +905,19 @@
       APP_NAME:"Vandooz", SITE_URL:"https://www.vandooz.online",
       SCRIPT_URL:"https://script.google.com/macros/s/AKfycbz1xcsI5qxIjO1i5bMQBpmKRDt-3xMltBegKE2p1IDs3A8AcMC1QrOhTmNGYBDWUAWD/exec",
       DEVISE:"FCFA", DEFAULT_COUNTRY_CODE:"225", LIMITE_GRATUITE_PRODUITS:5, PRIX_ADS_PAR_JOUR:500,
+      ABONNEMENT_PRO_MENSUEL_FCFA:3500,
+      ABONNEMENT_PRO_DUREE_JOURS:30,
+      WAVE_ABONNEMENT_PRO_URL:"https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=3500",
       WAVE_BASE_URL:"https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/",
       WAVE_ARTICLES_ILLIMITE_URL:"https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=2500",
       WAVE_BADGE_VERIFIE_URL:"https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/?amount=5000",
-      STORAGE_KEY:"vandooz_session_v2", CART_KEY:"vandooz_panier_v1"
+      STORAGE_KEY:"vandooz_session_v2",
+      CART_KEY:"vandooz_panier_v1",
+      VISITORS_KEY:"vandooz_visiteurs_v1",
+      RATINGS_KEY:"vandooz_pouces_v1",
+      DELETED_MSGS_KEY:"vandooz_deleted_msgs_v1",
+      DELETED_CMDS_KEY:"vandooz_deleted_cmds_v1",
+      SUBS_KEY:"vandooz_pro_subs_v1"
     };
     const ROLES_MEMBRES = {
       catalogue_only:{label:"Catalogue seul",desc:"Gère uniquement le catalogue."},
@@ -908,6 +931,13 @@
     const getBaseSiteUrl = () => ["vandooz.online","www.vandooz.online"].includes((location.hostname||"").toLowerCase()) ? `${location.origin}${location.pathname}` : CONFIG.SITE_URL + "/";
     const construireLienWavePersonnalise = m => `${CONFIG.WAVE_BASE_URL}${CONFIG.WAVE_BASE_URL.includes("?")?"&":"?"}amount=${Math.max(500,Number(m||500))}`;
 
+    function loadJsonStorage(key, fallback) {
+      try { const v = JSON.parse(localStorage.getItem(key) || "null"); return v ?? fallback; } catch (e) { return fallback; }
+    }
+    function saveJsonStorage(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
     const API = {
       async request(action, payload = {}) {
         const res = await fetch(CONFIG.SCRIPT_URL, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({action,...payload}) });
@@ -918,6 +948,7 @@
       getAnnoncesEtReglement: () => API.request("getAnnoncesEtReglement"),
       getAdminOverview: () => API.request("getAdminOverview"),
       approuverVerificationDossier: p => API.request("approuverVerificationDossier", p),
+      activerAbonnementPro: p => API.request("activerAbonnementPro", p),
       enregistrerPromotionAds: promotion => API.request("enregistrerPromotionAds", {promotion}),
       creerCompte: compte => API.request("creerCompte", {compte}),
       connexionCompte: (telephone, pin, profil_type="boutique") => API.request("connexionCompte", {telephone, pin, profil_type}),
@@ -935,6 +966,10 @@
       creerCommandeEtLien: p => API.request("creerCommandeEtLien", p),
       getDashboard: id_compte => API.request("getDashboard", {id_compte}),
       validerPaiement: (id_paiement, canal) => API.request("validerPaiement", {id_paiement, canal}),
+      supprimerCommande: p => API.request("supprimerCommande", p),
+      supprimerPaiement: p => API.request("supprimerPaiement", p),
+      supprimerMessage: p => API.request("supprimerMessage", p),
+      noterProfil: p => API.request("noterProfil", p),
       getRecu: code_verification => API.request("getRecu", {code_verification}),
       getCreateursEtLivreurs: () => API.request("getCreateursEtLivreurs"),
       inscrireCreateur: createur => API.request("inscrireCreateur", {createur}),
@@ -954,8 +989,15 @@
     const estMessageIA = m => String(m?.expediteur_role||"").trim().toLowerCase()==="assistant_ia" || String(m?.expediteur_nom||"").trim().toLowerCase().includes("assistant ia");
 
     let state = {
-      sessionType:"boutique", compte:null, createurProfil:null, livreurProfil:null, membres:[], catalogue:[], accueilItems:[],
-      createurs:[], livreurs:[], transferts:[], annonces:[], reglement:[], panier:JSON.parse(localStorage.getItem(CONFIG.CART_KEY)||"[]"),
+      sessionType:"boutique", compte:null, createurProfil:null, livreurProfil:null,
+      membres:[], catalogue:[], accueilItems:[], commandesDashboard:[], paiementsAttenteDashboard:[],
+      createurs:[], livreurs:[], transferts:[], annonces:[], reglement:[],
+      panier: loadJsonStorage(CONFIG.CART_KEY, []),
+      visiteursRegistry: loadJsonStorage(CONFIG.VISITORS_KEY, {}),
+      poucesData: loadJsonStorage(CONFIG.RATINGS_KEY, {}),
+      deletedMsgs: loadJsonStorage(CONFIG.DELETED_MSGS_KEY, []),
+      deletedCmds: loadJsonStorage(CONFIG.DELETED_CMDS_KEY, []),
+      proSubs: loadJsonStorage(CONFIG.SUBS_KEY, {}),
       adsCible:"boutique", categorieActive:"Toutes", categorieVisiteur:"Toutes", pendingActionAfterAuth:null,
       photoProfilCreateur:"", pieceJustificativeCreateur:"", logoNouvelleBoutique:"", imageNouvelItem:"", imageEditionItem:"",
       filtreVerifieesSeulement:false, notifCount:0, notificationsLog:[], seenMessageIds:{}, activeChat:null, chatMessages:[], chatPollTimer:null, pendingAttachment:null,
@@ -963,6 +1005,195 @@
       selectValues:{loginProfil:"boutique",livEngin:"Moto",assignLivreurIdx:"",catCategorie:"Maison",editCategorie:"Maison"},
       selection:{"cat-public":"true","edit-public":"true","vente-canal":"wave","membre-role":"catalogue_only","edit-membre-role":"catalogue_only"}
     };
+
+    /* --- ABONNEMENT MENSUEL 3 500 FCFA (LIVREURS & CRÉATEURS) --- */
+    function getSubRecord(typeProfil, dossier) {
+      const tel = normalizePhoneDigits(dossier?.telephone || "");
+      const id = String(dossier?.id_livreur || dossier?.id_createur || tel || dossier?.nom_complet || "").trim();
+      const keys = [`${typeProfil}_${id}`, `${typeProfil}_${tel}`, tel].filter(Boolean);
+      for (const k of keys) {
+        if (state.proSubs[k]) return state.proSubs[k];
+      }
+      return null;
+    }
+
+    function estAbonnementMensuelActif(typeProfil, dossier) {
+      if (!dossier) return false;
+      const now = Date.now();
+      const rec = getSubRecord(typeProfil, dossier);
+      if (rec && Number(rec.expire_at || 0) > now) return true;
+
+      const rawExp = dossier.abonnement_expire_at || dossier.date_expiration_abonnement || dossier.abonnement_expiration || "";
+      if (rawExp) {
+        const expTs = typeof rawExp === "number" ? rawExp : Date.parse(rawExp);
+        if (!isNaN(expTs) && expTs > now) return true;
+        if (!isNaN(expTs) && expTs <= now) return false;
+      }
+
+      const flag = dossier.abonnement_actif ?? dossier.abonnement_paye ?? dossier.est_abonne ?? dossier.abonnement_3500;
+      if (flag === true || ["true","1","oui","actif","active","paye","payé"].includes(String(flag ?? "").trim().toLowerCase())) {
+        return true;
+      }
+      return false;
+    }
+
+    function getDateExpirationLabel(typeProfil, dossier) {
+      const rec = getSubRecord(typeProfil, dossier);
+      const ts = rec?.expire_at ? Number(rec.expire_at) : (dossier?.abonnement_expire_at ? Date.parse(dossier.abonnement_expire_at) : 0);
+      if (!ts || isNaN(ts)) return "";
+      return new Date(ts).toLocaleDateString("fr-FR");
+    }
+
+    async function activerAbonnementMensuelPro(typeProfil, dossier, dureeJours = CONFIG.ABONNEMENT_PRO_DUREE_JOURS) {
+      const tel = normalizePhoneDigits(dossier?.telephone || "");
+      const id = String(dossier?.id_livreur || dossier?.id_createur || tel || dossier?.nom_complet || "").trim();
+      const expireAt = Date.now() + Number(dureeJours || 30) * 24 * 60 * 60 * 1000;
+      const record = {
+        type_dossier: typeProfil,
+        id_dossier: id,
+        telephone: tel,
+        montant_fcfa: CONFIG.ABONNEMENT_PRO_MENSUEL_FCFA,
+        expire_at: expireAt,
+        date_expiration: new Date(expireAt).toISOString(),
+        actif: true
+      };
+      if (id) state.proSubs[`${typeProfil}_${id}`] = record;
+      if (tel) { state.proSubs[`${typeProfil}_${tel}`] = record; state.proSubs[tel] = record; }
+      saveJsonStorage(CONFIG.SUBS_KEY, state.proSubs);
+
+      if (dossier) {
+        dossier.abonnement_actif = true;
+        dossier.abonnement_expire_at = record.date_expiration;
+      }
+      if (state.compte && normalizePhoneDigits(state.compte.telephone) === tel) {
+        state.compte.abonnement_actif = true;
+        state.compte.abonnement_expire_at = record.date_expiration;
+        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ sessionType: state.sessionType, compte: state.compte }));
+      }
+
+      try {
+        await API.activerAbonnementPro({
+          type_dossier: typeProfil,
+          id_dossier: id,
+          telephone: tel,
+          montant_fcfa: CONFIG.ABONNEMENT_PRO_MENSUEL_FCFA,
+          duree_jours: dureeJours,
+          expire_at: record.date_expiration
+        });
+      } catch (e) {}
+
+      renderCreateursListe();
+      renderLivreursListe();
+      renderAdminDossiers();
+      renderProfilAbonnementPro();
+      showToast(`Abonnement mensuel (3 500 FCFA) activé jusqu'au ${new Date(expireAt).toLocaleDateString("fr-FR")} !`);
+    }
+
+    function renderProfilAbonnementPro() {
+      const sec = $("espace-pro-abonnement"), card = $("carte-profil-abonnement-pro");
+      if (!sec || !card || !state.compte) return;
+      const isLiv = state.sessionType === "livreur" || String(state.compte.role_membre||"") === "livreur";
+      const isCr = state.sessionType === "createur" || String(state.compte.role_membre||"") === "createur";
+      if (!isLiv && !isCr) { sec.classList.add("hidden"); return; }
+
+      const typeProfil = isLiv ? "livreur" : "createur";
+      const dossier = isLiv
+        ? (state.livreurs.find(d => normalizePhoneDigits(d.telephone) === normalizePhoneDigits(state.compte.telephone)) || state.livreurProfil || state.compte)
+        : (state.createurs.find(d => normalizePhoneDigits(d.telephone) === normalizePhoneDigits(state.compte.telephone)) || state.createurProfil || state.compte);
+
+      const actif = estAbonnementMensuelActif(typeProfil, dossier);
+      const expDate = getDateExpirationLabel(typeProfil, dossier);
+      const nomAff = dossier.nom_complet || state.compte.nom_complet || state.compte.nom_activite || (isLiv ? "Livreur" : "Créateur");
+      const zoneAff = dossier.zone || state.compte.zone || "";
+      const avatarSrc = dossier.photo_profil_img || dossier.photo_profil || dossier.photo_complete_img || "";
+
+      card.innerHTML = `
+        <div class="section-header-row">
+          <div class="profile-head-row">
+            ${avatarSrc ? `<img src="${escapeHtml(avatarSrc)}" class="profile-avatar" alt="" />` : `<div class="profile-avatar-placeholder">${isLiv?"LV":"CR"}</div>`}
+            <div>
+              <h3>${escapeHtml(nomAff)}</h3>
+              <div style="font-size:.76rem;color:var(--muted);">${isLiv?"Profil Livreur":"Profil Créateur de boutique"}${zoneAff?` • 📍 ${escapeHtml(zoneAff)}`:""}</div>
+            </div>
+          </div>
+          ${actif ? `<span class="badge badge-paye">✓ Abonnement actif</span>` : `<span class="expired-pill">🔒 Profil verrouillé</span>`}
+        </div>
+        ${actif
+          ? `<div class="info-banner"><strong>Visibilité publique active :</strong> votre profil est visible par les clients et les boutiques${expDate?` (valable jusqu'au <strong>${escapeHtml(expDate)}</strong>)`:""}.</div>`
+          : `<div class="warn-banner"><strong>Profil masqué au public :</strong> tant que votre abonnement mensuel de <strong>3 500 FCFA</strong> n'est pas souscrit ou est expiré, votre profil est masqué pour le public et personne ne peut vous voir ni entrer en contact avec vous.</div>`
+        }
+        <div style="font-size:.84rem;margin-bottom:10px;">
+          <strong>Abonnement mensuel :</strong> ${formatMontant(CONFIG.ABONNEMENT_PRO_MENSUEL_FCFA)} / mois
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary btn-sm" href="${CONFIG.WAVE_ABONNEMENT_PRO_URL}" target="_blank" rel="noopener">💳 Payer l'abonnement (3 500 FCFA) sur Wave</a>
+          <button type="button" class="btn btn-success btn-sm" onclick="activerAbonnementMensuelPro('${typeProfil}', null, ${CONFIG.ABONNEMENT_PRO_DUREE_JOURS})">✓ J'ai payé les 3 500 FCFA (Activer 30j)</button>
+        </div>
+      `;
+      sec.classList.remove("hidden");
+    }
+
+    /* --- POUCES DE NOTATION (BON / MAUVAIS) --- */
+    function getPoucesKey(categorie, nomOuId) {
+      return `${categorie}__${String(nomOuId || "").trim().toLowerCase()}`;
+    }
+
+    function getPoucesCounts(categorie, nomOuId, itemObj = null) {
+      const k = getPoucesKey(categorie, nomOuId);
+      const local = state.poucesData[k] || {};
+      const baseUp = Number(itemObj?.pouces_haut ?? itemObj?.likes ?? itemObj?.nb_bon ?? 0) || 0;
+      const baseDown = Number(itemObj?.pouces_bas ?? itemObj?.dislikes ?? itemObj?.nb_mauvais ?? 0) || 0;
+      return {
+        up: Number(local.up ?? baseUp) || 0,
+        down: Number(local.down ?? baseDown) || 0,
+        userVote: local.userVote || ""
+      };
+    }
+
+    async function voterPouce(categorie, nomOuId, sens, itemObj = null) {
+      const k = getPoucesKey(categorie, nomOuId);
+      const cur = getPoucesCounts(categorie, nomOuId, itemObj);
+      let up = cur.up;
+      let down = cur.down;
+      let nextVote = "";
+
+      if (cur.userVote === sens) {
+        if (sens === "up") up = Math.max(0, up - 1);
+        else down = Math.max(0, down - 1);
+        nextVote = "";
+      } else {
+        if (cur.userVote === "up") up = Math.max(0, up - 1);
+        if (cur.userVote === "down") down = Math.max(0, down - 1);
+        if (sens === "up") { up += 1; nextVote = "up"; }
+        else { down += 1; nextVote = "down"; }
+      }
+
+      state.poucesData[k] = { up, down, userVote: nextVote };
+      saveJsonStorage(CONFIG.RATINGS_KEY, state.poucesData);
+
+      try {
+        await API.noterProfil({ categorie_profil: categorie, profil_id: nomOuId, vote: nextVote || "annule", pouces_haut: up, pouces_bas: down });
+      } catch (e) {}
+
+      renderCreateursListe();
+      renderLivreursListe();
+      renderVisiteurBoutiques();
+      renderArticlesAccueil();
+      renderVisiteurArticles();
+      showToast(nextVote === "up" ? "👍 Avis positif enregistré" : nextVote === "down" ? "👎 Avis négatif enregistré" : "Vote retiré");
+    }
+
+    function renderPoucesHtml(categorie, nomOuId, itemObj = null) {
+      const c = getPoucesCounts(categorie, nomOuId, itemObj);
+      const safeCat = escapeHtml(categorie);
+      const safeId = escapeHtml(nomOuId);
+      return `
+        <div class="thumb-rating-row" onclick="event.stopPropagation()">
+          <button type="button" class="thumb-btn ${c.userVote==="up"?"active-up":""}" title="Bon avis" onclick="voterPouce('${safeCat}','${safeId}','up')">👍 <span>${c.up}</span></button>
+          <button type="button" class="thumb-btn ${c.userVote==="down"?"active-down":""}" title="Mauvais avis" onclick="voterPouce('${safeCat}','${safeId}','down')">👎 <span>${c.down}</span></button>
+        </div>
+      `;
+    }
 
     const ouvrirModale = id => $(id)?.classList.remove("hidden");
     const fermerModale = id => $(id)?.classList.add("hidden");
@@ -1007,7 +1238,7 @@
       if (state.sessionType === "visiteur") {
         localStorage.removeItem(CONFIG.STORAGE_KEY);
         state.sessionType = "boutique"; state.compte = null;
-        ["espace-visiteur","espace-vendeur","espace-vandooz-admin","btn-deconnexion"].forEach(fermerModale);
+        ["espace-visiteur","espace-vendeur","espace-vandooz-admin","espace-pro-abonnement","btn-deconnexion"].forEach(fermerModale);
         mettreAJourVisibilitePiedVisiteur();
       }
       fermerModale("vue-client");
@@ -1081,20 +1312,25 @@
     const ouvrirModaleCompteVisiteur = (cb=null, msg="") => afficherFormulaireInscriptionSurPage(cb, msg);
 
     async function enregistrerSessionVisiteur(nom, tel, pin = "") {
-      const nomClean = String(nom||"").trim(), telClean = normalizePhoneDigits(tel||"");
+      const nomClean = String(nom||"").trim(), telClean = normalizePhoneDigits(tel||""), pinClean = String(pin||"").trim() || "0000";
       if (!nomClean || !telClean) { showToast("Nom et numéro de téléphone requis pour créer votre compte."); return false; }
-      let compteVisiteur = { id_compte:"VIS-"+telClean, nom_complet:nomClean, nom_activite:nomClean, telephone:telClean, role_membre:"visiteur" };
+
+      let compteVisiteur = { id_compte:"VIS-"+telClean, nom_complet:nomClean, nom_activite:nomClean, telephone:telClean, pin:pinClean, role_membre:"visiteur" };
+      state.visiteursRegistry[telClean] = { nom_complet:nomClean, telephone:telClean, pin:pinClean };
+      saveJsonStorage(CONFIG.VISITORS_KEY, state.visiteursRegistry);
+
       try {
-        const res = await API.inscrireVisiteur({ nom_complet:nomClean, telephone:telClean, pin:pin||"0000", role_membre:"visiteur" });
-        if (res?.compte) compteVisiteur = Object.assign({}, compteVisiteur, res.compte, { role_membre:"visiteur" });
+        const res = await API.inscrireVisiteur({ nom_complet:nomClean, telephone:telClean, pin:pinClean, role_membre:"visiteur" });
+        if (res?.compte) compteVisiteur = Object.assign({}, compteVisiteur, res.compte, { pin:pinClean, role_membre:"visiteur" });
       } catch (e) {}
+
       localStorage.setItem("vandooz_client_nom", nomClean);
       localStorage.setItem("vandooz_client_tel", telClean);
       localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ sessionType:"visiteur", compte:compteVisiteur }));
       state.sessionType = "visiteur"; state.compte = compteVisiteur;
       fermerModale("banniere-action-requise-auth");
       $("portail-vendeur")?.classList.remove("highlight-auth");
-      ["section-accueil-public","espace-vendeur","espace-vandooz-admin"].forEach(fermerModale);
+      ["section-accueil-public","espace-vendeur","espace-vandooz-admin","espace-pro-abonnement"].forEach(fermerModale);
       ["espace-visiteur","btn-deconnexion"].forEach(ouvrirModale);
       mettreAJourVisibilitePiedVisiteur(); afficherHeaderCompte();
       await Promise.all([chargerAccueilPublic(), chargerCreateursEtLivreurs()]);
@@ -1152,6 +1388,7 @@
           </div>
           ${estBoutiqueVerifiee(b.est_verifie)?`<div style="margin-bottom:4px;"><span class="verified-pill">✔ Vérifiée</span></div>`:""}
           ${b.adresse?`<div style="font-size:.7rem;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">📍 ${escapeHtml(b.adresse)}</div>`:""}
+          ${renderPoucesHtml("boutique", b.nom_activite, b)}
         </div>`).join("");
     }
 
@@ -1182,6 +1419,7 @@
             <div class="shop-title">${escapeHtml(it.titre)}</div>
             ${it.description?`<div class="shop-desc">${escapeHtml(it.description)}</div>`:""}
             <div class="shop-seller-row">${logoMini}<span class="shop-seller">${escapeHtml(it.nom_activite||"Boutique")}</span>${verifMini}</div>
+            ${renderPoucesHtml("boutique", it.nom_activite || "Boutique", it)}
             <div class="shop-footer"><div class="shop-price">${formatMontant(it.prix_unitaire)}</div>${btnBoutique}</div>
           </div>
         </div>`;
@@ -1233,6 +1471,8 @@
 
       boxLiv.innerHTML = !livs.length ? `<p style="color:var(--muted);font-size:.84rem;">Aucun dossier livreur.</p>` : livs.map(lv => {
         const idDossier = lv.id_livreur || lv.telephone || lv.nom_complet, verifie = estApprouveParAdmin(lv.est_verifie ?? lv.verifie_admin);
+        const aboActif = estAbonnementMensuelActif("livreur", lv);
+        const expStr = getDateExpirationLabel("livreur", lv);
         const avatarSrc = lv.photo_profil_img || lv.photo_complete_img || "";
         const docs = [["Profil",lv.photo_profil_img],["Pièce d'identité",lv.piece_identite_img],["Photo complète",lv.photo_complete_img],["Permis",lv.permis_img],["Carte grise",lv.carte_grise_img],["Avant",lv.photo_avant_img],["Arrière",lv.photo_arriere_img],["Gauche",lv.photo_gauche_img],["Droite",lv.photo_droite_img],["Intérieur",lv.photo_interieur_img]].filter(([,img])=>Boolean(img));
         return `<div class="list-item">
@@ -1240,33 +1480,43 @@
             <div class="profile-head-row">${avatarSrc?`<img src="${escapeHtml(avatarSrc)}" class="profile-avatar" alt="" />`:`<div class="profile-avatar-placeholder">LV</div>`}
               <div><strong>${escapeHtml(lv.nom_complet||"Livreur")}</strong><div style="font-size:.74rem;color:var(--muted);">📍 ${escapeHtml(lv.zone||"")} • Tél : ${escapeHtml(formaterTelephoneAffiche(lv.telephone||""))}</div></div>
             </div>
-            ${verifie?`<span class="verified-pill">✔ Vérifié (Approuvé)</span>`:`<span class="pending-pill">⏳ En attente approbation</span>`}
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              ${verifie?`<span class="verified-pill">✔ Vérifié</span>`:`<span class="pending-pill">⏳ Non vérifié</span>`}
+              ${aboActif?`<span class="badge badge-paye">Abonné 3 500 FCFA${expStr?` (${expStr})`:""}</span>`:`<span class="expired-pill">🔒 Abonnement inactif / expiré</span>`}
+            </div>
           </div>
           <div style="font-size:.8rem;margin:6px 0;"><strong>Engin :</strong> ${escapeHtml(lv.type_engin||"Non précisé")}</div>
           ${docs.length?`<div class="docs-gallery">${docs.map(([l,i])=>`<div class="doc-thumb-card"><img src="${escapeHtml(i)}" alt="${escapeHtml(l)}" loading="lazy" /><span>${escapeHtml(l)}</span></div>`).join("")}</div>`:`<p style="font-size:.76rem;color:var(--muted);margin-top:6px;">Aucune pièce jointe enregistrée.</p>`}
           <div class="btn-row">
             ${!verifie?`<button type="button" class="btn btn-success btn-sm" onclick="basculerApprobationDossier('livreur','${escapeHtml(idDossier)}',true)">✓ Approuver (Badge vérifié)</button>`:`<button type="button" class="btn btn-danger-outline btn-sm" onclick="basculerApprobationDossier('livreur','${escapeHtml(idDossier)}',false)">✕ Retirer badge vérifié</button>`}
+            <button type="button" class="btn btn-primary btn-sm" onclick="activerAbonnementMensuelPro('livreur', {id_livreur:'${escapeHtml(idDossier)}',telephone:'${escapeHtml(lv.telephone||"")}',nom_complet:'${escapeHtml(lv.nom_complet||"")}'}, 30)">💳 Activer abonnement 3 500 FCFA (30j)</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="appelerDirectementNumero('${escapeHtml(lv.telephone||"")}','${escapeHtml(lv.nom_complet||"ce livreur")}')">📞 Appeler</button>
-            <button type="button" class="btn btn-primary btn-sm" onclick="exigerCompteVisiteurAvantAction(()=>ouvrirChatInterlocuteur('livreur','${escapeHtml(idDossier)}','${escapeHtml(lv.nom_complet||"Livreur")}','${escapeHtml(lv.telephone||"")}','','${escapeHtml(avatarSrc)}'))">💬 Écrire au livreur</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="exigerCompteVisiteurAvantAction(()=>ouvrirChatInterlocuteur('livreur','${escapeHtml(idDossier)}','${escapeHtml(lv.nom_complet||"Livreur")}','${escapeHtml(lv.telephone||"")}','','${escapeHtml(avatarSrc)}'))">💬 Écrire au livreur</button>
           </div></div>`;
       }).join("");
 
       boxCr.innerHTML = !crs.length ? `<p style="color:var(--muted);font-size:.84rem;">Aucun dossier créateur.</p>` : crs.map(cr => {
         const idDossier = cr.id_createur || cr.telephone || cr.nom_complet, verifie = estApprouveParAdmin(cr.est_verifie ?? cr.verifie_admin);
+        const aboActif = estAbonnementMensuelActif("createur", cr);
+        const expStr = getDateExpirationLabel("createur", cr);
         return `<div class="list-item">
           <div class="list-item-header">
             <div class="profile-head-row">${cr.photo_profil?`<img src="${escapeHtml(cr.photo_profil)}" class="profile-avatar" alt="" />`:`<div class="profile-avatar-placeholder">CR</div>`}
               <div><strong>${escapeHtml(cr.nom_complet||"Créateur")}</strong><div style="font-size:.74rem;color:var(--muted);">📍 ${escapeHtml(cr.zone||"")} • Tél : ${escapeHtml(formaterTelephoneAffiche(cr.telephone||""))}</div></div>
             </div>
-            ${verifie?`<span class="verified-pill">✔ Vérifié (Approuvé)</span>`:`<span class="pending-pill">⏳ En attente approbation</span>`}
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              ${verifie?`<span class="verified-pill">✔ Vérifié</span>`:`<span class="pending-pill">⏳ Non vérifié</span>`}
+              ${aboActif?`<span class="badge badge-paye">Abonné 3 500 FCFA${expStr?` (${expStr})`:""}</span>`:`<span class="expired-pill">🔒 Abonnement inactif / expiré</span>`}
+            </div>
           </div>
           ${cr.bio?`<p style="font-size:.8rem;color:#334155;margin:6px 0;">${escapeHtml(cr.bio)}</p>`:""}
           <div style="font-size:.8rem;"><strong>Création :</strong> ${formatMontant(cr.tarif_creation||0)} • <strong>Gestion :</strong> ${formatMontant(cr.tarif_gestion_mensuel||0)}/mois</div>
           ${cr.piece_justificative?`<div class="docs-gallery"><div class="doc-thumb-card"><img src="${escapeHtml(cr.piece_justificative)}" alt="Dossier" loading="lazy" /><span>Dossier / Pièce</span></div></div>`:""}
           <div class="btn-row">
             ${!verifie?`<button type="button" class="btn btn-success btn-sm" onclick="basculerApprobationDossier('createur','${escapeHtml(idDossier)}',true)">✓ Approuver (Badge vérifié)</button>`:`<button type="button" class="btn btn-danger-outline btn-sm" onclick="basculerApprobationDossier('createur','${escapeHtml(idDossier)}',false)">✕ Retirer badge vérifié</button>`}
+            <button type="button" class="btn btn-primary btn-sm" onclick="activerAbonnementMensuelPro('createur', {id_createur:'${escapeHtml(idDossier)}',telephone:'${escapeHtml(cr.telephone||"")}',nom_complet:'${escapeHtml(cr.nom_complet||"")}'}, 30)">💳 Activer abonnement 3 500 FCFA (30j)</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="appelerDirectementNumero('${escapeHtml(cr.telephone||"")}','${escapeHtml(cr.nom_complet||"ce créateur")}')">📞 Appeler</button>
-            <button type="button" class="btn btn-primary btn-sm" onclick="exigerCompteVisiteurAvantAction(()=>ouvrirChatInterlocuteur('createur','${escapeHtml(idDossier)}','${escapeHtml(cr.nom_complet||"Créateur")}','${escapeHtml(cr.telephone||"")}','','${escapeHtml(cr.photo_profil||"")}'))">💬 Écrire au créateur</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="exigerCompteVisiteurAvantAction(()=>ouvrirChatInterlocuteur('createur','${escapeHtml(idDossier)}','${escapeHtml(cr.nom_complet||"Créateur")}','${escapeHtml(cr.telephone||"")}','','${escapeHtml(cr.photo_profil||"")}'))">💬 Écrire au créateur</button>
           </div></div>`;
       }).join("");
     }
@@ -1303,7 +1553,11 @@
         <div class="detail-shop-box">
           <div class="profile-head-row" style="min-width:0;">
             ${logoBoutique?`<img src="${escapeHtml(logoBoutique)}" class="profile-avatar" alt="" />`:`<div class="profile-avatar-placeholder">VZ</div>`}
-            <div style="min-width:0;"><strong style="display:block;font-size:.86rem;">${escapeHtml(nomBoutique)}</strong>${adresseBoutique?`<span style="font-size:.74rem;color:var(--muted);display:block;">📍 ${escapeHtml(adresseBoutique)}</span>`:""}</div>
+            <div style="min-width:0;">
+              <strong style="display:block;font-size:.86rem;">${escapeHtml(nomBoutique)}</strong>
+              ${adresseBoutique?`<span style="font-size:.74rem;color:var(--muted);display:block;">📍 ${escapeHtml(adresseBoutique)}</span>`:""}
+              ${renderPoucesHtml("boutique", nomBoutique, prod)}
+            </div>
           </div>
           <button type="button" class="btn btn-outline btn-sm" style="width:auto;" onclick="appelerDirectementNumero('${escapeHtml(telRaw)}','${escapeHtml(nomBoutique)}')">📞 ${escapeHtml(telRaw?formaterTelephoneAffiche(telRaw):"Appeler")}</button>
         </div>
@@ -1314,7 +1568,7 @@
       ouvrirModale("modal-detail-produit");
     }
 
-    function sauvegarderPanier() { localStorage.setItem(CONFIG.CART_KEY, JSON.stringify(state.panier||[])); mettreAJourBadgePanier(); }
+    function sauvegarderPanier() { saveJsonStorage(CONFIG.CART_KEY, state.panier||[]); mettreAJourBadgePanier(); }
     function mettreAJourBadgePanier() {
       const totalQty = (state.panier||[]).reduce((a,i)=>a+Number(i.quantite||1),0), badge = $("badge-panier-count");
       if (!badge) return;
@@ -1437,12 +1691,33 @@
       if (afficherToast) showToast("🔔 Cloche Vandooz activée !");
     }
 
-    function ajouterNotificationRecue(titre, texte, threadKey="support_vandooz", shopId="", interlocuteurNom="Client", telephone="") {
+    function getNotifFingerprint(n) {
+      return `${String(n.threadKey||"")}|${String(n.titre||"")}|${String(n.texte||"")}`;
+    }
+
+    function ajouterNotificationRecue(titre, texte, threadKey="support_vandooz", shopId="", interlocuteurNom="Client", telephone="", msgId="") {
+      const fp = msgId || getNotifFingerprint({ titre, texte, threadKey });
+      if (state.deletedMsgs.includes(fp)) return;
       state.notifCount += 1;
-      state.notificationsLog.unshift({ titre, texte, threadKey, shopId, interlocuteurNom, telephone, heure:new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}) });
+      state.notificationsLog.unshift({ id: fp, titre, texte, threadKey, shopId, interlocuteurNom, telephone, heure:new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}) });
       const badge = $("badge-notif-count");
       if (badge) { badge.textContent = String(state.notifCount); badge.classList.remove("hidden"); }
       renderNotificationsListe(); sonnerClocheFort(false);
+    }
+
+    async function supprimerNotificationRecue(idx) {
+      const n = state.notificationsLog[idx];
+      if (!n) return;
+      if (!confirm("Supprimer ce message reçu ?")) return;
+      const fp = n.id || getNotifFingerprint(n);
+      if (!state.deletedMsgs.includes(fp)) {
+        state.deletedMsgs.push(fp);
+        saveJsonStorage(CONFIG.DELETED_MSGS_KEY, state.deletedMsgs);
+      }
+      state.notificationsLog.splice(idx, 1);
+      try { await API.supprimerMessage({ id_message: n.id, thread_key: n.threadKey, texte: n.texte }); } catch (e) {}
+      renderNotificationsListe();
+      showToast("Message supprimé");
     }
 
     function ouvrirDiscussionDepuisNotif(idx) {
@@ -1459,7 +1734,10 @@
       if (el) el.innerHTML = !state.notificationsLog.length ? `<p style="color:var(--muted);font-size:.84rem;">Aucun message reçu pour le moment.</p>` : state.notificationsLog.map((n,idx)=>`
         <div class="list-item"><div class="list-item-header"><strong>${escapeHtml(n.titre)}</strong><span class="badge badge-nouvelle">${escapeHtml(n.heure)}</span></div>
         <div style="font-size:.82rem;color:#334155;margin-bottom:6px;">${escapeHtml(n.texte)}</div>
-        <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirDiscussionDepuisNotif(${idx})">Répondre dans l'application</button></div>`).join("");
+        <div class="btn-row" style="margin-top:0;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirDiscussionDepuisNotif(${idx})">Répondre dans l'application</button>
+          <button type="button" class="btn btn-danger-outline btn-sm" onclick="supprimerNotificationRecue(${idx})">🗑️ Supprimer</button>
+        </div></div>`).join("");
     }
     function ouvrirModaleNotifications() { state.notifCount = 0; fermerModale("badge-notif-count"); renderNotificationsListe(); ouvrirModale("modal-notifications"); }
 
@@ -1484,11 +1762,11 @@
 
           if (concerneMaBoutique && expNom !== myName) {
             state.seenMessageIds[msgKey] = true;
-            ajouterNotificationRecue(`💬 Message pour ${state.compte?.nom_activite||"Boutique"} — ${expNom}`, m.texte||"Nouveau message reçu", m.thread_key, state.compte?.id_compte||"", expNom, state.compte?.telephone||"");
+            ajouterNotificationRecue(`💬 Message pour ${state.compte?.nom_activite||"Boutique"} — ${expNom}`, m.texte||"Nouveau message reçu", m.thread_key, state.compte?.id_compte||"", expNom, state.compte?.telephone||"", msgKey);
             if (state.activeChat && String(state.activeChat.threadKey||"").toLowerCase()===tKey) await rafraichirMessagesChat(false);
           } else if (estReponseAdmin) {
             state.seenMessageIds[msgKey] = true;
-            ajouterNotificationRecue(`🛡️ Réponse de l'équipe Vandooz`, m.texte||"L'équipe Vandooz vous a répondu", m.thread_key, "SUPPORT", "Équipe Vandooz", "");
+            ajouterNotificationRecue(`🛡️ Réponse de l'équipe Vandooz`, m.texte||"L'équipe Vandooz vous a répondu", m.thread_key, "SUPPORT", "Équipe Vandooz", "", msgKey);
             if (state.activeChat && String(state.activeChat.threadKey||"").toLowerCase()===tKey) await rafraichirMessagesChat(false);
           }
         }
@@ -1532,7 +1810,7 @@
       if (!el) return;
       const articles = state.reglement?.length ? state.reglement : [
         {titre:"1. Objet de la plateforme Vandooz",contenu:"Vandooz met en relation acheteurs, boutiques, créateurs de boutiques et livreurs vérifiés. Chaque boutique est responsable de la conformité et de la disponibilité de ses articles."},
-        {titre:"2. Promotions, abonnements & validation",contenu:"Les demandes de promotion et d'abonnement sont enregistrées et vérifiées par l'administration Vandooz."},
+        {titre:"2. Abonnement mensuel livreurs & créateurs (3 500 FCFA)",contenu:"Tout profil livreur ou créateur de boutique reste masqué au public tant que son abonnement mensuel de 3 500 FCFA n'est pas actif ou lorsqu'il est expiré."},
         {titre:"3. Livreurs, créateurs & badge vérifié",contenu:"Les pièces justificatives et photos sont réservées à Vandooz Admin (DG / Chef d'agence). Le badge vérifié est attribué uniquement après approbation manuelle."},
         {titre:"4. Confidentialité des échanges",contenu:"Les échanges entre un client et une boutique sont privés et accessibles à la boutique concernée."}
       ];
@@ -1743,6 +2021,7 @@
           await chargerAnnoncesEtReglement(); await verifierNouveauxMessagesEntrants();
           if (state.compte && state.sessionType==="admin") await chargerCreateursEtLivreurs();
           else if (state.compte && estVisiteurConnecte()) { await Promise.all([chargerAccueilPublic(), chargerCreateursEtLivreurs()]); renderVisiteurSpace(); }
+          else if (state.compte && ["livreur","createur"].includes(state.sessionType)) { await chargerCreateursEtLivreurs(); renderProfilAbonnementPro(); }
           else if (state.compte) await Promise.all([chargerTout(), chargerCreateursEtLivreurs()]);
           else await Promise.all([chargerAccueilPublic(), chargerCreateursEtLivreurs()]);
           showToast("Données actualisées");
@@ -1776,7 +2055,9 @@
 
     function ouvrirModaleAssignerLivreur(idCommande) {
       $("assign-id-commande").value = idCommande; $("assign-tarif-livraison").value = ""; state.selectValues.assignLivreurIdx = "";
-      const opts = [{value:"",label:"-- Sélectionner un livreur --"}].concat((state.livreurs||[]).map((lv,idx)=>({value:String(idx),label:`${lv.nom_complet||"Livreur"}${lv.zone?` (${lv.zone})`:""}${lv.type_engin?` • ${lv.type_engin}`:""}`})));
+      const actifs = (state.livreurs||[]).filter(lv => estAbonnementMensuelActif("livreur", lv));
+      const opts = [{value:"",label:"-- Sélectionner un livreur abonné --"}].concat(actifs.map((lv,idx)=>({value:String(idx),label:`${lv.nom_complet||"Livreur"}${lv.zone?` (${lv.zone})`:""}${lv.type_engin?` • ${lv.type_engin}`:""}`})));
+      state.__assignableLivreurs = actifs;
       initCustomSelect("vs-assign-livreur","assignLivreurIdx",opts,""); ouvrirModale("modal-assigner-livreur");
     }
 
@@ -1784,7 +2065,7 @@
       const idCommande = $("assign-id-commande").value.trim(), idxRaw = state.selectValues.assignLivreurIdx, tarifLivraison = Number($("assign-tarif-livraison").value||0);
       if (!idCommande) return showToast("Commande introuvable.");
       if (idxRaw==="" || idxRaw===undefined) return showToast("Choisis un livreur.");
-      const lv = state.livreurs[Number(idxRaw)];
+      const lv = (state.__assignableLivreurs || state.livreurs)[Number(idxRaw)];
       if (!lv) return showToast("Livreur introuvable.");
       try {
         showToast("Assignation en cours...");
@@ -1827,13 +2108,15 @@
     async function handleCreerProfilCreateur() {
       const nom=$("cr-nom").value.trim(), tel=normalizePhoneDigits($("cr-tel").value.trim()), pin=$("cr-pin").value.trim(), zone=$("cr-zone").value.trim();
       if (!nom || !tel || !pin || !zone) return showToast("Nom, téléphone, PIN et zone requis.");
+      const payload = { nom_complet:nom, telephone:tel, pin, zone, tarif_creation:Number($("cr-tarif-creation").value||0), tarif_gestion_mensuel:Number($("cr-tarif-gestion").value||0), bio:$("cr-bio").value.trim(), photo_profil:state.photoProfilCreateur||"", piece_justificative:state.pieceJustificativeCreateur||"", est_verifie:false, verifie_admin:false, abonnement_actif:false };
       try {
-        await API.inscrireCreateur({ nom_complet:nom, telephone:tel, pin, zone, tarif_creation:Number($("cr-tarif-creation").value||0), tarif_gestion_mensuel:Number($("cr-tarif-gestion").value||0), bio:$("cr-bio").value.trim(), photo_profil:state.photoProfilCreateur||"", piece_justificative:state.pieceJustificativeCreateur||"", est_verifie:false, verifie_admin:false });
-        showToast("Profil Créateur soumis (en attente d'approbation Vandooz Admin).");
-        state.photoProfilCreateur = ""; state.pieceJustificativeCreateur = "";
-        ["prev-cr-photo","prev-cr-piece","form-inscription-createur"].forEach(fermerModale);
-        chargerCreateursEtLivreurs();
-      } catch (err) { showToast("Erreur : " + err.message); }
+        await API.inscrireCreateur(payload);
+      } catch (err) {}
+      state.createurs.unshift(Object.assign({ id_createur:"CR-"+tel }, payload));
+      showToast("Profil Créateur créé ! Connectez-vous pour régler votre abonnement mensuel de 3 500 FCFA et activer votre visibilité publique.");
+      state.photoProfilCreateur = ""; state.pieceJustificativeCreateur = "";
+      ["prev-cr-photo","prev-cr-piece","form-inscription-createur"].forEach(fermerModale);
+      renderCreateursListe(); renderAdminDossiers();
     }
 
     async function handleCreerProfilLivreur() {
@@ -1841,25 +2124,53 @@
       if (!nom || !tel || !pin || !zone) return showToast("Nom, téléphone, PIN et zone requis.");
       if (!d.photo_profil) return showToast("La photo de profil (une photo de vous) est obligatoire.");
       for (const [k, label] of [...DOCS_LIVREUR_1, ...DOCS_LIVREUR_2]) if (!d[k]) return showToast(`Photo manquante : ${label.replace(/^\d+\.\s*|\s*\*$/g,"")}.`);
+      const payload = { nom_complet:nom, telephone:tel, pin, zone, type_engin:state.selectValues.livEngin||"Moto", est_verifie:false, verifie_admin:false, abonnement_actif:false, photo_profil_img:d.photo_profil, piece_identite_img:d.piece_identite, photo_complete_img:d.photo_complete, permis_img:d.permis, carte_grise_img:d.carte_grise, photo_avant_img:d.photo_avant, photo_arriere_img:d.photo_arriere, photo_gauche_img:d.photo_gauche, photo_droite_img:d.photo_droite, photo_interieur_img:d.photo_interieur };
       try {
-        await API.inscrireLivreur({ nom_complet:nom, telephone:tel, pin, zone, type_engin:state.selectValues.livEngin||"Moto", est_verifie:false, verifie_admin:false, photo_profil_img:d.photo_profil, piece_identite_img:d.piece_identite, photo_complete_img:d.photo_complete, permis_img:d.permis, carte_grise_img:d.carte_grise, photo_avant_img:d.photo_avant, photo_arriere_img:d.photo_arriere, photo_gauche_img:d.photo_gauche, photo_droite_img:d.photo_droite, photo_interieur_img:d.photo_interieur });
-        showToast("Dossier livreur transmis à Vandooz Admin (approbation requise pour badge vérifié).");
-        fermerModale("form-inscription-livreur"); chargerCreateursEtLivreurs();
-      } catch (err) { showToast("Erreur : " + err.message); }
+        await API.inscrireLivreur(payload);
+      } catch (err) {}
+      state.livreurs.unshift(Object.assign({ id_livreur:"LV-"+tel }, payload));
+      showToast("Profil Livreur créé ! Connectez-vous pour payer votre abonnement mensuel de 3 500 FCFA afin que votre profil apparaisse au public.");
+      fermerModale("form-inscription-livreur");
+      renderLivreursListe(); renderAdminDossiers();
     }
 
     async function chargerCreateursEtLivreurs() {
-      try { const res = await API.getCreateursEtLivreurs(); state.createurs=res.createurs||[]; state.livreurs=res.livreurs||[]; state.transferts=res.transferts||[]; } catch (err) {}
-      renderCreateursListe(); renderLivreursListe(); renderTransfertsListe(); renderAdminDossiers();
+      try {
+        const res = await API.getCreateursEtLivreurs();
+        const srvCr = res.createurs || [];
+        const srvLv = res.livreurs || [];
+        // Préserver les dossiers créés localement si le serveur ne les a pas encore renvoyés
+        const mergeByPhoneOrId = (srvList, localList, idField) => {
+          const map = new Map();
+          srvList.forEach(item => {
+            const k = normalizePhoneDigits(item.telephone) || String(item[idField] || item.nom_complet);
+            map.set(k, item);
+          });
+          localList.forEach(item => {
+            const k = normalizePhoneDigits(item.telephone) || String(item[idField] || item.nom_complet);
+            if (!map.has(k)) map.set(k, item);
+          });
+          return Array.from(map.values());
+        };
+        state.createurs = mergeByPhoneOrId(srvCr, state.createurs, "id_createur");
+        state.livreurs = mergeByPhoneOrId(srvLv, state.livreurs, "id_livreur");
+        state.transferts = res.transferts || [];
+      } catch (err) {}
+      renderCreateursListe(); renderLivreursListe(); renderTransfertsListe(); renderAdminDossiers(); renderProfilAbonnementPro();
     }
 
     function renderCreateursListe() {
       const targets = ["liste-createurs-public","liste-createurs-connecte","liste-createurs-visiteur"].map($).filter(Boolean);
       if (!targets.length) return;
-      const html = !state.createurs.length ? `<p style="color:var(--muted);font-size:.84rem;">Aucun créateur inscrit pour le moment.</p>` : state.createurs.map(cr => `
+      const actifs = (state.createurs || []).filter(cr => estAbonnementMensuelActif("createur", cr));
+      const html = !actifs.length ? `<p style="color:var(--muted);font-size:.84rem;">Aucun créateur avec abonnement actif (3 500 FCFA/mois) disponible pour le moment.</p>` : actifs.map(cr => `
         <div class="list-item"><div class="list-item-header"><div class="profile-head-row">
           ${cr.photo_profil?`<img src="${escapeHtml(cr.photo_profil)}" class="profile-avatar" alt="" />`:`<div class="profile-avatar-placeholder">CR</div>`}
-          <div><strong>${escapeHtml(cr.nom_complet)} ${estApprouveParAdmin(cr.est_verifie??cr.verifie_admin)?`<span class="verified-pill">✔ Créateur vérifié</span>`:""}</strong><div style="font-size:.74rem;color:var(--muted);">📍 ${escapeHtml(cr.zone||"Zone non précisée")}</div></div>
+          <div>
+            <strong>${escapeHtml(cr.nom_complet)} ${estApprouveParAdmin(cr.est_verifie??cr.verifie_admin)?`<span class="verified-pill">✔ Créateur vérifié</span>`:""}</strong>
+            <div style="font-size:.74rem;color:var(--muted);">📍 ${escapeHtml(cr.zone||"Zone non précisée")}</div>
+            ${renderPoucesHtml("createur", cr.nom_complet, cr)}
+          </div>
         </div><span class="badge badge-nouvelle">Créateur</span></div>
         ${cr.bio?`<p style="font-size:.8rem;color:#334155;margin:6px 0;">${escapeHtml(cr.bio)}</p>`:""}
         <div style="font-size:.82rem;"><strong>Création :</strong> ${formatMontant(cr.tarif_creation||0)} • <strong>Gestion :</strong> ${formatMontant(cr.tarif_gestion_mensuel||0)}/mois</div>
@@ -1874,12 +2185,18 @@
       const targets = ["liste-livreurs-public","liste-livreurs-connecte","liste-livreurs-visiteur"].map($).filter(Boolean);
       if (!targets.length) return;
       const q = (($("inp-recherche-livreur-zone")?.value||"")||($("inp-recherche-livreur-connecte")?.value||"")||($("inp-recherche-livreur-visiteur")?.value||"")).trim().toLowerCase();
-      const list = state.livreurs.filter(lv => !q || `${lv.nom_complet||""} ${lv.zone||""} ${lv.type_engin||""}`.toLowerCase().includes(q));
-      const html = !list.length ? `<p style="color:var(--muted);font-size:.84rem;">Aucun livreur trouvé pour cette zone.</p>` : list.map(lv => {
+      const list = (state.livreurs || [])
+        .filter(lv => estAbonnementMensuelActif("livreur", lv))
+        .filter(lv => !q || `${lv.nom_complet||""} ${lv.zone||""} ${lv.type_engin||""}`.toLowerCase().includes(q));
+      const html = !list.length ? `<p style="color:var(--muted);font-size:.84rem;">Aucun livreur actif (abonnement 3 500 FCFA/mois) trouvé pour cette zone.</p>` : list.map(lv => {
         const avatarSrc = lv.photo_profil_img || lv.photo_complete_img || "";
         return `<div class="list-item"><div class="list-item-header"><div class="profile-head-row">
           ${avatarSrc?`<img src="${escapeHtml(avatarSrc)}" class="profile-avatar" alt="" />`:`<div class="profile-avatar-placeholder">LV</div>`}
-          <div><strong>${escapeHtml(lv.nom_complet)} ${estApprouveParAdmin(lv.est_verifie??lv.verifie_admin)?`<span class="verified-pill">✔ Livreur vérifié</span>`:""}</strong><div style="font-size:.76rem;color:#334155;">📍 ${escapeHtml(lv.zone||"")}</div></div>
+          <div>
+            <strong>${escapeHtml(lv.nom_complet)} ${estApprouveParAdmin(lv.est_verifie??lv.verifie_admin)?`<span class="verified-pill">✔ Livreur vérifié</span>`:""}</strong>
+            <div style="font-size:.76rem;color:#334155;">📍 ${escapeHtml(lv.zone||"")}</div>
+            ${renderPoucesHtml("livreur", lv.nom_complet, lv)}
+          </div>
         </div><span class="badge badge-paye">${escapeHtml(lv.type_engin||"Engin")}</span></div>
         <div class="btn-row">
           <button type="button" class="btn btn-outline btn-sm" onclick="appelerDirectementNumero('${escapeHtml(lv.telephone||"")}','${escapeHtml(lv.nom_complet||"ce livreur")}')">📞 Appeler</button>
@@ -1920,6 +2237,9 @@
         mettreAJourVisibilitePiedVisiteur(); afficherHeaderCompte();
         if (state.sessionType === "admin") { ouvrirModale("espace-vandooz-admin"); chargerCreateursEtLivreurs(); }
         else if (estVisiteurConnecte()) { ouvrirModale("espace-visiteur"); Promise.all([chargerAccueilPublic(), chargerCreateursEtLivreurs()]).then(renderVisiteurSpace); }
+        else if (["livreur","createur"].includes(state.sessionType) || ["livreur","createur"].includes(String(state.compte.role_membre||""))) {
+          chargerCreateursEtLivreurs().then(renderProfilAbonnementPro);
+        }
         else { ouvrirModale("espace-vendeur"); chargerTout(); chargerCreateursEtLivreurs(); }
         verifierNouveauxMessagesEntrants(); return;
       }
@@ -1941,19 +2261,56 @@
     async function handleConnexion() {
       const profilType = state.selectValues.loginProfil || "boutique", tel = normalizePhoneDigits($("login-telephone").value.trim()), pin = $("login-pin").value.trim();
       if (!tel || !pin) return showToast("Téléphone et PIN requis.");
+
+      // Reconnexion visiteur fiable (serveur + répertoire local de secours)
+      if (profilType === "visiteur") {
+        let compteVis = null;
+        try {
+          const res = await API.connexionCompte(tel, pin, "visiteur");
+          compteVis = res.compte || null;
+        } catch (err) {
+          const savedVis = state.visiteursRegistry[tel];
+          if (savedVis && (!savedVis.pin || String(savedVis.pin) === String(pin))) {
+            compteVis = { id_compte:"VIS-"+tel, nom_complet:savedVis.nom_complet||"Visiteur", nom_activite:savedVis.nom_complet||"Visiteur", telephone:tel, pin, role_membre:"visiteur" };
+          } else if (localStorage.getItem("vandooz_client_nom") && normalizePhoneDigits(localStorage.getItem("vandooz_client_tel")) === tel) {
+            const nomLoc = localStorage.getItem("vandooz_client_nom");
+            compteVis = { id_compte:"VIS-"+tel, nom_complet:nomLoc, nom_activite:nomLoc, telephone:tel, pin, role_membre:"visiteur" };
+          } else {
+            return showToast("Erreur : " + err.message);
+          }
+        }
+        compteVis.role_membre = "visiteur";
+        compteVis.nom_complet = compteVis.nom_complet || compteVis.nom_activite || "Visiteur";
+        state.visiteursRegistry[tel] = { nom_complet:compteVis.nom_complet, telephone:tel, pin };
+        saveJsonStorage(CONFIG.VISITORS_KEY, state.visiteursRegistry);
+        localStorage.setItem("vandooz_client_nom", compteVis.nom_complet);
+        localStorage.setItem("vandooz_client_tel", tel);
+        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ sessionType:"visiteur", compte:compteVis }));
+        location.reload();
+        return;
+      }
+
       try {
         const res = await API.connexionCompte(tel, pin, profilType), c = res.compte || {};
         if (profilType==="admin") { c.role_membre="admin_dg_agence"; c.nom_activite=c.nom_activite||c.nom_complet||"Vandooz Admin"; }
-        else if (profilType==="visiteur") {
-          c.role_membre="visiteur"; c.nom_complet=c.nom_complet||c.nom_activite||"Visiteur";
-          localStorage.setItem("vandooz_client_nom", c.nom_complet);
-          localStorage.setItem("vandooz_client_tel", tel);
-        }
         else if (profilType==="createur") { state.createurProfil=res.createur||c; c.role_membre="createur"; }
         else if (profilType==="livreur") { state.livreurProfil=res.livreur||c; c.role_membre="livreur"; }
         else if (!c.role_membre) c.role_membre="proprietaire";
         localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ sessionType:profilType, compte:c })); location.reload();
-      } catch (err) { showToast("Erreur : " + err.message); }
+      } catch (err) {
+        // Secours local pour un livreur ou créateur inscrit localement
+        if (profilType === "livreur" || profilType === "createur") {
+          const liste = profilType === "livreur" ? state.livreurs : state.createurs;
+          const match = (liste || []).find(d => normalizePhoneDigits(d.telephone) === tel && (!d.pin || String(d.pin) === String(pin)));
+          if (match) {
+            const cSecours = Object.assign({}, match, { id_compte: match.id_livreur || match.id_createur || ("PRO-"+tel), role_membre: profilType });
+            localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ sessionType:profilType, compte:cSecours }));
+            location.reload();
+            return;
+          }
+        }
+        showToast("Erreur : " + err.message);
+      }
     }
 
     async function handleCreerCompte() {
@@ -1996,12 +2353,67 @@
       if (!state.compte?.id_compte) return;
       try {
         const [dashRes, catRes] = await Promise.all([API.getDashboard(state.compte.id_compte), API.getCatalogue(state.compte.id_compte)]);
-        state.membres = dashRes.membres || []; state.catalogue = catRes.items || [];
+        state.membres = dashRes.membres || [];
+        state.catalogue = catRes.items || [];
+        state.paiementsAttenteDashboard = dashRes.paiements_attente || [];
+        state.commandesDashboard = dashRes.dernieres_commandes || [];
         renderDashboard(dashRes); renderCatalogue(state.catalogue); renderMembresBoutique(state.membres);
         peuplerSelecteursArticlesAds(); mettreAJourLienVandoozAds();
         const estPro = ["pro","illimite","illimité"].includes(String(state.compte?.plan||"gratuit").toLowerCase());
         $("compteur-quota-catalogue").textContent = estPro ? `${state.catalogue.length} / ∞` : `${state.catalogue.length} / ${CONFIG.LIMITE_GRATUITE_PRODUITS}`;
       } catch (err) { showToast("Erreur : " + err.message); }
+    }
+
+    function getCmdFingerprint(c) {
+      return String(c.id_commande || c.numero_commande || c.reference_lien || `${c.nom_client||""}_${c.montant_total||""}_${c.statut_commande||""}`);
+    }
+
+    async function supprimerCommandeOuPaiement(idx, sourceType = "commande") {
+      if (!confirm("Supprimer cet élément ?")) return;
+      if (sourceType === "paiement") {
+        const p = state.paiementsAttenteDashboard[idx];
+        if (!p) return;
+        const fp = String(p.id_paiement || p.reference_lien || idx);
+        if (!state.deletedCmds.includes(fp)) { state.deletedCmds.push(fp); saveJsonStorage(CONFIG.DELETED_CMDS_KEY, state.deletedCmds); }
+        state.paiementsAttenteDashboard.splice(idx, 1);
+        try { await API.supprimerPaiement({ id_compte: state.compte?.id_compte||"", id_paiement: p.id_paiement }); } catch (e) {}
+      } else {
+        const c = state.commandesDashboard[idx];
+        if (!c) return;
+        const fp = getCmdFingerprint(c);
+        if (!state.deletedCmds.includes(fp)) { state.deletedCmds.push(fp); saveJsonStorage(CONFIG.DELETED_CMDS_KEY, state.deletedCmds); }
+        state.commandesDashboard.splice(idx, 1);
+        try { await API.supprimerCommande({ id_compte: state.compte?.id_compte||"", id_commande: c.id_commande, numero_commande: c.numero_commande }); } catch (e) {}
+      }
+      renderListesDashboard();
+      showToast("Supprimé");
+    }
+
+    function renderListesDashboard() {
+      const attente = (state.paiementsAttenteDashboard || []).filter(p => !state.deletedCmds.includes(String(p.id_paiement || p.reference_lien || "")));
+      $("liste-paiements-attente").innerHTML = !attente.length ? "<p style='color:var(--muted);font-size:.86rem;'>Aucun paiement en attente.</p>" : attente.map((p, idx) => `
+        <div class="list-item">
+          <div class="list-item-header"><strong>${escapeHtml(p.reference_lien)}</strong><span class="badge badge-attente">En attente</span></div>
+          <div><strong>${formatMontant(p.montant)}</strong> • ${escapeHtml(p.canal||"")}</div>
+          <div class="btn-row">
+            <button class="btn btn-success btn-sm" onclick="confirmerPaiementVendeur('${p.id_paiement}','${p.canal}')">Valider & Reçu</button>
+            <button class="btn btn-danger-outline btn-sm" onclick="supprimerCommandeOuPaiement(${idx},'paiement')">🗑️ Supprimer</button>
+          </div>
+        </div>`).join("");
+
+      const cmds = (state.commandesDashboard || []).filter(c => !state.deletedCmds.includes(getCmdFingerprint(c)));
+      $("liste-dernieres-commandes").innerHTML = !cmds.length ? "<p style='color:var(--muted);font-size:.86rem;'>Aucune commande.</p>" : cmds.slice(0,12).map((c, idx) => {
+        const statut = String(c.statut_commande || c.statut || "nouvelle");
+        return `<div class="list-item">
+          <div class="list-item-header"><strong>${escapeHtml(c.numero_commande||c.id_commande)}</strong><span class="badge badge-nouvelle">${escapeHtml(statut)}</span></div>
+          <div>${escapeHtml(c.nom_client||"Client")} — <strong>${formatMontant(c.montant_total)}</strong></div>
+          ${c.livreur_nom?`<div style="font-size:.78rem;color:var(--success);font-weight:600;margin-top:3px;">🛵 Livreur : ${escapeHtml(c.livreur_nom)} ${c.tarif_livraison?`(${formatMontant(c.tarif_livraison)})`:""}</div>`:""}
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" onclick="ouvrirModaleAssignerLivreur('${escapeHtml(c.id_commande)}')">Assigner livreur</button>
+            <button class="btn btn-danger-outline btn-sm" onclick="supprimerCommandeOuPaiement(${idx},'commande')">🗑️ Supprimer</button>
+          </div>
+        </div>`;
+      }).join("");
     }
 
     function renderDashboard(data) {
@@ -2010,12 +2422,7 @@
       $("stat-attente").textContent = s.nb_paiements_attente || 0;
       $("stat-commandes").textContent = s.nb_commandes || 0;
       $("stat-livraisons").textContent = s.nb_livraisons ?? s.nb_recus ?? 0;
-
-      const attente = data.paiements_attente || [];
-      $("liste-paiements-attente").innerHTML = !attente.length ? "<p style='color:var(--muted);font-size:.86rem;'>Aucun paiement en attente.</p>" : attente.map(p => `<div class="list-item"><div class="list-item-header"><strong>${escapeHtml(p.reference_lien)}</strong><span class="badge badge-attente">En attente</span></div><div><strong>${formatMontant(p.montant)}</strong> • ${escapeHtml(p.canal||"")}</div><div class="btn-row"><button class="btn btn-success btn-sm" onclick="confirmerPaiementVendeur('${p.id_paiement}','${p.canal}')">Valider & Reçu</button></div></div>`).join("");
-
-      const cmds = data.dernieres_commandes || [];
-      $("liste-dernieres-commandes").innerHTML = !cmds.length ? "<p style='color:var(--muted);font-size:.86rem;'>Aucune commande.</p>" : cmds.slice(0,8).map(c => `<div class="list-item"><div class="list-item-header"><strong>${escapeHtml(c.numero_commande||c.id_commande)}</strong><span class="badge badge-nouvelle">${escapeHtml(c.statut_commande||"nouvelle")}</span></div><div>${escapeHtml(c.nom_client||"Client")} — <strong>${formatMontant(c.montant_total)}</strong></div>${c.livreur_nom?`<div style="font-size:.78rem;color:var(--success);font-weight:600;margin-top:3px;">🛵 Livreur : ${escapeHtml(c.livreur_nom)} ${c.tarif_livraison?`(${formatMontant(c.tarif_livraison)})`:""}</div>`:""}<div class="btn-row"><button class="btn btn-primary btn-sm" onclick="ouvrirModaleAssignerLivreur('${escapeHtml(c.id_commande)}')">Assigner livreur</button></div></div>`).join("");
+      renderListesDashboard();
     }
 
     function renderCatalogue(items) {
@@ -2158,7 +2565,11 @@
       $("contenu-client").innerHTML = `<div class="card">
         ${heroImgSrc?`<div class="boutique-hero-img-wrap"><img src="${escapeHtml(heroImgSrc)}" alt="" /><button type="button" class="img-contact-boutique-btn" onclick="${chatCall}">💬 Contact boutique</button></div>`:""}
         <div class="profile-head-row" style="margin-bottom:8px;">${b.logo?`<img src="${escapeHtml(b.logo)}" class="profile-avatar" alt="" />`:`<div class="profile-avatar-placeholder">VZ</div>`}
-          <div><h3>${escapeHtml(b.nom_activite||"Boutique")} ${estBoutiqueVerifiee(b.est_verifie)?`<span class="verified-pill">✔ boutique vérifiée</span>`:""}</h3><p style="font-size:.82rem;color:var(--muted);">📍 ${escapeHtml(b.adresse||"")}</p></div>
+          <div>
+            <h3>${escapeHtml(b.nom_activite||"Boutique")} ${estBoutiqueVerifiee(b.est_verifie)?`<span class="verified-pill">✔ boutique vérifiée</span>`:""}</h3>
+            <p style="font-size:.82rem;color:var(--muted);">📍 ${escapeHtml(b.adresse||"")}</p>
+            ${renderPoucesHtml("boutique", b.nom_activite || "Boutique", b)}
+          </div>
         </div>
         <div class="btn-row" style="margin-bottom:10px;"><button type="button" class="btn btn-primary btn-sm" onclick="${chatCall}">💬 Contact boutique</button></div>
         <div class="products-grid">${items.map(it=>`<div class="shop-card" onclick="ouvrirDetailProduit('${escapeHtml(it.id_item)}','vitrine')"><div class="shop-img-wrap">${it.image?`<img class="shop-img" src="${escapeHtml(it.image)}" alt="" />`:`<div class="shop-img-placeholder">VZ</div>`}<button type="button" class="img-overlay-btn" onclick="event.stopPropagation(); ajouterAuPanierParId('${escapeHtml(it.id_item)}','vitrine')">🛒 Panier</button></div><div class="shop-card-body"><span class="shop-cat-tag">${escapeHtml(it.categorie||"Autres")}</span><div class="shop-title">${escapeHtml(it.titre)}</div>${it.description?`<div class="shop-desc">${escapeHtml(it.description)}</div>`:""}<div class="shop-footer"><div class="shop-price">${formatMontant(it.prix_unitaire)}</div></div></div></div>`).join("")}</div></div>`;
