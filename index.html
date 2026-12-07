@@ -49,8 +49,6 @@
     .shop-logo-avatar{width:36px;height:36px;border-radius:10px;object-fit:cover;border:1px solid var(--border);background:var(--primary-soft);flex-shrink:0}
     .icon-btn{position:relative;width:36px;height:36px;border-radius:12px;border:1px solid var(--border);background:#fff;color:var(--text);display:inline-flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;cursor:pointer;flex-shrink:0;text-decoration:none;transition:all .18s}
     .icon-btn:hover{background:var(--primary-soft);border-color:var(--primary);transform:translateY(-1px)}
-    .icon-btn-apk{width:auto;padding:0 10px;gap:5px;background:linear-gradient(135deg,#16a34a,#22c55e);border:0;color:#fff;font-size:.74rem;font-weight:700;box-shadow:0 4px 12px rgba(22,163,74,.35)}
-    .icon-btn-apk:hover{background:linear-gradient(135deg,#15803d,#16a34a);color:#fff}
     .icon-btn-danger{color:var(--danger);border-color:#fecaca}
     .notif-badge{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--danger);color:#fff;font-size:.62rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
 
@@ -237,7 +235,6 @@
     .footer-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
     .footer-pill-btn{background:#f8fafc;border:1px solid var(--border);color:var(--text);padding:7px 12px;border-radius:999px;font-size:.76rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:all .18s}
     .footer-pill-btn:hover,.footer-pill-btn.active{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark)}
-    .footer-pill-btn.apk-download{background:linear-gradient(135deg,#16a34a,#22c55e);border:0;color:#fff;font-weight:700;box-shadow:0 6px 16px rgba(22,163,74,.3)}
     .footer-copy{font-size:.74rem;color:var(--muted)}
 
     .bottom-nav{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);width:calc(100% - 16px);max-width:620px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border:1px solid rgba(232,234,242,.9);border-radius:22px;box-shadow:0 14px 36px rgba(17,24,39,.18);display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:5px;z-index:20}
@@ -274,7 +271,6 @@
       </div>
     </div>
     <div class="topbar-actions">
-      <a href="https://github.com/GentilsTV/Vendoz/releases/download/v1.0.0/Vandooz.apk" download="Vandooz.apk" rel="noopener noreferrer" class="icon-btn icon-btn-apk" title="Télécharger l'application Android Vandooz (.APK)">📲 App</a>
       <button type="button" class="icon-btn" id="btn-notif-cloche" title="Messages reçus & Cloche">🔔<span class="notif-badge hidden" id="badge-notif-count">0</span></button>
       <button type="button" class="icon-btn" id="btn-panier-top" title="Mon panier" onclick="ouvrirModalePanier()">🛒<span class="notif-badge hidden" id="badge-panier-count">0</span></button>
       <button type="button" class="icon-btn" id="btn-refresh" title="Actualiser">↻</button>
@@ -514,8 +510,8 @@
         <div class="hero-cta-row">
           <button type="button" class="btn btn-acheter" onclick="allerSection('vitrine-marche-section')">Acheter</button>
           <button type="button" class="btn btn-vendez" data-open-account="boutique" onclick="ouvrirFluxCompteDirect('boutique')">Vendre / Connexion</button>
-          <button type="button" class="btn btn-createur" data-open-account="createur" onclick="ouvrirFluxCompteDirect('createur')">Créateurs boutiques</button>
-          <button type="button" class="btn btn-livreur" data-open-account="livreur" onclick="ouvrirFluxCompteDirect('livreur')">Trouver un livreur</button>
+          <button type="button" class="btn btn-createur" onclick="allerVersProfils('createur')">Créateurs boutiques</button>
+          <button type="button" class="btn btn-livreur" onclick="allerVersProfils('livreur')">Trouver un livreur</button>
         </div>
       </div>
 
@@ -788,12 +784,11 @@
 
     <footer class="site-footer" id="pied-de-page-vandooz">
       <div id="visiteur-pied-actions" class="visitor-footer-actions hidden">
-        <button type="button" class="btn btn-compact-livreur" data-open-account="livreur" onclick="ouvrirFluxCompteDirect('livreur')">🛵 Trouver un livreur</button>
-        <button type="button" class="btn btn-compact-createur" data-open-account="createur" onclick="ouvrirFluxCompteDirect('createur')">🎨 Trouver un créateur</button>
+        <button type="button" class="btn btn-compact-livreur" onclick="allerVersProfils('livreur')">🛵 Trouver un livreur</button>
+        <button type="button" class="btn btn-compact-createur" onclick="allerVersProfils('createur')">🎨 Trouver un créateur</button>
         <button type="button" class="btn btn-compact-vendeur" data-open-account="boutique" onclick="ouvrirFluxCompteDirect('boutique')">🏪 Devenir vendeur</button>
       </div>
       <div class="footer-actions">
-        <a href="https://github.com/GentilsTV/Vendoz/releases/download/v1.0.0/Vandooz.apk" download="Vandooz.apk" rel="noopener noreferrer" class="footer-pill-btn apk-download">📲 Télécharger l'application Android (.APK)</a>
         <button type="button" class="footer-pill-btn" id="btn-filtre-verifiees" onclick="toggleFiltreBoutiquesVerifiees()">✔ boutique vérifiée</button>
         <button type="button" class="footer-pill-btn owner-only-el hidden" onclick="ouvrirModaleReclamer()">🔐 Sécuriser ma boutique livrée</button>
         <button type="button" class="footer-pill-btn" onclick="ouvrirModaleReglement()">📜 Conditions & Règlement</button>
@@ -890,7 +885,32 @@
     const toggleFormulaire = id => $(id)?.classList.toggle("hidden");
 
     const estVisiteurConnecte = () => Boolean(state.compte && (state.sessionType==="visiteur" || String(state.compte.role_membre||"")==="visiteur"));
-    const aUnCompteActif = () => Boolean(state.compte && (state.compte.id_compte || state.compte.telephone || state.compte.nom_complet || state.compte.nom_activite));
+
+    function restaurerCompteEnMemoireSiPresent() {
+      if (state.compte && (state.compte.id_compte || state.compte.telephone || state.compte.nom_complet || state.compte.nom_activite)) {
+        return true;
+      }
+      try {
+        const saved = JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY) || "null");
+        if (saved?.compte && (saved.compte.id_compte || saved.compte.telephone || saved.compte.nom_complet || saved.compte.nom_activite)) {
+          state.sessionType = saved.sessionType || "boutique";
+          state.compte = saved.compte;
+          return true;
+        }
+      } catch (e) {}
+      const nomVis = (localStorage.getItem("vandooz_client_nom") || "").trim();
+      const telVis = normalizePhoneDigits(localStorage.getItem("vandooz_client_tel") || "");
+      if (nomVis && telVis) {
+        const compteVisiteur = { id_compte:"VIS-"+telVis, nom_complet:nomVis, nom_activite:nomVis, telephone:telVis, role_membre:"visiteur" };
+        state.sessionType = "visiteur";
+        state.compte = compteVisiteur;
+        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ sessionType:"visiteur", compte:compteVisiteur }));
+        return true;
+      }
+      return false;
+    }
+
+    const aUnCompteActif = () => restaurerCompteEnMemoireSiPresent();
     const mettreAJourVisibilitePiedVisiteur = () => $("visiteur-pied-actions")?.classList.toggle("hidden", !estVisiteurConnecte());
 
     function fermerToutesModalesOuvertes() {
@@ -907,6 +927,29 @@
       }
       fermerModale("vue-client");
       ouvrirModale("section-accueil-public");
+    }
+
+    function allerVersProfils(typeProfil) {
+      fermerToutesModalesOuvertes();
+      const isLiv = typeProfil === "livreur";
+      if (estVisiteurConnecte()) {
+        fermerModale("vue-client");
+        ouvrirModale("espace-visiteur");
+        const blocVis = $(isLiv ? "visiteur-bloc-livreur" : "visiteur-bloc-createur");
+        blocVis?.classList.remove("hidden");
+        isLiv ? renderLivreursListe() : renderCreateursListe();
+        blocVis?.scrollIntoView({ behavior:"smooth", block:"start" });
+        return;
+      }
+      if (state.compte && state.sessionType === "boutique") {
+        const tabBtn = document.querySelector(`.nav-btn[data-tab="${isLiv ? "tab-livreurs" : "tab-createurs"}"]`);
+        if (tabBtn) { tabBtn.click(); return; }
+      }
+      fermerModale("vue-client");
+      ouvrirModale("section-accueil-public");
+      fermerModale(isLiv ? "form-inscription-livreur" : "form-inscription-createur");
+      const rubrique = $(isLiv ? "rubrique-livreurs-public" : "rubrique-createurs-public");
+      rubrique?.scrollIntoView({ behavior:"smooth", block:"start" });
     }
 
     function afficherFormulaireInscriptionSurPage(callbackApresAuth = null, messageRappel = "") {
@@ -1787,20 +1830,13 @@
     }
 
     function initSessionOuPublic() {
-      const saved = localStorage.getItem(CONFIG.STORAGE_KEY);
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved);
-          if (parsed?.compte) {
-            state.sessionType = parsed.sessionType || "boutique"; state.compte = parsed.compte;
-            fermerModale("section-accueil-public"); ouvrirModale("btn-deconnexion");
-            mettreAJourVisibilitePiedVisiteur(); afficherHeaderCompte();
-            if (state.sessionType === "admin") { ouvrirModale("espace-vandooz-admin"); chargerCreateursEtLivreurs(); }
-            else if (estVisiteurConnecte()) { ouvrirModale("espace-visiteur"); Promise.all([chargerAccueilPublic(), chargerCreateursEtLivreurs()]).then(renderVisiteurSpace); }
-            else { ouvrirModale("espace-vendeur"); chargerTout(); chargerCreateursEtLivreurs(); }
-            verifierNouveauxMessagesEntrants(); return;
-          }
-        } catch (e) {}
+      if (restaurerCompteEnMemoireSiPresent() && state.compte) {
+        fermerModale("section-accueil-public"); ouvrirModale("btn-deconnexion");
+        mettreAJourVisibilitePiedVisiteur(); afficherHeaderCompte();
+        if (state.sessionType === "admin") { ouvrirModale("espace-vandooz-admin"); chargerCreateursEtLivreurs(); }
+        else if (estVisiteurConnecte()) { ouvrirModale("espace-visiteur"); Promise.all([chargerAccueilPublic(), chargerCreateursEtLivreurs()]).then(renderVisiteurSpace); }
+        else { ouvrirModale("espace-vendeur"); chargerTout(); chargerCreateursEtLivreurs(); }
+        verifierNouveauxMessagesEntrants(); return;
       }
       mettreAJourVisibilitePiedVisiteur(); ouvrirModale("section-accueil-public"); chargerAccueilPublic(); chargerCreateursEtLivreurs();
     }
@@ -1810,7 +1846,12 @@
         $(tab).classList.toggle("active", mode === m); $(form).classList.toggle("hidden", mode !== m);
       });
     }
-    function handleDeconnexion() { localStorage.removeItem(CONFIG.STORAGE_KEY); location.href = getBaseSiteUrl(); }
+    function handleDeconnexion() {
+      localStorage.removeItem(CONFIG.STORAGE_KEY);
+      localStorage.removeItem("vandooz_client_nom");
+      localStorage.removeItem("vandooz_client_tel");
+      location.href = getBaseSiteUrl();
+    }
 
     async function handleConnexion() {
       const profilType = state.selectValues.loginProfil || "boutique", tel = normalizePhoneDigits($("login-telephone").value.trim()), pin = $("login-pin").value.trim();
@@ -1818,7 +1859,11 @@
       try {
         const res = await API.connexionCompte(tel, pin, profilType), c = res.compte || {};
         if (profilType==="admin") { c.role_membre="admin_dg_agence"; c.nom_activite=c.nom_activite||c.nom_complet||"Vandooz Admin"; }
-        else if (profilType==="visiteur") { c.role_membre="visiteur"; c.nom_complet=c.nom_complet||c.nom_activite||"Visiteur"; }
+        else if (profilType==="visiteur") {
+          c.role_membre="visiteur"; c.nom_complet=c.nom_complet||c.nom_activite||"Visiteur";
+          localStorage.setItem("vandooz_client_nom", c.nom_complet);
+          localStorage.setItem("vandooz_client_tel", tel);
+        }
         else if (profilType==="createur") { state.createurProfil=res.createur||c; c.role_membre="createur"; }
         else if (profilType==="livreur") { state.livreurProfil=res.livreur||c; c.role_membre="livreur"; }
         else if (!c.role_membre) c.role_membre="proprietaire";
