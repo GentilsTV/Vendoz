@@ -587,7 +587,6 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <!-- MODALE OBLIGATOIRE DE CRÉATION DE COMPTE VISITEUR -->
   <div id="modal-compte-visiteur" class="modal-backdrop hidden" onclick="fermerModaleCompteVisiteurSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:8px;">
@@ -617,12 +616,10 @@
     </div>
   </div>
 
-  <!-- MODALE DÉTAIL PRODUIT -->
   <div id="modal-detail-produit" class="modal-backdrop hidden" onclick="fermerModaleDetailProduitSiBackdrop(event)">
     <div class="modal-box" id="contenu-detail-produit"></div>
   </div>
 
-  <!-- MODALE PANIER CLIENT -->
   <div id="modal-panier" class="modal-backdrop hidden" onclick="fermerModalePanierSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:10px;">
@@ -634,7 +631,6 @@
     </div>
   </div>
 
-  <!-- MODALE CONDITIONS D'UTILISATION & REGLEMENT -->
   <div id="modal-reglement" class="modal-backdrop hidden" onclick="fermerModaleReglementSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:10px;">
@@ -645,7 +641,6 @@
     </div>
   </div>
 
-  <!-- MODALE NOTIFICATIONS & MESSAGES REÇUS -->
   <div id="modal-notifications" class="modal-backdrop hidden" onclick="fermerModaleNotifSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:10px;">
@@ -662,7 +657,6 @@
     </div>
   </div>
 
-  <!-- MODALE CHAT DIRECT & RÉPONSE DANS L'APPLICATION (SANS IA) -->
   <div id="modal-chat-direct" class="modal-backdrop hidden" onclick="fermerModaleChatSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:8px;">
@@ -717,7 +711,6 @@
     </div>
   </div>
 
-  <!-- MODALE ASSIGNER UN LIVREUR A UNE COMMANDE -->
   <div id="modal-assigner-livreur" class="modal-backdrop hidden" onclick="fermerModaleAssignerLivreurSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:10px;">
@@ -737,7 +730,6 @@
     </div>
   </div>
 
-  <!-- MODALE LIVRAISON DE BOUTIQUE PAR UN CREATEUR -->
   <div id="modal-livraison-boutique" class="modal-backdrop hidden" onclick="fermerModaleLivraisonSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:10px;">
@@ -756,7 +748,6 @@
     </div>
   </div>
 
-  <!-- MODALE PROPRIETAIRE : SECURISER / RECLAMER UNE BOUTIQUE LIVREE -->
   <div id="modal-reclamer-boutique" class="modal-backdrop hidden" onclick="fermerModaleReclamerSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:10px;">
@@ -775,7 +766,6 @@
     </div>
   </div>
 
-  <!-- MODALE EDITION ARTICLE -->
   <div id="modal-edit-item" class="modal-backdrop hidden" onclick="fermerModaleEditSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:10px;">
@@ -806,7 +796,6 @@
     </div>
   </div>
 
-  <!-- MODALE EDITION MEMBRE INVITE -->
   <div id="modal-edit-membre" class="modal-backdrop hidden" onclick="fermerModaleEditMembreSiBackdrop(event)">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:10px;">
@@ -838,7 +827,6 @@
       </div>
     </section>
 
-    <!-- ESPACE DÉDIÉ VISITEUR INSCRIT (ARTICLES PUIS BOUTIQUES ; BOUTONS COMPACTS EN BAS) -->
     <section id="espace-visiteur" class="hidden">
       <div class="card" style="padding:12px 14px;">
         <div class="section-header-row" style="margin-bottom:4px;">
@@ -850,7 +838,6 @@
         </p>
       </div>
 
-      <!-- RUBRIQUE 1 : TOUS LES ARTICLES -->
       <div id="visiteur-bloc-articles" class="card">
         <div class="section-header-row">
           <h3>🛍️ Tous les articles</h3>
@@ -864,7 +851,6 @@
         <div id="liste-visiteur-articles">Chargement...</div>
       </div>
 
-      <!-- RUBRIQUE 2 : LES BOUTIQUES (APRÈS TOUS LES ARTICLES) -->
       <div id="visiteur-bloc-boutiques" class="card">
         <div class="section-header-row">
           <h3>🏪 Les boutiques</h3>
@@ -875,7 +861,6 @@
         </div>
       </div>
 
-      <!-- ZONE ISOLÉE : TROUVER UN LIVREUR -->
       <div id="visiteur-bloc-livreur" class="card hidden">
         <div class="section-header-row">
           <h3>🛵 Trouver un livreur</h3>
@@ -888,7 +873,6 @@
         <div id="liste-livreurs-visiteur"><p style="color:var(--muted);font-size:.84rem;">Chargement des livreurs...</p></div>
       </div>
 
-      <!-- ZONE ISOLÉE : TROUVER UN CRÉATEUR DE BOUTIQUE -->
       <div id="visiteur-bloc-createur" class="card hidden">
         <div class="section-header-row">
           <h3>🎨 Trouver un créateur de boutique</h3>
@@ -1052,7 +1036,6 @@
       </div>
     </section>
 
-    <!-- TABLEAU DE BORD VANDOOZ ADMIN (DG & CHEF D'AGENCE) -->
     <section id="espace-vandooz-admin" class="hidden">
       <div class="card">
         <div class="section-header-row">
@@ -1315,6 +1298,12 @@
   </main>
 
   <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      });
+    }
+
     const CATEGORIES_VANDOOZ = [
       "Toutes", "Maison", "Voiture", "Électronique", "Ustensile de cuisine",
       "Art", "Voyage", "Meuble", "Terrain", "Alimentaire", "Mode & Vêtements",
