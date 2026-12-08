@@ -24,7 +24,7 @@
       --bg:#f6f7fb;--card:#ffffff;--text:#111827;--muted:#6b7280;--primary:#5b4cf0;--primary-dark:#4638d4;--primary-soft:#efedff;
       --accent:#ff7a1a;--accent-dark:#e8650a;--success:#059669;--success-soft:#ecfdf5;--verified-bg:#eff6ff;--verified-text:#1d4ed8;
       --whatsapp:#16a34a;--warning:#b45309;--danger:#dc2626;--pro-bg:#fef3c7;--pro-text:#92400e;--border:#e8eaf2;
-      --radius:18px;--shadow:0 1px 2px rgba(17,24,39,.04),0 6px 20px rgba(91,76,240,.06);--shadow-lg:0 18px 40px rgba(91,76,240,.28);
+      --radius:18px;--shadow:0 1px 2px rgba(17,24,39,.04),0 6px 20px rgba(91,76,240,.06);
       --grad:linear-gradient(135deg,#5b4cf0 0%,#8b5cf6 55%,#c026d3 100%);
     }
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -35,18 +35,11 @@
       color:var(--text);line-height:1.45;padding-bottom:98px;-webkit-font-smoothing:antialiased;
     }
     @keyframes spin{to{transform:rotate(360deg)}} .spinning{animation:spin .7s linear infinite}
-    @keyframes bellShake{0%,100%{transform:rotate(0) scale(1)}15%{transform:rotate(20deg) scale(1.15)}30%{transform:rotate(-18deg) scale(1.15)}45%{transform:rotate(14deg) scale(1.1)}60%{transform:rotate(-12deg) scale(1.08)}75%{transform:rotate(8deg) scale(1.04)}}
-    .bell-ringing{animation:bellShake .7s ease-in-out 6;background:#fef3c7!important;border-color:#f59e0b!important}
-    @keyframes tickerScroll{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-100%,0,0)}}
-    @keyframes flashTrackScroll{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
     @keyframes vzPop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-    @keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+    @keyframes tickerScroll{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-100%,0,0)}}
 
-    .skeleton-box{background:linear-gradient(90deg,#eef0f6 25%,#f8f9fc 50%,#eef0f6 75%);background-size:800px 100%;animation:shimmer 1.2s infinite linear;border-radius:12px;}
     .annonce-ticker-wrap{background:var(--grad);color:#fff;overflow:hidden;padding:7px 12px;font-size:.8rem;font-weight:700}
     .annonce-ticker-track{display:inline-flex;align-items:center;gap:18px;white-space:nowrap;padding-left:100%;animation:tickerScroll 24s linear infinite;will-change:transform}
-    .annonce-item-inline{display:inline-flex;align-items:center;gap:6px}
-    .annonce-img-thumb{width:24px;height:24px;border-radius:6px;object-fit:cover;border:1px solid rgba(255,255,255,.35);vertical-align:middle}
 
     .topbar{background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid rgba(232,234,242,.8);box-shadow:0 4px 24px rgba(17,24,39,.04);padding:10px 14px;position:sticky;top:0;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:58px}
     .topbar-left,.topbar-actions{display:flex;align-items:center;gap:8px}
@@ -55,7 +48,6 @@
     .icon-btn{position:relative;width:36px;height:36px;border-radius:12px;border:1px solid var(--border);background:#fff;color:var(--text);display:inline-flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;cursor:pointer;flex-shrink:0;text-decoration:none;transition:all .18s}
     .icon-btn:hover{background:var(--primary-soft);border-color:var(--primary);transform:translateY(-1px)}
     .icon-btn-danger{color:var(--danger);border-color:#fecaca}
-    .notif-badge{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--danger);color:#fff;font-size:.62rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
 
     .brand-row{display:flex;align-items:center;gap:5px;margin-bottom:1px;flex-wrap:wrap}
     .brand-badge{background:var(--grad);color:#fff;font-weight:800;font-size:.6rem;letter-spacing:.12em;padding:2px 7px;border-radius:999px;box-shadow:0 2px 8px rgba(91,76,240,.35)}
@@ -66,8 +58,7 @@
     .topbar small{color:var(--muted);display:block;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
     .container{max-width:1240px;margin:0 auto;padding:14px}
-    .card,.site-footer{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:15px;margin-bottom:12px;box-shadow:var(--shadow)}
-    .card h2{font-size:1.08rem;font-weight:800;margin-bottom:12px;letter-spacing:-.02em}
+    .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:15px;margin-bottom:12px;box-shadow:var(--shadow)}
     .card h3{font-size:.95rem;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;letter-spacing:-.02em}
     .section-header-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
     .section-header-row h3{margin-bottom:0}
@@ -78,6 +69,13 @@
     .stat-box .label{font-size:.74rem;color:var(--muted);font-weight:500}
     .stat-box .value{font-size:1.3rem;font-weight:800;margin-top:3px;letter-spacing:-.02em}
     .stat-box:nth-child(1) .value{color:var(--success)}
+
+    .catalog-grid{display:grid;grid-template-columns:repeat(1,1fr);gap:12px}
+    @media(min-width:560px){.catalog-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:920px){.catalog-grid{grid-template-columns:repeat(3,1fr)}}
+    .article-card{border:1px solid var(--border);border-radius:16px;padding:12px;background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:8px;box-shadow:0 2px 10px rgba(17,24,39,.03)}
+    .article-thumb{width:100%;height:140px;object-fit:cover;border-radius:12px;background:#f3f4f6}
+    .article-price{font-size:.95rem;font-weight:800;color:var(--primary-dark)}
 
     .form-group{margin-bottom:12px}
     .form-grid-2{display:grid;grid-template-columns:1fr;gap:8px}
@@ -107,7 +105,6 @@
     .badge-attente{background:#fef3c7;color:var(--warning)}.badge-paye,.badge-livree{background:var(--success-soft);color:#047857}
     .badge-nouvelle,.badge-en_cours,.badge-livreur_attribue{background:var(--primary-soft);color:var(--primary-dark)}
     .lien-partage{background:#f8fafc;border:1px solid var(--border);padding:8px 10px;border-radius:8px;font-size:.76rem;color:#475569;word-break:break-all;margin:8px 0}
-    .recu-box{border:1.5px dashed #10b981;border-radius:14px;padding:14px;background:#ecfdf5;margin-top:10px}
     .summary-pill-box{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
 
     .modal-backdrop{position:fixed;inset:0;background:rgba(17,24,39,.55);z-index:45;display:flex;align-items:center;justify-content:center;padding:14px}
@@ -121,6 +118,10 @@
   </style>
 </head>
 <body>
+  <div id="annonce-ticker" class="annonce-ticker-wrap hidden">
+    <div id="annonce-ticker-track" class="annonce-ticker-track"></div>
+  </div>
+
   <header class="topbar">
     <div class="topbar-left">
       <img id="logo-boutique-header" class="shop-logo-avatar hidden" alt="Logo" />
@@ -172,6 +173,39 @@
     </div>
   </div>
 
+  <!-- MODALE AJOUTER UN ARTICLE -->
+  <div id="modal-ajouter-article" class="modal-backdrop hidden" onclick="fermerModaleSiBackdrop(event,'modal-ajouter-article')">
+    <div class="modal-box">
+      <div class="list-item-header" style="margin-bottom:10px;">
+        <h3>➕ Ajouter un article au catalogue</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="fermerModale('modal-ajouter-article')">×</button>
+      </div>
+      <div class="form-group">
+        <label>Nom de l'article *</label>
+        <input type="text" id="art-nom" placeholder="Ex. Tee-shirt personnalisé" />
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label>Prix (FCFA) *</label>
+          <input type="number" id="art-prix" placeholder="Ex. 5000" min="0" />
+        </div>
+        <div class="form-group">
+          <label>Stock</label>
+          <input type="number" id="art-stock" placeholder="Ex. 20" min="0" value="10" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Image (URL)</label>
+        <input type="url" id="art-image" placeholder="https://..." />
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="art-desc" rows="2" placeholder="Détails de l'article..."></textarea>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="handleAjouterArticle()">Enregistrer l'article</button>
+    </div>
+  </div>
+
   <main class="container">
     <!-- ONGLET ACCUEIL -->
     <section id="tab-dashboard" class="tab-content hidden">
@@ -193,6 +227,22 @@
           <span class="badge badge-nouvelle" id="compteur-commandes-liste">0 commande</span>
         </div>
         <div id="liste-dernieres-commandes"><p style="color:var(--muted);font-size:.86rem;">Aucune commande.</p></div>
+      </div>
+    </section>
+
+    <!-- ONGLET CATALOGUE (ARTICLES RESTAURÉS) -->
+    <section id="tab-catalogue" class="tab-content hidden">
+      <div class="card">
+        <div class="section-header-row">
+          <h3>🛍️ Catalogue (<span id="compteur-articles">0</span> article(s))</h3>
+          <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirModale('modal-ajouter-article')">+ Nouvel article</button>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <input type="search" id="recherche-catalogue" placeholder="Rechercher un article..." oninput="renderCatalogue()" />
+        </div>
+        <div id="liste-catalogue-articles" class="catalog-grid">
+          <p style="color:var(--muted);font-size:.86rem;">Chargement des articles...</p>
+        </div>
       </div>
     </section>
 
@@ -248,19 +298,32 @@
           <label>Code de vérification</label>
           <input type="text" id="inp-code-recu" placeholder="Ex. VRF-1234" />
         </div>
-        <button type="button" class="btn btn-outline btn-sm" id="btn-chercher-recu">Rechercher</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-chercher-recu" onclick="handleChercherRecu()">Rechercher</button>
         <div id="affichage-recu"></div>
       </div>
     </section>
 
-    <!-- AUTRES ONGLETS PLACEHOLDERS -->
-    <section id="tab-catalogue" class="tab-content hidden"><div class="card"><h3>Catalogue</h3><p style="color:var(--muted);font-size:.84rem;">Gérez vos articles depuis votre espace boutique complet.</p></div></section>
-    <section id="tab-invites" class="tab-content hidden"><div class="card"><h3>Invités</h3><p style="color:var(--muted);font-size:.84rem;">Gérez les accès de votre équipe.</p></div></section>
-    <section id="tab-createurs" class="tab-content hidden"><div class="card"><h3>Créateurs</h3><p style="color:var(--muted);font-size:.84rem;">Retrouvez les créateurs de boutiques Vandooz.</p></div></section>
+    <!-- ONGLET INVITÉS -->
+    <section id="tab-invites" class="tab-content hidden">
+      <div class="card">
+        <h3>👥 Invités & Équipe</h3>
+        <div id="liste-invites"><p style="color:var(--muted);font-size:.86rem;">Aucun invité enregistré pour le moment.</p></div>
+      </div>
+    </section>
+
+    <!-- ONGLET CRÉATEURS -->
+    <section id="tab-createurs" class="tab-content hidden">
+      <div class="card">
+        <h3>🏪 Créateurs Vandooz</h3>
+        <div id="liste-createurs-onglet"><p style="color:var(--muted);font-size:.86rem;">Chargement des créateurs...</p></div>
+      </div>
+    </section>
+
+    <!-- ONGLET LIVREURS -->
     <section id="tab-livreurs" class="tab-content hidden">
       <div class="card">
-        <h3>Livreurs disponibles</h3>
-        <div id="liste-livreurs-onglet"><p style="color:var(--muted);font-size:.84rem;">Chargement des livreurs...</p></div>
+        <h3>🛵 Livreurs disponibles</h3>
+        <div id="liste-livreurs-onglet"><p style="color:var(--muted);font-size:.86rem;">Chargement des livreurs...</p></div>
       </div>
     </section>
 
@@ -279,10 +342,10 @@
       SITE_URL: "https://www.vandooz.online",
       SCRIPT_URL: "https://script.google.com/macros/s/AKfycbz1xcsI5qxIjO1i5bMQBpmKRDt-3xMltBegKE2p1IDs3A8AcMC1QrOhTmNGYBDWUAWD/exec",
       DEVISE: "FCFA",
-      DEFAULT_COUNTRY_CODE: "225",
       STORAGE_KEY: "vandooz_session_v2",
       PAYMENT_LINKS_KEY: "vandooz_real_payment_links_v1",
-      ORDERS_KEY: "vandooz_local_orders_v1"
+      ORDERS_KEY: "vandooz_local_orders_v1",
+      ARTICLES_KEY: "vandooz_local_articles_v1"
     };
 
     const CANAUX_LABELS = {
@@ -337,8 +400,11 @@
     let appState = {
       canalActif: "wave",
       liensCanaux: loadJson(CONFIG.PAYMENT_LINKS_KEY, {}),
+      articles: loadJson(CONFIG.ARTICLES_KEY, []),
       commandes: loadJson(CONFIG.ORDERS_KEY, []),
       paiementsAttente: loadJson("vandooz_local_pending_pay_v1", []),
+      invites: [],
+      createurs: [],
       livreurs: [],
       compte: null
     };
@@ -373,6 +439,151 @@
       return data;
     }
 
+    async function chargerDonneesBoutique() {
+      try {
+        const res = await apiCall("getDashboard", {
+          id_compte: appState.compte?.id_compte || ""
+        });
+
+        if (Array.isArray(res.articles) && res.articles.length) {
+          appState.articles = res.articles;
+          saveJson(CONFIG.ARTICLES_KEY, appState.articles);
+        }
+        if (Array.isArray(res.commandes) && res.commandes.length) {
+          appState.commandes = res.commandes;
+          saveJson(CONFIG.ORDERS_KEY, appState.commandes);
+        }
+        if (Array.isArray(res.paiements_attente)) {
+          appState.paiementsAttente = res.paiements_attente;
+          saveJson("vandooz_local_pending_pay_v1", appState.paiementsAttente);
+        }
+        if (Array.isArray(res.invites)) {
+          appState.invites = res.invites;
+        }
+        if (Array.isArray(res.annonces) && res.annonces.length) {
+          const track = $("annonce-ticker-track");
+          if (track) {
+            track.innerHTML = res.annonces.map(a => `<span class="annonce-item-inline">${escapeHtml(a.titre || a.texte || "")}</span>`).join("");
+            $("annonce-ticker")?.classList.remove("hidden");
+          }
+        }
+      } catch (e) {}
+
+      renderCatalogue();
+      renderDashboardLists();
+      renderInvites();
+    }
+
+    function renderCatalogue() {
+      const container = $("liste-catalogue-articles");
+      const compteur = $("compteur-articles");
+      const q = ($("recherche-catalogue")?.value || "").trim().toLowerCase();
+
+      const filtres = (appState.articles || []).filter(a => {
+        if (!q) return true;
+        return String(a.nom || a.titre || "").toLowerCase().includes(q) ||
+               String(a.description || "").toLowerCase().includes(q);
+      });
+
+      if (compteur) compteur.textContent = String(filtres.length);
+      if (!container) return;
+
+      if (!filtres.length) {
+        container.innerHTML = `<p style="color:var(--muted);font-size:.86rem;">Aucun article trouvé. Cliquez sur <strong>+ Nouvel article</strong> pour en ajouter.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtres.map(a => {
+        const nom = a.nom || a.titre || "Article";
+        const prix = Number(a.prix || a.montant || 0);
+        const stock = a.stock ?? "";
+        const img = a.image || a.photo || "";
+        return `
+          <div class="article-card">
+            <div>
+              ${img ? `<img class="article-thumb" src="${escapeHtml(img)}" alt="${escapeHtml(nom)}" onerror="this.style.display='none'" />` : ""}
+              <div style="font-weight:700;font-size:.9rem;margin-top:8px;">${escapeHtml(nom)}</div>
+              ${a.description ? `<div style="font-size:.76rem;color:var(--muted);margin-top:3px;">${escapeHtml(a.description)}</div>` : ""}
+            </div>
+            <div>
+              <div class="list-item-header" style="margin-bottom:8px;">
+                <span class="article-price">${formatMontant(prix)}</span>
+                ${stock !== "" ? `<span class="badge badge-nouvelle">Stock : ${escapeHtml(stock)}</span>` : ""}
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="selectionnerArticlePourEncaisser(${prix}, '${escapeHtml(nom.replace(/'/g, "\\'"))}')">
+                💳 Encaisser cet article
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectionnerArticlePourEncaisser(prix, nom) {
+      $("vente-montant").value = Number(prix || 0);
+      majApercuCommandeVente();
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "tab-vente"));
+      document.querySelectorAll(".tab-content").forEach(sec => sec.classList.add("hidden"));
+      $("tab-vente")?.classList.remove("hidden");
+      showToast(`Article sélectionné : ${nom} (${formatMontant(prix)})`);
+    }
+
+    async function handleAjouterArticle() {
+      const nom = ($("art-nom")?.value || "").trim();
+      const prix = Math.max(0, Number($("art-prix")?.value || 0));
+      const stock = Math.max(0, Number($("art-stock")?.value || 0));
+      const image = ($("art-image")?.value || "").trim();
+      const description = ($("art-desc")?.value || "").trim();
+
+      if (!nom || prix <= 0) {
+        return showToast("Renseignez au moins le nom et le prix de l'article.");
+      }
+
+      const nouvelArt = {
+        id_article: "ART-" + Date.now(),
+        nom,
+        prix,
+        stock,
+        image,
+        description
+      };
+
+      appState.articles.unshift(nouvelArt);
+      saveJson(CONFIG.ARTICLES_KEY, appState.articles);
+
+      try {
+        await apiCall("ajouterArticle", {
+          id_compte: appState.compte?.id_compte || "",
+          article: nouvelArt
+        });
+      } catch (e) {}
+
+      $("art-nom").value = "";
+      $("art-prix").value = "";
+      $("art-desc").value = "";
+      fermerModale("modal-ajouter-article");
+      renderCatalogue();
+      showToast("Article ajouté au catalogue !");
+    }
+
+    function renderInvites() {
+      const el = $("liste-invites");
+      if (!el) return;
+      if (!appState.invites.length) {
+        el.innerHTML = `<p style="color:var(--muted);font-size:.86rem;">Aucun invité enregistré pour le moment.</p>`;
+        return;
+      }
+      el.innerHTML = appState.invites.map(inv => `
+        <div class="list-item">
+          <div class="list-item-header">
+            <strong>${escapeHtml(inv.nom || inv.email || "Invité")}</strong>
+            <span class="badge badge-nouvelle">${escapeHtml(inv.role || "Membre")}</span>
+          </div>
+          <div style="font-size:.78rem;color:var(--muted);">${escapeHtml(inv.contact || inv.telephone || "")}</div>
+        </div>
+      `).join("");
+    }
+
     function choisirCanalVente(canal, btnEl) {
       appState.canalActif = canal;
       btnEl?.parentElement?.querySelectorAll(".choice-chip").forEach(b => b.classList.toggle("active", b.dataset.val === canal));
@@ -396,8 +607,7 @@
     function majApercuCommandeVente() {
       const articles = Math.max(0, Number($("vente-montant")?.value || 0));
       const livraison = Math.max(0, Number($("vente-livraison")?.value || 0));
-      const total = articles + livraison;
-      $("apercu-total-vente").textContent = formatMontant(total);
+      $("apercu-total-vente").textContent = formatMontant(articles + livraison);
     }
 
     function construireUrlPaiementFinale(canal, montantTotal, refCommande, lienSaisi) {
@@ -458,9 +668,7 @@
         } else {
           urlPaiement = construireUrlPaiementFinale(canal, montantTotal, numCommande, lienReelSaisi);
         }
-      } catch (err) {
-        // Fallback local si hors-ligne ou endpoint non configuré
-      }
+      } catch (e) {}
 
       const commandeObj = {
         id_commande: "CMD-" + Date.now(),
@@ -515,25 +723,27 @@
       showToast(`Lien généré pour ${numCommande}`);
     }
 
-    async function chargerLivreurs() {
+    async function chargerCreateursEtLivreurs() {
       try {
         const res = await apiCall("getCreateursEtLivreurs");
         if (Array.isArray(res.livreurs) && res.livreurs.length) {
           appState.livreurs = res.livreurs;
         }
+        if (Array.isArray(res.createurs)) {
+          appState.createurs = res.createurs;
+        }
       } catch (e) {}
 
       if (!appState.livreurs.length) {
         appState.livreurs = [
-          { id_livreur: "LV-1", nom_complet: "Livreur Express Moto", zone: "Port-Bouët / Gonzagueville", type_engin: "Moto", tarif_defaut: 1500 },
-          { id_livreur: "LV-2", nom_complet: "Coursier Rapide Abidjan", zone: "Marcory / Koumassi / Zone 4", type_engin: "Moto", tarif_defaut: 2000 }
+          { id_livreur: "LV-1", nom_complet: "Vandooz livraison", zone: "Port-Bouët", type_engin: "Moto", tarif_defaut: 1500 }
         ];
       }
 
       const sel = $("assign-select-livreur");
       if (sel) {
         sel.innerHTML = `<option value="">-- Sélectionner un livreur --</option>` + appState.livreurs.map((lv, idx) =>
-          `<option value="${idx}">${escapeHtml(lv.nom_complet || "Livreur")} (${escapeHtml(lv.zone || "Zone")} • ${escapeHtml(lv.type_engin || "Engin")})</option>`
+          `<option value="${idx}">${escapeHtml(lv.nom_complet || "Livreur")} (${escapeHtml(lv.zone || "Zone")} • ${escapeHtml(lv.type_engin || "Moto")})</option>`
         ).join("");
       }
 
@@ -549,13 +759,30 @@
           </div>
         `).join("");
       }
+
+      const ongletCrea = $("liste-createurs-onglet");
+      if (ongletCrea) {
+        if (!appState.createurs.length) {
+          ongletCrea.innerHTML = `<p style="color:var(--muted);font-size:.86rem;">Retrouvez les créateurs de boutiques Vandooz.</p>`;
+        } else {
+          ongletCrea.innerHTML = appState.createurs.map(cr => `
+            <div class="list-item">
+              <div class="list-item-header">
+                <strong>${escapeHtml(cr.nom_activite || cr.nom || "Boutique")}</strong>
+                <span class="badge badge-nouvelle">${escapeHtml(cr.categorie || "Boutique")}</span>
+              </div>
+              <div style="font-size:.78rem;color:var(--muted);">📍 ${escapeHtml(cr.adresse || "")}</div>
+            </div>
+          `).join("");
+        }
+      }
     }
 
     function ouvrirModaleAssignerLivreur(idCommande) {
       const cmd = appState.commandes.find(c => String(c.id_commande) === String(idCommande) || String(c.numero_commande) === String(idCommande));
       if (!cmd) return showToast("Commande introuvable.");
 
-      chargerLivreurs();
+      chargerCreateursEtLivreurs();
       $("assign-id-commande").value = cmd.id_commande;
       $("assign-num-commande").value = cmd.numero_commande;
       $("assign-code-affichage").textContent = cmd.numero_commande;
@@ -704,6 +931,28 @@
       showToast("Paiement retiré.");
     }
 
+    async function handleChercherRecu() {
+      const code = ($("inp-code-recu")?.value || "").trim();
+      if (!code) return showToast("Entrez un code de vérification.");
+      const box = $("affichage-recu");
+      const cmdLocale = appState.commandes.find(c => String(c.numero_commande).toLowerCase() === code.toLowerCase());
+      if (cmdLocale) {
+        box.innerHTML = `
+          <div class="list-item" style="margin-top:10px;background:#ecfdf5;border-color:#10b981;">
+            <strong>Reçu ${escapeHtml(cmdLocale.numero_commande)}</strong>
+            <div style="font-size:.8rem;margin-top:4px;">Client : <strong>${escapeHtml(cmdLocale.nom_client || "Client")}</strong> • Total : <strong>${formatMontant(cmdLocale.montant_total)}</strong></div>
+          </div>
+        `;
+        return;
+      }
+      try {
+        const res = await apiCall("verifierRecu", { code });
+        box.innerHTML = `<div class="list-item" style="margin-top:10px;"><strong>${escapeHtml(res.recu?.numero_commande || code)}</strong> • ${formatMontant(res.recu?.montant_total || 0)}</div>`;
+      } catch (e) {
+        box.innerHTML = `<p style="color:var(--danger);font-size:.8rem;margin-top:8px;">Aucun reçu trouvé pour ce code.</p>`;
+      }
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -712,20 +961,25 @@
           document.querySelectorAll(".tab-content").forEach(sec => sec.classList.add("hidden"));
           $(btn.dataset.tab)?.classList.remove("hidden");
           if (btn.dataset.tab === "tab-dashboard") renderDashboardLists();
-          if (btn.dataset.tab === "tab-livreurs") chargerLivreurs();
+          if (btn.dataset.tab === "tab-catalogue") renderCatalogue();
+          if (btn.dataset.tab === "tab-invites") renderInvites();
+          if (btn.dataset.tab === "tab-createurs" || btn.dataset.tab === "tab-livreurs") chargerCreateursEtLivreurs();
         });
       });
 
       $("btn-refresh")?.addEventListener("click", () => {
-        chargerLivreurs();
-        renderDashboardLists();
+        chargerDonneesBoutique();
+        chargerCreateursEtLivreurs();
         showToast("Actualisé");
       });
 
       $("vente-lien-reel").value = appState.liensCanaux[appState.canalActif] || "";
       majApercuCommandeVente();
-      chargerLivreurs();
+      renderCatalogue();
       renderDashboardLists();
+      renderInvites();
+      chargerDonneesBoutique();
+      chargerCreateursEtLivreurs();
     });
   </script>
 </body>
