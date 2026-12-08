@@ -23,7 +23,7 @@
     :root {
       --bg:#f6f7fb;--card:#ffffff;--text:#111827;--muted:#6b7280;--primary:#5b4cf0;--primary-dark:#4638d4;--primary-soft:#efedff;
       --accent:#ff7a1a;--accent-dark:#e8650a;--success:#059669;--success-soft:#ecfdf5;--verified-bg:#eff6ff;--verified-text:#1d4ed8;
-      --whatsapp:#16a34a;--warning:#b45309;--danger:#dc2626;--pro-bg:#fef3c7;--pro-text:#92400e;--border:#e8eaf2;
+      --warning:#b45309;--danger:#dc2626;--pro-bg:#fef3c7;--pro-text:#92400e;--border:#e8eaf2;
       --radius:18px;--shadow:0 1px 2px rgba(17,24,39,.04),0 6px 20px rgba(91,76,240,.06);
       --grad:linear-gradient(135deg,#5b4cf0 0%,#8b5cf6 55%,#c026d3 100%);
     }
@@ -32,16 +32,15 @@
     body{
       font-family:"Plus Jakarta Sans","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
       background:radial-gradient(900px 400px at 100% -10%,rgba(139,92,246,.10),transparent 60%),radial-gradient(700px 360px at -10% 20%,rgba(255,122,26,.07),transparent 60%),var(--bg);
-      color:var(--text);line-height:1.45;padding-bottom:98px;-webkit-font-smoothing:antialiased;
+      color:var(--text);line-height:1.45;padding-bottom:98px;-webkit-font-smoothing:antialiased;min-height:100vh;
     }
-    @keyframes spin{to{transform:rotate(360deg)}} .spinning{animation:spin .7s linear infinite}
     @keyframes vzPop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
     @keyframes tickerScroll{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-100%,0,0)}}
 
     .annonce-ticker-wrap{background:var(--grad);color:#fff;overflow:hidden;padding:7px 12px;font-size:.8rem;font-weight:700}
     .annonce-ticker-track{display:inline-flex;align-items:center;gap:18px;white-space:nowrap;padding-left:100%;animation:tickerScroll 24s linear infinite;will-change:transform}
 
-    .topbar{background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid rgba(232,234,242,.8);box-shadow:0 4px 24px rgba(17,24,39,.04);padding:10px 14px;position:sticky;top:0;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:58px}
+    .topbar{background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid rgba(232,234,242,.85);box-shadow:0 4px 24px rgba(17,24,39,.04);padding:10px 14px;position:sticky;top:0;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:58px}
     .topbar-left,.topbar-actions{display:flex;align-items:center;gap:8px}
     .topbar-left{min-width:0;flex:1}.topbar-title-wrap{min-width:0;flex:1}.topbar-actions{gap:6px;flex-shrink:0}
     .shop-logo-avatar{width:36px;height:36px;border-radius:10px;object-fit:cover;border:1px solid var(--border);background:var(--primary-soft);flex-shrink:0}
@@ -206,6 +205,33 @@
     </div>
   </div>
 
+  <!-- MODALE AJOUTER UN INVITÉ -->
+  <div id="modal-ajouter-invite" class="modal-backdrop hidden" onclick="fermerModaleSiBackdrop(event,'modal-ajouter-invite')">
+    <div class="modal-box">
+      <div class="list-item-header" style="margin-bottom:10px;">
+        <h3>➕ Ajouter un invité / membre</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="fermerModale('modal-ajouter-invite')">×</button>
+      </div>
+      <div class="form-group">
+        <label>Nom complet *</label>
+        <input type="text" id="inv-nom" placeholder="Ex. Kouassi Jean" />
+      </div>
+      <div class="form-group">
+        <label>Téléphone / Contact</label>
+        <input type="text" id="inv-contact" placeholder="Ex. +225 07..." />
+      </div>
+      <div class="form-group">
+        <label>Rôle</label>
+        <select id="inv-role">
+          <option value="Caissier / Encaissement">Caissier / Encaissement</option>
+          <option value="Gestionnaire Stock">Gestionnaire Stock</option>
+          <option value="Livraison">Livraison</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="handleAjouterInvite()">Ajouter l'invité</button>
+    </div>
+  </div>
+
   <main class="container">
     <!-- ONGLET ACCUEIL -->
     <section id="tab-dashboard" class="tab-content hidden">
@@ -230,7 +256,7 @@
       </div>
     </section>
 
-    <!-- ONGLET CATALOGUE (ARTICLES RESTAURÉS) -->
+    <!-- ONGLET CATALOGUE -->
     <section id="tab-catalogue" class="tab-content hidden">
       <div class="card">
         <div class="section-header-row">
@@ -241,7 +267,7 @@
           <input type="search" id="recherche-catalogue" placeholder="Rechercher un article..." oninput="renderCatalogue()" />
         </div>
         <div id="liste-catalogue-articles" class="catalog-grid">
-          <p style="color:var(--muted);font-size:.86rem;">Chargement des articles...</p>
+          <p style="color:var(--muted);font-size:.86rem;">Aucun article trouvé.</p>
         </div>
       </div>
     </section>
@@ -306,7 +332,10 @@
     <!-- ONGLET INVITÉS -->
     <section id="tab-invites" class="tab-content hidden">
       <div class="card">
-        <h3>👥 Invités & Équipe</h3>
+        <div class="section-header-row">
+          <h3>👥 Invités & Équipe</h3>
+          <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirModale('modal-ajouter-invite')">+ Ajouter</button>
+        </div>
         <div id="liste-invites"><p style="color:var(--muted);font-size:.86rem;">Aucun invité enregistré pour le moment.</p></div>
       </div>
     </section>
@@ -315,7 +344,7 @@
     <section id="tab-createurs" class="tab-content hidden">
       <div class="card">
         <h3>🏪 Créateurs Vandooz</h3>
-        <div id="liste-createurs-onglet"><p style="color:var(--muted);font-size:.86rem;">Chargement des créateurs...</p></div>
+        <div id="liste-createurs-onglet"></div>
       </div>
     </section>
 
@@ -323,7 +352,7 @@
     <section id="tab-livreurs" class="tab-content hidden">
       <div class="card">
         <h3>🛵 Livreurs disponibles</h3>
-        <div id="liste-livreurs-onglet"><p style="color:var(--muted);font-size:.86rem;">Chargement des livreurs...</p></div>
+        <div id="liste-livreurs-onglet"></div>
       </div>
     </section>
 
@@ -345,7 +374,8 @@
       STORAGE_KEY: "vandooz_session_v2",
       PAYMENT_LINKS_KEY: "vandooz_real_payment_links_v1",
       ORDERS_KEY: "vandooz_local_orders_v1",
-      ARTICLES_KEY: "vandooz_local_articles_v1"
+      ARTICLES_KEY: "vandooz_local_articles_v1",
+      INVITES_KEY: "vandooz_local_invites_v1"
     };
 
     const CANAUX_LABELS = {
@@ -403,9 +433,13 @@
       articles: loadJson(CONFIG.ARTICLES_KEY, []),
       commandes: loadJson(CONFIG.ORDERS_KEY, []),
       paiementsAttente: loadJson("vandooz_local_pending_pay_v1", []),
-      invites: [],
-      createurs: [],
-      livreurs: [],
+      invites: loadJson(CONFIG.INVITES_KEY, []),
+      createurs: [
+        { nom_activite: "Gentils Services", categorie: "Boutique", adresse: "Port-Bouët Gonzagueville" }
+      ],
+      livreurs: [
+        { id_livreur: "LV-1", nom_complet: "Vandooz livraison", zone: "Port-Bouët", type_engin: "Moto", tarif_defaut: 1500 }
+      ],
       compte: null
     };
 
@@ -429,14 +463,32 @@
     })();
 
     async function apiCall(action, payload = {}) {
-      const res = await fetch(CONFIG.SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(Object.assign({ action }, payload))
-      });
-      const data = await res.json();
-      if (!data.success) throw new Error(data.error || "Erreur serveur");
-      return data;
+      try {
+        const res = await fetch(CONFIG.SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(Object.assign({ action }, payload))
+        });
+        const data = await res.json();
+        if (data && data.success) return data;
+      } catch (e) {}
+
+      const params = new URLSearchParams(Object.assign({ action }, payload));
+      const resGet = await fetch(`${CONFIG.SCRIPT_URL}?${params.toString()}`);
+      const dataGet = await resGet.json();
+      if (!dataGet || !dataGet.success) {
+        throw new Error((dataGet && dataGet.error) || "Erreur serveur");
+      }
+      return dataGet;
+    }
+
+    function extraireTableau(obj, cles) {
+      if (!obj) return null;
+      for (const k of cles) {
+        if (Array.isArray(obj[k])) return obj[k];
+        if (obj.data && Array.isArray(obj.data[k])) return obj.data[k];
+      }
+      return null;
     }
 
     async function chargerDonneesBoutique() {
@@ -445,25 +497,35 @@
           id_compte: appState.compte?.id_compte || ""
         });
 
-        if (Array.isArray(res.articles) && res.articles.length) {
-          appState.articles = res.articles;
+        const arts = extraireTableau(res, ["articles", "produits", "catalogue", "items"]);
+        if (arts && arts.length) {
+          appState.articles = arts;
           saveJson(CONFIG.ARTICLES_KEY, appState.articles);
         }
-        if (Array.isArray(res.commandes) && res.commandes.length) {
-          appState.commandes = res.commandes;
+
+        const cmds = extraireTableau(res, ["commandes", "orders"]);
+        if (cmds && cmds.length) {
+          appState.commandes = cmds;
           saveJson(CONFIG.ORDERS_KEY, appState.commandes);
         }
-        if (Array.isArray(res.paiements_attente)) {
-          appState.paiementsAttente = res.paiements_attente;
+
+        const pays = extraireTableau(res, ["paiements_attente", "paiements", "pending"]);
+        if (pays) {
+          appState.paiementsAttente = pays;
           saveJson("vandooz_local_pending_pay_v1", appState.paiementsAttente);
         }
-        if (Array.isArray(res.invites)) {
-          appState.invites = res.invites;
+
+        const invs = extraireTableau(res, ["invites", "equipe", "membres"]);
+        if (invs && invs.length) {
+          appState.invites = invs;
+          saveJson(CONFIG.INVITES_KEY, appState.invites);
         }
-        if (Array.isArray(res.annonces) && res.annonces.length) {
+
+        const annonces = extraireTableau(res, ["annonces", "promos"]);
+        if (annonces && annonces.length) {
           const track = $("annonce-ticker-track");
           if (track) {
-            track.innerHTML = res.annonces.map(a => `<span class="annonce-item-inline">${escapeHtml(a.titre || a.texte || "")}</span>`).join("");
+            track.innerHTML = annonces.map(a => `<span class="annonce-item-inline">${escapeHtml(a.titre || a.texte || "")}</span>`).join("");
             $("annonce-ticker")?.classList.remove("hidden");
           }
         }
@@ -472,6 +534,59 @@
       renderCatalogue();
       renderDashboardLists();
       renderInvites();
+    }
+
+    async function chargerCreateursEtLivreurs() {
+      try {
+        const res = await apiCall("getCreateursEtLivreurs", {
+          id_compte: appState.compte?.id_compte || ""
+        });
+        const livs = extraireTableau(res, ["livreurs", "coursiers"]);
+        if (livs && livs.length) {
+          appState.livreurs = livs;
+        }
+        const creas = extraireTableau(res, ["createurs", "boutiques"]);
+        if (creas && creas.length) {
+          appState.createurs = creas;
+        }
+      } catch (e) {}
+
+      renderCreateursEtLivreurs();
+    }
+
+    function renderCreateursEtLivreurs() {
+      const sel = $("assign-select-livreur");
+      if (sel) {
+        sel.innerHTML = `<option value="">-- Sélectionner un livreur --</option>` + appState.livreurs.map((lv, idx) =>
+          `<option value="${idx}">${escapeHtml(lv.nom_complet || lv.nom || "Livreur")} (${escapeHtml(lv.zone || "Zone")} • ${escapeHtml(lv.type_engin || "Moto")})</option>`
+        ).join("");
+      }
+
+      const ongletLiv = $("liste-livreurs-onglet");
+      if (ongletLiv) {
+        ongletLiv.innerHTML = appState.livreurs.map(lv => `
+          <div class="list-item">
+            <div class="list-item-header">
+              <strong>${escapeHtml(lv.nom_complet || lv.nom || "Livreur")}</strong>
+              <span class="badge badge-paye">${escapeHtml(lv.type_engin || "Moto")}</span>
+            </div>
+            <div style="font-size:.78rem;color:var(--muted);">📍 ${escapeHtml(lv.zone || "")}</div>
+          </div>
+        `).join("");
+      }
+
+      const ongletCrea = $("liste-createurs-onglet");
+      if (ongletCrea) {
+        ongletCrea.innerHTML = appState.createurs.map(cr => `
+          <div class="list-item">
+            <div class="list-item-header">
+              <strong>${escapeHtml(cr.nom_activite || cr.nom || "Boutique")}</strong>
+              <span class="badge badge-nouvelle">${escapeHtml(cr.categorie || "Boutique")}</span>
+            </div>
+            <div style="font-size:.78rem;color:var(--muted);">📍 ${escapeHtml(cr.adresse || "")}</div>
+          </div>
+        `).join("");
+      }
     }
 
     function renderCatalogue() {
@@ -573,15 +688,45 @@
         el.innerHTML = `<p style="color:var(--muted);font-size:.86rem;">Aucun invité enregistré pour le moment.</p>`;
         return;
       }
-      el.innerHTML = appState.invites.map(inv => `
+      el.innerHTML = appState.invites.map((inv, idx) => `
         <div class="list-item">
           <div class="list-item-header">
             <strong>${escapeHtml(inv.nom || inv.email || "Invité")}</strong>
             <span class="badge badge-nouvelle">${escapeHtml(inv.role || "Membre")}</span>
           </div>
           <div style="font-size:.78rem;color:var(--muted);">${escapeHtml(inv.contact || inv.telephone || "")}</div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-danger-outline btn-sm" onclick="supprimerInvite(${idx})">Retirer</button>
+          </div>
         </div>
       `).join("");
+    }
+
+    async function handleAjouterInvite() {
+      const nom = ($("inv-nom")?.value || "").trim();
+      const contact = ($("inv-contact")?.value || "").trim();
+      const role = ($("inv-role")?.value || "Membre").trim();
+      if (!nom) return showToast("Veuillez entrer le nom de l'invité.");
+
+      const inv = { id_invite: "INV-" + Date.now(), nom, contact, role };
+      appState.invites.unshift(inv);
+      saveJson(CONFIG.INVITES_KEY, appState.invites);
+      try {
+        await apiCall("ajouterInvite", { id_compte: appState.compte?.id_compte || "", invite: inv });
+      } catch (e) {}
+
+      $("inv-nom").value = "";
+      $("inv-contact").value = "";
+      fermerModale("modal-ajouter-invite");
+      renderInvites();
+      showToast("Invité ajouté !");
+    }
+
+    function supprimerInvite(idx) {
+      appState.invites.splice(idx, 1);
+      saveJson(CONFIG.INVITES_KEY, appState.invites);
+      renderInvites();
+      showToast("Invité retiré.");
     }
 
     function choisirCanalVente(canal, btnEl) {
@@ -723,66 +868,11 @@
       showToast(`Lien généré pour ${numCommande}`);
     }
 
-    async function chargerCreateursEtLivreurs() {
-      try {
-        const res = await apiCall("getCreateursEtLivreurs");
-        if (Array.isArray(res.livreurs) && res.livreurs.length) {
-          appState.livreurs = res.livreurs;
-        }
-        if (Array.isArray(res.createurs)) {
-          appState.createurs = res.createurs;
-        }
-      } catch (e) {}
-
-      if (!appState.livreurs.length) {
-        appState.livreurs = [
-          { id_livreur: "LV-1", nom_complet: "Vandooz livraison", zone: "Port-Bouët", type_engin: "Moto", tarif_defaut: 1500 }
-        ];
-      }
-
-      const sel = $("assign-select-livreur");
-      if (sel) {
-        sel.innerHTML = `<option value="">-- Sélectionner un livreur --</option>` + appState.livreurs.map((lv, idx) =>
-          `<option value="${idx}">${escapeHtml(lv.nom_complet || "Livreur")} (${escapeHtml(lv.zone || "Zone")} • ${escapeHtml(lv.type_engin || "Moto")})</option>`
-        ).join("");
-      }
-
-      const ongletLiv = $("liste-livreurs-onglet");
-      if (ongletLiv) {
-        ongletLiv.innerHTML = appState.livreurs.map(lv => `
-          <div class="list-item">
-            <div class="list-item-header">
-              <strong>${escapeHtml(lv.nom_complet || "Livreur")}</strong>
-              <span class="badge badge-paye">${escapeHtml(lv.type_engin || "Moto")}</span>
-            </div>
-            <div style="font-size:.78rem;color:var(--muted);">📍 ${escapeHtml(lv.zone || "")}</div>
-          </div>
-        `).join("");
-      }
-
-      const ongletCrea = $("liste-createurs-onglet");
-      if (ongletCrea) {
-        if (!appState.createurs.length) {
-          ongletCrea.innerHTML = `<p style="color:var(--muted);font-size:.86rem;">Retrouvez les créateurs de boutiques Vandooz.</p>`;
-        } else {
-          ongletCrea.innerHTML = appState.createurs.map(cr => `
-            <div class="list-item">
-              <div class="list-item-header">
-                <strong>${escapeHtml(cr.nom_activite || cr.nom || "Boutique")}</strong>
-                <span class="badge badge-nouvelle">${escapeHtml(cr.categorie || "Boutique")}</span>
-              </div>
-              <div style="font-size:.78rem;color:var(--muted);">📍 ${escapeHtml(cr.adresse || "")}</div>
-            </div>
-          `).join("");
-        }
-      }
-    }
-
     function ouvrirModaleAssignerLivreur(idCommande) {
       const cmd = appState.commandes.find(c => String(c.id_commande) === String(idCommande) || String(c.numero_commande) === String(idCommande));
       if (!cmd) return showToast("Commande introuvable.");
 
-      chargerCreateursEtLivreurs();
+      renderCreateursEtLivreurs();
       $("assign-id-commande").value = cmd.id_commande;
       $("assign-num-commande").value = cmd.numero_commande;
       $("assign-code-affichage").textContent = cmd.numero_commande;
@@ -820,7 +910,7 @@
       const nouveauTotal = articles + prixLivraison;
 
       cmd.id_livreur = lv.id_livreur || "";
-      cmd.livreur_nom = lv.nom_complet || "Livreur";
+      cmd.livreur_nom = lv.nom_complet || lv.nom || "Livreur";
       cmd.livreur_tel = lv.telephone || "";
       cmd.prix_livraison = prixLivraison;
       cmd.tarif_livraison = prixLivraison;
@@ -834,8 +924,8 @@
           id_commande: cmd.id_commande,
           numero_commande: cmd.numero_commande,
           id_livreur: lv.id_livreur || "",
-          livreur_nom: lv.nom_complet || "",
-          livreur_tel: lv.telephone || "",
+          livreur_nom: cmd.livreur_nom,
+          livreur_tel: cmd.livreur_tel,
           prix_livraison: prixLivraison,
           tarif_livraison: prixLivraison,
           montant_total: nouveauTotal,
@@ -845,7 +935,7 @@
 
       fermerModale("modal-assigner-livreur");
       renderDashboardLists();
-      showToast(`Livreur ${lv.nom_complet} assigné • Livraison : ${formatMontant(prixLivraison)}`);
+      showToast(`Livreur ${cmd.livreur_nom} assigné • Livraison : ${formatMontant(prixLivraison)}`);
     }
 
     function renderDashboardLists() {
@@ -963,7 +1053,7 @@
           if (btn.dataset.tab === "tab-dashboard") renderDashboardLists();
           if (btn.dataset.tab === "tab-catalogue") renderCatalogue();
           if (btn.dataset.tab === "tab-invites") renderInvites();
-          if (btn.dataset.tab === "tab-createurs" || btn.dataset.tab === "tab-livreurs") chargerCreateursEtLivreurs();
+          if (btn.dataset.tab === "tab-createurs" || btn.dataset.tab === "tab-livreurs") renderCreateursEtLivreurs();
         });
       });
 
@@ -978,6 +1068,7 @@
       renderCatalogue();
       renderDashboardLists();
       renderInvites();
+      renderCreateursEtLivreurs();
       chargerDonneesBoutique();
       chargerCreateursEtLivreurs();
     });
