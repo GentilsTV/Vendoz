@@ -13,12 +13,10 @@
   <link rel="manifest" href="https://www.vandooz.online/manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="https://www.vandooz.online/icon-192.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="https://www.vandooz.online/apple-touch-icon.png" />
-  <link rel="dns-prefetch" href="https://script.google.com">
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg:#f6f7fb;--card:#ffffff;--text:#111827;--muted:#6b7280;--primary:#5b4cf0;--primary-dark:#4638d4;--primary-soft:#efedff;
@@ -35,10 +33,10 @@
       color:var(--text);line-height:1.45;padding-bottom:98px;-webkit-font-smoothing:antialiased;
     }
     @keyframes spin{to{transform:rotate(360deg)}} .spinning{animation:spin .7s linear infinite}
-    @keyframes bellShake{0%,100%{transform:rotate(0) scale(1)}15%{transform:rotate(20deg) scale(1.15)}30%{transform:rotate(-18deg) scale(1.15)}45%{transform:rotate(14deg) scale(1.1)}60%{transform:rotate(-12deg) scale(1.08)}75%{transform:rotate(8deg) scale(1.04)}}
-    .bell-ringing{animation:bellShake .7s ease-in-out 6;background:#fef3c7!important;border-color:#f59e0b!important}
-    @keyframes tickerScroll{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-100%,0,0)}}
-    @keyframes flashTrackScroll{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
+    @keyframes bellShake{0%,100%{transform:rotate(0) scale(1)}15%{transform:rotate(18deg) scale(1.12)}30%{transform:rotate(-16deg) scale(1.12)}45%{transform:rotate(12deg) scale(1.08)}60%{transform:rotate(-10deg) scale(1.05)}75%{transform:rotate(6deg) scale(1.02)}}
+    .bell-ringing{animation:bellShake .75s ease-in-out 4;background:#fef3c7!important;border-color:#f59e0b!important}
+    @keyframes tickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+    @keyframes vzRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
     @keyframes vzPop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
     @keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
 
@@ -49,35 +47,11 @@
       border-radius:12px;
     }
 
-    .annonce-ticker-wrap{background:var(--grad);color:#fff;overflow:hidden;padding:7px 12px;font-size:.8rem;font-weight:700}
-    .annonce-ticker-track{display:inline-flex;align-items:center;gap:18px;white-space:nowrap;padding-left:100%;animation:tickerScroll 24s linear infinite;will-change:transform}
+    .annonce-ticker-wrap{background:var(--grad);color:#fff;overflow:hidden;padding:6px 12px;font-size:.78rem;font-weight:600}
+    .annonce-ticker-track{display:inline-flex;align-items:center;gap:18px;white-space:nowrap;padding-left:100%;animation:tickerScroll 24s linear infinite}
     .annonce-ticker-wrap:hover .annonce-ticker-track{animation-play-state:paused}
     .annonce-item-inline{display:inline-flex;align-items:center;gap:6px}
     .annonce-img-thumb{width:24px;height:24px;border-radius:6px;object-fit:cover;border:1px solid rgba(255,255,255,.35);vertical-align:middle}
-
-    .flash-sales-section{background:#fff;border:1px solid #fed7aa;border-radius:var(--radius);padding:13px 14px;margin-bottom:12px;box-shadow:0 6px 20px rgba(255,122,26,.08);overflow:hidden;content-visibility:auto;contain-intrinsic-size:210px}
-    .flash-sales-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-    .flash-sales-title{display:inline-flex;align-items:center;gap:6px;font-size:.98rem;font-weight:800;color:#111827}
-    .flash-badge-live{background:#fff7ed;color:#ea580c;border:1px solid #fdba74;font-size:.66rem;font-weight:800;padding:2px 8px;border-radius:999px}
-    .flash-marquee-viewport{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;position:relative}
-    .flash-marquee-viewport::-webkit-scrollbar{display:none}
-    .flash-marquee-track{display:flex;gap:10px;width:max-content;animation:flashTrackScroll 26s linear infinite;will-change:transform}
-    .flash-marquee-viewport:hover .flash-marquee-track,.flash-marquee-viewport:active .flash-marquee-track{animation-play-state:paused}
-    .flash-card{
-      width:146px;flex-shrink:0;background:#fff;border:1px solid var(--border);border-radius:14px;
-      padding:7px;cursor:pointer;display:flex;flex-direction:column;gap:5px;
-      box-shadow:0 3px 10px rgba(15,23,42,.05);transition:transform .16s,border-color .16s
-    }
-    .flash-card:hover{transform:translateY(-2px);border-color:#fb923c}
-    .flash-img-wrap{position:relative;width:100%;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#f1f5f9}
-    .flash-img{width:100%;height:100%;object-fit:cover;display:block}
-    .flash-top-tags{position:absolute;top:5px;left:5px;right:5px;display:flex;align-items:center;justify-content:space-between;gap:3px;flex-wrap:wrap}
-    .flash-discount-pill{background:#dc2626;color:#fff;font-size:.62rem;font-weight:800;padding:2px 6px;border-radius:999px;line-height:1.1}
-    .flash-premium-pill{background:#fef08a;color:#854d0e;font-size:.6rem;font-weight:800;padding:2px 6px;border-radius:999px;line-height:1.1}
-    .flash-price-row{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
-    .flash-price-new{font-size:.82rem;font-weight:800;color:#059669}
-    .flash-price-old{font-size:.68rem;color:#9ca3af;text-decoration:line-through;font-weight:600}
-    .flash-item-title{font-size:.74rem;font-weight:700;color:#111827;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
     .topbar{background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid rgba(232,234,242,.8);box-shadow:0 4px 24px rgba(17,24,39,.04);padding:10px 14px;position:sticky;top:0;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:58px}
     .topbar-left,.topbar-actions{display:flex;align-items:center;gap:8px}
@@ -93,11 +67,10 @@
     .plan-badge{font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:999px;background:#e2e8f0;color:#334155}
     .plan-badge.pro{background:var(--pro-bg);color:var(--pro-text)}
     .featured-badge{font-size:.62rem;font-weight:800;padding:2px 7px;border-radius:999px;background:linear-gradient(135deg,#ffe7c2,#fff3d6);color:#b45309}
-    .verified-pill,.pending-pill,.expired-pill,.locked-pill{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-size:.62rem;padding:2px 6px;border-radius:999px;white-space:nowrap}
+    .verified-pill,.pending-pill,.expired-pill{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-size:.62rem;padding:2px 6px;border-radius:999px;white-space:nowrap}
     .verified-pill{background:linear-gradient(135deg,#e0ecff,#eef4ff);border:1px solid #c7dbff;color:var(--verified-text)}
     .pending-pill{background:#fef3c7;color:#92400e}
     .expired-pill{background:#fee2e2;color:#b91c1c}
-    .locked-pill{background:#fee2e2;border:1px solid #fca5a5;color:#991b1b}
     .topbar h1{font-size:.96rem;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .topbar small{color:var(--muted);display:block;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
@@ -126,13 +99,11 @@
     .btn-createur,.btn-livreur{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);color:#fff;width:100%}
 
     .visitor-footer-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-    .btn-compact-livreur,.btn-compact-createur,.btn-compact-vendeur,.btn-compact-vitrine{
+    .btn-compact-livreur,.btn-compact-createur,.btn-compact-vendeur{
       width:auto;padding:5px 10px;font-size:.72rem;font-weight:700;line-height:1.2;border-radius:999px;
       display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;
       box-shadow:0 2px 6px rgba(15,23,42,.06);transition:all .18s;
     }
-    .btn-compact-vitrine{background:var(--primary-soft);border-color:#c7d2fe;color:var(--primary-dark)}
-    .btn-compact-vitrine:hover{background:#e0e7ff;border-color:var(--primary);transform:translateY(-1px)}
     .btn-compact-livreur{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
     .btn-compact-livreur:hover{background:#d1fae5;border-color:#6ee7b7;transform:translateY(-1px)}
     .btn-compact-createur{background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9}
@@ -173,12 +144,12 @@
     @media(min-width:900px){.products-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}}
     @media(min-width:1200px){.products-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}}
 
-    .shop-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:6px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+    .shop-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;content-visibility:auto;contain-intrinsic-size:210px}
     .shop-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(91,76,240,.14)}
-    .shop-card.featured{border-color:#ffd38a;box-shadow:0 8px 20px rgba(255,122,26,.10)}
-    .shop-img-wrap{position:relative;width:100%;aspect-ratio:4/4.3;background:#f1f5f9;border-radius:12px;overflow:hidden}
+    .shop-card.featured{border-color:#ffb347;box-shadow:0 8px 20px rgba(255,122,26,.14)}
+    .shop-img-wrap{position:relative;width:100%;aspect-ratio:1/1;background:#f1f5f9;overflow:hidden}
     .shop-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
-    .shop-card:hover .shop-img{transform:scale(1.04)}
+    .shop-card:hover .shop-img{transform:scale(1.05)}
     .shop-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--primary-soft);color:var(--primary-dark);font-weight:800;font-size:1.1rem}
 
     .shop-card .img-overlay-btn{display:none!important}
@@ -197,29 +168,26 @@
     .detail-shop-box{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:#f8fafc;margin-bottom:14px;flex-wrap:wrap}
     .detail-actions-bar{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}
 
-    .shop-card-body{padding:7px 4px 4px;display:flex;flex-direction:column;gap:5px;flex:1}
-    @media(min-width:600px){.shop-card-body{padding:9px 6px 6px;gap:6px}}
-    .shop-meta-stack{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-    .shop-cat-tag{font-size:.62rem;font-weight:700;color:var(--primary-dark);background:var(--primary-soft);padding:3px 7px;border-radius:8px;line-height:1.25;display:inline-block}
-    .shop-star-icon{display:inline-flex;align-items:center;justify-content:center;color:#f59e0b;font-size:.78rem;line-height:1}
-    .shop-title{font-size:.76rem;font-weight:700;color:var(--text);line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .shop-card-body{padding:9px;display:flex;flex-direction:column;gap:5px;flex:1}
+    @media(min-width:600px){.shop-card-body{padding:11px;gap:6px}}
+    .shop-cat-tag{font-size:.6rem;font-weight:700;color:var(--primary-dark);background:var(--primary-soft);padding:2px 6px;border-radius:6px;align-self:flex-start}
+    .shop-title{font-size:.78rem;font-weight:700;color:var(--text);line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
     .shop-card .shop-desc{display:none!important}
     .shop-desc{font-size:.66rem;color:var(--muted);line-height:1.25;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
     .shop-seller-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
     .shop-seller{font-size:.66rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
     .shop-logo-mini{width:15px;height:15px;border-radius:4px;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
     .shop-logo-mini-placeholder{width:15px;height:15px;border-radius:4px;background:var(--primary-soft);color:var(--primary-dark);font-size:.52rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
-    .shop-footer{margin-top:auto;padding-top:4px;display:flex;flex-direction:column;gap:6px}
-    .shop-price{font-size:.82rem;font-weight:800;color:var(--accent-dark)}
-    .shop-link-btn{width:100%;padding:7px 6px;border-radius:10px;border:1px solid #e2e8f0;background:#f8fafc;color:#334155;font-size:.7rem;font-weight:700;text-align:center;text-decoration:none;display:inline-block;transition:all .15s}
-    .shop-link-btn:hover{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark)}
+    .shop-footer{margin-top:auto;padding-top:4px;display:flex;flex-direction:column;gap:5px}
+    .shop-price{font-size:.84rem;font-weight:800;color:var(--accent-dark)}
+    .shop-link-btn{width:100%;padding:6px 6px;border-radius:9px;border:1px solid transparent;background:var(--primary-soft);color:var(--primary-dark);font-size:.68rem;font-weight:700;text-align:center;text-decoration:none;display:inline-block}
     @media(min-width:600px){
-      .shop-cat-tag{font-size:.66rem;padding:3px 8px}
+      .shop-cat-tag{font-size:.64rem;padding:2px 7px}
       .shop-title{font-size:.84rem}
       .shop-seller{font-size:.7rem}
       .shop-logo-mini,.shop-logo-mini-placeholder{width:18px;height:18px;border-radius:5px}
-      .shop-price{font-size:.94rem}
-      .shop-link-btn{padding:7px 8px;border-radius:10px;font-size:.74rem}
+      .shop-price{font-size:.95rem}
+      .shop-link-btn{padding:6px 8px;border-radius:10px;font-size:.72rem}
     }
 
     .card,.site-footer{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:15px;margin-bottom:12px;box-shadow:var(--shadow)}
@@ -269,25 +237,22 @@
     .product-thumb-placeholder{background:var(--primary-soft);color:var(--primary-dark);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.76rem}
     .product-body{flex:1;min-width:0}
 
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:11px 14px;border:none;border-radius:12px;font-size:.86rem;font-weight:700;font-family:inherit;cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .18s,filter .18s,opacity .18s}
-    .btn:hover:not(:disabled){filter:brightness(1.05)}.btn:active:not(:disabled){transform:scale(.98)}
-    .btn:disabled,.footer-pill-btn:disabled{opacity:.72;cursor:wait}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:11px 14px;border:none;border-radius:12px;font-size:.86rem;font-weight:700;font-family:inherit;cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .18s,filter .18s}
+    .btn:hover{filter:brightness(1.05)}.btn:active{transform:scale(.98)}
     .btn-primary{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(91,76,240,.28)}
     .btn-success{background:linear-gradient(135deg,#059669,#10b981);color:#fff;box-shadow:0 6px 16px rgba(5,150,105,.25)}
     .btn-whatsapp{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff}
     .btn-danger-outline{background:transparent;border:1px solid #fecaca;color:var(--danger)}
     .btn-outline{background:#fff;border:1px solid var(--border);color:var(--text)}
-    .btn-outline:hover:not(:disabled){border-color:var(--primary);color:var(--primary-dark)}
+    .btn-outline:hover{border-color:var(--primary);color:var(--primary-dark)}
     .btn-sm{padding:8px 12px;font-size:.8rem;width:auto;border-radius:10px}
     .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 
     .list-item{border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
-    .list-item.locked-notif-item{border-color:#fca5a5;background:#fef2f2}
     .list-item-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
-    .info-banner,.warn-banner,.locked-banner{padding:10px 12px;border-radius:10px;font-size:.8rem;margin-bottom:12px}
+    .info-banner,.warn-banner{padding:10px 12px;border-radius:10px;font-size:.8rem;margin-bottom:12px}
     .info-banner{background:var(--primary-soft);border:1px solid #c7d2fe;color:var(--primary-dark)}
     .warn-banner{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
-    .locked-banner{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-weight:600}
 
     .badge{font-size:.68rem;padding:3px 8px;border-radius:999px;font-weight:600;white-space:nowrap}
     .badge-attente{background:#fef3c7;color:var(--warning)}.badge-paye,.badge-livree{background:var(--success-soft);color:#047857}
@@ -297,7 +262,6 @@
     .chat-msg{max-width:88%;padding:8px 11px;border-radius:16px;font-size:.82rem;line-height:1.38}
     .chat-msg-self{align-self:flex-end;background:var(--grad);color:#fff}
     .chat-msg-other{align-self:flex-start;background:#fff;border:1px solid var(--border);color:var(--text)}
-    .chat-msg-locked{align-self:stretch;max-width:100%;background:#fef2f2;border:1px solid #fca5a5;color:#7f1d1d}
     .chat-meta{font-size:.66rem;opacity:.78;margin-bottom:2px;font-weight:700}
     .chat-attach-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
     .chat-attach-preview{border:1px solid var(--border);border-radius:10px;background:#fff;padding:8px 10px;margin-bottom:8px;font-size:.78rem;display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -312,7 +276,7 @@
     .site-footer{margin-top:16px;margin-bottom:10px;display:flex;flex-direction:column;gap:10px}
     .footer-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
     .footer-pill-btn{background:#f8fafc;border:1px solid var(--border);color:var(--text);padding:7px 12px;border-radius:999px;font-size:.76rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:all .18s}
-    .footer-pill-btn:hover:not(:disabled),.footer-pill-btn.active{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark)}
+    .footer-pill-btn:hover,.footer-pill-btn.active{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark)}
     .footer-copy{font-size:.74rem;color:var(--muted)}
 
     .vandooz-footer {
@@ -446,7 +410,7 @@
       </div>
       <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
         <button type="button" class="btn btn-primary btn-sm" onclick="fermerModale('modal-notifications'); exigerCompteVisiteurAvantAction(() => ouvrirChatSupportVandooz());">💬 Écrire à l'équipe Vandooz</button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="activerAlertesAppareilEtSonner()">🔔 Activer sonnerie & alertes</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="sonnerClocheFort(true)">🔔 Tester la cloche</button>
       </div>
       <div id="liste-notifications-flux"><p style="color:var(--muted);font-size:.84rem;">Aucun message reçu pour le moment.</p></div>
     </div>
@@ -463,33 +427,30 @@
         <button type="button" id="btn-appeler-numero-boutique" class="btn btn-primary btn-sm" onclick="handleClicBoutonAppelerBoutique(event)">📞 Appeler</button>
       </div>
       <div id="chat-banniere-mode" class="info-banner" style="margin-bottom:8px;"></div>
-      <div id="chat-locked-notice" class="locked-banner hidden">🔒 Notification officielle verrouillée : vous ne pouvez pas répondre en retour à ce message.</div>
       <div class="form-group" style="margin-bottom:8px;"><label>Votre nom / pseudo</label><input type="text" id="chat-nom-expediteur" placeholder="Ex. Client / Boutique" /></div>
       <div id="chat-messages-liste" class="chat-box"></div>
-      <div id="chat-reply-controls">
-        <div class="chat-attach-toolbar">
-          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('chat-file-image').click()">🖼️ Image</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('chat-file-doc').click()">📄 Document</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="ouvrirFormulaireContactChat()">👤 Contact</button>
-          <input type="file" id="chat-file-image" accept="image/*" class="hidden" onchange="handleChatImageSelect(event)" />
-          <input type="file" id="chat-file-doc" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.ppt,.pptx,application/pdf,text/plain" class="hidden" onchange="handleChatDocSelect(event)" />
+      <div class="chat-attach-toolbar">
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('chat-file-image').click()">🖼️ Image</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('chat-file-doc').click()">📄 Document</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="ouvrirFormulaireContactChat()">👤 Contact</button>
+        <input type="file" id="chat-file-image" accept="image/*" class="hidden" onchange="handleChatImageSelect(event)" />
+        <input type="file" id="chat-file-doc" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.ppt,.pptx,application/pdf,text/plain" class="hidden" onchange="handleChatDocSelect(event)" />
+      </div>
+      <div id="chat-contact-form" class="hidden" style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:8px;background:#f8fafc;">
+        <div class="form-grid-2" style="margin-bottom:6px;">
+          <input type="text" id="chat-contact-nom" placeholder="Nom du contact" />
+          <input type="tel" id="chat-contact-tel" placeholder="Téléphone du contact" />
         </div>
-        <div id="chat-contact-form" class="hidden" style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:8px;background:#f8fafc;">
-          <div class="form-grid-2" style="margin-bottom:6px;">
-            <input type="text" id="chat-contact-nom" placeholder="Nom du contact" />
-            <input type="tel" id="chat-contact-tel" placeholder="Téléphone du contact" />
-          </div>
-          <div class="btn-row" style="margin-top:0;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="validerContactManuelChat()">Joindre ce contact</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="choisirContactTelephone()">Carnet téléphone</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="fermerFormulaireContactChat()">Annuler</button>
-          </div>
+        <div class="btn-row" style="margin-top:0;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="validerContactManuelChat()">Joindre ce contact</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="choisirContactTelephone()">Carnet téléphone</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="fermerFormulaireContactChat()">Annuler</button>
         </div>
-        <div id="chat-attach-preview" class="chat-attach-preview hidden"></div>
-        <div class="chat-compose-row">
-          <textarea id="chat-input-texte" rows="3" style="min-height:48px;" placeholder="Écrire un message ou répondre..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();envoyerMessageChat();}"></textarea>
-          <button type="button" class="btn btn-primary btn-sm" id="btn-envoyer-message-chat" onclick="envoyerMessageChat()">Envoyer</button>
-        </div>
+      </div>
+      <div id="chat-attach-preview" class="chat-attach-preview hidden"></div>
+      <div class="chat-compose-row">
+        <input type="text" id="chat-input-texte" placeholder="Écrire un message ou répondre..." onkeydown="if(event.key==='Enter') envoyerMessageChat()" />
+        <button type="button" class="btn btn-primary btn-sm" id="btn-envoyer-message-chat" onclick="envoyerMessageChat()">Envoyer</button>
       </div>
     </div>
   </div>
@@ -638,7 +599,7 @@
           </div>
         </div>
       </div>
-      <div style="margin-top:10px;"><button type="button" id="btn-retour-vue-client" class="btn btn-outline btn-sm" onclick="retourModeVendeur()">← Retour à l'accueil Vandooz</button></div>
+      <div style="margin-top:10px;"><button class="btn btn-outline btn-sm" onclick="retourModeVendeur()">← Retour à Vandooz</button></div>
     </section>
 
     <section id="espace-visiteur" class="hidden">
@@ -647,33 +608,7 @@
           <h3>👋 Espace Visiteur Vandooz</h3>
           <span class="badge badge-paye" id="visiteur-nom-badge">Visiteur</span>
         </div>
-        <p style="font-size:.8rem;color:var(--muted);">Parcourez les ventes flash, tous les articles et découvrez les boutiques.</p>
-      </div>
-
-      <div id="visiteur-bloc-flash" class="flash-sales-section">
-        <div class="flash-sales-header">
-          <div class="flash-sales-title">⚡ Ventes flash</div>
-          <span class="flash-badge-live" id="compteur-flash-visiteur">Offres éclairs</span>
-        </div>
-        <div class="flash-marquee-viewport">
-          <div id="liste-visiteur-flash" class="flash-marquee-track"></div>
-        </div>
-      </div>
-
-      <div id="visiteur-bloc-articles" class="card">
-        <div class="section-header-row"><h3>🛍️ Tous les articles</h3><span class="badge badge-nouvelle" id="compteur-visiteur-articles">0 article</span></div>
-        <div class="categories-strip" id="barre-categories-visiteur"></div>
-        <div class="search-box"><span class="search-icon">🔍</span><input type="search" id="inp-recherche-visiteur" class="search-input" placeholder="Rechercher un article ou une boutique..." oninput="renderVisiteurArticles()" /></div>
-        <div id="liste-visiteur-articles">
-          <div class="products-grid">
-            <div class="skeleton-box" style="height:215px;"></div>
-            <div class="skeleton-box" style="height:215px;"></div>
-            <div class="skeleton-box" style="height:215px;"></div>
-            <div class="skeleton-box" style="height:215px;"></div>
-            <div class="skeleton-box" style="height:215px;"></div>
-            <div class="skeleton-box" style="height:215px;"></div>
-          </div>
-        </div>
+        <p style="font-size:.8rem;color:var(--muted);">Parcourez tous les articles et découvrez les boutiques.</p>
       </div>
       <div id="visiteur-bloc-boutiques" class="card">
         <div class="section-header-row"><h3>🏪 Les boutiques</h3><span class="badge badge-nouvelle" id="compteur-visiteur-boutiques">0 boutique</span></div>
@@ -681,6 +616,21 @@
           <div class="skeleton-box" style="min-width:205px;height:78px;"></div>
           <div class="skeleton-box" style="min-width:205px;height:78px;"></div>
           <div class="skeleton-box" style="min-width:205px;height:78px;"></div>
+        </div>
+      </div>
+      <div id="visiteur-bloc-articles" class="card">
+        <div class="section-header-row"><h3>🛍️ Tous les articles</h3><span class="badge badge-nouvelle" id="compteur-visiteur-articles">0 article</span></div>
+        <div class="categories-strip" id="barre-categories-visiteur"></div>
+        <div class="search-box"><span class="search-icon">🔍</span><input type="search" id="inp-recherche-visiteur" class="search-input" placeholder="Rechercher un article ou une boutique..." oninput="renderVisiteurArticles()" /></div>
+        <div id="liste-visiteur-articles">
+          <div class="products-grid">
+            <div class="skeleton-box" style="height:185px;"></div>
+            <div class="skeleton-box" style="height:185px;"></div>
+            <div class="skeleton-box" style="height:185px;"></div>
+            <div class="skeleton-box" style="height:185px;"></div>
+            <div class="skeleton-box" style="height:185px;"></div>
+            <div class="skeleton-box" style="height:185px;"></div>
+          </div>
         </div>
       </div>
       <div id="visiteur-bloc-livreur" class="card hidden">
@@ -706,13 +656,13 @@
         </div>
       </div>
 
-      <div id="ventes-flash-section" class="flash-sales-section">
-        <div class="flash-sales-header">
-          <div class="flash-sales-title">⚡ Ventes flash</div>
-          <span class="flash-badge-live" id="compteur-flash-public">Offres éclairs</span>
-        </div>
-        <div class="flash-marquee-viewport">
-          <div id="liste-ventes-flash" class="flash-marquee-track"></div>
+      <!-- Rubrique Boutiques en accès direct rapide -->
+      <div id="boutiques-marche-section" class="card">
+        <div class="section-header-row"><h3>🏪 Boutiques en vedette</h3><span class="badge badge-nouvelle" id="compteur-public-boutiques">0 boutique</span></div>
+        <div id="liste-public-boutiques" class="boutiques-strip">
+          <div class="skeleton-box" style="min-width:205px;height:78px;"></div>
+          <div class="skeleton-box" style="min-width:205px;height:78px;"></div>
+          <div class="skeleton-box" style="min-width:205px;height:78px;"></div>
         </div>
       </div>
 
@@ -722,22 +672,13 @@
         <div class="search-box"><span class="search-icon">🔍</span><input type="search" id="inp-recherche-marche" class="search-input" placeholder="Rechercher un produit, une description, une boutique..." oninput="renderArticlesAccueil()" /></div>
         <div id="liste-articles-accueil">
           <div class="products-grid">
-            <div class="skeleton-box" style="height:215px;"></div>
-            <div class="skeleton-box" style="height:215px;"></div>
-            <div class="skeleton-box" style="height:215px;"></div>
-            <div class="skeleton-box" style="height:215px;"></div>
-            <div class="skeleton-box" style="height:215px;"></div>
-            <div class="skeleton-box" style="height:215px;"></div>
+            <div class="skeleton-box" style="height:185px;"></div>
+            <div class="skeleton-box" style="height:185px;"></div>
+            <div class="skeleton-box" style="height:185px;"></div>
+            <div class="skeleton-box" style="height:185px;"></div>
+            <div class="skeleton-box" style="height:185px;"></div>
+            <div class="skeleton-box" style="height:185px;"></div>
           </div>
-        </div>
-      </div>
-
-      <div id="boutiques-marche-section" class="card">
-        <div class="section-header-row"><h3>🏪 Boutiques en vedette</h3><span class="badge badge-nouvelle" id="compteur-public-boutiques">0 boutique</span></div>
-        <div id="liste-public-boutiques" class="boutiques-strip">
-          <div class="skeleton-box" style="min-width:205px;height:78px;"></div>
-          <div class="skeleton-box" style="min-width:205px;height:78px;"></div>
-          <div class="skeleton-box" style="min-width:205px;height:78px;"></div>
         </div>
       </div>
 
@@ -807,7 +748,7 @@
           <div class="form-group"><label>Profil de connexion</label><div class="v-select-wrap" id="vs-login-profil"></div></div>
           <div class="form-group"><label>Téléphone enregistré</label><input type="tel" id="login-telephone" placeholder="Ex. 0768485172" /></div>
           <div class="form-group"><label>Code PIN</label><input type="password" id="login-pin" placeholder="Votre code secret" /></div>
-          <button type="button" class="btn btn-primary" id="btn-connexion">Se connecter</button>
+          <button class="btn btn-primary" id="btn-connexion">Se connecter</button>
         </div>
         <div id="form-visiteur" class="hidden">
           <div class="info-banner">Créez votre compte visiteur pour parcourir les boutiques et articles, passer commande ou contacter un vendeur.</div>
@@ -824,7 +765,7 @@
           <div class="form-group"><label>Logo (optionnel)</label><input type="file" id="inp-logo-file" accept="image/*" /><div id="apercu-logo-box" class="img-preview-box hidden"></div></div>
           <div class="form-group"><label>Téléphone</label><input type="tel" id="inp-telephone" placeholder="Ex. 0768485172" /></div>
           <div class="form-group"><label>Code PIN</label><input type="password" id="inp-pin" placeholder="Ex. 1234" /></div>
-          <button type="button" class="btn btn-primary" id="btn-creer-compte">Créer ma boutique</button>
+          <button class="btn btn-primary" id="btn-creer-compte">Créer ma boutique</button>
         </div>
       </div>
     </section>
@@ -836,43 +777,9 @@
     <section id="espace-vandooz-admin" class="hidden">
       <div class="card">
         <div class="section-header-row"><h3>🛡️ Vandooz Admin — DG & Chef d'agence</h3><span class="badge badge-nouvelle" id="badge-admin-direction">DG / Chef d'agence</span></div>
-        <div class="info-banner">Contrôle complet des dossiers <strong>Livreurs</strong> et <strong>Créateurs</strong>, et envoi de <strong>notifications verrouillées (sans réponse)</strong> aux utilisateurs.</div>
+        <div class="info-banner">Contrôle complet des dossiers <strong>Livreurs</strong> et <strong>Créateurs</strong> : consultez toutes les pièces et photos, approuvez le badge vérifié et gérez l'abonnement mensuel (3 500 FCFA / 30 jours).</div>
         <div class="search-box"><span class="search-icon">🔎</span><input type="search" id="inp-recherche-admin-dossiers" class="search-input" placeholder="Filtrer par nom, zone, téléphone ou engin..." oninput="renderAdminDossiers()" /></div>
       </div>
-
-      <div class="card">
-        <div class="section-header-row">
-          <h3>🔒 Envoyer une notification verrouillée (Personnel / DG)</h3>
-          <span class="locked-pill">🔒 Réponse désactivée</span>
-        </div>
-        <div class="warn-banner">Les destinataires ciblés reçoivent cette notification avec sonnerie forte et ne peuvent pas répondre en retour.</div>
-        <div class="form-grid-2">
-          <div class="form-group">
-            <label>Cible des destinataires</label>
-            <select id="admin-notif-cible">
-              <option value="tous">Tous (Visiteurs, Boutiques, Livreurs, Créateurs)</option>
-              <option value="visiteur">Visiteurs / Clients</option>
-              <option value="boutique">Boutiques</option>
-              <option value="livreur">Livreurs</option>
-              <option value="createur">Créateurs de boutiques</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Titre de la notification</label>
-            <input type="text" id="admin-notif-titre" placeholder="Ex. Avis de la Direction Vandooz" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Message officiel verrouillé *</label>
-          <textarea id="admin-notif-texte" placeholder="Écris le message officiel à diffuser..."></textarea>
-        </div>
-        <div class="form-group" style="display:flex;align-items:center;gap:8px;">
-          <input type="checkbox" id="admin-notif-verrouillee" checked style="width:auto;" />
-          <label for="admin-notif-verrouillee" style="margin-bottom:0;">Verrouiller la notification (interdire toute réponse en retour)</label>
-        </div>
-        <button type="button" class="btn btn-primary" id="btn-envoyer-notif-verrouillee" onclick="handleEnvoyerNotificationVerrouilleeAdmin()">🔒 Diffuser la notification verrouillée</button>
-      </div>
-
       <div class="card">
         <div class="section-header-row"><h3>🛵 Dossiers Livreurs (Pièces complètes, Abonnement 3 500 FCFA & Approbation)</h3><span class="badge badge-attente" id="compteur-admin-livreurs">0 dossier</span></div>
         <div id="liste-admin-livreurs"><p style="color:var(--muted);font-size:.84rem;">Chargement...</p></div>
@@ -917,11 +824,11 @@
 
       <section id="tab-catalogue" class="tab-content hidden">
         <div class="card">
-          <div class="section-header-row"><h3>Ma vitrine publique</h3><button type="button" class="btn btn-outline btn-sm" id="btn-ouvrir-vitrine">Aperçu client ↗</button></div>
+          <div class="section-header-row"><h3>Ma vitrine publique</h3><button class="btn btn-outline btn-sm" id="btn-ouvrir-vitrine">Aperçu client ↗</button></div>
           <div class="lien-partage" id="url-vitrine-vendeur">...</div>
           <div class="btn-row">
             <a class="btn btn-whatsapp btn-sm" id="btn-wa-vitrine" href="#" target="_blank" rel="noopener">Partager WhatsApp</a>
-            <button type="button" class="btn btn-outline btn-sm" id="btn-copier-vitrine">Copier le lien</button>
+            <button class="btn btn-outline btn-sm" id="btn-copier-vitrine">Copier le lien</button>
           </div>
         </div>
         <div class="card">
@@ -942,7 +849,7 @@
                 <button type="button" class="choice-chip" data-val="false" onclick="choisirOption('cat-public','false',this)">Privé</button>
               </div>
             </div>
-            <button type="button" class="btn btn-primary" id="btn-ajouter-item">Enregistrer l'article</button>
+            <button class="btn btn-primary" id="btn-ajouter-item">Enregistrer l'article</button>
           </div>
           <div id="liste-catalogue" style="margin-top:10px;">Chargement...</div>
         </div>
@@ -964,13 +871,13 @@
               <button type="button" class="choice-chip" data-val="moov_money" onclick="choisirOption('vente-canal','moov_money',this)">Moov Money</button>
             </div>
           </div>
-          <button type="button" class="btn btn-primary" id="btn-creer-lien">Générer le lien</button>
+          <button class="btn btn-primary" id="btn-creer-lien">Générer le lien</button>
           <div id="resultat-lien" class="list-item hidden" style="margin-top:12px;"></div>
         </div>
         <div class="card">
           <h3>Vérifier un reçu</h3>
           <div class="form-group"><label>Code de vérification</label><input type="text" id="inp-code-recu" placeholder="Ex. VRF-1234" /></div>
-          <button type="button" class="btn btn-outline btn-sm" id="btn-chercher-recu">Rechercher</button>
+          <button class="btn btn-outline btn-sm" id="btn-chercher-recu">Rechercher</button>
           <div id="affichage-recu"></div>
         </div>
       </section>
@@ -992,7 +899,7 @@
                 <button type="button" class="choice-chip" data-val="gestion_limitee" onclick="choisirOption('membre-role','gestion_limitee',this)">Gestion</button>
               </div>
             </div>
-            <button type="button" class="btn btn-success" id="btn-ajouter-membre">Valider l'invitation</button>
+            <button class="btn btn-success" id="btn-ajouter-membre">Valider l'invitation</button>
           </div>
           <div id="liste-membres-boutique" style="margin-top:10px;">Chargement...</div>
         </div>
@@ -1030,18 +937,17 @@
       </section>
 
       <nav class="bottom-nav">
-        <button type="button" class="nav-btn active" data-tab="tab-dashboard">Accueil</button>
-        <button type="button" class="nav-btn" data-tab="tab-catalogue">Catalogue</button>
-        <button type="button" class="nav-btn" data-tab="tab-vente">Encaisser</button>
-        <button type="button" class="nav-btn" data-tab="tab-invites">Invités</button>
-        <button type="button" class="nav-btn" data-tab="tab-createurs">Créateurs</button>
-        <button type="button" class="nav-btn" data-tab="tab-livreurs">Livreurs</button>
+        <button class="nav-btn active" data-tab="tab-dashboard">Accueil</button>
+        <button class="nav-btn" data-tab="tab-catalogue">Catalogue</button>
+        <button class="nav-btn" data-tab="tab-vente">Encaisser</button>
+        <button class="nav-btn" data-tab="tab-invites">Invités</button>
+        <button class="nav-btn" data-tab="tab-createurs">Créateurs</button>
+        <button class="nav-btn" data-tab="tab-livreurs">Livreurs</button>
       </nav>
     </div>
 
     <footer class="site-footer" id="pied-de-page-vandooz">
-      <div id="visiteur-pied-actions" class="visitor-footer-actions">
-        <button type="button" id="btn-acces-vitrine-vandooz" class="btn btn-compact-vitrine" onclick="ouvrirVitrineVandoozArticles()">🛍️ Visiter la vitrine Vandooz</button>
+      <div id="visiteur-pied-actions" class="visitor-footer-actions hidden">
         <button type="button" class="btn btn-compact-livreur" onclick="allerVersProfils('livreur')">🛵 Trouver un livreur</button>
         <button type="button" class="btn btn-compact-createur" onclick="allerVersProfils('createur')">🎨 Trouver un créateur</button>
         <button type="button" class="btn btn-compact-vendeur" data-open-account="boutique" onclick="ouvrirFluxCompteDirect('boutique')">🏪 Devenir vendeur</button>
@@ -1101,7 +1007,6 @@
       DELETED_MSGS_KEY:"vandooz_deleted_msgs_v1",
       DELETED_CMDS_KEY:"vandooz_deleted_cmds_v1",
       SUBS_KEY:"vandooz_pro_subs_v1",
-      INBOX_KEY:"vandooz_inbox_msgs_v1",
       CACHE_ACCUEIL_KEY:"vandooz_cache_accueil_v1",
       CACHE_PROS_KEY:"vandooz_cache_pros_v1",
       CACHE_VITRINE_PREFIX:"vandooz_cache_vitrine_"
@@ -1114,15 +1019,7 @@
     const DOCS_LIVREUR_1 = [["piece_identite","1. Pièce d'identité *"],["photo_complete","2. Photo complète de toi *"],["permis","3. Permis de conduire *"],["carte_grise","4. Carte grise (véhicule / engin) *"]];
     const DOCS_LIVREUR_2 = [["photo_avant","5. Photo Avant *"],["photo_arriere","6. Photo Arrière *"],["photo_gauche","7. Côté Gauche *"],["photo_droite","8. Côté Droit *"],["photo_interieur","9. Intérieur engin/véhicule *"]];
 
-    const _domCache = new Map();
-    const $ = id => {
-      let el = _domCache.get(id);
-      if (!el || !el.isConnected) {
-        el = document.getElementById(id);
-        if (el) _domCache.set(id, el);
-      }
-      return el;
-    };
+    const $ = id => document.getElementById(id);
     const getBaseSiteUrl = () => ["vandooz.online","www.vandooz.online"].includes((location.hostname||"").toLowerCase()) ? `${location.origin}${location.pathname}` : CONFIG.SITE_URL + "/";
     const construireLienWavePersonnalise = m => `${CONFIG.WAVE_BASE_URL}${CONFIG.WAVE_BASE_URL.includes("?")?"&":"?"}amount=${Math.max(500,Number(m||500))}`;
 
@@ -1132,36 +1029,6 @@
     function saveJsonStorage(key, val) {
       try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
     }
-
-    function marquerBoutonEnTraitement(btn, label = "En cours...", dureeMs = 900) {
-      if (!btn || !(btn instanceof HTMLElement)) return () => {};
-      if (btn.dataset.processing === "1") return () => {};
-      btn.dataset.processing = "1";
-      const originalHtml = btn.innerHTML;
-      const wasDisabled = btn.disabled;
-      btn.disabled = true;
-      btn.innerHTML = `⏳ ${escapeHtml(label)}`;
-      let restored = false;
-      const restore = () => {
-        if (restored) return;
-        restored = true;
-        delete btn.dataset.processing;
-        btn.disabled = wasDisabled;
-        btn.innerHTML = originalHtml;
-      };
-      if (dureeMs > 0) setTimeout(restore, dureeMs);
-      return restore;
-    }
-
-    document.addEventListener("click", (e) => {
-      demanderPermissionNotificationAppareil(false);
-      const btn = e.target.closest("button, .footer-pill-btn");
-      if (!btn || btn.dataset.noAutoLoading === "1" || btn.dataset.processing === "1") return;
-      const isSubmit = btn.type === "submit" || /creer|ajouter|enregistrer|envoyer|valider|payer|reclamer|livrer|supprimer|retirer|connexion|deconnexion|retour|vitrine|promouvoir|diffuser/i.test(btn.textContent || "");
-      const ms = isSubmit ? 1400 : 550;
-      const txt = /traitement|enregistrer|envoyer|valider|payer|créer|ajouter|supprimer|connexion|diffuser/i.test(btn.textContent || "") ? "Traitement..." : "En cours...";
-      marquerBoutonEnTraitement(btn, txt, ms);
-    }, true);
 
     const API = {
       async request(action, payload = {}, timeoutMs = 15000) {
@@ -1181,10 +1048,6 @@
           clearTimeout(timer);
         }
       },
-      adminGetAllSheets: () => API.request("adminGetAllSheets"),
-      adminUpdateRow: p => API.request("adminUpdateRow", p),
-      adminAppendRow: p => API.request("adminAppendRow", p),
-      adminDeleteRow: p => API.request("adminDeleteRow", p),
       getAnnoncesEtReglement: () => API.request("getAnnoncesEtReglement"),
       getAdminOverview: () => API.request("getAdminOverview"),
       approuverVerificationDossier: p => API.request("approuverVerificationDossier", p),
@@ -1216,26 +1079,9 @@
       livrerBoutiqueProprietaire: p => API.request("livrerBoutiqueProprietaire", p),
       reclamerBoutiqueLivree: p => API.request("reclamerBoutiqueLivree", p),
       inscrireLivreur: livreur => API.request("inscrireLivreur", {livreur}),
-      assignerLivreurCommande: p => API.request("adminAttribuerCommande", {
-        id_commande: p.id_commande,
-        id_livreur: p.id_livreur,
-        livreur_nom: p.nom_livreur || p.livreur_nom,
-        livreur_tel: p.tel_livreur || p.livreur_tel,
-        tarif_livraison: p.tarif_livraison,
-        statut_commande: "livreur_attribue"
-      }),
+      assignerLivreurCommande: p => API.request("assignerLivreurCommande", p),
       getMessages: thread_key => API.request("getMessages", {thread_key}),
-      getMesMessages: p => API.request("getMesMessages", p),
-      envoyerMessage: message => {
-        const me = getMonIdentite();
-        return API.request("envoyerMessage", {
-          message: Object.assign({ expediteur_id: me.id, expediteur_tel: me.tel }, message, {
-            piece_jointe_json: message.piece_jointe
-              ? (typeof message.piece_jointe === "string" ? message.piece_jointe : JSON.stringify(message.piece_jointe))
-              : ""
-          })
-        });
-      }
+      envoyerMessage: message => API.request("envoyerMessage", {message})
     };
 
     const getClientSessionId = () => {
@@ -1250,7 +1096,7 @@
 
     let state = {
       sessionType:"boutique", compte:null, createurProfil:null, livreurProfil:null,
-      membres:[], catalogue:[], accueilItems: Array.isArray(cachedAccueil) ? cachedAccueil : [], boutiques:[],
+      membres:[], catalogue:[], accueilItems: Array.isArray(cachedAccueil) ? cachedAccueil : [],
       commandesDashboard:[], paiementsAttenteDashboard:[],
       createurs: Array.isArray(cachedPros.createurs) ? cachedPros.createurs : [],
       livreurs: Array.isArray(cachedPros.livreurs) ? cachedPros.livreurs : [],
@@ -1262,75 +1108,13 @@
       deletedMsgs: loadJsonStorage(CONFIG.DELETED_MSGS_KEY, []),
       deletedCmds: loadJsonStorage(CONFIG.DELETED_CMDS_KEY, []),
       proSubs: loadJsonStorage(CONFIG.SUBS_KEY, {}),
-      notificationsLog: loadJsonStorage(CONFIG.INBOX_KEY, []),
       adsCible:"boutique", categorieActive:"Toutes", categorieVisiteur:"Toutes", pendingActionAfterAuth:null,
       photoProfilCreateur:"", pieceJustificativeCreateur:"", logoNouvelleBoutique:"", imageNouvelItem:"", imageEditionItem:"",
-      filtreVerifieesSeulement:false, notifCount:0, seenMessageIds:{}, activeChat:null, chatMessages:[], chatPollTimer:null, pendingAttachment:null,
+      filtreVerifieesSeulement:false, notifCount:0, notificationsLog:[], seenMessageIds:{}, activeChat:null, chatMessages:[], chatPollTimer:null, pendingAttachment:null,
       docsLivreur:{photo_profil:"",piece_identite:"",photo_complete:"",permis:"",carte_grise:"",photo_avant:"",photo_arriere:"",photo_gauche:"",photo_droite:"",photo_interieur:""},
       selectValues:{loginProfil:"boutique",livEngin:"Moto",assignLivreurIdx:"",catCategorie:"Maison",editCategorie:"Maison"},
       selection:{"cat-public":"true","edit-public":"true","vente-canal":"wave","membre-role":"catalogue_only","edit-membre-role":"catalogue_only"}
     };
-
-    function getMonIdentite() {
-      const c = state.compte || {};
-      const role = String(c.role_membre || "");
-      return {
-        id: String(c.id_compte || c.id_livreur || c.id_createur || "").trim(),
-        tel: normalizePhoneDigits(c.telephone || ""),
-        nom: c.nom_complet || c.nom_activite || "",
-        role
-      };
-    }
-    const sanitizeIdChat = s => String(s || "").replace(/[^a-zA-Z0-9_-]/g, "_").toLowerCase();
-    const SEEN_MSGS_KEY = "vandooz_seen_msgs_v1";
-
-    async function demanderPermissionNotificationAppareil(afficherToast = true) {
-      try {
-        if (!("Notification" in window)) return "unsupported";
-        if (Notification.permission === "granted") {
-          if (afficherToast) showToast("🔔 Notifications appareil activées");
-          return "granted";
-        }
-        if (Notification.permission !== "denied") {
-          const perm = await Notification.requestPermission();
-          if (afficherToast) {
-            showToast(perm === "granted" ? "🔔 Notifications appareil activées !" : "Notifications bloquées dans le navigateur");
-          }
-          return perm;
-        }
-        if (afficherToast) showToast("Autorise les notifications dans les paramètres du navigateur");
-        return "denied";
-      } catch (e) {
-        return "error";
-      }
-    }
-
-    async function envoyerNotificationAppareil(titre, texte, tag = "vandooz-msg") {
-      try {
-        if (!("Notification" in window) || Notification.permission !== "granted") return;
-        const opts = {
-          body: String(texte || "Nouveau message reçu sur Vandooz").slice(0, 180),
-          icon: "https://www.vandooz.online/icon-192.png",
-          badge: "https://www.vandooz.online/icon-192.png",
-          tag,
-          renotify: true,
-          vibrate: [500, 120, 500, 120, 700]
-        };
-        if ("serviceWorker" in navigator) {
-          const reg = await navigator.serviceWorker.ready.catch(() => null);
-          if (reg && typeof reg.showNotification === "function") {
-            await reg.showNotification(String(titre || "Vandooz"), opts);
-            return;
-          }
-        }
-        new Notification(String(titre || "Vandooz"), opts);
-      } catch (e) {}
-    }
-
-    function activerAlertesAppareilEtSonner() {
-      demanderPermissionNotificationAppareil(false);
-      sonnerClocheFort(true, true);
-    }
 
     function getSubRecord(typeProfil, dossier) {
       const tel = normalizePhoneDigits(dossier?.telephone || "");
@@ -1551,13 +1335,7 @@
     }
 
     const aUnCompteActif = () => restaurerCompteEnMemoireSiPresent();
-    const mettreAJourVisibilitePiedVisiteur = () => {
-      const box = $("visiteur-pied-actions");
-      if (!box) return;
-      box.classList.remove("hidden");
-      const btnVitrine = $("btn-acces-vitrine-vandooz");
-      if (btnVitrine) btnVitrine.classList.remove("hidden");
-    };
+    const mettreAJourVisibilitePiedVisiteur = () => $("visiteur-pied-actions")?.classList.toggle("hidden", !estVisiteurConnecte());
 
     function fermerToutesModalesOuvertes() {
       fermerModaleChat();
@@ -1574,39 +1352,6 @@
       }
       fermerModale("vue-client");
       ouvrirModale("section-accueil-public");
-    }
-
-    function ouvrirVitrineVandoozArticles() {
-      fermerToutesModalesOuvertes();
-      fermerModale("vue-client");
-      if (window.__vitrineBoutique) delete window.__vitrineBoutique;
-      if (window.__vitrineItems) delete window.__vitrineItems;
-      if (location.search.includes("boutique=")) {
-        try { history.replaceState({}, "", getBaseSiteUrl()); } catch (e) {}
-      }
-
-      if ($("logo-boutique-header")) {
-        $("logo-boutique-header").src = "";
-        fermerModale("logo-boutique-header");
-      }
-      if (!state.compte) {
-        if ($("titre-boutique")) $("titre-boutique").textContent = "Vandooz";
-        if ($("sous-titre-boutique")) $("sous-titre-boutique").textContent = "Vendez, encaissez, prouvez";
-      }
-
-      if (state.compte && estVisiteurConnecte()) {
-        fermerModale("section-accueil-public");
-        ouvrirModale("espace-visiteur");
-        renderVisiteurSpace();
-        $("visiteur-bloc-articles")?.scrollIntoView({ behavior:"smooth", block:"start" });
-      } else {
-        ouvrirModale("section-accueil-public");
-        renderVentesFlash();
-        renderArticlesAccueil();
-        renderBoutiquesListes();
-        $("vitrine-marche-section")?.scrollIntoView({ behavior:"smooth", block:"start" });
-      }
-      if (!state.accueilItems.length) chargerAccueilPublic();
     }
 
     function allerVersProfils(typeProfil) {
@@ -1697,10 +1442,8 @@
       ["section-accueil-public","espace-vendeur","espace-vandooz-admin","espace-pro-abonnement"].forEach(fermerModale);
       ["espace-visiteur","btn-deconnexion"].forEach(ouvrirModale);
       mettreAJourVisibilitePiedVisiteur(); afficherHeaderCompte();
-      demanderPermissionNotificationAppareil(false);
       renderVisiteurSpace();
       Promise.all([chargerAccueilPublic(), chargerCreateursEtLivreurs()]).then(renderVisiteurSpace);
-      verifierNouveauxMessagesEntrants();
       return true;
     }
 
@@ -1731,113 +1474,17 @@
     function renderVisiteurSpace() {
       mettreAJourVisibilitePiedVisiteur();
       if ($("visiteur-nom-badge") && state.compte) $("visiteur-nom-badge").textContent = state.compte.nom_complet || "Visiteur";
-      renderBarreCategoriesVisiteur(); renderVentesFlash(); renderVisiteurArticles(); renderBoutiquesListes(); renderLivreursListe(); renderCreateursListe();
-    }
-
-    function getFlashInfo(it, idx = 0) {
-      const prixActuel = Number(String(it.prix_unitaire ?? 0).replace(/[^\d.-]/g, "")) || 0;
-      const prixBarreRaw = Number(String(it.ancien_prix ?? it.prix_original ?? it.prix_avant ?? 0).replace(/[^\d.-]/g, "")) || 0;
-      const estFlashExplicite = Boolean(it.vente_flash || it.flash_sale || it.est_flash || Number(it.reduction_pct || it.remise || 0) > 0 || prixBarreRaw > prixActuel);
-      if (!estFlashExplicite && idx >= 4) return null;
-
-      let ancienPrix = prixBarreRaw > prixActuel ? prixBarreRaw : 0;
-      let remisePct = Number(it.reduction_pct || it.remise || 0) || 0;
-
-      if (ancienPrix > 0 && prixActuel > 0) {
-        if (!remisePct) remisePct = Math.max(5, Math.min(85, Math.round(((ancienPrix - prixActuel) / ancienPrix) * 100)));
-      } else if (prixActuel > 0) {
-        const defaultPcts = [25, 15, 30, 20];
-        remisePct = remisePct || defaultPcts[idx % defaultPcts.length];
-        ancienPrix = Math.round((prixActuel * 100) / Math.max(15, 100 - remisePct));
-      }
-
-      return {
-        isFlash: estFlashExplicite || idx < 4,
-        remisePct,
-        ancienPrix,
-        prixActuel,
-        isPremium: estBoutiqueMiseEnAvant(it.plan) || Boolean(it.premium || it.est_premium)
-      };
-    }
-
-    function renderCarteFlash(it, idx, sourceListe = "accueil") {
-      const info = getFlashInfo(it, idx);
-      if (!info) return "";
-      return `
-        <div class="flash-card" onclick="ouvrirDetailProduit('${escapeHtml(it.id_item)}','${escapeHtml(sourceListe)}')">
-          <div class="flash-img-wrap">
-            ${it.image ? `<img class="flash-img" src="${escapeHtml(it.image)}" alt="" loading="eager" decoding="async" />` : `<div class="flash-img-placeholder" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#eff6ff;color:#1d4ed8;font-weight:800;">VZ</div>`}
-            <div class="flash-top-tags">
-              <span class="flash-discount-pill">-${info.remisePct} %</span>
-              ${info.isPremium ? `<span class="flash-premium-pill">★ Premium</span>` : ""}
-            </div>
-          </div>
-          <div class="flash-price-row">
-            <span class="flash-price-new">${formatMontant(info.prixActuel)}</span>
-            ${info.ancienPrix > info.prixActuel ? `<span class="flash-price-old">${formatMontant(info.ancienPrix)}</span>` : ""}
-          </div>
-          <div class="flash-item-title">${escapeHtml(it.titre || "Article")}</div>
-        </div>
-      `;
-    }
-
-    function renderVentesFlash() {
-      const items = (state.accueilItems || []).filter((it, i) => Boolean(getFlashInfo(it, i))).slice(0, 8);
-      const tracks = [
-        { el: $("liste-ventes-flash"), badge: $("compteur-flash-public"), mode: "accueil" },
-        { el: $("liste-visiteur-flash"), badge: $("compteur-flash-visiteur"), mode: "visiteur" }
-      ];
-
-      tracks.forEach(({ el, badge, mode }) => {
-        if (!el) return;
-        if (!items.length) {
-          el.innerHTML = `<p style="color:var(--muted);font-size:.8rem;">Aucune vente flash en cours.</p>`;
-          if (badge) badge.textContent = "0 flash";
-          return;
-        }
-        if (badge) badge.textContent = `${items.length} offre${items.length > 1 ? "s" : ""} flash`;
-        const cardsHtml = items.map((it, idx) => renderCarteFlash(it, idx, mode)).join("");
-        el.innerHTML = cardsHtml + cardsHtml;
-      });
+      renderBarreCategoriesVisiteur(); renderVisiteurArticles(); renderBoutiquesListes(); renderLivreursListe(); renderCreateursListe();
     }
 
     function renderBoutiquesListes() {
       const mapBoutiques = new Map();
-
-      (state.boutiques || []).forEach(b => {
-        const key = String(b.id_compte || b.slug_vitrine || b.nom_activite || "").trim();
-        if (!key) return;
-        mapBoutiques.set(key, {
-          id_compte: b.id_compte || "",
-          nom_activite: b.nom_activite || "Boutique",
-          slug_vitrine: b.slug_vitrine || slugifyLocal(b.nom_activite || "boutique"),
-          adresse: b.adresse || "",
-          logo: b.logo || b.logo_url || "",
-          est_verifie: b.est_verifie,
-          nbArticles: 0
-        });
-      });
-
       (state.accueilItems || []).forEach(it => {
         const key = String(it.id_compte || it.slug_vitrine || it.nom_activite || "").trim();
         if (!key) return;
-        if (!mapBoutiques.has(key)) {
-          mapBoutiques.set(key, {
-            id_compte: it.id_compte || "",
-            nom_activite: it.nom_activite || "Boutique",
-            slug_vitrine: it.slug_vitrine || slugifyLocal(it.nom_activite || "boutique"),
-            adresse: it.adresse || "",
-            logo: it.logo || "",
-            est_verifie: it.est_verifie,
-            nbArticles: 1
-          });
-        } else {
-          const entry = mapBoutiques.get(key);
-          entry.nbArticles += 1;
-          if (!entry.logo && it.logo) entry.logo = it.logo;
-        }
+        if (!mapBoutiques.has(key)) mapBoutiques.set(key, { id_compte:it.id_compte||"", nom_activite:it.nom_activite||"Boutique", slug_vitrine:it.slug_vitrine||slugifyLocal(it.nom_activite||"boutique"), adresse:it.adresse||"", logo:it.logo||"", est_verifie:it.est_verifie, nbArticles:1 });
+        else mapBoutiques.get(key).nbArticles += 1;
       });
-
       const boutiques = Array.from(mapBoutiques.values());
       const html = !boutiques.length ? `<p style="color:var(--muted);font-size:.84rem;">Aucune boutique disponible pour le moment.</p>` : boutiques.map(b => `
         <div class="boutique-pill-card" onclick="chargerVueVitrineClient('${escapeHtml(b.slug_vitrine)}')">
@@ -1867,26 +1514,21 @@
 
     function renderCarteArticle(it, mode = "accueil", eager = false) {
       const slug = it.slug_vitrine || slugifyLocal(it.nom_activite);
-      const enAvant = estBoutiqueMiseEnAvant(it.plan);
-      const verifBadge = estBoutiqueVerifiee(it.est_verifie) ? `<span class="verified-pill">✔ Vérifiée</span>` : "";
-      let btnBoutique = "";
-      if (mode !== "vitrine") {
-        btnBoutique = mode === "visiteur"
-          ? `<button type="button" class="shop-link-btn" onclick="event.stopPropagation(); chargerVueVitrineClient('${escapeHtml(slug)}')">Boutique</button>`
-          : `<a class="shop-link-btn" href="${getBaseSiteUrl()}?boutique=${encodeURIComponent(slug)}" onclick="event.stopPropagation()">Boutique</a>`;
-      }
+      const enAvant = mode === "accueil" && estBoutiqueMiseEnAvant(it.plan);
+      const verifMini = estBoutiqueVerifiee(it.est_verifie) ? `<span class="verified-pill">✔ Vérifiée</span>` : "";
+      const logoMini = mode === "accueil" ? (it.logo ? `<img class="shop-logo-mini" src="${escapeHtml(it.logo)}" alt="" loading="lazy" decoding="async" />` : `<span class="shop-logo-mini-placeholder">VZ</span>`) : "";
+      const btnBoutique = mode === "visiteur"
+        ? `<button type="button" class="shop-link-btn" onclick="event.stopPropagation(); chargerVueVitrineClient('${escapeHtml(slug)}')">Boutique</button>`
+        : `<a class="shop-link-btn" href="${getBaseSiteUrl()}?boutique=${encodeURIComponent(slug)}" onclick="event.stopPropagation()">Boutique</a>`;
       return `
-        <div class="shop-card ${enAvant?"featured":""}" onclick="ouvrirDetailProduit('${escapeHtml(it.id_item)}','${escapeHtml(mode)}')">
+        <div class="shop-card ${enAvant?"featured":""}" onclick="ouvrirDetailProduit('${escapeHtml(it.id_item)}','accueil')">
           <div class="shop-img-wrap">
             ${it.image?`<img class="shop-img" src="${escapeHtml(it.image)}" alt="" loading="${eager?"eager":"lazy"}" decoding="async" />`:`<div class="shop-img-placeholder">VZ</div>`}
           </div>
           <div class="shop-card-body">
-            <div class="shop-meta-stack">
-              <span class="shop-cat-tag">${escapeHtml(it.categorie||"Autres")}</span>
-              ${enAvant ? `<span class="shop-star-icon" title="Mis en avant">★</span>` : ""}
-              ${verifBadge}
-            </div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;"><span class="shop-cat-tag">${escapeHtml(it.categorie||"Autres")}</span>${enAvant?`<span class="featured-badge">★</span>`:""}</div>
             <div class="shop-title">${escapeHtml(it.titre)}</div>
+            <div class="shop-seller-row">${logoMini}<span class="shop-seller">${escapeHtml(it.nom_activite||"Boutique")}</span>${verifMini}</div>
             <div class="shop-footer"><div class="shop-price">${formatMontant(it.prix_unitaire)}</div>${btnBoutique}</div>
           </div>
         </div>`;
@@ -1898,7 +1540,17 @@
         container.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun article trouvé.</p>`;
         return;
       }
-      container.innerHTML = `<div class="products-grid">${items.map((it, idx) => renderCarteArticle(it, mode, idx < 8)).join("")}</div>`;
+      const BATCH = 18;
+      const premiers = items.slice(0, BATCH);
+      const reste = items.slice(BATCH);
+      container.innerHTML = `<div class="products-grid">${premiers.map((it, idx) => renderCarteArticle(it, mode, idx < 6)).join("")}</div>`;
+      if (reste.length) {
+        const grid = container.querySelector(".products-grid");
+        const schedule = window.requestAnimationFrame || (fn => setTimeout(fn, 16));
+        schedule(() => {
+          if (grid) grid.insertAdjacentHTML("beforeend", reste.map(it => renderCarteArticle(it, mode, false)).join(""));
+        });
+      }
     }
 
     function renderVisiteurArticles() {
@@ -1934,45 +1586,6 @@
         renderCreateursListe(); renderLivreursListe(); renderAdminDossiers();
         showToast(approuver ? "Badge vérifié mis à jour (local — vérifiez l'action Sheets : "+err.message+")" : "Badge vérifié retiré.");
       }
-    }
-
-    async function handleEnvoyerNotificationVerrouilleeAdmin() {
-      const cible = $("admin-notif-cible")?.value || "tous";
-      const titreRaw = ($("admin-notif-titre")?.value || "").trim();
-      const texte = ($("admin-notif-texte")?.value || "").trim();
-      const verrouillee = Boolean($("admin-notif-verrouillee")?.checked);
-      if (!texte) return showToast("Écris le message à envoyer.");
-
-      const titre = titreRaw || (verrouillee ? "🔒 Notification officielle Vandooz" : "📢 Message de la Direction Vandooz");
-      const expediteurNom = state.compte?.nom_activite || state.compte?.nom_complet || "DG / Personnel Vandooz";
-      const threadKey = `broadcast_${cible}_${Date.now()}`;
-
-      try {
-        await API.envoyerMessage({
-          thread_key: threadKey,
-          destinataire_type: cible,
-          destinataire_id: cible.toUpperCase(),
-          destinataire_nom: cible === "tous" ? "Tous les utilisateurs" : cible,
-          expediteur_nom: expediteurNom,
-          expediteur_role: "admin_vandooz",
-          texte: titreRaw ? `${titreRaw}\n${texte}` : texte,
-          verrouillee,
-          no_reply: verrouillee,
-          locked: verrouillee,
-          piece_jointe: {
-            kind: "broadcast_lock",
-            cible,
-            titre,
-            verrouillee,
-            no_reply: verrouillee
-          }
-        });
-      } catch (e) {}
-
-      if ($("admin-notif-titre")) $("admin-notif-titre").value = "";
-      if ($("admin-notif-texte")) $("admin-notif-texte").value = "";
-      showToast(verrouillee ? "🔒 Notification verrouillée diffusée !" : "📢 Notification diffusée !");
-      sonnerClocheFort(false, true);
     }
 
     function renderAdminDossiers() {
@@ -2042,34 +1655,13 @@
     }
 
     function contacterVendeurDepuisProduit(idItem, sourceListe = "vitrine") {
-      exigerCompteVisiteurAvantAction(async () => {
+      exigerCompteVisiteurAvantAction(() => {
         const prod = trouverProduitParId(idItem, sourceListe);
         if (!prod) return showToast("Produit introuvable.");
         const b = (sourceListe==="vitrine"&&window.__vitrineBoutique) ? window.__vitrineBoutique : {};
         const nomBoutique = prod.nom_activite || b.nom_activite || "Boutique";
         fermerModale("modal-detail-produit");
-        await ouvrirChatInterlocuteur("boutique", prod.id_compte||b.id_compte||nomBoutique, nomBoutique, prod.telephone||b.telephone||"", "", prod.logo||b.logo||"");
-
-        const lien = `${getBaseSiteUrl()}?boutique=${encodeURIComponent(prod.slug_vitrine || slugifyLocal(nomBoutique))}`;
-        const desc = String(prod.description || "").trim();
-        const msg = [
-          `Bonjour, je suis intéressé(e) par cet article :`,
-          `📦 ${prod.titre || "Article"}`,
-          `💰 Prix : ${formatMontant(prod.prix_unitaire)}`,
-          prod.categorie ? `🏷️ Catégorie : ${prod.categorie}` : "",
-          desc ? `📝 ${desc.length > 220 ? desc.slice(0, 220) + "…" : desc}` : "",
-          `🏪 Boutique : ${nomBoutique}`,
-          `🔗 ${lien}`,
-          ``,
-          `Est-il toujours disponible ?`
-        ].filter(l => l !== "").join("\n");
-
-        const inp = $("chat-input-texte");
-        if (inp) { inp.value = msg; inp.focus(); }
-        if (prod.image && prod.image.length < 49000) {
-          state.pendingAttachment = { kind:"image", name:`${prod.titre || "article"}.jpg`, dataUrl:prod.image };
-          renderPendingAttachment();
-        }
+        ouvrirChatInterlocuteur("boutique", prod.id_compte||b.id_compte||nomBoutique, nomBoutique, prod.telephone||b.telephone||"", "", prod.logo||b.logo||"");
       }, "inscrivez-vous pour contacter le vendeur.");
     }
 
@@ -2208,86 +1800,37 @@
       }
     }
 
-    function sonnerClocheFort(afficherToast = false, forteAlerte = true) {
+    function sonnerClocheFort(afficherToast = false) {
       try {
         const bellBtn = $("btn-notif-cloche");
         if (bellBtn) { bellBtn.classList.remove("bell-ringing"); void bellBtn.offsetWidth; bellBtn.classList.add("bell-ringing"); }
-        navigator.vibrate?.(forteAlerte ? [500, 110, 500, 110, 700, 110, 500] : [350, 100, 350, 100, 450]);
+        navigator.vibrate?.([350,100,350,100,500]);
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (AudioCtx) {
-          const ctx = new AudioCtx();
-          if (ctx.state === "suspended") ctx.resume().catch(() => {});
-          const now = ctx.currentTime;
-          const notes = forteAlerte
-            ? [
-                { f: 1318.5, t: 0.00, d: 0.16, g: 1.0 },
-                { f: 1760.0, t: 0.16, d: 0.18, g: 1.0 },
-                { f: 1318.5, t: 0.35, d: 0.16, g: 1.0 },
-                { f: 2093.0, t: 0.52, d: 0.28, g: 1.0 },
-                { f: 1567.98, t: 0.85, d: 0.16, g: 1.0 },
-                { f: 2093.0, t: 1.02, d: 0.34, g: 1.0 }
-              ]
-            : [
-                { f: 1174.66, t: 0, d: 0.14, g: 0.95 },
-                { f: 1567.98, t: 0.14, d: 0.16, g: 0.95 },
-                { f: 2093.0, t: 0.32, d: 0.26, g: 0.95 }
-              ];
-          notes.forEach(n => {
+          const ctx = new AudioCtx(), now = ctx.currentTime;
+          [{f:1174.66,t:0,d:.14},{f:1567.98,t:.14,d:.16},{f:1174.66,t:.32,d:.14},{f:1760,t:.48,d:.28},{f:1567.98,t:.78,d:.22}].forEach(n => {
             const osc = ctx.createOscillator(), gain = ctx.createGain();
-            osc.type = "sawtooth";
-            osc.frequency.setValueAtTime(n.f, now + n.t);
-            gain.gain.setValueAtTime(0.001, now + n.t);
-            gain.gain.exponentialRampToValueAtTime(n.g, now + n.t + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
-            osc.connect(gain); gain.connect(ctx.destination);
-            osc.start(now + n.t); osc.stop(now + n.t + n.d + 0.04);
+            osc.type = "triangle"; osc.frequency.setValueAtTime(n.f, now+n.t);
+            gain.gain.setValueAtTime(.001, now+n.t); gain.gain.exponentialRampToValueAtTime(1, now+n.t+.02); gain.gain.exponentialRampToValueAtTime(.01, now+n.t+n.d);
+            osc.connect(gain); gain.connect(ctx.destination); osc.start(now+n.t); osc.stop(now+n.t+n.d+.04);
           });
         }
       } catch (e) {}
       if (afficherToast) showToast("🔔 Cloche Vandooz activée !");
     }
 
-    function estMessageVerrouille(m) {
-      if (!m) return false;
-      if (m.verrouillee === true || m.no_reply === true || m.locked === true) return true;
-      const pj = parsePieceJointeMessage(m.piece_jointe_json || m.piece_jointe);
-      if (pj && (pj.verrouillee === true || pj.no_reply === true || pj.locked === true || pj.kind === "broadcast_lock")) return true;
-      return false;
-    }
-
     function getNotifFingerprint(n) {
       return `${String(n.threadKey||"")}|${String(n.titre||"")}|${String(n.texte||"")}`;
     }
 
-    function ajouterNotificationRecue(titre, texte, threadKey="support_vandooz", peerId="", interlocuteurNom="Client", telephone="", msgId="", peerType="boutique", verrouillee=false) {
+    function ajouterNotificationRecue(titre, texte, threadKey="support_vandooz", shopId="", interlocuteurNom="Client", telephone="", msgId="") {
       const fp = msgId || getNotifFingerprint({ titre, texte, threadKey });
       if (state.deletedMsgs.includes(fp)) return;
-      if (state.notificationsLog.some(x => x.id === fp)) return;
-
       state.notifCount += 1;
-      const entry = {
-        id: fp,
-        titre,
-        texte,
-        threadKey,
-        shopId: peerId,
-        interlocuteurNom,
-        telephone,
-        peerType,
-        verrouillee: Boolean(verrouillee),
-        heure: new Date().toLocaleTimeString("fr-FR", { hour:"2-digit", minute:"2-digit" })
-      };
-      state.notificationsLog.unshift(entry);
-      if (state.notificationsLog.length > 150) state.notificationsLog.length = 150;
-      saveJsonStorage(CONFIG.INBOX_KEY, state.notificationsLog);
-
+      state.notificationsLog.unshift({ id: fp, titre, texte, threadKey, shopId, interlocuteurNom, telephone, heure:new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}) });
       const badge = $("badge-notif-count");
       if (badge) { badge.textContent = String(state.notifCount); badge.classList.remove("hidden"); }
-      renderNotificationsListe();
-      sonnerClocheFort(false, true);
-      if (document.hidden) {
-        envoyerNotificationAppareil(titre, texte, fp);
-      }
+      renderNotificationsListe(); sonnerClocheFort(false);
     }
 
     async function supprimerNotificationRecue(idx) {
@@ -2300,7 +1843,6 @@
         saveJsonStorage(CONFIG.DELETED_MSGS_KEY, state.deletedMsgs);
       }
       state.notificationsLog.splice(idx, 1);
-      saveJsonStorage(CONFIG.INBOX_KEY, state.notificationsLog);
       try { await API.supprimerMessage({ id_message: n.id, thread_key: n.threadKey, texte: n.texte }); } catch (e) {}
       renderNotificationsListe();
       showToast("Message supprimé");
@@ -2311,112 +1853,58 @@
       if (!n) return;
       exigerCompteVisiteurAvantAction(() => {
         fermerModale("modal-notifications");
-        if (n.verrouillee) {
-          return ouvrirChatDirect({
-            threadKey: n.threadKey || `locked_${Date.now()}`,
-            type: n.peerType || "support",
-            id: n.shopId || "ADMIN",
-            nom: n.interlocuteurNom || n.titre || "Direction Vandooz",
-            telephone: n.telephone || "",
-            isSupportTeam: false,
-            verrouillee: true,
-            lockedTexte: n.texte
-          });
-        }
-        if (String(n.threadKey || "").startsWith("support_vandooz")) return ouvrirChatSupportVandooz({ threadKey: n.threadKey });
-        ouvrirChatDirect({ threadKey:n.threadKey, type:n.peerType||"boutique", id:n.shopId||"", nom:n.interlocuteurNom||"Contact", telephone:n.telephone||"", isSupportTeam:false, verrouillee:false });
+        n.threadKey.startsWith("support_vandooz") ? ouvrirChatSupportVandooz({ threadKey: n.threadKey }) : ouvrirChatDirect({ threadKey:n.threadKey, type:"boutique", id:n.shopId||"", nom:n.interlocuteurNom||"Client", telephone:n.telephone||"", isSupportTeam:false });
       });
     }
 
     function renderNotificationsListe() {
       const el = $("liste-notifications-flux");
-      if (!el) return;
-      if (!state.notificationsLog.length) {
-        el.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun message reçu pour le moment.</p>`;
-        return;
-      }
-      el.innerHTML = state.notificationsLog.map((n,idx)=>`
-        <div class="list-item ${n.verrouillee?"locked-notif-item":""}">
-          <div class="list-item-header">
-            <strong>${escapeHtml(n.titre)}</strong>
-            <div style="display:flex;gap:4px;align-items:center;">
-              ${n.verrouillee?`<span class="locked-pill">🔒 Verrouillée</span>`:`<span class="badge badge-nouvelle">${escapeHtml(n.heure)}</span>`}
-            </div>
-          </div>
-          <div style="font-size:.82rem;color:#334155;margin-bottom:6px;white-space:pre-line;">${escapeHtml(n.texte)}</div>
-          <div class="btn-row" style="margin-top:0;">
-            ${n.verrouillee
-              ? `<span style="font-size:.74rem;color:#991b1b;font-weight:700;">🔒 Notification verrouillée — réponse impossible</span>`
-              : `<button type="button" class="btn btn-primary btn-sm" onclick="ouvrirDiscussionDepuisNotif(${idx})">Répondre dans l'application</button>`
-            }
-            <button type="button" class="btn btn-danger-outline btn-sm" onclick="supprimerNotificationRecue(${idx})">🗑️ Supprimer</button>
-          </div>
-        </div>`).join("");
+      if (el) el.innerHTML = !state.notificationsLog.length ? `<p style="color:var(--muted);font-size:.84rem;">Aucun message reçu pour le moment.</p>` : state.notificationsLog.map((n,idx)=>`
+        <div class="list-item"><div class="list-item-header"><strong>${escapeHtml(n.titre)}</strong><span class="badge badge-nouvelle">${escapeHtml(n.heure)}</span></div>
+        <div style="font-size:.82rem;color:#334155;margin-bottom:6px;">${escapeHtml(n.texte)}</div>
+        <div class="btn-row" style="margin-top:0;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirDiscussionDepuisNotif(${idx})">Répondre dans l'application</button>
+          <button type="button" class="btn btn-danger-outline btn-sm" onclick="supprimerNotificationRecue(${idx})">🗑️ Supprimer</button>
+        </div></div>`).join("");
     }
     function ouvrirModaleNotifications() { state.notifCount = 0; fermerModale("badge-notif-count"); renderNotificationsListe(); ouvrirModale("modal-notifications"); }
 
     async function verifierNouveauxMessagesEntrants() {
-      const me = getMonIdentite();
-      const clientUid = getClientSessionId().toLowerCase();
-      const supportThread = `support_vandooz_${clientUid}`;
-      const roleUser = state.sessionType === "visiteur" ? "visiteur" : (state.sessionType || me.role || "visiteur");
-
+      if (!state.compte) return;
       try {
-        const res = await API.getMesMessages({
-          mon_id: me.id,
-          mon_tel: me.tel,
-          client_uid: clientUid,
-          role: roleUser,
-          support_thread: supportThread
-        });
-        const messages = res.messages || [];
-        const dejaInit = localStorage.getItem(SEEN_MSGS_KEY) !== null;
-        const seen = loadJsonStorage(SEEN_MSGS_KEY, {});
-        const meShop = me.id ? ("shop_" + sanitizeIdChat(me.id) + "_") : "";
+        const res = await API.getAdminOverview(), messages = res.messages || [];
+        if (!messages.length) return;
+        const myShopId = String(state.compte?.id_compte||"").trim().toLowerCase();
+        const mySlug = String(state.compte?.slug_vitrine||slugifyLocal(state.compte?.nom_activite||"")).trim().toLowerCase();
+        const myName = String(state.compte?.nom_activite||state.compte?.nom_complet||"").trim();
+        const mySupportThread = `support_vandooz_${getClientSessionId().toLowerCase()}`;
+        const isBoutique = Boolean(myShopId && ["proprietaire","catalogue_only","catalogue_vente","gestion_limitee"].includes(String(state.compte?.role_membre||"")));
 
         for (const m of messages) {
-          const key = String(m.id_message || `${m.thread_key}_${m.expediteur_nom}_${m.date_creation}`);
-          if (seen[key]) continue;
-          seen[key] = 1;
-          if (!dejaInit) continue;
+          const msgKey = String(m.id_message || `${m.thread_key}_${m.expediteur_nom}_${m.texte}_${m.date_creation||""}`);
+          if (state.seenMessageIds[msgKey]) continue;
+          if (String(m.expediteur_role||"").startsWith("webrtc_") || estMessageIA(m)) { state.seenMessageIds[msgKey] = true; continue; }
+          const destType = String(m.destinataire_type||"").toLowerCase().trim(), destId = String(m.destinataire_id||"").toLowerCase().trim(), destNom = String(m.destinataire_nom||"").toLowerCase().trim();
+          const tKey = String(m.thread_key||"").toLowerCase().trim(), expNom = String(m.expediteur_nom||"Client").trim(), expRole = String(m.expediteur_role||"").toLowerCase().trim();
+          const concerneMaBoutique = isBoutique && ((destType==="boutique" && (destId===myShopId || (mySlug&&destId===mySlug) || (myName&&destNom===myName.toLowerCase()))) || (myShopId&&tKey.includes(`shop_${myShopId}_`)));
+          const estReponseAdmin = expRole==="admin_vandooz" && (tKey===mySupportThread || tKey==="support_vandooz");
 
-          const role = String(m.expediteur_role || "").toLowerCase();
-          if (role.startsWith("webrtc_") || estMessageIA(m)) continue;
-
-          const estMoi = (me.id && m.expediteur_id && String(m.expediteur_id) === me.id) || (me.nom && String(m.expediteur_nom || "") === me.nom);
-          if (estMoi) continue;
-
-          const tKey = String(m.thread_key || "");
-          const locked = estMessageVerrouille(m);
-          const expNom = m.expediteur_nom || (role === "admin_vandooz" ? "Direction Vandooz" : "Boutique / Contact");
-
-          const chatOuvert = state.activeChat && String(state.activeChat.threadKey || "") === tKey && !$("modal-chat-direct").classList.contains("hidden");
-          if (chatOuvert) { await rafraichirMessagesChat(false); continue; }
-
-          const jeSuisLaBoutique = meShop && tKey.toLowerCase().startsWith(meShop);
-          ajouterNotificationRecue(
-            locked ? `🔒 ${expNom}` : (role === "admin_vandooz" ? "🛡️ Équipe Vandooz" : `💬 ${expNom}`),
-            m.texte || "Nouveau message reçu",
-            tKey,
-            role === "admin_vandooz" ? "SUPPORT" : (jeSuisLaBoutique ? (m.client_id || "") : (m.boutique_id || m.expediteur_id || "")),
-            expNom,
-            m.expediteur_tel || "",
-            key,
-            jeSuisLaBoutique ? "client" : "boutique",
-            locked
-          );
+          if (concerneMaBoutique && expNom !== myName) {
+            state.seenMessageIds[msgKey] = true;
+            ajouterNotificationRecue(`💬 Message pour ${state.compte?.nom_activite||"Boutique"} — ${expNom}`, m.texte||"Nouveau message reçu", m.thread_key, state.compte?.id_compte||"", expNom, state.compte?.telephone||"", msgKey);
+            if (state.activeChat && String(state.activeChat.threadKey||"").toLowerCase()===tKey) await rafraichirMessagesChat(false);
+          } else if (estReponseAdmin) {
+            state.seenMessageIds[msgKey] = true;
+            ajouterNotificationRecue(`🛡️ Réponse de l'équipe Vandooz`, m.texte||"L'équipe Vandooz vous a répondu", m.thread_key, "SUPPORT", "Équipe Vandooz", "", msgKey);
+            if (state.activeChat && String(state.activeChat.threadKey||"").toLowerCase()===tKey) await rafraichirMessagesChat(false);
+          }
         }
-
-        const cles = Object.keys(seen);
-        if (cles.length > 800) cles.slice(0, cles.length - 800).forEach(k => delete seen[k]);
-        saveJsonStorage(SEEN_MSGS_KEY, seen);
       } catch (e) {}
     }
 
     function mettreAJourBoutonAppelBoutique(cfg) {
       const zone = $("zone-appel-boutique"), btnApp = $("btn-appeler-numero-boutique"), statut = $("statut-appel-boutique");
       if (!zone || !btnApp || !statut) return;
-      if (cfg.verrouillee) { zone.classList.add("hidden"); return; }
       const telHref = formaterLienTelHref(cfg.telephone||"");
       if (telHref) {
         zone.classList.remove("hidden"); btnApp.dataset.telHref = telHref;
@@ -2432,47 +1920,16 @@
     }
 
     async function chargerAnnoncesEtReglement() {
-      try {
-        const res = await API.getAnnoncesEtReglement();
-        state.annonces = res.annonces || [];
-        state.reglement = res.reglement || [];
-      } catch (e) {
-        try {
-          const all = await API.adminGetAllSheets();
-          const sh = all.sheets || {};
-          const rawAnn = [
-            ...(sh.annonces_vandooz?.rows || []),
-            ...(sh.annonces_defilantes?.rows || []),
-            ...(sh.annonces?.rows || [])
-          ];
-          state.annonces = rawAnn.filter(a => {
-            const act = String(a.actif ?? a.statut ?? "true").trim().toLowerCase();
-            return act === "" || act === "true" || act === "1" || act === "oui" || act === "active";
-          });
-          state.reglement = [
-            ...(sh.reglement_vandooz?.rows || []),
-            ...(sh.reglement?.rows || [])
-          ];
-        } catch (err2) {}
-      }
-      renderAnnoncesDefilantes();
-      renderReglementModal();
+      try { const res = await API.getAnnoncesEtReglement(); state.annonces = res.annonces || []; state.reglement = res.reglement || []; } catch (e) {}
+      renderAnnoncesDefilantes(); renderReglementModal();
     }
 
     function renderAnnoncesDefilantes() {
       const wrap = $("bandeau-annonces-defilantes"), track = $("texte-annonces-defilantes");
       if (!wrap || !track) return;
-      const seen = new Set();
-      const items = (state.annonces||[]).filter(a => {
-        const txt = String(a.texte||a.titre||"").trim();
-        const key = `${txt}|${a.image||""}`;
-        if (!txt && !a.image) return false;
-        if (seen.has(key)) return false;
-        seen.add(key);
-        return true;
-      });
+      const items = (state.annonces||[]).filter(a => String(a.texte||"").trim() || a.image);
       if (!items.length) { wrap.classList.add("hidden"); track.innerHTML = ""; return; }
-      track.innerHTML = items.map(a => `<span class="annonce-item-inline">${a.image?`<img src="${escapeHtml(a.image)}" class="annonce-img-thumb" alt="Annonce" decoding="async" />`:"📢"}<span>${escapeHtml(String(a.texte||a.titre||"").trim())}</span></span>`).join("   •   ");
+      track.innerHTML = items.map(a => `<span class="annonce-item-inline">${a.image?`<img src="${escapeHtml(a.image)}" class="annonce-img-thumb" alt="Annonce" decoding="async" />`:"📢"}<span>${escapeHtml(String(a.texte||"").trim())}</span></span>`).join("   •   ");
       wrap.classList.remove("hidden");
     }
 
@@ -2484,7 +1941,7 @@
         {titre:"1. Objet de la plateforme Vandooz",contenu:"Vandooz met en relation acheteurs, boutiques, créateurs de boutiques et livreurs vérifiés. Chaque boutique est responsable de la conformité et de la disponibilité de ses articles."},
         {titre:"2. Abonnement mensuel livreurs & créateurs (3 500 FCFA)",contenu:"Tout profil livreur ou créateur de boutique reste masqué au public tant que son abonnement mensuel de 3 500 FCFA n'est pas actif ou lorsqu'il est expiré."},
         {titre:"3. Livreurs, créateurs & badge vérifié",contenu:"Les pièces justificatives et photos sont réservées à Vandooz Admin (DG / Chef d'agence). Le badge vérifié est attribué uniquement après approbation manuelle."},
-        {titre:"4. Notifications officielles verrouillées & confidentialité",contenu:"Les notifications verrouillées envoyées par la Direction / le personnel ne permettent pas de réponse en retour. Les échanges entre un client et une boutique sont privés."}
+        {titre:"4. Confidentialité des échanges",contenu:"Les échanges entre un client et une boutique sont privés et accessibles à la boutique concernée."}
       ];
       el.innerHTML = articles.map(art => `<div class="list-item"><h4>${escapeHtml(art.titre||"Article")}</h4><p style="font-size:.82rem;color:#334155;">${escapeHtml(art.contenu||"")}</p></div>`).join("");
     }
@@ -2565,57 +2022,35 @@
 
     function ouvrirChatInterlocuteur(type, id, nom, telephone="", forcedThreadKey="", logo="") {
       if (!aUnCompteActif()) return exigerCompteVisiteurAvantAction(() => ouvrirChatInterlocuteur(type, id, nom, telephone, forcedThreadKey, logo), "inscrivez-vous pour contacter ce vendeur.");
-      const myId = getMonIdentite().id;
-      const cleanId = String(id||nom).replace(/[^a-zA-Z0-9_-]/g,"_"), clientUid = myId ? `usr_${myId}` : getClientSessionId();
-      return ouvrirChatDirect({ threadKey:forcedThreadKey||(type==="boutique"?`shop_${cleanId}_${clientUid}`:`chat_${type}_${cleanId}_${clientUid}`), type, id:String(id||""), nom, telephone, logo, isSupportTeam:false, verrouillee:false });
-    }
-
-    function appliquerEtatVerrouillageChat(isLocked) {
-      const notice = $("chat-locked-notice");
-      const replyCtrls = $("chat-reply-controls");
-      if (notice) notice.classList.toggle("hidden", !isLocked);
-      if (replyCtrls) replyCtrls.classList.toggle("hidden", Boolean(isLocked));
+      const cleanId = String(id||nom).replace(/[^a-zA-Z0-9_-]/g,"_"), clientUid = state.compte?.id_compte ? `usr_${state.compte.id_compte}` : getClientSessionId();
+      return ouvrirChatDirect({ threadKey:forcedThreadKey||(type==="boutique"?`shop_${cleanId}_${clientUid}`:`chat_${type}_${cleanId}_${clientUid}`), type, id:String(id||""), nom, telephone, logo, isSupportTeam:false });
     }
 
     async function ouvrirChatDirect(cfg) {
       if (!aUnCompteActif()) return exigerCompteVisiteurAvantAction(() => ouvrirChatDirect(cfg), "inscrivez-vous pour démarrer la discussion.");
       state.activeChat = Object.assign({}, cfg); state.pendingAttachment = null; renderPendingAttachment(); fermerFormulaireContactChat(); mettreAJourBoutonAppelBoutique(state.activeChat);
-      const isLocked = Boolean(cfg.verrouillee);
-      appliquerEtatVerrouillageChat(isLocked);
-
       const headerBox = $("chat-header-interlocuteur");
-      if (headerBox) headerBox.innerHTML = `${cfg.logo?`<img src="${escapeHtml(cfg.logo)}" class="shop-logo-avatar" alt="" decoding="async" />`:`<div class="profile-avatar-placeholder" style="width:32px;height:32px;font-size:.75rem;">${isLocked?"🔒":(cfg.type==="livreur"?"LV":cfg.type==="createur"?"CR":"VZ")}</div>`}<h3 id="chat-titre-interlocuteur" style="margin-bottom:0;">${escapeHtml(cfg.nom)}</h3>`;
+      if (headerBox) headerBox.innerHTML = `${cfg.logo?`<img src="${escapeHtml(cfg.logo)}" class="shop-logo-avatar" alt="" decoding="async" />`:`<div class="profile-avatar-placeholder" style="width:32px;height:32px;font-size:.75rem;">${cfg.type==="livreur"?"LV":cfg.type==="createur"?"CR":"VZ"}</div>`}<h3 id="chat-titre-interlocuteur" style="margin-bottom:0;">${escapeHtml(cfg.nom)}</h3>`;
       const expInput = $("chat-nom-expediteur");
       if (state.compte?.nom_complet || state.compte?.nom_activite) expInput.value = state.compte.nom_complet || state.compte.nom_activite;
       else if (!expInput.value.trim()) expInput.value = `Visiteur (${getClientSessionId().slice(-4)})`;
-      $("chat-banniere-mode").textContent = isLocked
-        ? "🔒 Notification verrouillée : message officiel de la Direction / du personnel. Aucune réponse n'est autorisée."
-        : (cfg.isSupportTeam ? "💬 Équipe Vandooz : écris ton message ci-dessous, un membre de l'équipe te répondra directement ici." : `💬 Discussion directe avec ${cfg.nom} : écris ton message et clique sur Envoyer.`);
+      $("chat-banniere-mode").textContent = cfg.isSupportTeam ? "💬 Équipe Vandooz : écris ton message ci-dessous, un membre de l'équipe te répondra directement ici." : `💬 Discussion directe avec ${cfg.nom} : écris ton message et clique sur Envoyer.`;
       ouvrirModale("modal-chat-direct");
-
-      if (isLocked && cfg.lockedTexte) {
-        state.chatMessages = [{ expediteur_nom: cfg.nom || "Direction Vandooz", texte: cfg.lockedTexte, verrouillee: true }];
-        renderMessagesChat();
-        return;
-      }
-
       await rafraichirMessagesChat(false);
       if (state.chatPollTimer) clearInterval(state.chatPollTimer);
-      state.chatPollTimer = setInterval(() => rafraichirMessagesChat(true), 4500);
+      state.chatPollTimer = setInterval(() => rafraichirMessagesChat(true), 4000);
     }
     function fermerModaleChat() { fermerModale("modal-chat-direct"); if (state.chatPollTimer) { clearInterval(state.chatPollTimer); state.chatPollTimer = null; } }
 
     async function rafraichirMessagesChat(playSoundOnNew = false) {
-      if (!state.activeChat || state.activeChat.verrouillee) return;
+      if (!state.activeChat) return;
       try {
         const res = await API.getMessages(state.activeChat.threadKey);
         const visibleMsgs = (res.messages||[]).filter(m => !String(m.expediteur_role||"").startsWith("webrtc_") && !estMessageIA(m));
         const prevLen = state.chatMessages.length; state.chatMessages = visibleMsgs; renderMessagesChat();
         if (playSoundOnNew && visibleMsgs.length > prevLen) {
-          const last = visibleMsgs[visibleMsgs.length - 1];
-          const me = getMonIdentite();
-          const mien = last.expediteur_id ? String(last.expediteur_id) === me.id : last.expediteur_nom === $("chat-nom-expediteur").value.trim();
-          if (!mien) sonnerClocheFort(false, true);
+          const last = visibleMsgs[visibleMsgs.length - 1], myName = $("chat-nom-expediteur").value.trim();
+          if (last && last.expediteur_nom !== myName) ajouterNotificationRecue(`Message de ${last.expediteur_nom}`, last.texte||"Pièce jointe reçue", state.activeChat.threadKey, state.activeChat.id, last.expediteur_nom, state.activeChat.telephone||"");
         }
       } catch (e) {}
     }
@@ -2624,22 +2059,15 @@
       const box = $("chat-messages-liste");
       if (!box) return;
       const myName = $("chat-nom-expediteur").value.trim() || "Visiteur";
-      const me = getMonIdentite();
-      const estMoi = m => m.expediteur_id ? String(m.expediteur_id) === me.id : String(m.expediteur_nom) === myName;
       if (!state.chatMessages.length) {
         box.innerHTML = `<div class="chat-msg chat-msg-other"><div class="chat-meta">${state.activeChat?.isSupportTeam?"Équipe Vandooz":"Discussion directe"}</div>${state.activeChat?.isSupportTeam?"Bonjour ! Écris ton message ci-dessous pour contacter directement l'équipe Vandooz.":`Écris un message ci-dessous pour démarrer l'échange avec ${escapeHtml(state.activeChat?.nom||"ce contact")}.`}</div>`;
         return;
       }
-      box.innerHTML = state.chatMessages.map(m => {
-        const locked = estMessageVerrouille(m);
-        const cls = locked ? "chat-msg-locked" : (estMoi(m) ? "chat-msg-self" : "chat-msg-other");
-        return `<div class="chat-msg ${cls}"><div class="chat-meta">${locked?"🔒 ":""}${escapeHtml(m.expediteur_nom||"Utilisateur")}</div>${m.texte?`<div style="white-space:pre-line;">${escapeHtml(m.texte)}</div>`:""}${renderPieceJointeDansMessage(parsePieceJointeMessage(m.piece_jointe_json||m.piece_jointe))}</div>`;
-      }).join("");
+      box.innerHTML = state.chatMessages.map(m => `<div class="chat-msg ${String(m.expediteur_nom)===myName?"chat-msg-self":"chat-msg-other"}"><div class="chat-meta">${escapeHtml(m.expediteur_nom||"Utilisateur")}</div>${m.texte?`<div style="white-space:pre-line;">${escapeHtml(m.texte)}</div>`:""}${renderPieceJointeDansMessage(parsePieceJointeMessage(m.piece_jointe_json||m.piece_jointe))}</div>`).join("");
       box.scrollTop = box.scrollHeight;
     }
 
     async function envoyerMessageChat() {
-      if (state.activeChat?.verrouillee) return showToast("🔒 Ce message est verrouillé, vous ne pouvez pas répondre.");
       if (!aUnCompteActif()) return exigerCompteVisiteurAvantAction(() => envoyerMessageChat(), "inscrivez-vous pour envoyer un message.");
       if (!state.activeChat) return;
       const inp = $("chat-input-texte"), texte = inp.value.trim(), pj = state.pendingAttachment;
@@ -2685,37 +2113,25 @@
       renderDocInputs("grid-docs-livreur-1", DOCS_LIVREUR_1);
       renderDocInputs("grid-docs-livreur-2", DOCS_LIVREUR_2);
 
-      renderBarreCategoriesPublic(); renderBarreCategoriesVisiteur(); renderVentesFlash(); mettreAJourBadgePanier(); mettreAJourVisibilitePiedVisiteur(); renderNotificationsListe();
-      if (state.notifCount > 0 || state.notificationsLog.length > 0) {
-        const b = $("badge-notif-count");
-        if (b && state.notifCount > 0) { b.textContent = String(state.notifCount); b.classList.remove("hidden"); }
-      }
-
+      renderBarreCategoriesPublic(); renderBarreCategoriesVisiteur(); mettreAJourBadgePanier(); mettreAJourVisibilitePiedVisiteur();
       const catOptions = CATEGORIES_VANDOOZ.filter(c => c !== "Toutes").map(c => ({ value:c, label:c }));
       initCustomSelect("vs-cat-categorie", "catCategorie", catOptions, "Maison");
       initCustomSelect("vs-edit-categorie", "editCategorie", catOptions, "Maison");
       initCustomSelect("vs-login-profil", "loginProfil", [
-        {value:"boutique",label:"Boutique / Membre invité"},
-        {value:"visiteur",label:"Visiteur"},
-        {value:"createur",label:"Créateur de boutiques"},
-        {value:"livreur",label:"Livreur"}
+        {value:"boutique",label:"Boutique / Membre invité"},{value:"visiteur",label:"Visiteur"},
+        {value:"createur",label:"Créateur de boutiques"},{value:"livreur",label:"Livreur"},{value:"admin",label:"Vandooz Admin (DG & Chef d'agence)"}
       ], "boutique");
       initCustomSelect("vs-liv-engin", "livEngin", ["Moto","Tricycle","Voiture","Camionnette / Fourgon"].map(v=>({value:v,label:v})), "Moto");
       initCustomSelect("vs-assign-livreur", "assignLivreurIdx", [{value:"",label:"-- Sélectionner un livreur --"}], "");
 
       bindEvents();
-      setInterval(() => { if (!document.hidden) verifierNouveauxMessagesEntrants(); }, 8000);
-      document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) verifierNouveauxMessagesEntrants();
-      });
-      window.addEventListener("focus", () => verifierNouveauxMessagesEntrants());
-
-      chargerAnnoncesEtReglement();
-
+      setInterval(verifierNouveauxMessagesEntrants, 15000);
       const params = new URLSearchParams(location.search);
       if (params.get("boutique")) chargerVueVitrineClient(params.get("boutique"));
       else if (params.get("recu")) chargerVueRecuClient(params.get("recu"));
       else initSessionOuPublic();
+
+      setTimeout(() => chargerAnnoncesEtReglement(), 600);
     });
 
     function bindEvents() {
@@ -2724,7 +2140,7 @@
         document.querySelectorAll(".tab-content").forEach(sec => sec.classList.add("hidden"));
         ouvrirModale(btn.dataset.tab); window.scrollTo({ top:0, behavior:"smooth" });
       }));
-      $("btn-notif-cloche").addEventListener("click", () => { demanderPermissionNotificationAppareil(false); ouvrirModaleNotifications(); });
+      $("btn-notif-cloche").addEventListener("click", ouvrirModaleNotifications);
       $("btn-refresh").addEventListener("click", async () => {
         const btn = $("btn-refresh"); btn.classList.add("spinning");
         try {
@@ -2733,8 +2149,8 @@
           else if (state.compte && ["livreur","createur"].includes(state.sessionType)) { await chargerCreateursEtLivreurs(); renderProfilAbonnementPro(); }
           else if (state.compte) await Promise.all([chargerTout(), chargerCreateursEtLivreurs()]);
           else await Promise.all([chargerAccueilPublic(), chargerCreateursEtLivreurs()]);
-          await chargerAnnoncesEtReglement();
-          await verifierNouveauxMessagesEntrants();
+          chargerAnnoncesEtReglement();
+          verifierNouveauxMessagesEntrants();
           showToast("Données actualisées");
         } catch (err) { showToast("Actualisation : " + err.message); }
         finally { setTimeout(() => btn.classList.remove("spinning"), 350); }
@@ -2820,7 +2236,9 @@
       const nom=$("cr-nom").value.trim(), tel=normalizePhoneDigits($("cr-tel").value.trim()), pin=$("cr-pin").value.trim(), zone=$("cr-zone").value.trim();
       if (!nom || !tel || !pin || !zone) return showToast("Nom, téléphone, PIN et zone requis.");
       const payload = { nom_complet:nom, telephone:tel, pin, zone, tarif_creation:Number($("cr-tarif-creation").value||0), tarif_gestion_mensuel:Number($("cr-tarif-gestion").value||0), bio:$("cr-bio").value.trim(), photo_profil:state.photoProfilCreateur||"", piece_justificative:state.pieceJustificativeCreateur||"", est_verifie:false, verifie_admin:false, abonnement_actif:false };
-      try { await API.inscrireCreateur(payload); } catch (err) {}
+      try {
+        await API.inscrireCreateur(payload);
+      } catch (err) {}
       state.createurs.unshift(Object.assign({ id_createur:"CR-"+tel }, payload));
       saveJsonStorage(CONFIG.CACHE_PROS_KEY, { createurs:state.createurs, livreurs:state.livreurs, transferts:state.transferts });
       showToast("Profil Créateur créé ! Connectez-vous pour régler votre abonnement mensuel de 3 500 FCFA et activer votre visibilité publique.");
@@ -2835,7 +2253,9 @@
       if (!d.photo_profil) return showToast("La photo de profil (une photo de vous) est obligatoire.");
       for (const [k, label] of [...DOCS_LIVREUR_1, ...DOCS_LIVREUR_2]) if (!d[k]) return showToast(`Photo manquante : ${label.replace(/^\d+\.\s*|\s*\*$/g,"")}.`);
       const payload = { nom_complet:nom, telephone:tel, pin, zone, type_engin:state.selectValues.livEngin||"Moto", est_verifie:false, verifie_admin:false, abonnement_actif:false, photo_profil_img:d.photo_profil, piece_identite_img:d.piece_identite, photo_complete_img:d.photo_complete, permis_img:d.permis, carte_grise_img:d.carte_grise, photo_avant_img:d.photo_avant, photo_arriere_img:d.photo_arriere, photo_gauche_img:d.photo_gauche, photo_droite_img:d.photo_droite, photo_interieur_img:d.photo_interieur };
-      try { await API.inscrireLivreur(payload); } catch (err) {}
+      try {
+        await API.inscrireLivreur(payload);
+      } catch (err) {}
       state.livreurs.unshift(Object.assign({ id_livreur:"LV-"+tel }, payload));
       saveJsonStorage(CONFIG.CACHE_PROS_KEY, { createurs:state.createurs, livreurs:state.livreurs, transferts:state.transferts });
       showToast("Profil Livreur créé ! Connectez-vous pour payer votre abonnement mensuel de 3 500 FCFA afin que votre profil apparaisse au public.");
@@ -2961,18 +2381,16 @@
           ouvrirModale("espace-vendeur");
           Promise.all([chargerTout(), chargerCreateursEtLivreurs()]);
         }
-        setTimeout(verifierNouveauxMessagesEntrants, 800);
+        setTimeout(verifierNouveauxMessagesEntrants, 1200);
         return;
       }
       mettreAJourVisibilitePiedVisiteur();
       ouvrirModale("section-accueil-public");
       if (state.accueilItems.length) {
-        renderVentesFlash();
         renderArticlesAccueil();
         renderBoutiquesListes();
       }
       Promise.all([chargerAccueilPublic(), chargerCreateursEtLivreurs()]);
-      setTimeout(verifierNouveauxMessagesEntrants, 1200);
     }
 
     function basculerOngletAuth(mode) {
@@ -3020,17 +2438,18 @@
 
       try {
         const res = await API.connexionCompte(tel, pin, profilType), c = res.compte || {};
-        if (profilType==="createur") { state.createurProfil=res.createur||c; c.role_membre="createur"; }
+        if (profilType==="admin") { c.role_membre="admin_dg_agence"; c.nom_activite=c.nom_activite||c.nom_complet||"Vandooz Admin"; }
+        else if (profilType==="createur") { state.createurProfil=res.createur||c; c.role_membre="createur"; }
         else if (profilType==="livreur") { state.livreurProfil=res.livreur||c; c.role_membre="livreur"; }
         else if (!c.role_membre) c.role_membre="proprietaire";
         localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ sessionType:profilType, compte:c })); location.reload();
       } catch (err) {
         if (profilType === "livreur" || profilType === "createur") {
-          const pool = profilType === "livreur" ? (state.livreurs || []) : (state.createurs || []);
-          const found = pool.find(d => normalizePhoneDigits(d.telephone) === tel && (!d.pin || String(d.pin).trim() === pin));
-          if (found) {
-            const c = Object.assign({}, found, { role_membre: profilType, nom_activite: found.nom_complet || profilType });
-            localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ sessionType: profilType, compte: c }));
+          const liste = profilType === "livreur" ? state.livreurs : state.createurs;
+          const match = (liste || []).find(d => normalizePhoneDigits(d.telephone) === tel && (!d.pin || String(d.pin) === String(pin)));
+          if (match) {
+            const cSecours = Object.assign({}, match, { id_compte: match.id_livreur || match.id_createur || ("PRO-"+tel), role_membre: profilType });
+            localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ sessionType:profilType, compte:cSecours }));
             location.reload();
             return;
           }
@@ -3040,698 +2459,490 @@
     }
 
     async function handleCreerCompte() {
-      const nom=$("inp-nom-activite").value.trim(), adr=$("inp-adresse-boutique").value.trim(), tel=normalizePhoneDigits($("inp-telephone").value.trim()), pin=$("inp-pin").value.trim();
+      const nom=$("inp-nom-activite").value.trim(), adresse=$("inp-adresse-boutique").value.trim(), tel=normalizePhoneDigits($("inp-telephone").value.trim()), pin=$("inp-pin").value.trim();
       if (!nom || !tel || !pin) return showToast("Nom, téléphone et PIN requis.");
       try {
-        const res = await API.creerCompte({ nom_activite:nom, adresse:adr, telephone:tel, pin, logo:state.logoNouvelleBoutique||"" });
-        const c = res.compte || { id_compte:res.id_compte, nom_activite:nom, adresse:adr, telephone:tel, logo:state.logoNouvelleBoutique||"", plan:"gratuit", est_verifie:false, role_membre:"proprietaire" };
-        c.role_membre = "proprietaire";
-        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ sessionType:"boutique", compte:c })); location.reload();
+        const res = await API.creerCompte({ nom_activite:nom, adresse, telephone:tel, pin, logo:state.logoNouvelleBoutique||"", mode_actif:"tout" });
+        res.compte.role_membre = "proprietaire"; localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ sessionType:"boutique", compte:res.compte })); location.reload();
       } catch (err) { showToast("Erreur : " + err.message); }
     }
 
-    const estProprietaire = () => !state.compte?.role_membre || state.compte.role_membre === "proprietaire";
-    const peutGererCatalogue = () => ["proprietaire","catalogue_only","catalogue_vente","gestion_limitee"].includes(state.compte?.role_membre||"proprietaire");
-    const peutEncaisser = () => ["proprietaire","catalogue_vente","gestion_limitee"].includes(state.compte?.role_membre||"proprietaire");
-    const peutGererCommandes = () => ["proprietaire","gestion_limitee"].includes(state.compte?.role_membre||"proprietaire");
-    const peutGererMembres = () => estProprietaire();
-    const estPlanPro = plan => String(plan||"").trim().toLowerCase() === "pro";
-    const estBoutiqueVerifiee = v => v === true || ["true","1","oui","verifie","vérifié"].includes(String(v??"").trim().toLowerCase());
-    const estBoutiqueMiseEnAvant = plan => ["pro","featured","mis_en_avant","sponsorise","sponsorisé"].includes(String(plan||"").trim().toLowerCase());
-    const estArticlePublic = it => {
-      if (!it) return false;
-      const v = it.est_public;
-      if (v === undefined || v === null || String(v).trim() === "") return true;
-      if (v === false) return false;
-      const s = String(v).trim().toLowerCase();
-      if (["false","0","non","no","prive","privé","private","masque","masqué","hidden"].includes(s)) return false;
-      return true;
-    };
-
     function afficherHeaderCompte() {
-      const c = state.compte;
-      if (!c) return;
-      const isVis = estVisiteurConnecte(), isLiv = state.sessionType==="livreur" || String(c.role_membre||"")==="livreur", isCr = state.sessionType==="createur" || String(c.role_membre||"")==="createur";
-      $("titre-boutique").textContent = c.nom_activite || c.nom_complet || "Espace";
-      $("sous-titre-boutique").textContent = isVis ? `Compte Visiteur • ${formaterTelephoneAffiche(c.telephone||"")}` : isLiv ? `Livreur • ${c.zone||"Zone"}` : isCr ? `Créateur • ${c.zone||"Zone"}` : (c.adresse || `ID : ${c.id_compte}`);
-      if (c.logo) { $("logo-boutique-header").src = c.logo; $("logo-boutique-header").classList.remove("hidden"); } else $("logo-boutique-header").classList.add("hidden");
-      const badgeRole = $("badge-role-session");
-      if (!isVis && !isLiv && !isCr && c.role_membre && c.role_membre !== "proprietaire") { badgeRole.textContent = ROLES_MEMBRES[c.role_membre]?.label || c.role_membre; badgeRole.classList.remove("hidden"); } else badgeRole.classList.add("hidden");
+      const c = state.compte, estProprietaire = String(c.role_membre||"proprietaire")==="proprietaire";
+      const estAdmin = state.sessionType==="admin" || String(c.role_membre||"")==="admin_dg_agence";
+      const estPro = ["pro","illimite","illimité"].includes(String(c.plan||"gratuit").toLowerCase());
+      document.querySelectorAll(".owner-only-el").forEach(el => el.classList.toggle("hidden", !estProprietaire));
 
-      const badgePlanCarte = $("badge-plan-carte"), badgePlanHeader = $("badge-plan-header"), pro = estPlanPro(c.plan), verif = estBoutiqueVerifiee(c.est_verifie);
-      if (badgePlanHeader && !isVis) { badgePlanHeader.textContent = pro?"PRO":"GRATUIT"; badgePlanHeader.classList.toggle("pro",pro); badgePlanHeader.classList.remove("hidden"); }
-      if (badgePlanCarte) { badgePlanCarte.textContent = pro?"PRO":"GRATUIT"; badgePlanCarte.classList.toggle("pro",pro); }
-      if ($("titre-plan-actuel")) $("titre-plan-actuel").textContent = pro?"Pro":"Gratuit";
-      if ($("btn-wave-badge-verifie")) $("btn-wave-badge-verifie").classList.toggle("hidden",verif);
+      const bPlan = $("badge-plan-header");
+      if (bPlan) { bPlan.textContent = estAdmin?"ADMIN":(estVisiteurConnecte()?"VISITEUR":(estPro?"ILLIMITÉ":"GRATUIT")); bPlan.classList.toggle("pro", estPro||estAdmin); bPlan.classList.remove("hidden"); }
+      if ($("titre-plan-actuel")) $("titre-plan-actuel").textContent = estPro ? "Produits illimité" : "Gratuit";
+      if ($("badge-plan-carte")) { $("badge-plan-carte").textContent = estPro?"ILLIMITÉ":"GRATUIT"; $("badge-plan-carte").classList.toggle("pro", estPro); }
+      $("btn-wave-articles-illimite").href = CONFIG.WAVE_ARTICLES_ILLIMITE_URL;
+      $("btn-wave-badge-verifie").href = CONFIG.WAVE_BADGE_VERIFIE_URL;
 
-      document.querySelectorAll(".owner-only-el").forEach(el => el.classList.toggle("hidden", !estProprietaire() || isVis));
-      if (!isVis && !isLiv && !isCr) {
-        const ban = $("banniere-role-membre");
-        if (estProprietaire()) ban.classList.add("hidden");
-        else { ban.innerHTML = `<strong>Accès invité (${escapeHtml(ROLES_MEMBRES[c.role_membre]?.label||c.role_membre)}) :</strong> ${escapeHtml(ROLES_MEMBRES[c.role_membre]?.desc||"")}`; ban.classList.remove("hidden"); }
-        document.querySelectorAll('.nav-btn[data-tab="tab-invites"]').forEach(b => b.classList.toggle("hidden",!peutGererMembres()));
-        $("btn-ouvrir-modale-livraison")?.classList.toggle("hidden",!estProprietaire());
-        $("edit-boutique-nom").value = c.nom_activite || "";
-        $("edit-boutique-adresse").value = c.adresse || "";
-        $("badge-id-compte-boutique").textContent = c.id_compte || "";
-      }
+      const roleLabels = { admin_dg_agence:"DG & Chef d'agence", visiteur:"Compte Visiteur", proprietaire:"Propriétaire", createur:"Créateur", livreur:"Livreur", catalogue_only:"Invité • Catalogue", catalogue_vente:"Invité • Vente", gestion_limitee:"Invité • Gestion" };
+      const badgeRole = $("badge-role-session"); badgeRole.textContent = roleLabels[c.role_membre] || "Membre"; badgeRole.classList.remove("hidden");
+      const avatar = c.logo || c.photo_profil_img || c.photo_profil || "";
+      if (avatar && $("logo-boutique-header")) { $("logo-boutique-header").src = avatar; ouvrirModale("logo-boutique-header"); }
+      $("titre-boutique").textContent = (c.nom_activite || c.nom_complet || "Vandooz") + (estBoutiqueVerifiee(c.est_verifie) ? " • boutique vérifiée" : "");
+      $("sous-titre-boutique").textContent = c.adresse || c.zone || formaterTelephoneAffiche(c.telephone||"") || c.id_compte || "";
+      if ($("badge-admin-direction") && c.fonction_admin) $("badge-admin-direction").textContent = c.fonction_admin;
+      $("badge-id-compte-boutique").textContent = c.id_compte || "";
+      $("edit-boutique-nom").value = c.nom_activite || ""; $("edit-boutique-adresse").value = c.adresse || "";
+      const urlVitrine = `${getBaseSiteUrl()}?boutique=${encodeURIComponent(c.slug_vitrine || slugifyLocal(c.nom_activite))}`;
+      $("url-vitrine-vendeur").textContent = urlVitrine;
+      $("btn-wa-vitrine").href = buildWhatsAppUrl(`Découvrez *${c.nom_activite}* sur Vandooz : ${urlVitrine}`);
     }
 
     async function chargerTout() {
-      const idCompte = state.compte?.id_compte;
-      if (!idCompte) return;
+      if (!state.compte?.id_compte) return;
       try {
-        const [dashRes, catRes] = await Promise.all([API.getDashboard(idCompte), API.getCatalogue(idCompte)]);
-        const stats = dashRes.stats || {};
-        const cmdsSrv = dashRes.dernieres_commandes || [];
-        const cmds = cmdsSrv.filter(cmd => {
-          const cid = String(cmd.id_commande || cmd.reference_lien || "");
-          return !cid || !state.deletedCmds.includes(cid);
-        });
-        state.commandesDashboard = cmds;
-        state.paiementsAttenteDashboard = dashRes.paiements_en_attente || [];
+        const [dashRes, catRes] = await Promise.all([API.getDashboard(state.compte.id_compte), API.getCatalogue(state.compte.id_compte)]);
         state.membres = dashRes.membres || [];
-        if (dashRes.compte) {
-          dashRes.compte.role_membre = dashRes.compte.role_membre || state.compte.role_membre || "proprietaire";
-          state.compte = dashRes.compte;
-          localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ sessionType:state.sessionType, compte:state.compte }));
-          afficherHeaderCompte();
-        }
-        $("stat-encaisse").textContent = formatMontant(stats.total_encaisse||0);
-        $("stat-attente").textContent = stats.paiements_en_attente ?? 0;
-        $("stat-commandes").textContent = stats.total_commandes ?? 0;
-        $("stat-livraisons").textContent = stats.livraisons_terminees ?? 0;
-        renderPaiementsAttente(state.paiementsAttenteDashboard);
-        renderDernieresCommandes(cmds);
-        renderMembresBoutique(state.membres);
         state.catalogue = catRes.items || [];
-        renderCatalogueVendeur(state.catalogue);
-        peuplerSelecteursArticlesAds();
-        mettreAJourLienVandoozAds();
-        mettreAJourInfosVitrine(state.compte);
-      } catch (err) { showToast("Erreur chargement : " + err.message); }
-    }
-
-    function mettreAJourInfosVitrine(compte) {
-      const slug = compte.slug_vitrine || slugifyLocal(compte.nom_activite), url = `${getBaseSiteUrl()}?boutique=${encodeURIComponent(slug)}`;
-      $("url-vitrine-vendeur").textContent = url;
-      $("btn-wa-vitrine").href = `https://wa.me/?text=${encodeURIComponent(`Découvre la boutique ${compte.nom_activite} sur Vandooz : ${url}`)}`;
-    }
-
-    function renderCatalogueVendeur(items) {
-      const el = $("liste-catalogue"), c = state.compte||{};
-      const pro = estPlanPro(c.plan), estLimite = !pro && items.length >= CONFIG.LIMITE_GRATUITE_PRODUITS;
-      $("compteur-quota-catalogue").textContent = pro ? `${items.length} articles • Illimité` : `${items.length} / ${CONFIG.LIMITE_GRATUITE_PRODUITS}`;
-      if (!peutGererCatalogue()) return el.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Votre rôle ne permet pas de gérer le catalogue.</p>`;
-      let html = estLimite ? `<div class="warn-banner">Limite plan Gratuit (${CONFIG.LIMITE_GRATUITE_PRODUITS} articles max). Passez sur <strong>Produits illimité</strong> pour ajouter d'autres articles.</div>` : "";
-      if (!items.length) return el.innerHTML = html + `<p style="color:var(--muted);font-size:.86rem;">Aucun article.</p>`;
-      el.innerHTML = html + items.map(it => `<div class="list-item"><div class="product-card-row">${it.image?`<img src="${escapeHtml(it.image)}" class="product-thumb" alt="" loading="lazy" decoding="async" />`:`<div class="product-thumb-placeholder">VZ</div>`}<div class="product-body"><div class="list-item-header"><strong>${escapeHtml(it.titre)}</strong><span class="badge ${it.est_public?"badge-paye":"badge-prive"}">${it.est_public?"Public":"Privé"}</span></div><div style="font-size:.74rem;color:var(--primary-dark);font-weight:600;margin-bottom:2px;">${escapeHtml(it.categorie||"Autres")}</div>${it.description?`<p style="font-size:.78rem;color:#475569;margin-bottom:4px;">${escapeHtml(it.description)}</p>`:""}<div style="font-size:.84rem;font-weight:700;">${formatMontant(it.prix_unitaire)} • Stock : ${it.stock_actuel==null||it.stock_actuel===""?"Illimité":escapeHtml(it.stock_actuel)}</div><div class="btn-row"><button type="button" class="btn btn-outline btn-sm" onclick="ouvrirModaleEditionItem('${escapeHtml(it.id_item)}')">Modifier</button><button type="button" class="btn btn-danger-outline btn-sm" onclick="supprimerItemCatalogue('${escapeHtml(it.id_item)}')">Supprimer</button></div></div></div></div>`).join("");
-    }
-
-    async function handleAjouterItem() {
-      if (!peutGererCatalogue()) return showToast("Accès refusé.");
-      const titre=$("cat-titre").value.trim(), categorie=state.selectValues.catCategorie||"Maison", description=$("cat-description").value.trim(), prix=Number($("cat-prix").value||0), stockRaw=$("cat-stock").value.trim(), estPublic=state.selection["cat-public"]==="true";
-      if (!titre || prix <= 0) return showToast("Titre et prix requis.");
-      if (!estPlanPro(state.compte?.plan) && state.catalogue.length >= CONFIG.LIMITE_GRATUITE_PRODUITS) return showToast("Limite de 5 articles atteinte sur le plan Gratuit.");
-      try {
-        await API.ajouterItem({ id_compte:state.compte.id_compte, titre, categorie, description, prix_unitaire:prix, stock_actuel:stockRaw===""?null:Number(stockRaw), image:state.imageNouvelItem||"", est_public:estPublic });
-        $("cat-titre").value = ""; $("cat-description").value = ""; $("cat-prix").value = ""; $("cat-stock").value = ""; state.imageNouvelItem = ""; $("cat-image-file").value = ""; fermerModale("apercu-image-box"); fermerModale("formulaire-ajout-catalogue");
-        showToast("Article ajouté"); chargerTout(); chargerAccueilPublic();
+        state.paiementsAttenteDashboard = dashRes.paiements_attente || [];
+        state.commandesDashboard = dashRes.dernieres_commandes || [];
+        renderDashboard(dashRes); renderCatalogue(state.catalogue); renderMembresBoutique(state.membres);
+        peuplerSelecteursArticlesAds(); mettreAJourLienVandoozAds();
+        const estPro = ["pro","illimite","illimité"].includes(String(state.compte?.plan||"gratuit").toLowerCase());
+        $("compteur-quota-catalogue").textContent = estPro ? `${state.catalogue.length} / ∞` : `${state.catalogue.length} / ${CONFIG.LIMITE_GRATUITE_PRODUITS}`;
       } catch (err) { showToast("Erreur : " + err.message); }
     }
 
-    function ouvrirModaleEditionItem(idItem) {
-      const it = state.catalogue.find(x => String(x.id_item) === String(idItem));
-      if (!it) return;
-      $("edit-id-item").value = it.id_item; $("edit-titre").value = it.titre || ""; $("edit-description").value = it.description || ""; $("edit-prix").value = it.prix_unitaire || 0; $("edit-stock").value = it.stock_actuel==null||it.stock_actuel===""?"":it.stock_actuel;
-      state.imageEditionItem = it.image || ""; $("edit-image-file").value = "";
-      const box = $("edit-apercu-image-box");
-      if (it.image) { box.innerHTML = `<img src="${escapeHtml(it.image)}" class="img-preview" alt="" />`; box.classList.remove("hidden"); } else { box.innerHTML = ""; box.classList.add("hidden"); }
-      initCustomSelect("vs-edit-categorie","editCategorie",CATEGORIES_VANDOOZ.filter(c=>c!=="Toutes").map(c=>({value:c,label:c})),it.categorie||"Maison");
-      const pubStr = String(it.est_public !== false); state.selection["edit-public"] = pubStr;
-      document.querySelectorAll("#edit-public-choices .choice-chip").forEach(b => b.classList.toggle("active", b.dataset.val === pubStr));
-      ouvrirModale("modal-edit-item");
-    }
-    function handleEditImageSelect(e) { compressImageFile(e, url => { state.imageEditionItem = url; const box = $("edit-apercu-image-box"); box.innerHTML = `<img src="${url}" class="img-preview" alt="" />`; box.classList.remove("hidden"); }, 360); }
-    async function sauvegarderModificationItem() {
-      const idItem=$("edit-id-item").value, titre=$("edit-titre").value.trim(), categorie=state.selectValues.editCategorie||"Maison", description=$("edit-description").value.trim(), prix=Number($("edit-prix").value||0), stockRaw=$("edit-stock").value.trim(), estPublic=state.selection["edit-public"]==="true";
-      if (!titre || prix <= 0) return showToast("Titre et prix requis.");
-      try {
-        await API.modifierItem({ id_item:idItem, id_compte:state.compte.id_compte, titre, categorie, description, prix_unitaire:prix, stock_actuel:stockRaw===""?null:Number(stockRaw), image:state.imageEditionItem||"", est_public:estPublic });
-        fermerModale("modal-edit-item"); showToast("Article modifié"); chargerTout(); chargerAccueilPublic();
-      } catch (err) { showToast("Erreur : " + err.message); }
-    }
-    async function supprimerItemCatalogue(idItem) { if (!confirm("Supprimer cet article ?")) return; try { await API.supprimerItem(idItem, state.compte.id_compte); showToast("Article supprimé"); chargerTout(); chargerAccueilPublic(); } catch (err) { showToast("Erreur : " + err.message); } }
-
-    function renderMembresBoutique(membres) {
-      const el = $("liste-membres-boutique"), canEdit = peutGererMembres();
-      fermerModale("btn-toggle-ajout-membre");
-      if (!membres.length) return el.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun invité.</p>`;
-      el.innerHTML = membres.map(m => `<div class="list-item"><div class="list-item-header"><strong>${escapeHtml(m.nom_membre)}</strong><span class="badge badge-nouvelle">${escapeHtml(ROLES_MEMBRES[m.role_membre]?.label||m.role_membre)}</span></div><div style="font-size:.78rem;color:var(--muted);">Tél : ${escapeHtml(formaterTelephoneAffiche(m.telephone||""))} • Statut : ${escapeHtml(m.statut||"actif")}</div>${canEdit?`<div class="btn-row"><button type="button" class="btn btn-outline btn-sm" onclick="ouvrirModaleEditionMembre('${escapeHtml(m.id_membre||"")}','${escapeHtml(m.nom_membre||"")}','${escapeHtml(m.telephone||"")}','${escapeHtml(m.role_membre||"catalogue_only")}')">Modifier</button><button type="button" class="btn btn-danger-outline btn-sm" onclick="supprimerMembreBoutique('${escapeHtml(m.id_membre||"")}','${escapeHtml(m.telephone||"")}')">Retirer</button></div>`:""}</div>`).join("");
+    function getCmdFingerprint(c) {
+      return String(c.id_commande || c.numero_commande || c.reference_lien || `${c.nom_client||""}_${c.montant_total||""}_${c.statut_commande||""}`);
     }
 
-    async function handleAjouterMembre() {
-      if (!peutGererMembres()) return showToast("Seul le propriétaire peut inviter.");
-      const nom=$("membre-nom").value.trim(), tel=normalizePhoneDigits($("membre-tel").value.trim()), pin=$("membre-pin").value.trim(), role=state.selection["membre-role"]||"catalogue_only";
-      if (!nom || !tel || !pin) return showToast("Nom, téléphone et PIN requis.");
-      try {
-        await API.ajouterMembre({ id_compte:state.compte.id_compte, nom_membre:nom, telephone:tel, pin, role_membre:role });
-        $("membre-nom").value = ""; $("membre-tel").value = ""; $("membre-pin").value = ""; fermerModale("formulaire-ajout-membre");
-        showToast("Invité ajouté"); chargerTout();
-      } catch (err) { showToast("Erreur : " + err.message); }
+    async function supprimerCommandeOuPaiement(idx, sourceType = "commande") {
+      if (!confirm("Supprimer cet élément ?")) return;
+      if (sourceType === "paiement") {
+        const p = state.paiementsAttenteDashboard[idx];
+        if (!p) return;
+        const fp = String(p.id_paiement || p.reference_lien || idx);
+        if (!state.deletedCmds.includes(fp)) { state.deletedCmds.push(fp); saveJsonStorage(CONFIG.DELETED_CMDS_KEY, state.deletedCmds); }
+        state.paiementsAttenteDashboard.splice(idx, 1);
+        try { await API.supprimerPaiement({ id_compte: state.compte?.id_compte||"", id_paiement: p.id_paiement }); } catch (e) {}
+      } else {
+        const c = state.commandesDashboard[idx];
+        if (!c) return;
+        const fp = getCmdFingerprint(c);
+        if (!state.deletedCmds.includes(fp)) { state.deletedCmds.push(fp); saveJsonStorage(CONFIG.DELETED_CMDS_KEY, state.deletedCmds); }
+        state.commandesDashboard.splice(idx, 1);
+        try { await API.supprimerCommande({ id_compte: state.compte?.id_compte||"", id_commande: c.id_commande, numero_commande: c.numero_commande }); } catch (e) {}
+      }
+      renderListesDashboard();
+      showToast("Supprimé");
     }
 
-    function ouvrirModaleEditionMembre(idMembre, nom, tel, role) {
-      $("edit-membre-id").value = idMembre; $("edit-membre-ancien-tel").value = tel; $("edit-membre-nom").value = nom; $("edit-membre-tel").value = formaterTelephoneAffiche(tel); $("edit-membre-pin").value = "";
-      state.selection["edit-membre-role"] = role || "catalogue_only";
-      document.querySelectorAll("#edit-membre-role-choices .choice-chip").forEach(b => b.classList.toggle("active", b.dataset.val === state.selection["edit-membre-role"]));
-      ouvrirModale("modal-edit-membre");
-    }
+    function renderListesDashboard() {
+      const attente = (state.paiementsAttenteDashboard || []).filter(p => !state.deletedCmds.includes(String(p.id_paiement || p.reference_lien || "")));
+      $("liste-paiements-attente").innerHTML = !attente.length ? "<p style='color:var(--muted);font-size:.86rem;'>Aucun paiement en attente.</p>" : attente.map((p, idx) => `
+        <div class="list-item">
+          <div class="list-item-header"><strong>${escapeHtml(p.reference_lien)}</strong><span class="badge badge-attente">En attente</span></div>
+          <div><strong>${formatMontant(p.montant)}</strong> • ${escapeHtml(p.canal||"")}</div>
+          <div class="btn-row">
+            <button class="btn btn-success btn-sm" onclick="confirmerPaiementVendeur('${p.id_paiement}','${p.canal}')">Valider & Reçu</button>
+            <button class="btn btn-danger-outline btn-sm" onclick="supprimerCommandeOuPaiement(${idx},'paiement')">🗑️ Supprimer</button>
+          </div>
+        </div>`).join("");
 
-    async function sauvegarderModificationMembre() {
-      if (!peutGererMembres()) return showToast("Seul le propriétaire peut modifier un invité.");
-      const idMembre=$("edit-membre-id").value, ancienTel=normalizePhoneDigits($("edit-membre-ancien-tel").value), nom=$("edit-membre-nom").value.trim(), tel=normalizePhoneDigits($("edit-membre-tel").value.trim()), pin=$("edit-membre-pin").value.trim(), role=state.selection["edit-membre-role"]||"catalogue_only";
-      if (!nom || !tel) return showToast("Nom et téléphone requis.");
-      try { await API.modifierMembre({ id_compte:state.compte.id_compte, id_membre:idMembre, ancien_telephone:ancienTel, nom_membre:nom, telephone:tel, pin, role_membre:role }); fermerModale("modal-edit-membre"); showToast("Invité modifié"); chargerTout(); } catch (err) { showToast("Erreur : " + err.message); }
-    }
-
-    async function supprimerMembreBoutique(idMembre, telephone) {
-      if (!peutGererMembres()) return showToast("Seul le propriétaire peut retirer un invité.");
-      if (!confirm("Retirer cet invité ?")) return;
-      try { await API.supprimerMembre({ id_compte:state.compte.id_compte, id_membre:idMembre, telephone:normalizePhoneDigits(telephone) }); showToast("Invité retiré"); chargerTout(); } catch (err) { showToast("Erreur : " + err.message); }
-    }
-
-    async function handleEnregistrerProfilBoutique() {
-      if (!estProprietaire()) return showToast("Seul le propriétaire peut modifier la boutique.");
-      const nom=$("edit-boutique-nom").value.trim(), adr=$("edit-boutique-adresse").value.trim();
-      if (!nom) return showToast("Nom requis.");
-      try {
-        const res = await API.majProfilBoutique({ id_compte:state.compte.id_compte, nom_activite:nom, adresse:adr });
-        state.compte = Object.assign({}, state.compte, res.compte || { nom_activite:nom, adresse:adr });
-        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ sessionType:state.sessionType, compte:state.compte }));
-        afficherHeaderCompte(); mettreAJourInfosVitrine(state.compte); showToast("Boutique enregistrée"); chargerTout();
-      } catch (err) { showToast("Erreur : " + err.message); }
-    }
-
-    async function handleCreerLien() {
-      if (!peutEncaisser()) return showToast("Accès refusé.");
-      const montant=Number($("vente-montant").value||0), client=$("vente-client").value.trim(), canal=state.selection["vente-canal"]||"wave";
-      if (montant <= 0) return showToast("Montant invalide.");
-      try {
-        const res = await API.creerCommandeEtLien({ id_compte:state.compte.id_compte, montant_total:montant, canal, nom_client:client });
-        $("resultat-lien").innerHTML = `<div><strong>Référence :</strong> ${escapeHtml(res.reference_lien||"")}</div><div class="lien-partage">${escapeHtml(res.lien_paiement||"")}</div><div class="btn-row"><button type="button" class="btn btn-primary btn-sm" onclick="navigator.clipboard?.writeText('${escapeHtml(res.lien_paiement||"")}');showToast('Lien copié')">Copier</button><a class="btn btn-whatsapp btn-sm" href="https://wa.me/?text=${encodeURIComponent(`Bonjour ${client||""}, voici votre lien de paiement ${formatMontant(montant)} : ${res.lien_paiement||""}`)}" target="_blank" rel="noopener">WhatsApp</a></div>`;
-        fermerModale("resultat-lien"); chargerTout();
-      } catch (err) { showToast("Erreur : " + err.message); }
-    }
-
-    function renderPaiementsAttente(list) {
-      const el = $("liste-paiements-attente"), canPay = peutEncaisser();
-      if (!list.length) return el.innerHTML = `<p style="color:var(--muted);font-size:.86rem;">Aucun paiement en attente.</p>`;
-      el.innerHTML = list.map(p => `<div class="list-item"><div class="list-item-header"><strong>${formatMontant(p.montant)}</strong><span class="badge badge-attente">En attente</span></div><div style="font-size:.78rem;color:var(--muted);">Réf : ${escapeHtml(p.reference_lien||"")} • ${escapeHtml(p.canal||"")}</div>${canPay?`<div class="btn-row"><button type="button" class="btn btn-success btn-sm" onclick="validerPaiementVendeur('${escapeHtml(p.id_paiement)}','${escapeHtml(p.canal||"wave")}')">Valider & Générer reçu</button><button type="button" class="btn btn-danger-outline btn-sm" onclick="supprimerPaiementVendeur('${escapeHtml(p.id_paiement)}')">Supprimer</button></div>`:""}</div>`).join("");
-    }
-    async function validerPaiementVendeur(idPaiement, canal) { try { const res = await API.validerPaiement(idPaiement, canal); showToast("Paiement validé ! Code : " + (res.code_verification||"")); chargerTout(); } catch (err) { showToast("Erreur : " + err.message); } }
-
-    function renderDernieresCommandes(list) {
-      const el = $("liste-dernieres-commandes"), canManage = peutGererCommandes();
-      if (!list.length) return el.innerHTML = `<p style="color:var(--muted);font-size:.86rem;">Aucune commande.</p>`;
-      el.innerHTML = list.map(cmd => {
-        const badgeCls = cmd.statut_commande==="livree"?"badge-livree":cmd.statut_commande==="annulee"?"badge-annulee":"badge-en_cours";
-        const idCmd = cmd.id_commande || cmd.reference_lien || "";
-        return `<div class="list-item"><div class="list-item-header"><strong>${escapeHtml(cmd.nom_client||"Client")} — ${formatMontant(cmd.montant_total)}</strong><span class="badge ${badgeCls}">${escapeHtml(cmd.statut_commande||"nouvelle")}</span></div><div style="font-size:.78rem;color:var(--muted);">N° : ${escapeHtml(cmd.numero_commande||"")} • Tél : ${escapeHtml(formaterTelephoneAffiche(cmd.telephone_client||""))}</div>${canManage?`<div class="btn-row"><button type="button" class="btn btn-primary btn-sm" onclick="ouvrirModaleAssignerLivreur('${escapeHtml(idCmd)}')">🛵 Assigner un livreur</button><button type="button" class="btn btn-danger-outline btn-sm" onclick="supprimerCommandeVendeur('${escapeHtml(idCmd)}')">🗑️ Supprimer</button></div>`:""}</div>`;
+      const cmds = (state.commandesDashboard || []).filter(c => !state.deletedCmds.includes(getCmdFingerprint(c)));
+      $("liste-dernieres-commandes").innerHTML = !cmds.length ? "<p style='color:var(--muted);font-size:.86rem;'>Aucune commande.</p>" : cmds.slice(0,12).map((c, idx) => {
+        const statut = String(c.statut_commande || c.statut || "nouvelle");
+        return `<div class="list-item">
+          <div class="list-item-header"><strong>${escapeHtml(c.numero_commande||c.id_commande)}</strong><span class="badge badge-nouvelle">${escapeHtml(statut)}</span></div>
+          <div>${escapeHtml(c.nom_client||"Client")} — <strong>${formatMontant(c.montant_total)}</strong></div>
+          ${c.livreur_nom?`<div style="font-size:.78rem;color:var(--success);font-weight:600;margin-top:3px;">🛵 Livreur : ${escapeHtml(c.livreur_nom)} ${c.tarif_livraison?`(${formatMontant(c.tarif_livraison)})`:""}</div>`:""}
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" onclick="ouvrirModaleAssignerLivreur('${escapeHtml(c.id_commande)}')">Assigner livreur</button>
+            <button class="btn btn-danger-outline btn-sm" onclick="supprimerCommandeOuPaiement(${idx},'commande')">🗑️ Supprimer</button>
+          </div>
+        </div>`;
       }).join("");
     }
 
-    async function supprimerCommandeVendeur(idCommande) {
-      if (!idCommande) return;
-      if (!confirm("Supprimer cette commande ?")) return;
-      if (!state.deletedCmds.includes(String(idCommande))) {
-        state.deletedCmds.push(String(idCommande));
-        saveJsonStorage(CONFIG.DELETED_CMDS_KEY, state.deletedCmds);
-      }
-      state.commandesDashboard = (state.commandesDashboard || []).filter(c => String(c.id_commande || c.reference_lien || "") !== String(idCommande));
-      renderDernieresCommandes(state.commandesDashboard);
-      try { await API.supprimerCommande({ id_commande: idCommande, id_compte: state.compte?.id_compte || "" }); } catch (e) {}
-      showToast("Commande supprimée");
+    function renderDashboard(data) {
+      const s = data.stats || {};
+      $("stat-encaisse").textContent = formatMontant(s.total_encaisse||0);
+      $("stat-attente").textContent = s.nb_paiements_attente || 0;
+      $("stat-commandes").textContent = s.nb_commandes || 0;
+      $("stat-livraisons").textContent = s.nb_livraisons ?? s.nb_recus ?? 0;
+      renderListesDashboard();
     }
 
-    async function supprimerPaiementVendeur(idPaiement) {
-      if (!idPaiement) return;
-      if (!confirm("Supprimer ce paiement en attente ?")) return;
-      state.paiementsAttenteDashboard = (state.paiementsAttenteDashboard || []).filter(p => String(p.id_paiement) !== String(idPaiement));
-      renderPaiementsAttente(state.paiementsAttenteDashboard);
-      try { await API.supprimerPaiement({ id_paiement: idPaiement, id_compte: state.compte?.id_compte || "" }); } catch (e) {}
-      showToast("Paiement supprimé");
+    function renderCatalogue(items) {
+      $("liste-catalogue").innerHTML = !items.length ? "<p style='color:var(--muted);font-size:.86rem;'>Aucun article.</p>" : items.map(it => {
+        const estPublic = it.est_public === true || String(it.est_public).toLowerCase() === "true";
+        return `<div class="list-item"><div class="product-card-row">${it.image?`<img class="product-thumb" src="${escapeHtml(it.image)}" alt="" loading="lazy" decoding="async" />`:`<div class="product-thumb-placeholder">VZ</div>`}<div class="product-body"><div class="list-item-header"><strong>${escapeHtml(it.titre)}</strong><span class="badge ${estPublic?"badge-paye":"badge-prive"}">${estPublic?"Public":"Privé"}</span></div><div style="font-size:.72rem;color:var(--primary-dark);font-weight:700;margin-bottom:2px;">${escapeHtml(it.categorie||"Autres")}</div>${it.description?`<p style="font-size:.78rem;color:#334155;margin-bottom:4px;">${escapeHtml(it.description)}</p>`:""}<div style="font-size:.84rem;"><strong>${formatMontant(it.prix_unitaire)}</strong></div><div class="btn-row"><button type="button" class="btn btn-outline btn-sm" onclick="ouvrirModaleEdit('${it.id_item}')">Modifier</button><button type="button" class="btn btn-danger-outline btn-sm" onclick="supprimerProduitCatalogue('${it.id_item}','${escapeHtml(it.titre)}')">Supprimer</button></div></div></div></div>`;
+      }).join("");
     }
 
-    async function handleChercherRecu() {
-      const code = $("inp-code-recu").value.trim().toUpperCase();
-      if (!code) return showToast("Entre un code.");
-      try { const res = await API.getRecu(code), r = res.recu||{}; $("affichage-recu").innerHTML = `<div class="recu-box"><h4>Reçu officiel vérifié</h4><p style="font-size:.82rem;"><strong>Code :</strong> ${escapeHtml(r.code_verification||code)}</p><p style="font-size:.82rem;"><strong>Boutique :</strong> ${escapeHtml(r.nom_boutique||"")}</p><p style="font-size:.82rem;"><strong>Montant :</strong> ${formatMontant(r.montant)}</p><p style="font-size:.82rem;"><strong>Statut :</strong> ${escapeHtml(r.statut_paiement||"paye")}</p></div>`; } catch (err) { $("affichage-recu").innerHTML = `<p style="color:var(--danger);font-size:.84rem;margin-top:8px;">${escapeHtml(err.message)}</p>`; }
+    function renderMembresBoutique(membres) {
+      const estOwner = String(state.compte?.role_membre||"proprietaire") === "proprietaire";
+      $("liste-membres-boutique").innerHTML = !membres.length ? "<p style='color:var(--muted);font-size:.86rem;'>Aucun membre invité.</p>" : membres.map((m, idx) => {
+        const r = ROLES_MEMBRES[m.role] || { label:m.role||"Membre", desc:"" };
+        return `<div class="list-item"><div class="list-item-header"><strong>${escapeHtml(m.nom||"Membre")} (${escapeHtml(formaterTelephoneAffiche(m.telephone))})</strong><span class="badge badge-nouvelle">${escapeHtml(r.label)}</span></div><div style="font-size:.78rem;color:var(--muted);">${escapeHtml(r.desc)}</div>${estOwner?`<div class="btn-row"><button type="button" class="btn btn-outline btn-sm" onclick="ouvrirModaleEditMembre(${idx})">Modifier</button><button type="button" class="btn btn-danger-outline btn-sm" onclick="handleSupprimerMembre('${escapeHtml(m.id_membre||m.telephone)}','${escapeHtml(m.nom||"")}')">Retirer l'accès</button></div>`:""}</div>`;
+      }).join("");
     }
 
-    function toggleFiltreBoutiquesVerifiees() {
-      state.filtreVerifieesSeulement = !state.filtreVerifieesSeulement;
-      $("btn-filtre-verifiees")?.classList.toggle("active", state.filtreVerifieesSeulement);
-      renderArticlesAccueil();
-    }
-    function renderArticlesAccueil() {
-      const el = $("liste-articles-accueil"), q = ($("inp-recherche-marche")?.value||"").trim().toLowerCase();
-      const filtered = filtrerArticles(state.accueilItems, state.categorieActive, q, state.filtreVerifieesSeulement);
-      if ($("compteur-vitrine-marche")) $("compteur-vitrine-marche").textContent = `${filtered.length} article${filtered.length>1?"s":""}`;
-      if ($("titre-vitrine-marche")) $("titre-vitrine-marche").textContent = state.filtreVerifieesSeulement ? "Vitrine Vandooz — Boutiques vérifiées" : "Vitrine Vandooz";
-      renderGrilleProgressive(el, filtered, "accueil");
+    function ouvrirModaleEditMembre(index) {
+      const m = state.membres[index];
+      if (!m) return;
+      $("edit-membre-id").value = m.id_membre || ""; $("edit-membre-ancien-tel").value = formaterTelephoneAffiche(m.telephone);
+      $("edit-membre-nom").value = m.nom || ""; $("edit-membre-tel").value = formaterTelephoneAffiche(m.telephone); $("edit-membre-pin").value = "";
+      choisirOption("edit-membre-role", m.role || "catalogue_only"); ouvrirModale("modal-edit-membre");
     }
 
-    function normaliserItemPublic(it, b = null) {
-      const prixNum = Number(String(it.prix_unitaire ?? it.prix ?? 0).replace(/[^\d.-]/g, "")) || 0;
-      const nomAct = it.nom_activite || b?.nom_activite || "Boutique";
-      return Object.assign({}, it, {
-        id_item: it.id_item || it.id || ("IT-" + Math.random().toString(36).slice(2, 8)),
-        titre: it.titre || it.nom || "Article",
-        categorie: it.categorie || "Autres",
-        description: it.description || "",
-        prix_unitaire: prixNum,
-        image: it.image || it.photo || it.image_url || "",
-        nom_activite: nomAct,
-        slug_vitrine: it.slug_vitrine || b?.slug_vitrine || slugifyLocal(nomAct),
-        adresse: it.adresse || b?.adresse || "",
-        telephone: it.telephone || b?.telephone || "",
-        logo: it.logo || b?.logo || b?.logo_url || "",
-        plan: it.plan || b?.plan || "gratuit",
-        est_verifie: it.est_verifie ?? b?.est_verifie ?? false
-      });
+    async function sauvegarderModificationMembre() {
+      const res = await API.modifierMembre({ id_compte:state.compte.id_compte, id_membre:$("edit-membre-id").value, ancien_telephone:$("edit-membre-ancien-tel").value, nom:$("edit-membre-nom").value.trim(), telephone:normalizePhoneDigits($("edit-membre-tel").value.trim()), pin:$("edit-membre-pin").value.trim(), role:state.selection["edit-membre-role"] });
+      state.membres = res.membres || state.membres; renderMembresBoutique(state.membres); fermerModale("modal-edit-membre"); showToast("Membre mis à jour !");
     }
+
+    async function handleAjouterMembre() {
+      const nom=$("membre-nom").value.trim(), tel=normalizePhoneDigits($("membre-tel").value.trim()), pin=$("membre-pin").value.trim();
+      if (!nom || !tel || !pin) return showToast("Nom, téléphone et PIN requis.");
+      try {
+        const res = await API.ajouterMembre({ id_compte:state.compte.id_compte, nom, telephone:tel, pin, role:state.selection["membre-role"]||"catalogue_only" });
+        state.membres = res.membres || state.membres; renderMembresBoutique(state.membres);
+        ["membre-nom","membre-tel","membre-pin"].forEach(id => $(id).value = "");
+        toggleFormulaire("formulaire-ajout-membre"); showToast("Membre ajouté !");
+      } catch (err) { showToast("Erreur : " + err.message); }
+    }
+
+    async function handleSupprimerMembre(idOuTel, nom) {
+      if (!confirm(`Retirer l'accès de "${nom}" ?`)) return;
+      try { const res = await API.supprimerMembre({ id_compte:state.compte.id_compte, id_membre:idOuTel, telephone:idOuTel }); state.membres = res.membres || []; renderMembresBoutique(state.membres); showToast("Accès retiré."); }
+      catch (err) { showToast("Erreur : " + err.message); }
+    }
+
+    async function handleEnregistrerProfilBoutique() {
+      try {
+        const nom = $("edit-boutique-nom").value.trim(), adresse = $("edit-boutique-adresse").value.trim();
+        await API.majProfilBoutique({ id_compte:state.compte.id_compte, nom_activite:nom, adresse });
+        state.compte.nom_activite = nom; state.compte.adresse = adresse;
+        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ sessionType:state.sessionType, compte:state.compte }));
+        afficherHeaderCompte(); showToast("Boutique enregistrée !");
+      } catch (err) { showToast("Erreur : " + err.message); }
+    }
+
+    async function handleAjouterItem() {
+      const titre=$("cat-titre").value.trim(), prix=Number(String($("cat-prix").value||"0").replace(/[^\d.-]/g,"")), stockRaw=$("cat-stock").value;
+      if (!titre || isNaN(prix) || prix <= 0) return showToast("Titre et prix requis.");
+      try {
+        await API.ajouterItem({ id_compte:state.compte.id_compte, type_item:"produit", categorie:state.selectValues.catCategorie||"Maison", titre, description:$("cat-description").value.trim(), prix_unitaire:prix, stock_actuel:stockRaw===""?null:Number(stockRaw), image:state.imageNouvelItem||"", est_public:state.selection["cat-public"]==="true" });
+        ["cat-titre","cat-description","cat-prix","cat-stock"].forEach(id => $(id).value = "");
+        state.imageNouvelItem = ""; fermerModale("apercu-image-box"); toggleFormulaire("formulaire-ajout-catalogue"); showToast("Article ajouté !");
+        localStorage.removeItem(CONFIG.CACHE_ACCUEIL_KEY);
+        chargerTout();
+      } catch (err) { showToast("Erreur : " + err.message); }
+    }
+
+    function handleEditImageSelect(e) { compressImageFile(e, url => { state.imageEditionItem = url; renderApercuEditionImage(url); }, 360); e.target.value = ""; }
+    function renderApercuEditionImage(url) {
+      const box = $("edit-apercu-image-box");
+      if (!box) return;
+      if (!url) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+      box.innerHTML = `<img src="${escapeHtml(url)}" class="img-preview" alt="" /><button type="button" class="btn btn-danger-outline btn-sm" onclick="retirerImageEdition()">Retirer</button>`;
+      box.classList.remove("hidden");
+    }
+    function retirerImageEdition() { state.imageEditionItem = ""; renderApercuEditionImage(""); }
+
+    function ouvrirModaleEdit(idItem) {
+      const it = state.catalogue.find(c => c.id_item === idItem);
+      if (!it) return;
+      $("edit-id-item").value = it.id_item; $("edit-titre").value = it.titre || ""; $("edit-description").value = it.description || "";
+      const prixNum = Number(String(it.prix_unitaire??"").replace(/[^\d.-]/g,""));
+      $("edit-prix").value = isNaN(prixNum) ? "" : prixNum; $("edit-stock").value = it.stock_actuel ?? "";
+      state.imageEditionItem = it.image || ""; renderApercuEditionImage(state.imageEditionItem);
+      const catOpts = CATEGORIES_VANDOOZ.filter(c => c !== "Toutes").map(c => ({ value:c, label:c }));
+      state.selectValues.editCategorie = it.categorie || "Maison";
+      initCustomSelect("vs-edit-categorie", "editCategorie", catOpts, state.selectValues.editCategorie);
+      choisirOption("edit-public", String(it.est_public===true || String(it.est_public)==="true"));
+      ouvrirModale("modal-edit-item");
+    }
+
+    async function sauvegarderModificationItem() {
+      const id_item = $("edit-id-item").value, it = state.catalogue.find(c => c.id_item === id_item) || {};
+      const prix = Number(String($("edit-prix").value||"0").replace(/[^\d.-]/g,""));
+      if (!prix || isNaN(prix) || prix <= 0) return showToast("Prix invalide.");
+      await API.modifierItem({ id_item, id_compte:state.compte.id_compte, type_item:it.type_item||"produit", categorie:state.selectValues.editCategorie||"Maison", titre:$("edit-titre").value.trim(), description:$("edit-description").value.trim(), prix_unitaire:prix, stock_actuel:$("edit-stock").value===""?null:Number($("edit-stock").value), image:state.imageEditionItem||"", est_public:state.selection["edit-public"]==="true" });
+      fermerModale("modal-edit-item"); showToast("Article modifié !");
+      localStorage.removeItem(CONFIG.CACHE_ACCUEIL_KEY);
+      chargerTout();
+    }
+
+    async function supprimerProduitCatalogue(idItem, titre) { if (confirm(`Supprimer "${titre}" ?`)) { await API.supprimerItem(idItem, state.compte.id_compte); showToast("Supprimé !"); localStorage.removeItem(CONFIG.CACHE_ACCUEIL_KEY); chargerTout(); } }
+
+    async function handleCreerLien() {
+      const montant = Number($("vente-montant").value), client = $("vente-client").value.trim() || "Client";
+      if (!montant || montant <= 0) return showToast("Montant invalide.");
+      const res = await API.creerCommandeEtLien({ id_compte:state.compte.id_compte, montant_total:montant, canal:state.selection["vente-canal"]||"wave", nom_client:client });
+      const box = $("resultat-lien"); box.classList.remove("hidden");
+      box.innerHTML = `<div><strong>${escapeHtml(res.reference_lien)}</strong> — ${formatMontant(montant)}</div><div class="lien-partage">${escapeHtml(`${getBaseSiteUrl()}?lien=${encodeURIComponent(res.reference_lien)}`)}</div>`;
+      chargerTout();
+    }
+
+    async function confirmerPaiementVendeur(idPaiement, canal) { const res = await API.validerPaiement(idPaiement, canal); showToast("Payé ! Reçu : "+(res.recu?.numero_recu||"")); chargerTout(); }
+    async function handleChercherRecu() { const code = $("inp-code-recu").value.trim(); if (!code) return; const r = (await API.getRecu(code)).recu; $("affichage-recu").innerHTML = `<div class="recu-box"><strong>REÇU ${escapeHtml(r.numero_recu)}</strong> — ${escapeHtml(r.code_verification)}</div>`; }
 
     async function chargerAccueilPublic() {
-      try {
-        const res = await API.getAccueilPublic();
-        const rawItems = res.items || [];
-        state.boutiques = res.boutiques || [];
-        state.accueilItems = rawItems.filter(estArticlePublic).map(it => normaliserItemPublic(it));
-        if (!state.accueilItems.length) {
-          await chargerSecoursArticlesDepuisSheets();
-        }
-        saveJsonStorage(CONFIG.CACHE_ACCUEIL_KEY, state.accueilItems);
-        renderVentesFlash(); renderArticlesAccueil(); renderBoutiquesListes();
-        if (state.compte && estVisiteurConnecte()) renderVisiteurArticles();
-      } catch (err) {
-        await chargerSecoursArticlesDepuisSheets();
-        if (!state.accueilItems.length) {
-          $("liste-articles-accueil").innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Impossible de charger la vitrine pour le moment.</p>`;
-        }
+      if (state.accueilItems.length) {
+        renderArticlesAccueil();
+        renderBoutiquesListes();
       }
-    }
-
-    async function chargerSecoursArticlesDepuisSheets() {
       try {
-        const all = await API.adminGetAllSheets();
-        const sh = all.sheets || {};
-        const comptesRows = [
-          ...(sh.comptes?.rows || []),
-          ...(sh.boutiques?.rows || []),
-          ...(sh.utilisateurs?.rows || [])
-        ];
-        const itemsRows = [
-          ...(sh.catalogue?.rows || []),
-          ...(sh.articles?.rows || []),
-          ...(sh.produits?.rows || []),
-          ...(sh.items?.rows || [])
-        ];
-        const comptesMap = new Map();
-        comptesRows.forEach(c => {
-          const k = String(c.id_compte || c.slug_vitrine || c.nom_activite || "").trim();
-          if (k) comptesMap.set(k, c);
-        });
-        if (!state.boutiques.length && comptesRows.length) {
-          state.boutiques = comptesRows.filter(c => c.nom_activite).map(c => ({
-            id_compte: c.id_compte || "",
-            nom_activite: c.nom_activite,
-            slug_vitrine: c.slug_vitrine || slugifyLocal(c.nom_activite),
-            adresse: c.adresse || "",
-            telephone: c.telephone || "",
-            logo: c.logo || c.logo_url || "",
-            plan: c.plan || "gratuit",
-            est_verifie: c.est_verifie
-          }));
-        }
-        const mapped = itemsRows
-          .filter(estArticlePublic)
-          .map(it => {
-            const b = comptesMap.get(String(it.id_compte || "")) || comptesMap.get(String(it.slug_vitrine || "")) || comptesMap.get(String(it.nom_activite || "")) || null;
-            return normaliserItemPublic(it, b);
-          });
-        if (mapped.length) {
-          state.accueilItems = mapped;
-        }
+        const freshItems = (await API.getAccueilPublic()).items || [];
+        state.accueilItems = freshItems;
+        saveJsonStorage(CONFIG.CACHE_ACCUEIL_KEY, freshItems);
+        renderArticlesAccueil();
+        renderBoutiquesListes();
+        if (estVisiteurConnecte()) { renderVisiteurArticles(); }
       } catch (e) {}
     }
 
-    function afficherContenuVitrine(b, items) {
-      const slug = b.slug_vitrine || slugifyLocal(b.nom_activite||"boutique");
-      const bId = String(b.id_compte || "").trim();
-      const bNom = String(b.nom_activite || "").trim().toLowerCase();
+    function renderArticlesAccueil() {
+      const el = $("liste-articles-accueil");
+      if (!el) return;
+      const filtered = filtrerArticles(state.accueilItems, state.categorieActive, ($("inp-recherche-marche")?.value||"").trim().toLowerCase(), state.filtreVerifieesSeulement)
+        .sort((a,b) => (estBoutiqueMiseEnAvant(b.plan)?1:0) - (estBoutiqueMiseEnAvant(a.plan)?1:0));
+      $("compteur-vitrine-marche").textContent = `${filtered.length} article${filtered.length>1?"s":""}`;
+      renderGrilleProgressive(el, filtered, "accueil");
+    }
 
-      const fromAccueil = (state.accueilItems || []).filter(it => {
-        if (bId && String(it.id_compte || "").trim() === bId) return true;
-        if (String(it.slug_vitrine || "").trim().toLowerCase() === String(slug).toLowerCase()) return true;
-        if (bNom && String(it.nom_activite || "").trim().toLowerCase() === bNom) return true;
-        return false;
-      });
-
-      const rawCombined = [...(Array.isArray(items) ? items : []), ...fromAccueil];
-      const seenIds = new Set();
-      const mergedItems = [];
-      for (const raw of rawCombined) {
-        if (!estArticlePublic(raw)) continue;
-        const norm = normaliserItemPublic(raw, b);
-        const key = String(norm.id_item || `${norm.titre}_${norm.prix_unitaire}`).toLowerCase();
-        if (seenIds.has(key)) continue;
-        seenIds.add(key);
-        mergedItems.push(norm);
-      }
-
-      window.__vitrineBoutique = b;
-      window.__vitrineItems = mergedItems;
-
+    function renderVitrineData(slug, b, items) {
+      window.__vitrineBoutique = b; window.__vitrineItems = items;
+      const heroImgSrc = b.logo || items[0]?.image || "";
+      if (b.logo && $("logo-boutique-header")) { $("logo-boutique-header").src = b.logo; ouvrirModale("logo-boutique-header"); }
       $("titre-boutique").textContent = b.nom_activite || "Boutique";
       $("sous-titre-boutique").textContent = b.adresse || "Vitrine Vandooz";
-      if (b.logo) { $("logo-boutique-header").src = b.logo; $("logo-boutique-header").classList.remove("hidden"); } else $("logo-boutique-header").classList.add("hidden");
-      const badgePlanHeader = $("badge-plan-header");
-      if (badgePlanHeader) { const pro = estPlanPro(b.plan); badgePlanHeader.textContent = pro?"PRO":"GRATUIT"; badgePlanHeader.classList.toggle("pro",pro); badgePlanHeader.classList.remove("hidden"); }
-      const enAvant = estBoutiqueMiseEnAvant(b.plan), verif = estBoutiqueVerifiee(b.est_verifie), telBoutique = b.telephone || "";
-
-      $("contenu-client").innerHTML = `
-        <div class="card">
-          ${b.logo?`<div class="boutique-hero-img-wrap"><img src="${escapeHtml(b.logo)}" alt="${escapeHtml(b.nom_activite||"Boutique")}" decoding="async" /><button type="button" class="img-contact-boutique-btn" onclick="exigerCompteVisiteurAvantAction(()=>ouvrirChatInterlocuteur('boutique','${escapeHtml(b.id_compte||b.nom_activite||"")}','${escapeHtml(b.nom_activite||"Boutique")}','${escapeHtml(telBoutique)}','','${escapeHtml(b.logo||"")}'))">💬 Contacter la boutique</button></div>`:""}
-          <div class="list-item-header" style="margin-bottom:8px;">
-            <div class="profile-head-row">
-              ${b.logo?`<img src="${escapeHtml(b.logo)}" class="profile-avatar" alt="" decoding="async" />`:`<div class="profile-avatar-placeholder">VZ</div>`}
-              <div>
-                <h3 style="margin-bottom:2px;">${escapeHtml(b.nom_activite||"Boutique")} ${verif?`<span class="verified-pill">✔ Vérifiée</span>`:""} ${enAvant?`<span class="featured-badge">★ En avant</span>`:""}</h3>
-                ${b.adresse?`<div style="font-size:.78rem;color:var(--muted);">📍 ${escapeHtml(b.adresse)}</div>`:""}
-                ${renderPoucesHtml("boutique", b.nom_activite || slug, b)}
-              </div>
-            </div>
-          </div>
-          <div class="btn-row">
-            <button type="button" class="btn btn-primary btn-sm" onclick="exigerCompteVisiteurAvantAction(()=>ouvrirChatInterlocuteur('boutique','${escapeHtml(b.id_compte||b.nom_activite||"")}','${escapeHtml(b.nom_activite||"Boutique")}','${escapeHtml(telBoutique)}','','${escapeHtml(b.logo||"")}'))">💬 Écrire à la boutique</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="appelerDirectementNumero('${escapeHtml(telBoutique)}','${escapeHtml(b.nom_activite||"cette boutique")}')">📞 Appeler ${telBoutique?`(${escapeHtml(formaterTelephoneAffiche(telBoutique))})`:""}</button>
+      const chatCall = `exigerCompteVisiteurAvantAction(()=>ouvrirChatInterlocuteur('boutique','${escapeHtml(b.id_compte||b.nom_activite)}','${escapeHtml(b.nom_activite||"Boutique")}','${escapeHtml(b.telephone||"")}','','${escapeHtml(b.logo||"")}'),'inscrivez-vous pour contacter la boutique.')`;
+      $("contenu-client").innerHTML = `<div class="card">
+        ${heroImgSrc?`<div class="boutique-hero-img-wrap"><img src="${escapeHtml(heroImgSrc)}" alt="" decoding="async" /><button type="button" class="img-contact-boutique-btn" onclick="${chatCall}">💬 Contact boutique</button></div>`:""}
+        <div class="profile-head-row" style="margin-bottom:8px;">${b.logo?`<img src="${escapeHtml(b.logo)}" class="profile-avatar" alt="" decoding="async" />`:`<div class="profile-avatar-placeholder">VZ</div>`}
+          <div>
+            <h3>${escapeHtml(b.nom_activite||"Boutique")} ${estBoutiqueVerifiee(b.est_verifie)?`<span class="verified-pill">✔ boutique vérifiée</span>`:""}</h3>
+            <p style="font-size:.82rem;color:var(--muted);">📍 ${escapeHtml(b.adresse||"")}</p>
+            ${renderPoucesHtml("boutique", b.nom_activite || "Boutique", b)}
           </div>
         </div>
-        <div class="card">
-          <div class="section-header-row"><h3>Catalogue (${mergedItems.length})</h3><button type="button" class="btn btn-outline btn-sm" onclick="ouvrirModalePanier()">🛒 Panier</button></div>
-          <div id="vitrine-items-grille">${!mergedItems.length?`<p style="color:var(--muted);font-size:.86rem;">Aucun article public.</p>`:""}</div>
-        </div>`;
-
-      if (mergedItems.length) renderGrilleProgressive($("vitrine-items-grille"), mergedItems, "vitrine");
-      ouvrirModale("vue-client");
+        <div class="btn-row" style="margin-bottom:10px;"><button type="button" class="btn btn-primary btn-sm" onclick="${chatCall}">💬 Contact boutique</button></div>
+        <div class="products-grid">${items.map((it,idx)=>`<div class="shop-card" onclick="ouvrirDetailProduit('${escapeHtml(it.id_item)}','vitrine')"><div class="shop-img-wrap">${it.image?`<img class="shop-img" src="${escapeHtml(it.image)}" alt="" loading="${idx<6?"eager":"lazy"}" decoding="async" />`:`<div class="shop-img-placeholder">VZ</div>`}</div><div class="shop-card-body"><span class="shop-cat-tag">${escapeHtml(it.categorie||"Autres")}</span><div class="shop-title">${escapeHtml(it.titre)}</div><div class="shop-footer"><div class="shop-price">${formatMontant(it.prix_unitaire)}</div></div></div></div>`).join("")}</div></div>`;
     }
 
     async function chargerVueVitrineClient(slug) {
-      fermerModale("section-accueil-public"); fermerModale("espace-visiteur"); ouvrirModale("vue-client");
-      const cacheKey = CONFIG.CACHE_VITRINE_PREFIX + String(slug || "").toLowerCase();
-      const cachedVitrine = loadJsonStorage(cacheKey, null);
-      if (cachedVitrine?.boutique) {
-        afficherContenuVitrine(cachedVitrine.boutique, cachedVitrine.items || []);
+      ouvrirModale("vue-client");
+      const cacheKey = CONFIG.CACHE_VITRINE_PREFIX + String(slug).toLowerCase();
+      const cached = loadJsonStorage(cacheKey, null);
+      if (cached?.boutique) {
+        renderVitrineData(slug, cached.boutique, cached.catalogue || []);
+      } else if (state.accueilItems.length) {
+        const localItems = state.accueilItems.filter(it => (it.slug_vitrine || slugifyLocal(it.nom_activite)) === slug);
+        if (localItems.length) {
+          const first = localItems[0];
+          renderVitrineData(slug, { id_compte:first.id_compte, nom_activite:first.nom_activite, adresse:first.adresse, logo:first.logo, telephone:first.telephone, est_verifie:first.est_verifie }, localItems);
+        }
       }
-
-      if (!state.accueilItems.length) {
-        await chargerAccueilPublic();
-      }
-
       try {
         const res = await API.getVitrine(slug);
-        const b = res.boutique || {};
-        const items = res.items || [];
-        if (b.nom_activite || items.length) {
-          saveJsonStorage(cacheKey, { boutique: b, items });
-        }
-        afficherContenuVitrine(b, items);
-      } catch (err) {
-        const matchBoutique = (state.boutiques || []).find(bt => String(bt.slug_vitrine || slugifyLocal(bt.nom_activite || "")).toLowerCase() === String(slug || "").toLowerCase());
-        const fallbackBoutique = cachedVitrine?.boutique || matchBoutique || { nom_activite: slug, slug_vitrine: slug };
-        afficherContenuVitrine(fallbackBoutique, cachedVitrine?.items || []);
-        if (!cachedVitrine?.boutique && !matchBoutique) {
-          showToast("Vitrine indisponible pour le moment : " + err.message);
-        }
-      }
+        const b = res.boutique || {}, items = res.catalogue || [];
+        saveJsonStorage(cacheKey, { boutique:b, catalogue:items });
+        renderVitrineData(slug, b, items);
+      } catch (e) {}
     }
 
-    async function chargerVueRecuClient(code) {
-      fermerModale("section-accueil-public"); ouvrirModale("vue-client");
-      $("btn-retour-vue-client")?.classList.add("hidden");
-      try { const res = await API.getRecu(code), r = res.recu||{}; $("contenu-client").innerHTML = `<div class="card"><h3>Reçu officiel</h3><div class="recu-box"><p style="font-size:.84rem;"><strong>Code :</strong> ${escapeHtml(r.code_verification||code)}</p><p style="font-size:.84rem;"><strong>Boutique :</strong> ${escapeHtml(r.nom_boutique||"")}</p><p style="font-size:.84rem;"><strong>Montant :</strong> ${formatMontant(r.montant)}</p><p style="font-size:.84rem;"><strong>Statut :</strong> ${escapeHtml(r.statut_paiement||"paye")}</p></div></div>`; } catch (err) { $("contenu-client").innerHTML = `<div class="card"><p style="color:var(--danger);">${escapeHtml(err.message)}</p></div>`; }
-    }
-    function retourModeVendeur() { fermerModale("vue-client"); ouvrirModale("section-accueil-public"); }
-    function choisirOption(groupe, val, btnEl) { state.selection[groupe] = val; btnEl?.parentElement?.querySelectorAll(".choice-chip").forEach(b => b.classList.toggle("active", b.dataset.val===val)); }
+    async function chargerVueRecuClient(code) { ouvrirModale("vue-client"); const res = await API.getRecu(code); $("contenu-client").innerHTML = `<div class="card"><div class="recu-box"><strong>REÇU ${escapeHtml(res.recu.numero_recu)}</strong></div></div>`; }
+    function toggleFiltreBoutiquesVerifiees() { state.filtreVerifieesSeulement = !state.filtreVerifieesSeulement; $("btn-filtre-verifiees").classList.toggle("active", state.filtreVerifieesSeulement); renderArticlesAccueil(); }
+    function choisirOption(key, val, btnEl) { state.selection[key] = String(val); btnEl?.parentElement?.querySelectorAll(".choice-chip").forEach(b => b.classList.toggle("active", b.dataset.val === String(val))); }
 
-    function normalizePhoneDigits(raw) {
-      let d = String(raw||"").replace(/\D/g,"");
-      if (d.startsWith("00")) d = d.slice(2);
-      if (d.startsWith("225") && d.length >= 12) d = d.slice(3);
-      if (d.length === 9 && /^[1-9]\d{8}$/.test(d)) d = "0" + d;
-      return d;
-    }
-
+    const retourModeVendeur = () => { location.href = getBaseSiteUrl(); };
+    const slugifyLocal = t => String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
     function formaterTelephoneAffiche(raw) {
-      const d = normalizePhoneDigits(raw||"");
-      if (!d) return String(raw||"").trim();
-      const dix = d.length === 9 && /^[1-9]\d{8}$/.test(d) ? ("0" + d) : d;
-      if (dix.length === 10) return dix.replace(/(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})/, "$1 $2 $3 $4 $5");
-      return dix;
+      let d = String(raw||"").replace(/\D/g,"");
+      if (d.startsWith(CONFIG.DEFAULT_COUNTRY_CODE) && d.length===13) d = d.slice(3);
+      if (d.length===9 && /^[0157]/.test(d)) d = "0" + d;
+      return d || String(raw||"").trim();
     }
-
-    const slugifyLocal = txt => String(txt||"boutique").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "boutique";
-    const formatMontant = m => `${Number(m||0).toLocaleString("fr-FR")} ${CONFIG.DEVISE}`;
-    const escapeHtml = str => String(str??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-    let toastTimer;
-    function showToast(msg) { const t = $("toast"); t.textContent = msg; fermerModale("toast"); clearTimeout(toastTimer); toastTimer = setTimeout(() => ouvrirModale("toast"), 3200); }
+    const normalizePhoneDigits = raw => formaterTelephoneAffiche(raw).replace(/\D/g,"");
+    const estBoutiqueVerifiee = v => v === true || ["true","1","oui","verifie","vérifié"].includes(String(v||"").toLowerCase());
+    const estBoutiqueMiseEnAvant = plan => ["pro","en_avant","mis_en_avant","illimite","illimité"].includes(String(plan||"").toLowerCase().trim());
+    function buildWhatsAppUrl(texte, telRaw="") {
+      const d = String(telRaw||"").replace(/\D/g,"");
+      const phone = d.length===10 ? CONFIG.DEFAULT_COUNTRY_CODE+d : (d.length===9&&/^[0157]/.test(d) ? CONFIG.DEFAULT_COUNTRY_CODE+"0"+d : (d.length>10?d:""));
+      return `${phone?`https://wa.me/${phone}`:"https://wa.me/"}?text=${encodeURIComponent(texte)}`;
+    }
+    function formatMontant(v) { const n = Number(String(v??0).replace(/[^\d.-]/g,"")); return (isNaN(n)?0:n).toLocaleString("fr-FR")+" "+CONFIG.DEVISE; }
+    const escapeHtml = s => String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    function showToast(msg) { const el = $("toast"); el.textContent = msg; el.classList.remove("hidden"); clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.add("hidden"), 2800); }
   </script>
 
+  <!-- SCRIPT SUPPORT ÉQUIPE VANDOOZ -->
   <script>
-  (function () {
-    "use strict";
-    const THREAD_PREFIX = "support_vandooz_";
-    const STORAGE_USER_ID = "vandooz_support_user_id";
-    const STORAGE_USER_NAME = "vandooz_support_user_name";
+  (() => {
+    const apiUrl = typeof CONFIG !== "undefined" && CONFIG.SCRIPT_URL ? CONFIG.SCRIPT_URL : (typeof API_URL !== "undefined" ? API_URL : "");
+    let chatSupportPollingTimer = null;
 
-    function getUserId() {
-      let id = localStorage.getItem(STORAGE_USER_ID);
-      if (!id) {
-        id = "usr_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
-        localStorage.setItem(STORAGE_USER_ID, id);
-      }
-      return id;
+    async function appelApiSupport(action, payload) {
+      if (typeof apiCall === "function") return await apiCall(action, payload);
+      if (typeof API !== "undefined" && typeof API.request === "function") return await API.request(action, payload);
+      const res = await fetch(apiUrl, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({action,...payload}) });
+      return await res.json();
     }
 
-    function getThreadKey() {
-      return THREAD_PREFIX + getUserId();
+    function echapperHtml(str) {
+      return String(str??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     }
 
-    function getNomExpediteur() {
-      const el = document.getElementById("chat-support-nom-expediteur") || document.getElementById("chat-nom-expediteur");
-      if (el && el.value.trim()) {
-        localStorage.setItem(STORAGE_USER_NAME, el.value.trim());
-        return el.value.trim();
-      }
-      if (typeof state !== "undefined" && state.compte) {
-        const nomCompte = state.compte.nom_complet || state.compte.nom_activite || "";
-        if (nomCompte) return nomCompte;
-      }
-      return localStorage.getItem(STORAGE_USER_NAME) || "Client Vandooz";
+    function obtenirIdClientVandooz() {
+      if (typeof getClientSessionId === "function") return getClientSessionId();
+      let uid = localStorage.getItem("vandooz_client_uid");
+      if (!uid) { uid = "CL-" + Math.random().toString(36).substring(2,10).toUpperCase(); localStorage.setItem("vandooz_client_uid", uid); }
+      return uid;
     }
 
-    function isSupportMessage(m) {
-      if (!m) return false;
-      const role = String(m.expediteur_role || m.role || "").toLowerCase();
-      const nom = String(m.expediteur_nom || m.nom || "").toLowerCase();
-      return (
-        role === "admin_vandooz" ||
-        role === "support" ||
-        role === "support_vandooz" ||
-        role === "admin" ||
-        nom.includes("équipe vandooz") ||
-        nom.includes("equipe vandooz") ||
-        nom.includes("support vandooz") ||
-        nom.includes("admin vandooz")
-      );
-    }
-
-    function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, c => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
-    }
-
-    function renderAttachmentHtml(rawPj) {
-      if (!rawPj) return "";
-      let pj = rawPj;
-      if (typeof pj === "string") {
-        try { pj = JSON.parse(pj); } catch (_) { return ""; }
+    window.ouvrirChatSupportVandooz = async function (opts = {}) {
+      if (typeof aUnCompteActif === "function" && !aUnCompteActif()) {
+        return exigerCompteVisiteurAvantAction(() => window.ouvrirChatSupportVandooz(opts), "inscrivez-vous pour écrire à l'équipe Vandooz.");
       }
-      if (!pj || typeof pj !== "object") return "";
-      if (pj.kind === "image" && pj.dataUrl) {
-        return `<img src="${esc(pj.dataUrl)}" alt="${esc(pj.name || "Image")}" class="chat-attach-img" />`;
-      }
-      if (pj.kind === "document") {
-        return `<div class="chat-attach-doc">📄 <strong>${esc(pj.name || "Document")}</strong>${pj.sizeKb ? ` (${esc(pj.sizeKb)} Ko)` : ""}</div>`;
-      }
-      if (pj.kind === "contact") {
-        return `<div class="chat-attach-contact">👤 <strong>${esc(pj.name || "Contact")}</strong>${pj.phone ? ` — ${esc(pj.phone)}` : ""}</div>`;
-      }
-      return "";
-    }
-
-    let supportPollTimer = null;
-    let pendingSupportAttachment = null;
-
-    function renderSupportPendingAttachment() {
-      const box = document.getElementById("chat-pending-attachment");
-      if (!box) return;
-      if (!pendingSupportAttachment) {
-        box.classList.add("hidden");
-        box.innerHTML = "";
-        return;
-      }
-      const label = pendingSupportAttachment.kind === "image"
-        ? `🖼️ Image jointe : ${pendingSupportAttachment.name || "photo"}`
-        : pendingSupportAttachment.kind === "document"
-        ? `📄 Document joint : ${pendingSupportAttachment.name || "fichier"}`
-        : `👤 Contact joint : ${pendingSupportAttachment.name || ""} ${pendingSupportAttachment.phone || ""}`;
-      box.innerHTML = `<span>${esc(label)}</span><button type="button" class="btn btn-danger-outline btn-sm" onclick="effacerPieceJointeSupport()">✕</button>`;
-      box.classList.remove("hidden");
-    }
-
-    window.effacerPieceJointeSupport = function () {
-      pendingSupportAttachment = null;
-      renderSupportPendingAttachment();
-    };
-
-    window.declencherPieceJointeSupport = function (kind) {
-      const input = document.getElementById("chat-file-input");
-      if (!input) return;
-      input.dataset.kind = kind;
-      input.accept = kind === "image" ? "image/*" : ".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt";
-      input.click();
-    };
-
-    window.gererFichierJointSupport = function (event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const kind = event.target.dataset.kind || (file.type.startsWith("image/") ? "image" : "document");
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        pendingSupportAttachment = {
-          kind,
-          name: file.name,
-          sizeKb: Math.max(1, Math.round(file.size / 1024)),
-          dataUrl: kind === "image" ? e.target.result : ""
-        };
-        renderSupportPendingAttachment();
-      };
-      reader.readAsDataURL(file);
-      event.target.value = "";
-    };
-
-    window.ajouterContactRapideSupport = function () {
-      const nom = prompt("Nom du contact à joindre :");
-      if (!nom) return;
-      const phone = prompt("Numéro de téléphone du contact :") || "";
-      pendingSupportAttachment = { kind: "contact", name: nom.trim(), phone: phone.trim() };
-      renderSupportPendingAttachment();
-    };
-
-    async function chargerMessagesSupport() {
-      const box = document.getElementById("chat-messages-box");
-      if (!box || typeof API === "undefined") return;
-      try {
-        const res = await API.getMessages(getThreadKey());
-        const msgs = (res && (res.messages || res.data || res.rows)) || [];
-        const myId = getUserId();
-        const myName = getNomExpediteur();
-
-        if (!msgs.length) {
-          box.innerHTML = `<div class="chat-msg chat-msg-other"><div class="chat-meta">Équipe Vandooz</div><div>Bonjour ! Écris ton message ici, l'équipe Vandooz te répondra directement dans cette discussion.</div></div>`;
-          return;
-        }
-
-        box.innerHTML = msgs.map(m => {
-          const fromSupport = isSupportMessage(m);
-          const isMine = !fromSupport && (
-            String(m.expediteur_id || "") === myId ||
-            String(m.expediteur_nom || "") === myName
-          );
-          const auteur = fromSupport ? "Équipe Vandooz" : (m.expediteur_nom || myName);
-          const texte = m.texte || m.message || "";
-          const pjHtml = renderAttachmentHtml(m.piece_jointe_json || m.piece_jointe);
-          return `<div class="chat-msg ${isMine ? "chat-msg-self" : "chat-msg-other"}"><div class="chat-meta">${esc(auteur)}</div>${texte ? `<div style="white-space:pre-line;">${esc(texte)}</div>` : ""}${pjHtml}</div>`;
-        }).join("");
-        box.scrollTop = box.scrollHeight;
-      } catch (_) {}
-    }
-
-    window.envoyerMessageSupportVandooz = async function () {
-      const input = document.getElementById("chat-support-input-texte");
-      if (!input) return;
-      const texte = input.value.trim();
-      if (!texte && !pendingSupportAttachment) return;
-
-      const expediteurNom = getNomExpediteur();
-      const threadKey = getThreadKey();
-      const pj = pendingSupportAttachment;
-
-      input.value = "";
-      pendingSupportAttachment = null;
-      renderSupportPendingAttachment();
-
-      const box = document.getElementById("chat-messages-box");
-      if (box) {
-        if (box.textContent.includes("Bonjour ! Écris ton message ici")) box.innerHTML = "";
-        box.innerHTML += `<div class="chat-msg chat-msg-self"><div class="chat-meta">${esc(expediteurNom)}</div>${texte ? `<div style="white-space:pre-line;">${esc(texte)}</div>` : ""}${pj ? renderAttachmentHtml(pj) : ""}</div>`;
-        box.scrollTop = box.scrollHeight;
-      }
-
-      try {
-        await API.envoyerMessage({
-          thread_key: threadKey,
-          destinataire_type: "support",
-          destinataire_id: "SUPPORT_VANDOOZ",
-          destinataire_nom: "Équipe Vandooz",
-          expediteur_id: getUserId(),
-          expediteur_nom: expediteurNom,
-          expediteur_role: (typeof state !== "undefined" && state.compte?.role_membre) || "visiteur",
-          texte: texte || (pj ? `[${pj.kind === "image" ? "Image" : pj.kind === "document" ? "Document" : "Contact"}: ${pj.name || ""}]` : ""),
-          piece_jointe: pj || ""
-        });
-        await chargerMessagesSupport();
-      } catch (err) {
-        if (typeof showToast === "function") showToast("Erreur d'envoi : " + (err.message || err));
-      }
-    };
-
-    window.ouvrirChatSupportVandooz = function () {
       const modale = document.getElementById("modal-support-vandooz");
       if (!modale) return;
-      modale.classList.remove("hidden");
 
-      const nomInput = document.getElementById("chat-support-nom-expediteur");
-      if (nomInput) {
-        const savedName = localStorage.getItem(STORAGE_USER_NAME) || (typeof state !== "undefined" && (state.compte?.nom_complet || state.compte?.nom_activite)) || "";
-        if (savedName && !nomInput.value.trim()) nomInput.value = savedName;
+      const threadKey = opts.threadKey || `support_vandooz_${obtenirIdClientVandooz()}`;
+      window.__chatSupportThread = threadKey;
+
+      const inpNom = document.getElementById("chat-support-nom-expediteur");
+      if (inpNom && !inpNom.value.trim()) {
+        const nomSession = (typeof state !== "undefined" && (state.compte?.nom_complet || state.compte?.nom_activite)) || localStorage.getItem("vandooz_client_nom") || "";
+        if (nomSession) inpNom.value = nomSession;
       }
 
-      chargerMessagesSupport();
-      if (supportPollTimer) clearInterval(supportPollTimer);
-      supportPollTimer = setInterval(chargerMessagesSupport, 4000);
-      setTimeout(() => document.getElementById("chat-support-input-texte")?.focus(), 120);
+      modale.classList.remove("hidden");
+      await chargerMessagesSupportVandooz();
+
+      if (chatSupportPollingTimer) clearInterval(chatSupportPollingTimer);
+      chatSupportPollingTimer = setInterval(chargerMessagesSupportVandooz, 4000);
     };
 
     window.fermerChatSupportVandooz = function () {
       const modale = document.getElementById("modal-support-vandooz");
       if (modale) modale.classList.add("hidden");
-      if (supportPollTimer) {
-        clearInterval(supportPollTimer);
-        supportPollTimer = null;
+      if (chatSupportPollingTimer) { clearInterval(chatSupportPollingTimer); chatSupportPollingTimer = null; }
+    };
+
+    window.declencherPieceJointeSupport = function (type) {
+      const inp = document.getElementById("chat-file-input");
+      if (!inp) return;
+      inp.dataset.attachType = type;
+      inp.accept = type === "image" ? "image/*" : ".pdf,.doc,.docx,.xls,.xlsx,.txt,.zip,*/*";
+      inp.value = "";
+      inp.click();
+    };
+
+    window.gererFichierJointSupport = function (e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const type = e.target.dataset.attachType || "document";
+      const reader = new FileReader();
+      reader.onload = function () {
+        window.__chatSupportAttachment = { kind: type, name: file.name, mimeType: file.type, sizeKb: Math.max(1, Math.round(file.size/1024)), dataUrl: reader.result };
+        const box = document.getElementById("chat-pending-attachment");
+        if (box) {
+          box.classList.remove("hidden");
+          box.innerHTML = `<span>📎 <strong>${echapperHtml(file.name)}</strong></span><button type="button" class="btn btn-outline btn-sm" onclick="retirerPieceJointeSupport()">✕</button>`;
+        }
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.retirerPieceJointeSupport = function () {
+      window.__chatSupportAttachment = null;
+      const box = document.getElementById("chat-pending-attachment");
+      if (box) { box.classList.add("hidden"); box.innerHTML = ""; }
+    };
+
+    window.ajouterContactRapideSupport = function () {
+      const nom = prompt("Nom du contact à partager :");
+      if (!nom) return;
+      const tel = prompt("Numéro de téléphone du contact :") || "";
+      window.__chatSupportAttachment = { kind: "contact", name: nom.trim(), phone: tel.trim() };
+      const box = document.getElementById("chat-pending-attachment");
+      if (box) {
+        box.classList.remove("hidden");
+        box.innerHTML = `<span>👤 <strong>${echapperHtml(nom)}</strong> (${echapperHtml(tel)})</span><button type="button" class="btn btn-outline btn-sm" onclick="retirerPieceJointeSupport()">✕</button>`;
+      }
+    };
+
+    async function chargerMessagesSupportVandooz() {
+      const box = document.getElementById("chat-messages-box");
+      if (!box) return;
+      try {
+        const res = await appelApiSupport("getMessages", { thread_key: window.__chatSupportThread });
+        const liste = (res?.messages || []).filter(m => !String(m.expediteur_role||"").startsWith("webrtc_") && String(m.expediteur_role||"").toLowerCase() !== "assistant_ia");
+        const monNom = (document.getElementById("chat-support-nom-expediteur")?.value || "").trim().toLowerCase();
+
+        if (!liste.length) {
+          box.innerHTML = `<div class="chat-msg chat-msg-other"><div class="chat-meta">Équipe Vandooz</div>Bonjour ! Écris ton message ci-dessous pour contacter directement l'équipe Vandooz.</div>`;
+          return;
+        }
+
+        box.innerHTML = liste.map(m => {
+          const expRole = String(m.expediteur_role || "").toLowerCase();
+          const expNom = String(m.expediteur_nom || "Visiteur");
+          const estAdmin = expRole === "admin_vandooz";
+          const estMoi = !estAdmin && (monNom ? expNom.trim().toLowerCase() === monNom : expRole !== "admin_vandooz");
+
+          let pjHtml = "";
+          try {
+            const pj = typeof m.piece_jointe_json === "string" && m.piece_jointe_json ? JSON.parse(m.piece_jointe_json) : (m.piece_jointe || null);
+            if (pj) {
+              if (pj.kind === "image" && pj.dataUrl) pjHtml = `<img src="${echapperHtml(pj.dataUrl)}" class="chat-attach-img" alt="" decoding="async" />`;
+              else if (pj.kind === "contact") pjHtml = `<div class="chat-attach-contact">👤 <strong>${echapperHtml(pj.name || "")}</strong> — ${echapperHtml(pj.phone || "")}</div>`;
+              else if (pj.name) pjHtml = `<div class="chat-attach-doc">📄 ${echapperHtml(pj.name)}</div>`;
+            }
+          } catch (e) {}
+
+          return `<div class="chat-msg ${estMoi ? "chat-msg-self" : "chat-msg-other"}">
+            <div class="chat-meta">${echapperHtml(estAdmin ? "Équipe Vandooz" : expNom)}</div>
+            ${m.texte ? `<div style="white-space:pre-line;">${echapperHtml(m.texte)}</div>` : ""}
+            ${pjHtml}
+          </div>`;
+        }).join("");
+
+        box.scrollTop = box.scrollHeight;
+      } catch (e) {}
+    }
+
+    window.envoyerMessageSupportVandooz = async function () {
+      if (typeof aUnCompteActif === "function" && !aUnCompteActif()) {
+        return exigerCompteVisiteurAvantAction(() => window.envoyerMessageSupportVandooz(), "inscrivez-vous pour écrire à l'équipe Vandooz.");
+      }
+      const inp = document.getElementById("chat-support-input-texte");
+      const texte = (inp?.value || "").trim();
+      const pj = window.__chatSupportAttachment || null;
+      if (!texte && !pj) return;
+
+      const nomExp = (document.getElementById("chat-support-nom-expediteur")?.value || "").trim() || (typeof state !== "undefined" && (state.compte?.nom_complet || state.compte?.nom_activite)) || "Client";
+      localStorage.setItem("vandooz_client_nom", nomExp);
+
+      const threadKey = window.__chatSupportThread || `support_vandooz_${obtenirIdClientVandooz()}`;
+      if (inp) inp.value = "";
+      window.retirerPieceJointeSupport();
+
+      try {
+        await appelApiSupport("envoyerMessage", {
+          message: {
+            thread_key: threadKey,
+            destinataire_type: "support",
+            destinataire_id: "SUPPORT",
+            destinataire_nom: "Équipe Vandooz",
+            expediteur_nom: nomExp,
+            expediteur_role: (typeof state !== "undefined" && state.compte?.role_membre) || "visiteur",
+            texte: texte || (pj ? `[Pièce jointe: ${pj.name || pj.kind}]` : ""),
+            piece_jointe: pj || ""
+          }
+        });
+        await chargerMessagesSupportVandooz();
+      } catch (e) {
+        if (typeof showToast === "function") showToast("Erreur lors de l'envoi du message.");
       }
     };
   })();
