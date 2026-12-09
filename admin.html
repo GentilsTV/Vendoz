@@ -48,6 +48,28 @@
       color: #0f172a !important;
     }
 
+    /* ÉCRAN DE CONNEXION ADMIN DG */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 100%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, .35);
+    }
+    .login-card h2 { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
+    .login-card p { font-size: .8rem; color: var(--muted); margin-bottom: 16px; }
+
     /* TOPBAR */
     .topbar {
       background: #0f172a;
@@ -62,7 +84,7 @@
       gap: 10px;
       border-bottom: 1px solid #1e293b;
     }
-    .topbar-left h1 { font-size: .98rem; font-weight: 800; line-height: 1.25; }
+    .topbar-left h1 { font-size: .96rem; font-weight: 800; line-height: 1.25; }
     .topbar-left small { font-size: .72rem; color: #94a3b8; display: block; }
     .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
@@ -75,7 +97,7 @@
       border: 1px solid #334155;
       background: #1e293b;
       color: #fff;
-      font-size: .84rem;
+      font-size: .82rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -134,7 +156,7 @@
       border-color: var(--primary);
     }
 
-    .container { max-width: 1080px; margin: 0 auto; padding: 14px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 14px; }
 
     /* KPI STATS */
     .stats-grid {
@@ -268,7 +290,8 @@
     .entity-meta {
       font-size: .78rem;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.5;
+      word-break: break-word;
     }
     .thumb-strip {
       display: flex;
@@ -436,7 +459,7 @@
       border-radius: 10px;
       font-size: .82rem;
       font-weight: 600;
-      z-index: 95;
+      z-index: 120;
       box-shadow: 0 8px 24px rgba(15, 23, 42, .25);
     }
     .hidden { display: none !important; }
@@ -444,11 +467,36 @@
 </head>
 <body>
 
+  <!-- ÉCRAN DE CONNEXION ADMIN DG -->
+  <div id="admin-login-overlay" class="login-overlay">
+    <div class="login-card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <span class="badge badge-info">DIRECTION GÉNÉRALE</span>
+      </div>
+      <h2>Connexion Vandooz Admin</h2>
+      <p>Accès réservé à la Direction Générale (`role_membre = admin_dg_agence` ou Superviseur Vandooz).</p>
+      <div class="form-group">
+        <label>Numéro de téléphone Admin</label>
+        <input type="tel" id="admin-login-tel" placeholder="Ex. 0700000000" />
+      </div>
+      <div class="form-group">
+        <label>Code PIN secret</label>
+        <input type="password" id="admin-login-pin" placeholder="••••" onkeydown="if(event.key==='Enter')connexionAdminDG()" />
+      </div>
+      <div class="btn-row" style="margin-top:12px;">
+        <button type="button" class="btn btn-primary" style="flex:1;" id="btn-login-admin" onclick="connexionAdminDG()">🔐 Ouvrir le Tableau de Bord DG</button>
+      </div>
+      <div style="margin-top:12px;text-align:center;">
+        <a href="index.html" style="font-size:.78rem;color:var(--muted);text-decoration:none;">← Retour à la vitrine publique</a>
+      </div>
+    </div>
+  </div>
+
   <!-- BARRE SUPÉRIEURE -->
   <header class="topbar">
     <div class="topbar-left">
-      <h1>Vandooz Admin — Direction Générale</h1>
-      <small>Validations, attributions, blocages &amp; accès complet Google Sheets</small>
+      <h1 id="topbar-admin-title">Vandooz Admin — Direction Générale</h1>
+      <small id="topbar-admin-sub">Validations, attributions, liens de paiement &amp; contrôle complet Google Sheets</small>
     </div>
     <div class="topbar-actions">
       <button type="button" class="icon-btn" id="btn-admin-cloche" title="Messages reçus">
@@ -456,14 +504,15 @@
       </button>
       <button type="button" class="icon-btn" id="btn-admin-refresh" title="Synchroniser toutes les feuilles">↻ Sync</button>
       <a class="icon-btn" href="index.html" title="Retour Vitrine">Vitrine</a>
+      <button type="button" class="icon-btn" onclick="deconnexionAdminDG()" title="Déconnexion">Quitter</button>
     </div>
   </header>
 
   <!-- ONGLETS DE PILOTAGE -->
   <nav class="nav-tabs" id="admin-nav-tabs">
     <button type="button" class="tab-pill active" data-tab="tab-validations">✅ Validations &amp; Blocages</button>
-    <button type="button" class="tab-pill" data-tab="tab-attributions">🛵 Attributions &amp; Commandes</button>
-    <button type="button" class="tab-pill" data-tab="tab-finances">💳 Paiements &amp; Promos</button>
+    <button type="button" class="tab-pill" data-tab="tab-attributions">🛵 Commandes &amp; Transferts</button>
+    <button type="button" class="tab-pill" data-tab="tab-finances">💳 Paiements, Liens &amp; Promos</button>
     <button type="button" class="tab-pill" data-tab="tab-messages">💬 Messages &amp; Appels</button>
     <button type="button" class="tab-pill" data-tab="tab-contenu">📢 Annonces, Règlement &amp; Équipe</button>
     <button type="button" class="tab-pill" data-tab="tab-sheets">📊 Toutes les Feuilles Sheets</button>
@@ -521,8 +570,8 @@
       <div class="form-group">
         <label>Statut de la commande</label>
         <select id="attr-statut-commande">
+          <option value="en_cours">En cours de livraison</option>
           <option value="livreur_attribue">Livreur attribué</option>
-          <option value="en_cours_livraison">En cours de livraison</option>
           <option value="livree">Livrée</option>
           <option value="annulee">Annulée / Bloquée</option>
         </select>
@@ -531,7 +580,7 @@
     </div>
   </div>
 
-  <!-- MODALE ÉDITION UNIVERSelle D'UNE LIGNE GOOGLE SHEET -->
+  <!-- MODALE ÉDITION UNIVERSELLE D'UNE LIGNE GOOGLE SHEET -->
   <div id="modal-sheet-editor" class="modal-backdrop hidden" onclick="if(event.target.id==='modal-sheet-editor')fermerModaleSheetEditor()">
     <div class="modal-box">
       <div class="section-header">
@@ -560,7 +609,7 @@
     <!-- TABLEAU DE BORD GLOBAL -->
     <div class="stats-grid">
       <div class="stat-box">
-        <div class="label">Boutiques (comptes)</div>
+        <div class="label">Boutiques (Comptes)</div>
         <div class="value" id="kpi-boutiques">0</div>
       </div>
       <div class="stat-box">
@@ -588,7 +637,7 @@
       <!-- BOUTIQUES -->
       <section class="card">
         <div class="section-header">
-          <h2>🏪 Validation &amp; Blocage des Boutiques (comptes)</h2>
+          <h2>🏪 Validation &amp; Blocage des Boutiques (Comptes)</h2>
           <input type="text" id="filtre-boutiques" placeholder="Filtrer par nom, téléphone, ID..." style="max-width:260px;" oninput="renderBoutiquesAdmin()" />
         </div>
         <div id="zone-boutiques-admin"><p style="color:var(--muted);font-size:.84rem;">Chargement...</p></div>
@@ -610,12 +659,13 @@
         <div id="zone-livreurs-admin"><p style="color:var(--muted);font-size:.84rem;">Chargement...</p></div>
       </section>
 
-      <!-- VISITEURS & CATALOGUE -->
+      <!-- VISITEURS, MEMBRES & CATALOGUE -->
       <section class="card">
         <div class="section-header">
-          <h2>👥 Visiteurs inscrits &amp; Modération Catalogue</h2>
+          <h2>👥 Visiteurs, Membres Invités &amp; Modération Catalogue</h2>
         </div>
         <div id="zone-visiteurs-admin"></div>
+        <div id="zone-membres-admin" style="margin-top:12px;"></div>
         <div id="zone-catalogue-admin" style="margin-top:12px;"></div>
       </section>
     </div>
@@ -640,9 +690,16 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- ONGLET 3 : FINANCES (PAIEMENTS, PROMOTIONS ADS & REÇUS)               -->
+    <!-- ONGLET 3 : FINANCES (PAIEMENTS, LIENS MARCHANDS, PROMOS & REÇUS)      -->
     <!-- ===================================================================== -->
     <div id="tab-finances" class="tab-panel hidden">
+      <section class="card">
+        <div class="section-header">
+          <h2>🔗 Liens de Paiement Réels des Boutiques (Wave, OM, MTN, Moov)</h2>
+        </div>
+        <div id="zone-liens-paiement-admin"><p style="color:var(--muted);font-size:.84rem;">Chargement...</p></div>
+      </section>
+
       <section class="card">
         <div class="section-header">
           <h2>📣 Validation des Promotions &amp; Campagnes Ads</h2>
@@ -768,7 +825,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- ONGLET 6 : EXPLORATEUR UNIVERSEL DES 19 FEUILLES GOOGLE SHEETS        -->
+    <!-- ONGLET 6 : EXPLORATEUR UNIVERSEL DES FEUILLES GOOGLE SHEETS           -->
     <!-- ===================================================================== -->
     <div id="tab-sheets" class="tab-panel hidden">
       <section class="card">
@@ -809,7 +866,8 @@
       reglement_vandooz: "id_article",
       visiteurs: "id_visiteur",
       pouces: "id_vote",
-      Messages: "id_message",
+      avis: "profil_id",
+      messages: "id_message",
       messages_chat: "id_message",
       createurs: "id_createur",
       livreurs: "id_livreur",
@@ -819,11 +877,14 @@
       catalogue: "id_item",
       commandes: "id_commande",
       paiements: "id_paiement",
-      recus: "id_recu"
+      recus: "id_recu",
+      lienspaiementboutiques: "id_compte"
     };
 
     let adminState = {
+      sessionAdmin: null,
       sheets: {},
+      sheetActualNames: {}, // map minuscule -> nom réel dans Google Sheets
       messages: [],
       seenIds: {},
       unreadCount: 0,
@@ -832,8 +893,19 @@
       activeThread: null,
       activeCommandeAttr: null,
       editorContext: null,
-      annonceImage: ""
+      annonceImage: "",
+      pollTimer: null
     };
+
+    /* ==================== FORMATAGE TÉLÉPHONE (0 DEVANT) ==================== */
+    function formaterTelZero(t) {
+      let d = String(t ?? "").replace(/[^\d]/g, "");
+      if (!d) return "";
+      if (d.startsWith("00225") && d.length === 15) d = d.slice(5);
+      else if (d.startsWith("225") && d.length === 13) d = d.slice(3);
+      if (d.length === 9 && !d.startsWith("0")) d = "0" + d;
+      return d;
+    }
 
     async function appelApiAdmin(action, payload = {}) {
       const res = await fetch(ADMIN_CONFIG.SCRIPT_URL, {
@@ -846,15 +918,21 @@
       return data;
     }
 
-    function getSheetRows(name) {
-      return (adminState.sheets[name] && Array.isArray(adminState.sheets[name].rows))
-        ? adminState.sheets[name].rows
+    function resolveRealSheetName(logicalName) {
+      const low = String(logicalName || "").toLowerCase();
+      return adminState.sheetActualNames[low] || logicalName;
+    }
+
+    function getSheetRows(logicalName) {
+      const real = resolveRealSheetName(logicalName);
+      return (adminState.sheets[real] && Array.isArray(adminState.sheets[real].rows))
+        ? adminState.sheets[real].rows
         : [];
     }
 
     function estVrai(val) {
       const s = String(val ?? "").trim().toLowerCase();
-      return s === "true" || s === "1" || s === "oui" || s === "valide" || s === "validé" || s === "actif";
+      return s === "true" || s === "1" || s === "oui" || s === "valide" || s === "validé" || s === "actif" || s === "paye";
     }
 
     function estBloque(val) {
@@ -862,27 +940,93 @@
       return s === "bloque" || s === "bloqué" || s === "suspendu" || s === "false";
     }
 
+    /* ==================== AUTHENTIFICATION ADMIN DG ==================== */
+    async function connexionAdminDG() {
+      const tel = formaterTelZero(document.getElementById("admin-login-tel").value);
+      const pin = document.getElementById("admin-login-pin").value.trim();
+      const btn = document.getElementById("btn-login-admin");
+      if (!tel || !pin) return showAdminToast("Renseigne le numéro et le code PIN Admin.");
+
+      btn.disabled = true;
+      btn.textContent = "Vérification...";
+      try {
+        const res = await appelApiAdmin("connexionCompte", {
+          telephone: tel,
+          pin,
+          profil_type: "admin"
+        });
+        adminState.sessionAdmin = res.compte;
+        localStorage.setItem("vandooz_admin_dg", JSON.stringify(res.compte));
+        activerSessionAdminUI(res.compte);
+      } catch (e) {
+        showAdminToast("⛔ " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔐 Ouvrir le Tableau de Bord DG";
+      }
+    }
+
+    function activerSessionAdminUI(compte) {
+      document.getElementById("admin-login-overlay").classList.add("hidden");
+      document.getElementById("topbar-admin-title").textContent =
+        `Vandooz Admin — ${compte.nom_activite || "Direction Générale"}`;
+      document.getElementById("topbar-admin-sub").textContent =
+        `Connecté : ${formaterTelZero(compte.telephone)} • Contrôle total Google Sheets`;
+
+      synchroniserToutAdmin(false);
+      if (adminState.pollTimer) clearInterval(adminState.pollTimer);
+      adminState.pollTimer = setInterval(() => synchroniserToutAdmin(true), 8000);
+    }
+
+    function deconnexionAdminDG() {
+      localStorage.removeItem("vandooz_admin_dg");
+      adminState.sessionAdmin = null;
+      if (adminState.pollTimer) clearInterval(adminState.pollTimer);
+      document.getElementById("admin-login-overlay").classList.remove("hidden");
+    }
+
     /* ==================== SYNCHRONISATION GLOBALE ==================== */
     async function synchroniserToutAdmin(playAlertIfNew = true) {
+      let fullOk = false;
       try {
         const res = await appelApiAdmin("adminGetAllSheets");
         adminState.sheets = res.sheets || {};
+        adminState.sheetActualNames = {};
+        Object.keys(adminState.sheets).forEach(realName => {
+          adminState.sheetActualNames[realName.toLowerCase()] = realName;
+        });
+        fullOk = true;
       } catch (e) {
-        // Fallback si adminGetAllSheets n'est pas encore déployé dans Code.gs
-        showAdminToast("⚠️ Déploie la mise à jour Code.gs pour l'accès complet aux 19 feuilles.");
+        // Fallback automatique si Code.gs n'a pas encore les routes adminGetAllSheets
+        try {
+          const [crLv, annReg, admOv] = await Promise.all([
+            appelApiAdmin("getCreateursEtLivreurs"),
+            appelApiAdmin("getAnnoncesEtReglement"),
+            appelApiAdmin("getAdminOverview")
+          ]);
+          adminState.sheets = {
+            Createurs: { headers: Object.keys((crLv.createurs || [])[0] || {}), rows: crLv.createurs || [] },
+            Livreurs: { headers: Object.keys((crLv.livreurs || [])[0] || {}), rows: crLv.livreurs || [] },
+            Transferts: { headers: Object.keys((crLv.transferts || [])[0] || {}), rows: crLv.transferts || [] },
+            Annonces: { headers: Object.keys((annReg.annonces || [])[0] || {}), rows: annReg.annonces || [] },
+            Reglement: { headers: Object.keys((annReg.reglement || [])[0] || {}), rows: annReg.reglement || [] },
+            Messages: { headers: Object.keys((admOv.messages || [])[0] || {}), rows: admOv.messages || [] }
+          };
+          adminState.sheetActualNames = {
+            createurs: "Createurs",
+            livreurs: "Livreurs",
+            transferts: "Transferts",
+            annonces: "Annonces",
+            reglement: "Reglement",
+            messages: "Messages"
+          };
+        } catch (err2) {}
       }
 
       // Fusion des messages depuis Messages et messages_chat
-      const msgs1 = getSheetRows("Messages");
+      const msgs1 = getSheetRows("messages");
       const msgs2 = getSheetRows("messages_chat");
       let rawMsgs = msgs1.concat(msgs2);
-
-      if (!rawMsgs.length) {
-        try {
-          const fallbackMsg = await appelApiAdmin("getMessages", { thread_key: "" });
-          rawMsgs = fallbackMsg.messages || [];
-        } catch (err) {}
-      }
 
       const uniqueMap = new Map();
       rawMsgs.forEach((m, idx) => {
@@ -906,7 +1050,8 @@
       adminState.messages = entrants.slice().reverse();
 
       // Mise à jour KPIs
-      const boutiques = getSheetRows("comptes");
+      const tousComptes = getSheetRows("comptes");
+      const boutiques = tousComptes.filter(c => String(c.role_membre || "proprietaire") !== "visiteur");
       const createurs = getSheetRows("createurs");
       const livreurs = getSheetRows("livreurs");
       const commandes = getSheetRows("commandes");
@@ -923,9 +1068,10 @@
       renderBoutiquesAdmin();
       renderCreateursAdmin();
       renderLivreursAdmin();
-      renderVisiteursEtCatalogueAdmin();
+      renderVisiteursMembresEtCatalogueAdmin();
       renderCommandesAdmin();
       renderTransfertsAdmin();
+      renderLiensPaiementAdmin();
       renderPromotionsAdmin();
       renderPaiementsEtRecusAdmin();
       renderListeMessagesAdmin();
@@ -934,15 +1080,27 @@
       renderContenuEtPersonnelAdmin();
       initSelectGoogleSheets();
 
-      if (hasNew && playAlertIfNew) sonnerClocheAdmin(false);
+      if (!fullOk && !playAlertIfNew) {
+        showAdminToast("ℹ️ Mode partiel : ajoute le bloc Admin dans Code.gs pour voir toutes les feuilles.");
+      } else if (hasNew && playAlertIfNew) {
+        sonnerClocheAdmin(false);
+      }
     }
 
     /* ==================== ACTIONS RAPIDES VALIDATION / BLOCAGE ==================== */
-    async function majEnregistrementSheet(sheetName, idValue, updates, msgSucces = "Mise à jour effectuée") {
-      const idColumn = ID_COL_BY_SHEET[sheetName];
-      if (!idColumn) return showAdminToast("Colonne ID inconnue pour " + sheetName);
+    async function majEnregistrementSheet(logicalSheet, idValue, updates, msgSucces = "Mise à jour effectuée") {
+      const realSheet = resolveRealSheetName(logicalSheet);
+      const low = logicalSheet.toLowerCase();
+      const idColumn = ID_COL_BY_SHEET[low] || (adminState.sheets[realSheet]?.headers || [])[0];
+      if (!idColumn) return showAdminToast("Colonne ID introuvable pour " + realSheet);
+
       try {
-        await appelApiAdmin("adminUpdateRow", { sheetName, idColumn, idValue, updates });
+        await appelApiAdmin("adminUpdateRow", {
+          sheetName: realSheet,
+          idColumn,
+          idValue,
+          updates
+        });
         showAdminToast(msgSucces);
         await synchroniserToutAdmin(false);
       } catch (e) {
@@ -950,11 +1108,17 @@
       }
     }
 
-    async function supprimerEnregistrementSheet(sheetName, idValue) {
-      if (!confirm("Confirmer la suppression définitive de " + idValue + " dans " + sheetName + " ?")) return;
-      const idColumn = ID_COL_BY_SHEET[sheetName];
+    async function supprimerEnregistrementSheet(logicalSheet, idValue) {
+      if (!confirm("Confirmer la suppression définitive de " + idValue + " dans " + logicalSheet + " ?")) return;
+      const realSheet = resolveRealSheetName(logicalSheet);
+      const low = logicalSheet.toLowerCase();
+      const idColumn = ID_COL_BY_SHEET[low] || (adminState.sheets[realSheet]?.headers || [])[0];
       try {
-        await appelApiAdmin("adminDeleteRow", { sheetName, idColumn, idValue });
+        await appelApiAdmin("adminDeleteRow", {
+          sheetName: realSheet,
+          idColumn,
+          idValue
+        });
         showAdminToast("Ligne supprimée.");
         await synchroniserToutAdmin(false);
       } catch (e) {
@@ -966,10 +1130,12 @@
     function renderBoutiquesAdmin() {
       const box = document.getElementById("zone-boutiques-admin");
       const q = (document.getElementById("filtre-boutiques")?.value || "").trim().toLowerCase();
-      const rows = getSheetRows("comptes").filter(b => {
-        if (!q) return true;
-        return [b.id_compte, b.nom_activite, b.telephone, b.adresse, b.plan].join(" ").toLowerCase().includes(q);
-      });
+      const rows = getSheetRows("comptes")
+        .filter(b => String(b.role_membre || "proprietaire") !== "visiteur")
+        .filter(b => {
+          if (!q) return true;
+          return [b.id_compte, b.nom_activite, formaterTelZero(b.telephone), b.adresse, b.plan].join(" ").toLowerCase().includes(q);
+        });
 
       if (!rows.length) {
         box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucune boutique trouvée.</p>`;
@@ -980,6 +1146,7 @@
         const verifie = estVrai(b.est_verifie);
         const bloque = String(b.mode_actif || "").toLowerCase() === "bloque";
         const aboActif = estVrai(b.abonnement_actif);
+        const telFmt = formaterTelZero(b.telephone);
 
         return `
           <div class="entity-card ${bloque ? "blocked" : ""}">
@@ -995,8 +1162,8 @@
               </div>
             </div>
             <div class="entity-meta">
-              Tél : <strong>${escapeHtml(b.telephone || "-")}</strong> • PIN : <code>${escapeHtml(b.pin || "-")}</code> • Adresse : ${escapeHtml(b.adresse || "-")}<br/>
-              Abonnement : ${aboActif ? "Actif (Expire : " + escapeHtml(b.abonnement_expire_at || "N/A") + ")" : "Inactif"}
+              Tél : <strong>${escapeHtml(telFmt || "-")}</strong> • PIN : <code>${escapeHtml(b.pin || "-")}</code> • Adresse : ${escapeHtml(b.adresse || "-")}<br/>
+              Vitrine : <code>${escapeHtml(b.slug_vitrine || "-")}</code> • Rôle : ${escapeHtml(b.role_membre || "proprietaire")} ${aboActif ? "• Abonnement actif" : ""}
             </div>
             <div class="btn-row">
               ${!verifie
@@ -1007,8 +1174,8 @@
                 ? `<button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('comptes','${escapeHtml(b.id_compte)}',{mode_actif:'bloque',est_verifie:false},'Boutique bloquée')">⛔ Bloquer</button>`
                 : `<button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('comptes','${escapeHtml(b.id_compte)}',{mode_actif:'tout'},'Boutique débloquée')">🔓 Débloquer</button>`
               }
-              <button class="btn btn-primary btn-sm" onclick="majEnregistrementSheet('comptes','${escapeHtml(b.id_compte)}',{plan:'pro',abonnement_actif:true,abonnement_expire_at:'2027-12-31'},'Passée en PRO')">⭐ Activer PRO</button>
-              <button class="btn btn-outline btn-sm" onclick="ouvrirEditeurLigne('comptes','${escapeHtml(b.id_compte)}')">✏️ Éditer</button>
+              <button class="btn btn-primary btn-sm" onclick="majEnregistrementSheet('comptes','${escapeHtml(b.id_compte)}',{plan:'pro'},'Passée en PRO')">⭐ Activer PRO</button>
+              <button class="btn btn-outline btn-sm" onclick="ouvrirEditeurLigne('${escapeHtml(resolveRealSheetName("comptes"))}','${escapeHtml(b.id_compte)}')">✏️ Éditer</button>
             </div>
           </div>
         `;
@@ -1025,7 +1192,8 @@
 
       box.innerHTML = rows.map(c => {
         const verifie = estVrai(c.verifie_admin) || estVrai(c.est_verifie);
-        const bloque = estBloque(c.abonnement_actif) && String(c.abonnement_actif).toLowerCase() === "bloque";
+        const bloque = String(c.abonnement_actif || "").toLowerCase() === "bloque";
+        const telFmt = formaterTelZero(c.telephone);
         return `
           <div class="entity-card ${bloque ? "blocked" : ""}">
             <div class="entity-head">
@@ -1036,7 +1204,8 @@
               </div>
             </div>
             <div class="entity-meta">
-              Tél : ${escapeHtml(c.telephone || "-")} • Zone : ${escapeHtml(c.zone || "-")} • Tarif création : ${escapeHtml(c.tarif_creation || 0)} FCFA • Gestion : ${escapeHtml(c.tarif_gestion_mensuel || 0)} FCFA/mois
+              Tél : <strong>${escapeHtml(telFmt || "-")}</strong> • PIN : <code>${escapeHtml(c.pin || "-")}</code> • Zone : ${escapeHtml(c.zone || "-")}<br/>
+              Tarif création : ${escapeHtml(c.tarif_creation || 0)} FCFA • Gestion : ${escapeHtml(c.tarif_gestion_mensuel || 0)} FCFA/mois
             </div>
             ${c.piece_justificative && String(c.piece_justificative).startsWith("data:image")
               ? `<div class="thumb-strip"><img src="${c.piece_justificative}" onclick="apercevoirImage(this.src)" title="Pièce justificative" /></div>`
@@ -1044,7 +1213,7 @@
             <div class="btn-row">
               <button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('createurs','${escapeHtml(c.id_createur)}',{est_verifie:true,verifie_admin:true,abonnement_actif:true},'Créateur validé')">✅ Valider créateur</button>
               <button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('createurs','${escapeHtml(c.id_createur)}',{est_verifie:false,verifie_admin:false,abonnement_actif:'bloque'},'Créateur bloqué')">⛔ Bloquer</button>
-              <button class="btn btn-outline btn-sm" onclick="ouvrirEditeurLigne('createurs','${escapeHtml(c.id_createur)}')">✏️ Éditer</button>
+              <button class="btn btn-outline btn-sm" onclick="ouvrirEditeurLigne('${escapeHtml(resolveRealSheetName("createurs"))}','${escapeHtml(c.id_createur)}')">✏️ Éditer</button>
             </div>
           </div>
         `;
@@ -1061,12 +1230,14 @@
 
       const imgCols = [
         "photo_profil_img", "piece_identite_img", "photo_complete_img",
-        "permis_img", "carte_grise_img", "photo_avant_img", "photo_arriere_img"
+        "permis_img", "carte_grise_img", "photo_avant_img", "photo_arriere_img",
+        "photo_gauche_img", "photo_droite_img", "photo_interieur_img"
       ];
 
       box.innerHTML = rows.map(l => {
         const verifie = estVrai(l.verifie_admin) || estVrai(l.est_verifie);
         const bloque = String(l.abonnement_actif || "").toLowerCase() === "bloque";
+        const telFmt = formaterTelZero(l.telephone);
         const thumbs = imgCols
           .filter(col => l[col] && String(l[col]).startsWith("data:image"))
           .map(col => `<img src="${l[col]}" onclick="apercevoirImage(this.src)" title="${col}" />`)
@@ -1083,43 +1254,67 @@
               </div>
             </div>
             <div class="entity-meta">
-              Tél : ${escapeHtml(l.telephone || "-")} • Zone : ${escapeHtml(l.zone || "-")} • PIN : <code>${escapeHtml(l.pin || "-")}</code>
+              Tél : <strong>${escapeHtml(telFmt || "-")}</strong> • Zone : ${escapeHtml(l.zone || "-")} • PIN : <code>${escapeHtml(l.pin || "-")}</code>
             </div>
             ${thumbs ? `<div class="thumb-strip">${thumbs}</div>` : ""}
             <div class="btn-row">
               <button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('livreurs','${escapeHtml(l.id_livreur)}',{est_verifie:true,verifie_admin:true,abonnement_actif:true},'Livreur validé')">✅ Valider dossier</button>
               <button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('livreurs','${escapeHtml(l.id_livreur)}',{est_verifie:false,verifie_admin:false,abonnement_actif:'bloque'},'Livreur bloqué')">⛔ Bloquer</button>
-              <button class="btn btn-outline btn-sm" onclick="ouvrirEditeurLigne('livreurs','${escapeHtml(l.id_livreur)}')">✏️ Éditer</button>
+              <button class="btn btn-outline btn-sm" onclick="ouvrirEditeurLigne('${escapeHtml(resolveRealSheetName("livreurs"))}','${escapeHtml(l.id_livreur)}')">✏️ Éditer</button>
             </div>
           </div>
         `;
       }).join("");
     }
 
-    function renderVisiteursEtCatalogueAdmin() {
+    function renderVisiteursMembresEtCatalogueAdmin() {
       const boxV = document.getElementById("zone-visiteurs-admin");
-      const visiteurs = getSheetRows("visiteurs");
-      boxV.innerHTML = `<h3 style="font-size:.88rem;margin-bottom:6px;">Visiteurs (${visiteurs.length})</h3>` + (visiteurs.length
+      // Les visiteurs sont stockés dans Comptes (role_membre = visiteur) ou dans une feuille Visiteurs
+      const visComptes = getSheetRows("comptes")
+        .filter(c => String(c.role_membre || "").toLowerCase() === "visiteur")
+        .map(c => ({ _sheet: "comptes", id: c.id_compte, nom: c.nom_activite, tel: formaterTelZero(c.telephone), pin: c.pin, statut: c.mode_actif }));
+      const visSheet = getSheetRows("visiteurs")
+        .map(v => ({ _sheet: "visiteurs", id: v.id_visiteur, nom: v.nom_complet, tel: formaterTelZero(v.telephone), pin: v.pin, statut: v.role_membre }));
+      const visiteurs = visComptes.concat(visSheet);
+
+      boxV.innerHTML = `<h3 style="font-size:.88rem;margin-bottom:6px;">Visiteurs inscrits (${visiteurs.length})</h3>` + (visiteurs.length
         ? visiteurs.map(v => `
             <div class="entity-card">
               <div class="entity-head">
-                <strong>${escapeHtml(v.nom_complet || "Visiteur")} (${escapeHtml(v.id_visiteur)})</strong>
-                <span class="badge badge-info">${escapeHtml(v.role_membre || "client")}</span>
+                <strong>${escapeHtml(v.nom || "Visiteur")} (${escapeHtml(v.id)})</strong>
+                <span class="badge badge-info">${escapeHtml(v.statut || "visiteur")}</span>
               </div>
-              <div class="entity-meta">Tél : ${escapeHtml(v.telephone || "-")} • PIN : <code>${escapeHtml(v.pin || "-")}</code></div>
+              <div class="entity-meta">Tél : <strong>${escapeHtml(v.tel || "-")}</strong> • PIN : <code>${escapeHtml(v.pin || "-")}</code></div>
               <div class="btn-row">
-                <button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('visiteurs','${escapeHtml(v.id_visiteur)}',{role_membre:'bloque'},'Visiteur bloqué')">⛔ Bloquer</button>
-                <button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('visiteurs','${escapeHtml(v.id_visiteur)}',{role_membre:'client'},'Visiteur réactivé')">🔓 Débloquer</button>
+                <button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('${v._sheet}','${escapeHtml(v.id)}',${v._sheet === "comptes" ? "{mode_actif:'bloque'}" : "{role_membre:'bloque'}"},'Visiteur bloqué')">⛔ Bloquer</button>
+                <button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('${v._sheet}','${escapeHtml(v.id)}',${v._sheet === "comptes" ? "{mode_actif:'visiteur'}" : "{role_membre:'client'}"},'Visiteur réactivé')">🔓 Débloquer</button>
               </div>
             </div>
           `).join("")
         : `<p style="color:var(--muted);font-size:.82rem;">Aucun visiteur enregistré.</p>`);
 
+      const boxM = document.getElementById("zone-membres-admin");
+      const membres = getSheetRows("membres");
+      boxM.innerHTML = `<h3 style="font-size:.88rem;margin-bottom:6px;">Membres invités des boutiques (${membres.length})</h3>` + (membres.length
+        ? membres.map(m => `
+            <div class="entity-card">
+              <div class="entity-head">
+                <strong>${escapeHtml(m.nom || "Membre")} (${escapeHtml(m.id_membre)})</strong>
+                <span class="badge badge-info">${escapeHtml(m.role || "catalogue_only")}</span>
+              </div>
+              <div class="entity-meta">Boutique : ${escapeHtml(m.id_compte)} • Tél : <strong>${escapeHtml(formaterTelZero(m.telephone))}</strong> • PIN : <code>${escapeHtml(m.pin || "-")}</code></div>
+              <div class="btn-row">
+                <button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('membres','${escapeHtml(m.id_membre)}')">🗑️ Retirer l'accès</button>
+              </div>
+            </div>
+          `).join("")
+        : `<p style="color:var(--muted);font-size:.82rem;">Aucun membre invité.</p>`);
+
       const boxC = document.getElementById("zone-catalogue-admin");
       const items = getSheetRows("catalogue");
       boxC.innerHTML = `<h3 style="font-size:.88rem;margin-bottom:6px;">Articles du Catalogue (${items.length})</h3>` + (items.length
         ? items.map(it => {
-            const actif = estVrai(it.actif);
+            const actif = estVrai(it.est_public) || estVrai(it.actif);
             return `
               <div class="entity-card ${!actif ? "blocked" : ""}">
                 <div class="entity-head">
@@ -1128,8 +1323,8 @@
                 </div>
                 <div class="entity-meta">Boutique : ${escapeHtml(it.id_compte)} • Catégorie : ${escapeHtml(it.categorie || "-")}</div>
                 <div class="btn-row">
-                  <button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('catalogue','${escapeHtml(it.id_item)}',{actif:true,est_public:true},'Article publié')">✅ Publier</button>
-                  <button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('catalogue','${escapeHtml(it.id_item)}',{actif:false,est_public:false},'Article masqué')">⛔ Bloquer</button>
+                  <button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('catalogue','${escapeHtml(it.id_item)}',{est_public:true},'Article publié')">✅ Publier</button>
+                  <button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('catalogue','${escapeHtml(it.id_item)}',{est_public:false},'Article masqué')">⛔ Bloquer</button>
                 </div>
               </div>
             `;
@@ -1146,27 +1341,32 @@
         return;
       }
 
-      box.innerHTML = commandes.map(cmd => `
-        <div class="entity-card">
-          <div class="entity-head">
-            <div>
-              <strong>Commande #${escapeHtml(cmd.numero_commande || cmd.id_commande)}</strong>
-              <span style="font-size:.76rem;color:var(--muted);">(${escapeHtml(cmd.montant_total || 0)} FCFA)</span>
+      box.innerHTML = commandes.map(cmd => {
+        const telClient = formaterTelZero(cmd.tel_client || cmd.telephone_client);
+        const telLiv = formaterTelZero(cmd.livreur_tel);
+        return `
+          <div class="entity-card">
+            <div class="entity-head">
+              <div>
+                <strong>Commande #${escapeHtml(cmd.numero_commande || cmd.id_commande)}</strong>
+                <span style="font-size:.76rem;color:var(--muted);">(${escapeHtml(cmd.montant_total || 0)} FCFA)</span>
+              </div>
+              <span class="badge badge-info">${escapeHtml(cmd.statut_commande || "en_attente")}</span>
             </div>
-            <span class="badge badge-info">${escapeHtml(cmd.statut_commande || "en_attente")}</span>
+            <div class="entity-meta">
+              Boutique : <strong>${escapeHtml(cmd.nom_boutique || cmd.id_compte || "-")}</strong><br/>
+              Client : <strong>${escapeHtml(cmd.nom_client || "-")}</strong> (${escapeHtml(telClient || "-")})<br/>
+              Articles : ${escapeHtml(cmd.details_items || cmd.details_panier || "-")}<br/>
+              Livreur attribué : <strong>${escapeHtml(cmd.livreur_nom || "Aucun")}</strong> ${telLiv ? "(" + escapeHtml(telLiv) + ")" : ""}
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary btn-sm" onclick="ouvrirModaleAttribution('${escapeHtml(cmd.id_commande)}')">🛵 Attribuer / Changer livreur</button>
+              <button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('commandes','${escapeHtml(cmd.id_commande)}',{statut_commande:'livree'},'Commande marquée livrée')">✅ Marquer Livrée</button>
+              <button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('commandes','${escapeHtml(cmd.id_commande)}',{statut_commande:'annulee'},'Commande annulée')">⛔ Annuler</button>
+            </div>
           </div>
-          <div class="entity-meta">
-            Client : <strong>${escapeHtml(cmd.nom_client || "-")}</strong> (${escapeHtml(cmd.tel_client || cmd.telephone_client || "-")})<br/>
-            Adresse : ${escapeHtml(cmd.adresse_livraison || "-")} • Articles : ${escapeHtml(cmd.details_items || cmd.details_panier || "-")}<br/>
-            Livreur attribué : <strong>${escapeHtml(cmd.livreur_nom || "Aucun")}</strong> ${cmd.livreur_tel ? "(" + escapeHtml(cmd.livreur_tel) + ")" : ""}
-          </div>
-          <div class="btn-row">
-            <button class="btn btn-primary btn-sm" onclick="ouvrirModaleAttribution('${escapeHtml(cmd.id_commande)}')">🛵 Attribuer / Changer livreur</button>
-            <button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('commandes','${escapeHtml(cmd.id_commande)}',{statut_commande:'livree'},'Commande marquée livrée')">✅ Marquer Livrée</button>
-            <button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('commandes','${escapeHtml(cmd.id_commande)}',{statut_commande:'annulee'},'Commande annulée')">⛔ Annuler</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function ouvrirModaleAttribution(idCommande) {
@@ -1174,15 +1374,15 @@
       if (!cmd) return;
       adminState.activeCommandeAttr = cmd;
       document.getElementById("attr-cmd-info").textContent =
-        `Commande ${cmd.numero_commande || cmd.id_commande} — Client : ${cmd.nom_client || "-"} (${cmd.adresse_livraison || "-"})`;
+        `Commande ${cmd.numero_commande || cmd.id_commande} — Client : ${cmd.nom_client || "-"} (${formaterTelZero(cmd.telephone_client || cmd.tel_client)})`;
 
       const livreurs = getSheetRows("livreurs");
       const sel = document.getElementById("attr-livreur-select");
       sel.innerHTML = livreurs.length
-        ? livreurs.map(l => `<option value="${escapeHtml(l.id_livreur)}">${escapeHtml(l.nom_complet)} (${escapeHtml(l.type_engin || "Moto")} - ${escapeHtml(l.zone || "")})</option>`).join("")
+        ? livreurs.map(l => `<option value="${escapeHtml(l.id_livreur)}">${escapeHtml(l.nom_complet)} (${escapeHtml(l.type_engin || "Moto")} - ${escapeHtml(formaterTelZero(l.telephone))})</option>`).join("")
         : `<option value="">Aucun livreur disponible</option>`;
 
-      document.getElementById("attr-tarif-livraison").value = cmd.tarif_livraison || "1500";
+      document.getElementById("attr-tarif-livraison").value = cmd.tarif_livraison || cmd.montant_livraison || "1500";
       document.getElementById("modal-attribuer-livreur").classList.remove("hidden");
     }
 
@@ -1194,15 +1394,15 @@
       if (!adminState.activeCommandeAttr) return;
       const idLivreur = document.getElementById("attr-livreur-select").value;
       const liv = getSheetRows("livreurs").find(l => String(l.id_livreur) === String(idLivreur)) || {};
-      const tarif = document.getElementById("attr-tarif-livraison").value;
+      const tarif = Number(document.getElementById("attr-tarif-livraison").value || 0);
       const statut = document.getElementById("attr-statut-commande").value;
 
       try {
-        await appelApiAdmin("adminAttribuerCommande", {
+        await appelApiAdmin("assignerLivreurCommande", {
           id_commande: adminState.activeCommandeAttr.id_commande,
           id_livreur: idLivreur,
-          livreur_nom: liv.nom_complet || "",
-          livreur_tel: liv.telephone || "",
+          nom_livreur: liv.nom_complet || "",
+          tel_livreur: formaterTelZero(liv.telephone || ""),
           tarif_livraison: tarif,
           statut_commande: statut
         });
@@ -1232,7 +1432,7 @@
             <span class="badge badge-info">${escapeHtml(t.statut || "en_attente")}</span>
           </div>
           <div class="entity-meta">
-            Créateur : ${escapeHtml(t.id_createur)} → Nouveau propriétaire : ${escapeHtml(t.tel_proprietaire_cible)}<br/>
+            Créateur : ${escapeHtml(t.id_createur)} → Nouveau propriétaire : <strong>${escapeHtml(formaterTelZero(t.tel_proprietaire_cible))}</strong><br/>
             Tarif création : ${escapeHtml(t.tarif_negocie_creation || 0)} FCFA • Gestion : ${escapeHtml(t.tarif_negocie_gestion || 0)} FCFA
           </div>
           <div class="btn-row">
@@ -1243,7 +1443,33 @@
       `).join("");
     }
 
-    /* ==================== ONGLET 3 : FINANCES (PROMOS, PAIEMENTS, REÇUS) ==================== */
+    /* ==================== ONGLET 3 : FINANCES (LIENS, PROMOS, PAIEMENTS, REÇUS) ==================== */
+    function renderLiensPaiementAdmin() {
+      const box = document.getElementById("zone-liens-paiement-admin");
+      const liens = getSheetRows("lienspaiementboutiques");
+      if (!liens.length) {
+        box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun lien de paiement marchand enregistré pour le moment.</p>`;
+        return;
+      }
+
+      box.innerHTML = liens.map(l => `
+        <div class="entity-card">
+          <div class="entity-head">
+            <strong>Boutique ${escapeHtml(l.id_compte || "-")}</strong>
+            <span class="badge badge-info">Tél : ${escapeHtml(formaterTelZero(l.telephone))}</span>
+          </div>
+          <div class="entity-meta">
+            Wave : ${escapeHtml(l.wave || "Non défini")}<br/>
+            Orange Money : ${escapeHtml(l.orange_money || "Non défini")}<br/>
+            MTN Money : ${escapeHtml(l.mtn_money || "Non défini")} • Moov : ${escapeHtml(l.moov_money || "Non défini")}
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-outline btn-sm" onclick="ouvrirEditeurLigne('${escapeHtml(resolveRealSheetName("lienspaiementboutiques"))}','${escapeHtml(l.id_compte)}')">✏️ Modifier les liens</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
     function renderPromotionsAdmin() {
       const box = document.getElementById("zone-promotions-admin");
       const p1 = getSheetRows("promotions").map(p => Object.assign({ _sheet: "promotions" }, p));
@@ -1261,7 +1487,7 @@
             <strong>${escapeHtml(p.nom_boutique || p.id_compte)} — ${escapeHtml(p.montant_fcfa || 0)} FCFA (${escapeHtml(p.jours || 1)} j)</strong>
             <span class="badge badge-info">${escapeHtml(p.statut || "en_attente")}</span>
           </div>
-          <div class="entity-meta">Cible : ${escapeHtml(p.cible || "-")} • Tél : ${escapeHtml(p.telephone || "-")}</div>
+          <div class="entity-meta">Cible : ${escapeHtml(p.cible || "-")} • Tél : ${escapeHtml(formaterTelZero(p.telephone))}</div>
           <div class="btn-row">
             <button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('${p._sheet}','${escapeHtml(p.id_promo)}',{statut:'actif'},'Promotion activée')">✅ Valider &amp; Activer</button>
             <button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('${p._sheet}','${escapeHtml(p.id_promo)}',{statut:'bloque'},'Promotion bloquée')">⛔ Bloquer</button>
@@ -1280,10 +1506,10 @@
                 <strong>${escapeHtml(p.id_paiement)} — ${escapeHtml(p.montant || 0)} FCFA (${escapeHtml(p.canal || "-")})</strong>
                 <span class="badge badge-info">${escapeHtml(p.statut_paiement || p.statut || "en_attente")}</span>
               </div>
-              <div class="entity-meta">Client : ${escapeHtml(p.nom_client || "-")} (${escapeHtml(p.tel_client || "-")}) • Réf : ${escapeHtml(p.reference_lien || "-")}</div>
+              <div class="entity-meta">Client : ${escapeHtml(p.nom_client || "-")} • Réf : ${escapeHtml(p.reference_lien || "-")}</div>
               <div class="btn-row">
-                <button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('paiements','${escapeHtml(p.id_paiement)}',{statut_paiement:'valide',statut:'valide',date_validation:new Date().toISOString()},'Paiement validé')">✅ Valider paiement</button>
-                <button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('paiements','${escapeHtml(p.id_paiement)}',{statut_paiement:'rejete',statut:'rejete'},'Paiement rejeté')">⛔ Rejeter</button>
+                <button class="btn btn-success btn-sm" onclick="validerPaiementOfficielAdmin('${escapeHtml(p.id_paiement)}')">✅ Valider &amp; Générer reçu</button>
+                <button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('paiements','${escapeHtml(p.id_paiement)}',{statut:'rejete'},'Paiement rejeté')">⛔ Rejeter</button>
               </div>
             </div>
           `).join("")
@@ -1298,10 +1524,20 @@
                 <strong>Reçu ${escapeHtml(r.numero_recu || r.id_recu)} — ${escapeHtml(r.montant || 0)} FCFA</strong>
                 <span class="badge badge-ok">Code : ${escapeHtml(r.code_verification || "-")}</span>
               </div>
-              <div class="entity-meta">Boutique : ${escapeHtml(r.id_compte)} • Canal : ${escapeHtml(r.canal || "-")} • Date : ${escapeHtml(r.date_emission || "-")}</div>
+              <div class="entity-meta">Boutique : ${escapeHtml(r.nom_activite || r.id_compte)} • Client : ${escapeHtml(r.nom_client || "-")} • Canal : ${escapeHtml(r.canal || "-")}</div>
             </div>
           `).join("")
         : `<p style="color:var(--muted);font-size:.82rem;">Aucun reçu émis.</p>`);
+    }
+
+    async function validerPaiementOfficielAdmin(idPaiement) {
+      try {
+        const res = await appelApiAdmin("validerPaiement", { id_paiement: idPaiement });
+        showAdminToast(`✅ Paiement validé ! Reçu : ${res.recu?.code_verification || ""}`);
+        await synchroniserToutAdmin(false);
+      } catch (e) {
+        showAdminToast("Erreur : " + e.message);
+      }
     }
 
     /* ==================== ONGLET 4 : MESSAGES & APPELS ==================== */
@@ -1403,7 +1639,7 @@
       if (!box) return;
       const groupes = grouperMessagesAdmin(adminState.messages);
       box.innerHTML = groupes.length
-        ? groupes.map((g, idx) => `
+        ? groupes.map(g => `
             <div class="entity-card">
               <div class="entity-head">
                 <strong>${escapeHtml(g.expediteurNom)}</strong>
@@ -1529,7 +1765,7 @@
       const id_article = "REG-" + Date.now().toString(36).toUpperCase();
       try {
         await appelApiAdmin("adminAppendRow", {
-          sheetName: "reglement_vandooz",
+          sheetName: resolveRealSheetName("reglement"),
           rowData: { id_article, titre, contenu, ordre }
         });
         document.getElementById("reg-titre").value = "";
@@ -1543,7 +1779,7 @@
 
     async function ajouterPersonnelVandooz() {
       const nom_complet = document.getElementById("pers-nom").value.trim();
-      const telephone = document.getElementById("pers-tel").value.trim();
+      const telephone = formaterTelZero(document.getElementById("pers-tel").value);
       const pin = document.getElementById("pers-pin").value.trim();
       const titre_role = document.getElementById("pers-role").value;
       const agence = document.getElementById("pers-agence").value.trim();
@@ -1551,7 +1787,7 @@
       const id_personnel = "PRS-" + Date.now().toString(36).toUpperCase();
       try {
         await appelApiAdmin("adminAppendRow", {
-          sheetName: "personnel_vandooz",
+          sheetName: resolveRealSheetName("personnel_vandooz"),
           rowData: { id_personnel, nom_complet, telephone, pin, titre_role, agence, actif: true }
         });
         document.getElementById("pers-nom").value = "";
@@ -1565,20 +1801,20 @@
     }
 
     function renderContenuEtPersonnelAdmin() {
-      const annonces = getSheetRows("annonces_vandooz").concat(getSheetRows("annonces_defilantes"));
+      const annonces = getSheetRows("annonces")
+        .concat(getSheetRows("annonces_vandooz"))
+        .concat(getSheetRows("annonces_defilantes"));
       document.getElementById("zone-annonces-liste").innerHTML = annonces.map(a => `
         <div class="entity-card">
           <div class="entity-head">
             <strong>${escapeHtml(a.texte || "(Image seule)")}</strong>
-            <span class="badge ${estVrai(a.actif) ? "badge-ok" : "badge-danger"}">${estVrai(a.actif) ? "Active" : "Masquée"}</span>
+            <span class="badge badge-ok">Publiée</span>
           </div>
-          <div class="btn-row">
-            <button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('${a.image !== undefined ? "annonces_vandooz" : "annonces_defilantes"}','${escapeHtml(a.id_annonce)}')">🗑️ Supprimer</button>
-          </div>
+          ${a.id_annonce ? `<div class="btn-row"><button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('annonces','${escapeHtml(a.id_annonce)}')">🗑️ Supprimer</button></div>` : ""}
         </div>
       `).join("");
 
-      const reg = getSheetRows("reglement_vandooz").concat(getSheetRows("reglement"));
+      const reg = getSheetRows("reglement").concat(getSheetRows("reglement_vandooz"));
       document.getElementById("zone-reglement-liste").innerHTML = reg.map(r => `
         <div class="entity-card">
           <div class="entity-head"><strong>#${escapeHtml(r.ordre || 1)} — ${escapeHtml(r.titre)}</strong></div>
@@ -1593,7 +1829,7 @@
             <strong>${escapeHtml(p.nom_complet)} (${escapeHtml(p.titre_role)})</strong>
             <span class="badge ${estVrai(p.actif) ? "badge-ok" : "badge-danger"}">${estVrai(p.actif) ? "Actif" : "Bloqué"}</span>
           </div>
-          <div class="entity-meta">Tél : ${escapeHtml(p.telephone)} • PIN : <code>${escapeHtml(p.pin)}</code> • Agence : ${escapeHtml(p.agence || "-")}</div>
+          <div class="entity-meta">Tél : <strong>${escapeHtml(formaterTelZero(p.telephone))}</strong> • PIN : <code>${escapeHtml(p.pin)}</code> • Agence : ${escapeHtml(p.agence || "-")}</div>
           <div class="btn-row">
             <button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('personnel_vandooz','${escapeHtml(p.id_personnel)}',{actif:false},'Accès agent bloqué')">⛔ Bloquer accès</button>
             <button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('personnel_vandooz','${escapeHtml(p.id_personnel)}',{actif:true},'Accès agent activé')">🔓 Réactiver</button>
@@ -1629,7 +1865,7 @@
 
       const q = (document.getElementById("search-google-sheet").value || "").trim().toLowerCase();
       const headers = sheetObj.headers || [];
-      const idCol = ID_COL_BY_SHEET[sheetName] || headers[0];
+      const idCol = ID_COL_BY_SHEET[sheetName.toLowerCase()] || headers[0];
 
       const rows = (sheetObj.rows || []).filter(r => {
         if (!q) return true;
@@ -1664,7 +1900,7 @@
     function ouvrirEditeurLigne(sheetName, idValue) {
       const sheetObj = adminState.sheets[sheetName];
       if (!sheetObj) return;
-      const idCol = ID_COL_BY_SHEET[sheetName] || sheetObj.headers[0];
+      const idCol = ID_COL_BY_SHEET[sheetName.toLowerCase()] || sheetObj.headers[0];
       const row = (sheetObj.rows || []).find(r => String(r[idCol]) === String(idValue));
       if (!row) return;
 
@@ -1687,7 +1923,7 @@
       const sheetName = document.getElementById("select-google-sheet").value;
       const sheetObj = adminState.sheets[sheetName];
       if (!sheetObj) return;
-      const idCol = ID_COL_BY_SHEET[sheetName] || sheetObj.headers[0];
+      const idCol = ID_COL_BY_SHEET[sheetName.toLowerCase()] || sheetObj.headers[0];
 
       adminState.editorContext = { mode: "add", sheetName, idCol, headers: sheetObj.headers };
       document.getElementById("sheet-editor-title").textContent = `Ajouter une ligne dans ${sheetName}`;
@@ -1809,7 +2045,6 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      // Navigation par onglets
       document.querySelectorAll("#admin-nav-tabs .tab-pill").forEach(btn => {
         btn.addEventListener("click", () => {
           document.querySelectorAll("#admin-nav-tabs .tab-pill").forEach(b => b.classList.remove("active"));
@@ -1828,8 +2063,17 @@
         showAdminToast("✅ Toutes les feuilles Google Sheets sont synchronisées");
       });
 
-      synchroniserToutAdmin(false);
-      setInterval(() => synchroniserToutAdmin(true), 8000);
+      const saved = localStorage.getItem("vandooz_admin_dg");
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.telephone) {
+            adminState.sessionAdmin = parsed;
+            activerSessionAdminUI(parsed);
+            return;
+          }
+        } catch (e) {}
+      }
     });
   </script>
 </body>
