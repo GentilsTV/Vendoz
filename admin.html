@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vandooz Admin — Direction Générale &amp; Contrôle Total</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -227,6 +229,16 @@
       color: var(--text);
     }
     textarea { min-height: 70px; resize: vertical; }
+
+    /* CARTE GPS LEAFLET */
+    #vandooz-gps-map {
+      width: 100%;
+      height: 320px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+      z-index: 1;
+    }
 
     /* BUTTONS & BADGES */
     .btn {
@@ -511,7 +523,7 @@
   <!-- ONGLETS DE PILOTAGE -->
   <nav class="nav-tabs" id="admin-nav-tabs">
     <button type="button" class="tab-pill active" data-tab="tab-validations">✅ Validations &amp; Blocages</button>
-    <button type="button" class="tab-pill" data-tab="tab-attributions">🛵 Commandes &amp; Transferts</button>
+    <button type="button" class="tab-pill" data-tab="tab-attributions">🛵 Commandes, GPS &amp; Transferts</button>
     <button type="button" class="tab-pill" data-tab="tab-finances">💳 Paiements, Liens &amp; Promos</button>
     <button type="button" class="tab-pill" data-tab="tab-messages">💬 Messages &amp; Appels</button>
     <button type="button" class="tab-pill" data-tab="tab-contenu">📢 Annonces, Règlement &amp; Équipe</button>
@@ -634,7 +646,6 @@
     <!-- ONGLET 1 : VALIDATIONS & BLOCAGES (BOUTIQUES, CRÉATEURS, LIVREURS...) -->
     <!-- ===================================================================== -->
     <div id="tab-validations" class="tab-panel">
-      <!-- BOUTIQUES -->
       <section class="card">
         <div class="section-header">
           <h2>🏪 Validation &amp; Blocage des Boutiques (Comptes)</h2>
@@ -643,7 +654,6 @@
         <div id="zone-boutiques-admin"><p style="color:var(--muted);font-size:.84rem;">Chargement...</p></div>
       </section>
 
-      <!-- CRÉATEURS -->
       <section class="card">
         <div class="section-header">
           <h2>🎨 Validation &amp; Blocage des Créateurs de boutiques</h2>
@@ -651,7 +661,6 @@
         <div id="zone-createurs-admin"><p style="color:var(--muted);font-size:.84rem;">Chargement...</p></div>
       </section>
 
-      <!-- LIVREURS -->
       <section class="card">
         <div class="section-header">
           <h2>🛵 Validation &amp; Blocage des Livreurs (avec pièces justificatives)</h2>
@@ -659,7 +668,6 @@
         <div id="zone-livreurs-admin"><p style="color:var(--muted);font-size:.84rem;">Chargement...</p></div>
       </section>
 
-      <!-- VISITEURS, MEMBRES & CATALOGUE -->
       <section class="card">
         <div class="section-header">
           <h2>👥 Visiteurs, Membres Invités &amp; Modération Catalogue</h2>
@@ -671,9 +679,23 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- ONGLET 2 : ATTRIBUTIONS (COMMANDES -> LIVREURS & TRANSFERTS BOUTIQUES)-->
+    <!-- ONGLET 2 : ATTRIBUTIONS, GPS & COMMANDES                                -->
     <!-- ===================================================================== -->
     <div id="tab-attributions" class="tab-panel hidden">
+      <section class="card">
+        <div class="section-header">
+          <h2>🗺️ Suivi GPS Temps Réel (Leaflet + OpenStreetMap)</h2>
+          <div class="btn-row" style="margin-top:0;">
+            <select id="gps-filtre-commande" style="max-width:240px;" onchange="rafraichirCarteGPSAdmin()">
+              <option value="">Toutes les livraisons actives</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" onclick="rafraichirCarteGPSAdmin()">↻ Actualiser GPS</button>
+          </div>
+        </div>
+        <p id="gps-status-info" style="font-size:.78rem;color:var(--muted);">Centré sur Abidjan par défaut jusqu'à réception d'une position livreur.</p>
+        <div id="vandooz-gps-map"></div>
+      </section>
+
       <section class="card">
         <div class="section-header">
           <h2>📦 Commandes &amp; Attribution de Livreurs</h2>
@@ -878,13 +900,14 @@
       commandes: "id_commande",
       paiements: "id_paiement",
       recus: "id_recu",
-      lienspaiementboutiques: "id_compte"
+      lienspaiementboutiques: "id_compte",
+      positionslivraison: "id_commande"
     };
 
     let adminState = {
       sessionAdmin: null,
       sheets: {},
-      sheetActualNames: {}, // map minuscule -> nom réel dans Google Sheets
+      sheetActualNames: {},
       messages: [],
       seenIds: {},
       unreadCount: 0,
@@ -897,7 +920,10 @@
       pollTimer: null
     };
 
-    /* ==================== FORMATAGE TÉLÉPHONE (0 DEVANT) ==================== */
+    let vandoozMap = null;
+    let vandoozMarkersLayer = null;
+    let gpsPositionsCache = [];
+
     function formaterTelZero(t) {
       let d = String(t ?? "").replace(/[^\d]/g, "");
       if (!d) return "";
@@ -935,12 +961,6 @@
       return s === "true" || s === "1" || s === "oui" || s === "valide" || s === "validé" || s === "actif" || s === "paye";
     }
 
-    function estBloque(val) {
-      const s = String(val ?? "").trim().toLowerCase();
-      return s === "bloque" || s === "bloqué" || s === "suspendu" || s === "false";
-    }
-
-    /* ==================== AUTHENTIFICATION ADMIN DG ==================== */
     async function connexionAdminDG() {
       const tel = formaterTelZero(document.getElementById("admin-login-tel").value);
       const pin = document.getElementById("admin-login-pin").value.trim();
@@ -985,7 +1005,6 @@
       document.getElementById("admin-login-overlay").classList.remove("hidden");
     }
 
-    /* ==================== SYNCHRONISATION GLOBALE ==================== */
     async function synchroniserToutAdmin(playAlertIfNew = true) {
       let fullOk = false;
       try {
@@ -997,7 +1016,6 @@
         });
         fullOk = true;
       } catch (e) {
-        // Fallback automatique si Code.gs n'a pas encore les routes adminGetAllSheets
         try {
           const [crLv, annReg, admOv] = await Promise.all([
             appelApiAdmin("getCreateursEtLivreurs"),
@@ -1023,7 +1041,6 @@
         } catch (err2) {}
       }
 
-      // Fusion des messages depuis Messages et messages_chat
       const msgs1 = getSheetRows("messages");
       const msgs2 = getSheetRows("messages_chat");
       let rawMsgs = msgs1.concat(msgs2);
@@ -1049,7 +1066,6 @@
       });
       adminState.messages = entrants.slice().reverse();
 
-      // Mise à jour KPIs
       const tousComptes = getSheetRows("comptes");
       const boutiques = tousComptes.filter(c => String(c.role_membre || "proprietaire") !== "visiteur");
       const createurs = getSheetRows("createurs");
@@ -1080,14 +1096,94 @@
       renderContenuEtPersonnelAdmin();
       initSelectGoogleSheets();
 
+      if (!document.getElementById("tab-attributions")?.classList.contains("hidden")) {
+        rafraichirCarteGPSAdmin();
+      }
+
       if (!fullOk && !playAlertIfNew) {
-        showAdminToast("ℹ️ Mode partiel : ajoute le bloc Admin dans Code.gs pour voir toutes les feuilles.");
+        showAdminToast("ℹ️ Mode partiel : redéploie Code.gs pour l'accès complet à toutes les feuilles.");
       } else if (hasNew && playAlertIfNew) {
         sonnerClocheAdmin(false);
       }
     }
 
-    /* ==================== ACTIONS RAPIDES VALIDATION / BLOCAGE ==================== */
+    function initCarteGPSAdmin() {
+      const mapEl = document.getElementById("vandooz-gps-map");
+      if (!mapEl || typeof L === "undefined") return;
+      if (!vandoozMap) {
+        vandoozMap = L.map("vandooz-gps-map").setView([5.3167, -4.0167], 12);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 19,
+          attribution: "&copy; OpenStreetMap"
+        }).addTo(vandoozMap);
+        vandoozMarkersLayer = L.layerGroup().addTo(vandoozMap);
+      }
+      setTimeout(() => vandoozMap.invalidateSize(), 200);
+    }
+
+    async function rafraichirCarteGPSAdmin() {
+      initCarteGPSAdmin();
+      if (!vandoozMap || !vandoozMarkersLayer) return;
+
+      try {
+        const res = await appelApiAdmin("getPositionsLivraison", {});
+        gpsPositionsCache = res.positions || [];
+      } catch (e) {
+        gpsPositionsCache = getSheetRows("positionslivraison");
+      }
+
+      const selCmd = document.getElementById("gps-filtre-commande");
+      const commandes = getSheetRows("commandes");
+      if (selCmd) {
+        const valCourante = selCmd.value;
+        selCmd.innerHTML = `<option value="">Toutes les livraisons actives (${gpsPositionsCache.length})</option>` +
+          commandes.map(c => `<option value="${escapeHtml(c.id_commande)}">${escapeHtml(c.numero_commande || c.id_commande)} — ${escapeHtml(c.nom_client || "")}</option>`).join("");
+        if (valCourante) selCmd.value = valCourante;
+      }
+
+      const filtreCmd = selCmd ? selCmd.value : "";
+      const liste = gpsPositionsCache.filter(p => {
+        const lat = Number(p.lat);
+        const lng = Number(p.lng);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) return false;
+        if (filtreCmd && String(p.id_commande) !== String(filtreCmd)) return false;
+        return true;
+      });
+
+      vandoozMarkersLayer.clearLayers();
+      const infoEl = document.getElementById("gps-status-info");
+
+      if (!liste.length) {
+        if (infoEl) infoEl.textContent = "Aucune position GPS active reçue pour le moment.";
+        return;
+      }
+
+      const bounds = [];
+      liste.forEach(p => {
+        const lat = Number(p.lat);
+        const lng = Number(p.lng);
+        bounds.push([lat, lng]);
+        const titre = `🛵 ${p.nom_livreur || p.id_livreur || "Livreur"} — Cmd ${p.id_commande || "-"}`;
+        const popupHtml = `
+          <strong>${escapeHtml(titre)}</strong><br/>
+          Statut : ${escapeHtml(p.statut_livraison || "en_cours")}<br/>
+          Précision : ~${escapeHtml(p.precision_m || 0)} m<br/>
+          MAJ : ${escapeHtml(p.date_maj || "")}
+        `;
+        L.marker([lat, lng]).addTo(vandoozMarkersLayer).bindPopup(popupHtml);
+      });
+
+      if (bounds.length === 1) {
+        vandoozMap.setView(bounds[0], 15);
+      } else {
+        vandoozMap.fitBounds(bounds, { padding: [30, 30] });
+      }
+
+      if (infoEl) {
+        infoEl.textContent = `${liste.length} position(s) GPS affichée(s) • Dernière synchro : ${new Date().toLocaleTimeString("fr-FR")}`;
+      }
+    }
+
     async function majEnregistrementSheet(logicalSheet, idValue, updates, msgSucces = "Mise à jour effectuée") {
       const realSheet = resolveRealSheetName(logicalSheet);
       const low = logicalSheet.toLowerCase();
@@ -1126,7 +1222,6 @@
       }
     }
 
-    /* ==================== ONGLET 1 : BOUTIQUES, CRÉATEURS, LIVREURS ==================== */
     function renderBoutiquesAdmin() {
       const box = document.getElementById("zone-boutiques-admin");
       const q = (document.getElementById("filtre-boutiques")?.value || "").trim().toLowerCase();
@@ -1269,7 +1364,6 @@
 
     function renderVisiteursMembresEtCatalogueAdmin() {
       const boxV = document.getElementById("zone-visiteurs-admin");
-      // Les visiteurs sont stockés dans Comptes (role_membre = visiteur) ou dans une feuille Visiteurs
       const visComptes = getSheetRows("comptes")
         .filter(c => String(c.role_membre || "").toLowerCase() === "visiteur")
         .map(c => ({ _sheet: "comptes", id: c.id_compte, nom: c.nom_activite, tel: formaterTelZero(c.telephone), pin: c.pin, statut: c.mode_actif }));
@@ -1332,7 +1426,6 @@
         : `<p style="color:var(--muted);font-size:.82rem;">Aucun article dans le catalogue.</p>`);
     }
 
-    /* ==================== ONGLET 2 : ATTRIBUTIONS & COMMANDES ==================== */
     function renderCommandesAdmin() {
       const box = document.getElementById("zone-commandes-admin");
       const commandes = getSheetRows("commandes");
@@ -1443,7 +1536,6 @@
       `).join("");
     }
 
-    /* ==================== ONGLET 3 : FINANCES (LIENS, PROMOS, PAIEMENTS, REÇUS) ==================== */
     function renderLiensPaiementAdmin() {
       const box = document.getElementById("zone-liens-paiement-admin");
       const liens = getSheetRows("lienspaiementboutiques");
@@ -1540,7 +1632,6 @@
       }
     }
 
-    /* ==================== ONGLET 4 : MESSAGES & APPELS ==================== */
     function grouperMessagesAdmin(liste) {
       const filtre = (document.getElementById("admin-filtre-messages")?.value || "").trim().toLowerCase();
       const filtrés = (Array.isArray(liste) ? liste : []).filter(m => {
@@ -1719,7 +1810,6 @@
         : `<p style="color:var(--muted);font-size:.82rem;">Aucun appel enregistré.</p>`;
     }
 
-    /* ==================== ONGLET 5 : ANNONCES, RÈGLEMENT & PERSONNEL ==================== */
     function handleAdminAnnonceImage(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -1838,7 +1928,6 @@
       `).join("");
     }
 
-    /* ==================== ONGLET 6 : EXPLORATEUR UNIVERSEL GOOGLE SHEETS ==================== */
     function initSelectGoogleSheets() {
       const sel = document.getElementById("select-google-sheet");
       const names = Object.keys(adminState.sheets);
@@ -1974,7 +2063,6 @@
       }
     }
 
-    /* ==================== UTILITAIRES UI & CLOCHE ==================== */
     function apercevoirImage(src) {
       document.getElementById("preview-img-tag").src = src;
       document.getElementById("modal-image-preview").classList.remove("hidden");
@@ -2051,6 +2139,9 @@
           document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
           btn.classList.add("active");
           document.getElementById(btn.dataset.tab).classList.remove("hidden");
+          if (btn.dataset.tab === "tab-attributions") {
+            rafraichirCarteGPSAdmin();
+          }
         });
       });
 
