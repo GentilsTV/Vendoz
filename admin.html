@@ -486,7 +486,7 @@
         <span class="badge badge-info">DIRECTION GÉNÉRALE</span>
       </div>
       <h2>Connexion Vandooz Admin</h2>
-      <p>Accès réservé à la Direction Générale (`role_membre = admin_dg_agence` ou Superviseur Vandooz).</p>
+      <p>Accès réservé à la Direction Générale (<code>role_membre = admin_dg_agence</code> ou Superviseur Vandooz).</p>
       <div class="form-group">
         <label>Numéro de téléphone Admin</label>
         <input type="tel" id="admin-login-tel" placeholder="Ex. 0700000000" />
@@ -1001,6 +1001,14 @@
     function deconnexionAdminDG() {
       localStorage.removeItem("vandooz_admin_dg");
       adminState.sessionAdmin = null;
+      adminState.sheets = {};
+      adminState.sheetActualNames = {};
+      adminState.messages = [];
+      adminState.seenIds = {};
+      adminState.unreadCount = 0;
+      adminState.openGroups = new Set();
+      adminState.initializedGroups = false;
+      mettreAJourBadgeClocheAdmin();
       if (adminState.pollTimer) clearInterval(adminState.pollTimer);
       document.getElementById("admin-login-overlay").classList.remove("hidden");
     }
@@ -1043,7 +1051,7 @@
 
       const msgs1 = getSheetRows("messages");
       const msgs2 = getSheetRows("messages_chat");
-      let rawMsgs = msgs1.concat(msgs2);
+      const rawMsgs = msgs1.concat(msgs2);
 
       const uniqueMap = new Map();
       rawMsgs.forEach((m, idx) => {
@@ -1143,6 +1151,7 @@
 
       const filtreCmd = selCmd ? selCmd.value : "";
       const liste = gpsPositionsCache.filter(p => {
+        if (p.lat === "" || p.lat === null || p.lng === "" || p.lng === null) return false;
         const lat = Number(p.lat);
         const lng = Number(p.lng);
         if (!Number.isFinite(lat) || !Number.isFinite(lng)) return false;
@@ -1303,7 +1312,7 @@
               Tarif création : ${escapeHtml(c.tarif_creation || 0)} FCFA • Gestion : ${escapeHtml(c.tarif_gestion_mensuel || 0)} FCFA/mois
             </div>
             ${c.piece_justificative && String(c.piece_justificative).startsWith("data:image")
-              ? `<div class="thumb-strip"><img src="${c.piece_justificative}" onclick="apercevoirImage(this.src)" title="Pièce justificative" /></div>`
+              ? `<div class="thumb-strip"><img src="${escapeHtml(c.piece_justificative)}" onclick="apercevoirImage(this.src)" title="Pièce justificative" /></div>`
               : ""}
             <div class="btn-row">
               <button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('createurs','${escapeHtml(c.id_createur)}',{est_verifie:true,verifie_admin:true,abonnement_actif:true},'Créateur validé')">✅ Valider créateur</button>
@@ -1335,7 +1344,7 @@
         const telFmt = formaterTelZero(l.telephone);
         const thumbs = imgCols
           .filter(col => l[col] && String(l[col]).startsWith("data:image"))
-          .map(col => `<img src="${l[col]}" onclick="apercevoirImage(this.src)" title="${col}" />`)
+          .map(col => `<img src="${escapeHtml(l[col])}" onclick="apercevoirImage(this.src)" title="${escapeHtml(col)}" />`)
           .join("");
 
         return `
@@ -1968,7 +1977,7 @@
             const cells = headers.map(h => {
               const v = String(r[h] ?? "");
               if (v.startsWith("data:image")) {
-                return `<td><button class="btn btn-outline btn-sm" onclick="apercevoirImage('${v}')">🖼️ Voir image</button></td>`;
+                return `<td><button class="btn btn-outline btn-sm" onclick="apercevoirImage('${escapeHtml(v)}')">🖼️ Voir image</button></td>`;
               }
               return `<td title="${escapeHtml(v)}">${escapeHtml(v)}</td>`;
             }).join("");
@@ -2118,10 +2127,12 @@
 
     function escapeHtml(s) {
       return String(s ?? "")
+        .replace(/\\/g, "\\\\")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     function showAdminToast(msg) {
