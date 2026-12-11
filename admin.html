@@ -944,6 +944,22 @@
       return data;
     }
 
+    function ecouterCollection(collectionName, onUpdate) {
+      if (!window.db) return;
+      return window.db.collection(collectionName).onSnapshot(
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((doc) => {
+            items.push({ _docId: doc.id, ...doc.data() });
+          });
+          onUpdate(items);
+        },
+        (error) => {
+          console.error("Erreur Firestore sur " + collectionName + " :", error);
+        }
+      );
+    }
+
     function resolveRealSheetName(logicalName) {
       const low = String(logicalName || "").toLowerCase();
       return adminState.sheetActualNames[low] || logicalName;
