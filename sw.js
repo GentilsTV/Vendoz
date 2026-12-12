@@ -1,6 +1,7 @@
 const CACHE = "vandooz-v2";
 const SHELL = [
   "./",
+  "./admin.html",
   "manifest.json",
   "icon-192.png",
   "icon-512.png",
