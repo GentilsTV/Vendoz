@@ -807,24 +807,25 @@
 
   <script>
     const firebaseConfig = {
-      apiKey: "REMPLACER_PAR_API_KEY",
-      authDomain: "REMPLACER_PAR_AUTH_DOMAIN",
-      projectId: "REMPLACER_PAR_PROJECT_ID",
-      storageBucket: "REMPLACER_PAR_STORAGE_BUCKET",
-      messagingSenderId: "REMPLACER_PAR_MESSAGING_SENDER_ID",
-      appId: "REMPLACER_PAR_APP_ID"
+      apiKey: "AIzaSyA07oCQ-NkLzrxP1ISXHI6WyMLw8SxvNVI",
+      authDomain: "vandooz-v8.firebaseapp.com",
+      projectId: "vandooz-v8",
+      storageBucket: "vandooz-v8.firebasestorage.app",
+      messagingSenderId: "860110097705",
+      appId: "1:860110097705:web:82d27121a6eb20b7fdfb38",
+      measurementId: "G-1PJMPGFQKN"
     };
 
     let auth = null, db = null;
     try {
-      if (!firebase.apps.length && firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("REMPLACER_PAR_")) {
+      if (!firebase.apps.length) {
         firebase.initializeApp(firebaseConfig);
-        auth = firebase.auth();
-        db = firebase.firestore();
-        window.db = db;
       }
+      auth = firebase.auth();
+      db = firebase.firestore();
+      window.db = db;
     } catch (e) {
-      console.warn("Firebase non initialisé :", e.message);
+      console.warn("Erreur initialisation Firebase :", e.message);
     }
 
     const FIRESTORE_COLLECTIONS = [
@@ -928,7 +929,7 @@
       const password = document.getElementById("admin-login-password").value;
       const btn = document.getElementById("btn-login-admin");
       if (!email || !password) return showAdminToast("Renseigne l'adresse e-mail et le mot de passe Admin.");
-      if (!auth || !db) return showAdminToast("⛔ Configurez vos clés Firebase dans firebaseConfig en haut du script.");
+      if (!auth || !db) return showAdminToast("Erreur d'initialisation Firebase.");
 
       btn.disabled = true;
       btn.textContent = "Vérification...";
