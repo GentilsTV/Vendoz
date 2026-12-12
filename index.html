@@ -161,8 +161,8 @@
     .footer-pill-btn:hover,.footer-pill-btn.active{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark)}
     .footer-copy{font-size:.74rem;color:var(--muted)}
 
-    .bottom-nav{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);width:calc(100% - 16px);max-width:620px;background:rgba(255,255,255,.94);border:1px solid rgba(232,234,242,.9);border-radius:22px;box-shadow:0 14px 36px rgba(17,24,39,.18);display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:5px;z-index:20}
-    .nav-btn{padding:8px 4px;border:none;background:transparent;border-radius:16px;font-size:.72rem;font-weight:600;font-family:inherit;color:var(--muted);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all .2s}
+    .bottom-nav{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);width:calc(100% - 16px);max-width:620px;background:rgba(255,255,255,.94);border:1px solid rgba(232,234,242,.9);border-radius:22px;box-shadow:0 14px 36px rgba(17,24,39,.18);display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:5px;z-index:20}
+    .nav-btn{padding:8px 2px;border:none;background:transparent;border-radius:16px;font-size:.69rem;font-weight:600;font-family:inherit;color:var(--muted);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all .2s}
     .nav-btn.active{color:#fff;background:var(--grad);box-shadow:0 6px 14px rgba(91,76,240,.35)}
     .hidden{display:none!important}
 
@@ -343,6 +343,7 @@
           <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px;" id="dash-email-tel"></p>
           <div class="btn-row">
             <button type="button" class="btn btn-primary btn-sm" onclick="basculerTabMembre('tab-membre-catalogue')">+ Publier un article</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="basculerTabMembre('tab-membre-invites')">👥 Gérer les invités</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="basculerTabMembre('tab-membre-vitrine')">🛍️ Voir le marché</button>
           </div>
         </div>
@@ -391,6 +392,56 @@
         </div>
       </div>
 
+      <div id="tab-membre-invites" class="membre-tab hidden">
+        <div class="card">
+          <h3>👥 Inviter un membre sur ma boutique</h3>
+          <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px;">
+            Partagez la gestion de votre boutique et définissez ce que l'invité a le droit de faire (catalogue, photos, commandes).
+          </p>
+          <form onsubmit="handleInviterMembreBoutique(event)">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Adresse e-mail de l'invité *</label>
+                <input type="email" id="inv-email" placeholder="collaborateur@domaine.com" required />
+              </div>
+              <div class="form-group">
+                <label>Rôle / Attribution *</label>
+                <select id="inv-role" onchange="appliquerPresetInvite(this.value)">
+                  <option value="catalogue_photos">Catalogue &amp; Ajout d'images</option>
+                  <option value="catalogue_commandes">Catalogue, Images &amp; Commandes</option>
+                  <option value="gerant">Gérant complet (hors suppression boutique)</option>
+                </select>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-bottom:10px;">
+              <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;">
+                <input type="checkbox" id="inv-perm-catalogue" checked style="width:auto;" />
+                Ajouter / modifier articles &amp; images
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;">
+                <input type="checkbox" id="inv-perm-commandes" style="width:auto;" />
+                Suivre les commandes
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">+ Envoyer l'invitation</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Membres invités sur ma boutique</h3>
+          <div id="liste-invites-boutique">
+            <p style="color:var(--muted);font-size:.84rem;">Aucun invité ajouté pour le moment.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Boutiques partagées avec moi</h3>
+          <div id="liste-boutiques-partagees">
+            <p style="color:var(--muted);font-size:.84rem;">Aucune boutique partagée avec votre compte.</p>
+          </div>
+        </div>
+      </div>
+
       <div id="tab-membre-vitrine" class="membre-tab hidden">
         <div class="card">
           <h3>Vitrine Marketplace Vandooz</h3>
@@ -412,6 +463,7 @@
       <nav class="bottom-nav">
         <button type="button" class="nav-btn active" data-target="tab-membre-accueil" onclick="basculerTabMembre('tab-membre-accueil',this)">Accueil</button>
         <button type="button" class="nav-btn" data-target="tab-membre-catalogue" onclick="basculerTabMembre('tab-membre-catalogue',this)">Catalogue</button>
+        <button type="button" class="nav-btn" data-target="tab-membre-invites" onclick="basculerTabMembre('tab-membre-invites',this)">Invités</button>
         <button type="button" class="nav-btn" data-target="tab-membre-vitrine" onclick="basculerTabMembre('tab-membre-vitrine',this)">Marché</button>
         <button type="button" class="nav-btn" data-target="tab-membre-profil" onclick="basculerTabMembre('tab-membre-profil',this)">Profil</button>
       </nav>
@@ -441,7 +493,7 @@
     <footer class="site-footer">
       <div class="footer-actions">
         <button type="button" class="footer-pill-btn" id="btn-filtre-verifiees" onclick="toggleFiltreVerifiees()">✔ boutique vérifiée</button>
-        <button type="button" class="footer-pill-btn" onclick="ouvrirConsoleAdmin()">🛡️ Console Admin</button>
+        <button type="button" class="footer-pill-btn hidden" id="btn-console-admin-footer" onclick="ouvrirConsoleAdmin()">🛡️ Console Admin</button>
         <button type="button" class="footer-pill-btn hidden" id="btn-installer-app" onclick="installerApplicationPWA()">📲 Installer l'application</button>
       </div>
       <div class="footer-copy">Vandooz (www.vandooz.online) — Vitrine, encaissements, promotions et livreurs vérifiés.</div>
@@ -572,6 +624,23 @@
       document.querySelectorAll(".bottom-nav .nav-btn").forEach(b => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
       else document.querySelector(`.bottom-nav .nav-btn[data-target="${tabId}"]`)?.classList.add("active");
+      if (tabId === "tab-membre-invites") {
+        chargerInvitesBoutique();
+        chargerBoutiquesPartageesAvecMoi();
+      }
+    }
+
+    function appliquerPresetInvite(role) {
+      const chkCat = $("inv-perm-catalogue");
+      const chkCmd = $("inv-perm-commandes");
+      if (!chkCat || !chkCmd) return;
+      if (role === "catalogue_photos") {
+        chkCat.checked = true;
+        chkCmd.checked = false;
+      } else {
+        chkCat.checked = true;
+        chkCmd.checked = true;
+      }
     }
 
     function renderCategories() {
@@ -771,6 +840,7 @@
       if (auth) await auth.signOut();
       appState.user = null;
       appState.profil = null;
+      $("btn-console-admin-footer")?.classList.add("hidden");
       afficherVueConnectee(false);
       showToast("Déconnecté");
     }
@@ -795,6 +865,120 @@
       renderArticlesAccueil();
       e.target.reset();
       showToast("✅ Article publié sur Vandooz !");
+    }
+
+    async function handleInviterMembreBoutique(e) {
+      e.preventDefault();
+      if (!appState.user || !db) {
+        showToast("Connectez-vous d'abord à votre compte boutique.");
+        return;
+      }
+      const inviteEmail = ($("inv-email")?.value || "").trim().toLowerCase();
+      const role = $("inv-role")?.value || "catalogue_photos";
+      const canEditCatalogue = Boolean($("inv-perm-catalogue")?.checked);
+      const canManageOrders = Boolean($("inv-perm-commandes")?.checked);
+
+      if (!inviteEmail) return;
+      if (inviteEmail === (appState.user.email || "").toLowerCase()) {
+        showToast("Vous êtes déjà le propriétaire de cette boutique.");
+        return;
+      }
+
+      try {
+        await db.collection("invitations_boutique").add({
+          owner_uid: appState.user.uid,
+          owner_email: (appState.user.email || "").toLowerCase(),
+          boutique: appState.profil?.nom || "Ma Boutique",
+          invite_email: inviteEmail,
+          role,
+          permissions: {
+            canEditCatalogue,
+            canUploadImages: canEditCatalogue,
+            canManageOrders,
+            canEditPayments: role === "gerant"
+          },
+          statut: "actif",
+          created_at: new Date().toISOString()
+        });
+        e.target.reset();
+        appliquerPresetInvite("catalogue_photos");
+        showToast(`✅ ${inviteEmail} invité sur la boutique !`);
+        chargerInvitesBoutique();
+      } catch (err) {
+        showToast("Erreur invitation : " + err.message);
+      }
+    }
+
+    async function chargerInvitesBoutique() {
+      const box = $("liste-invites-boutique");
+      if (!box || !db || !appState.user) return;
+      try {
+        const snap = await db.collection("invitations_boutique")
+          .where("owner_uid", "==", appState.user.uid)
+          .get();
+        const list = [];
+        snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
+        if (!list.length) {
+          box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun invité ajouté pour le moment.</p>`;
+          return;
+        }
+        box.innerHTML = list.map(item => `
+          <div class="list-item">
+            <div class="list-item-header">
+              <strong>${escapeHtml(item.invite_email)}</strong>
+              <span class="badge badge-paye">${escapeHtml(item.role)}</span>
+            </div>
+            <div style="font-size:.78rem;color:var(--muted);">
+              Catalogue &amp; images : ${item.permissions?.canEditCatalogue ? "Oui" : "Non"} • Commandes : ${item.permissions?.canManageOrders ? "Oui" : "Non"}
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-danger-outline btn-sm" onclick="retirerInviteBoutique('${escapeHtml(item.id)}')">Retirer l'accès</button>
+            </div>
+          </div>
+        `).join("");
+      } catch (err) {
+        console.warn("Erreur chargement invités :", err.message);
+      }
+    }
+
+    async function chargerBoutiquesPartageesAvecMoi() {
+      const box = $("liste-boutiques-partagees");
+      if (!box || !db || !appState.user || !appState.user.email) return;
+      try {
+        const snap = await db.collection("invitations_boutique")
+          .where("invite_email", "==", appState.user.email.toLowerCase())
+          .get();
+        const list = [];
+        snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
+        if (!list.length) {
+          box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucune boutique partagée avec votre compte.</p>`;
+          return;
+        }
+        box.innerHTML = list.map(item => `
+          <div class="list-item">
+            <div class="list-item-header">
+              <strong>🏪 ${escapeHtml(item.boutique || "Boutique")}</strong>
+              <span class="badge badge-nouvelle">${escapeHtml(item.role)}</span>
+            </div>
+            <div style="font-size:.78rem;color:var(--muted);">
+              Propriétaire : ${escapeHtml(item.owner_email || "-")}
+            </div>
+          </div>
+        `).join("");
+      } catch (err) {
+        console.warn("Erreur chargement boutiques partagées :", err.message);
+      }
+    }
+
+    async function retirerInviteBoutique(docId) {
+      if (!db || !docId) return;
+      try {
+        await db.collection("invitations_boutique").doc(docId).delete();
+        showToast("Accès invité retiré.");
+        chargerInvitesBoutique();
+      } catch (err) {
+        showToast("Erreur : " + err.message);
+      }
     }
 
     function sauvegarderLienPaiementProfil() {
@@ -830,6 +1014,8 @@
         $("dash-nom-profil").textContent = appState.profil.nom || "Mon espace";
         $("dash-badge-role").textContent = appState.profil.profil || "Membre";
         $("dash-email-tel").textContent = `${appState.profil.email || ""} • ${appState.profil.telephone || ""}`;
+        chargerInvitesBoutique();
+        chargerBoutiquesPartageesAvecMoi();
       } else {
         $("titre-boutique").textContent = "Vandooz";
         $("sous-titre-boutique").textContent = "Vendez, encaissez, prouvez";
@@ -842,6 +1028,10 @@
       btn.classList.add("spinning");
       renderBoutiques();
       renderArticlesAccueil();
+      if (appState.user) {
+        chargerInvitesBoutique();
+        chargerBoutiquesPartageesAvecMoi();
+      }
       setTimeout(() => { btn.classList.remove("spinning"); showToast("Actualisé"); }, 400);
     }
 
@@ -856,20 +1046,43 @@
       renderArticlesAccueil();
       majBadgePanier();
 
-      if (new URLSearchParams(location.search).get("admin") === "1") {
-        ouvrirConsoleAdmin();
-      }
-
       if (auth) {
         auth.onAuthStateChanged(async user => {
           appState.user = user;
-          if (user) {
-            const snap = await db.collection("utilisateurs").doc(user.uid).get();
-            appState.profil = snap.exists ? snap.data() : { nom: user.email, email: user.email, profil: "membre" };
-            if (appState.profil.profil === "admin") ouvrirConsoleAdmin();
-            else afficherVueConnectee(true);
-          } else if (new URLSearchParams(location.search).get("admin") !== "1") {
+          const btnAdminFooter = $("btn-console-admin-footer");
+          if (!user) {
+            btnAdminFooter?.classList.add("hidden");
             afficherVueConnectee(false);
+            return;
+          }
+
+          let profilData = {
+            nom: user.email,
+            email: user.email,
+            profil: "membre"
+          };
+
+          try {
+            if (db) {
+              const snap = await db.collection("utilisateurs").doc(user.uid).get();
+              if (snap.exists) {
+                profilData = Object.assign(profilData, snap.data());
+              } else {
+                await db.collection("utilisateurs").doc(user.uid).set(profilData, { merge: true });
+              }
+            }
+          } catch (err) {
+            console.warn("Lecture profil Firestore ignorée :", err.message);
+          }
+
+          appState.profil = profilData;
+          const estAdmin = String(profilData.profil || profilData.role || "").toLowerCase() === "admin";
+          btnAdminFooter?.classList.toggle("hidden", !estAdmin);
+
+          if (estAdmin && new URLSearchParams(location.search).get("admin") === "1") {
+            ouvrirConsoleAdmin();
+          } else {
+            afficherVueConnectee(true);
           }
         });
       }
