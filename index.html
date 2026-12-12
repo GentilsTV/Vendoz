@@ -476,11 +476,7 @@
       categorieActive: "Toutes",
       filtreVerifiees: false,
       panier: JSON.parse(localStorage.getItem("vandooz_panier_fb") || "[]"),
-      articles: [
-        { id: "demo-1", titre: "Création de Site Web & Application Mobile", categorie: "Services & Divers", prix: 50000, boutique: "Gentils Services", lieu: "Port-Bouët, Abidjan", verifie: true },
-        { id: "demo-2", titre: "Impression Personnalisée sur Tee-shirt", categorie: "Mode & Vêtements", prix: 5000, boutique: "Gentils Services", lieu: "Port-Bouët, Abidjan", verifie: true },
-        { id: "demo-3", titre: "Pack Identité Visuelle & Logo Pro", categorie: "Art", prix: 15000, boutique: "Gentils Services", lieu: "Abidjan", verifie: true }
-      ],
+      articles: [],
       comptes: []
     };
 
@@ -493,7 +489,7 @@
       t.textContent = msg;
       t.classList.remove("hidden");
       clearTimeout(window.__tTimer);
-      window.__tTimer = setTimeout(() => t.classList.add("hidden"), 2800);
+      window.__tTimer = setTimeout(() => t.classList.add("hidden"), 3000);
     }
 
     function ouvrirModale(id) { $(id)?.classList.remove("hidden"); }
@@ -599,25 +595,28 @@
     function renderBoutiques() {
       const map = new Map();
       appState.articles.forEach(a => {
-        const nom = a.boutique || "Gentils Services";
-        if (!map.has(nom)) map.set(nom, { nom, lieu: a.lieu || "Abidjan", verifie: a.verifie, count: 1 });
+        const nom = (a.boutique || "").trim();
+        if (!nom) return;
+        if (!map.has(nom)) map.set(nom, { nom, lieu: a.lieu || "Abidjan", verifie: Boolean(a.verifie), count: 1 });
         else map.get(nom).count++;
       });
       const list = Array.from(map.values());
       $("compteur-public-boutiques").textContent = `${list.length} boutique${list.length > 1 ? "s" : ""}`;
-      $("liste-public-boutiques").innerHTML = list.map(b => `
-        <div class="boutique-pill-card" onclick="allerSection('vitrine-marche-section')">
-          <div class="profile-head-row" style="margin-bottom:6px;">
-            <span class="shop-logo-mini-placeholder" style="width:28px;height:28px;border-radius:7px;">VZ</span>
-            <div style="min-width:0;">
-              <strong style="display:block;font-size:.82rem;">${escapeHtml(b.nom)}</strong>
-              <span style="font-size:.7rem;color:var(--muted);">${b.count} article${b.count > 1 ? "s" : ""}</span>
+      $("liste-public-boutiques").innerHTML = list.length
+        ? list.map(b => `
+            <div class="boutique-pill-card" onclick="allerSection('vitrine-marche-section')">
+              <div class="profile-head-row" style="margin-bottom:6px;">
+                <span class="shop-logo-mini-placeholder" style="width:28px;height:28px;border-radius:7px;">VZ</span>
+                <div style="min-width:0;">
+                  <strong style="display:block;font-size:.82rem;">${escapeHtml(b.nom)}</strong>
+                  <span style="font-size:.7rem;color:var(--muted);">${b.count} article${b.count > 1 ? "s" : ""}</span>
+                </div>
+              </div>
+              ${b.verifie ? `<div style="margin-bottom:4px;"><span class="verified-pill">✔ Vérifiée</span></div>` : ""}
+              <div style="font-size:.7rem;color:#475569;">📍 ${escapeHtml(b.lieu)}</div>
             </div>
-          </div>
-          ${b.verifie ? `<div style="margin-bottom:4px;"><span class="verified-pill">✔ Vérifiée</span></div>` : ""}
-          <div style="font-size:.7rem;color:#475569;">📍 ${escapeHtml(b.lieu)}</div>
-        </div>
-      `).join("");
+          `).join("")
+        : `<p style="color:var(--muted);font-size:.82rem;">Aucune boutique enregistrée pour le moment.</p>`;
     }
 
     function renderArticlesAccueil() {
@@ -625,11 +624,11 @@
       const filtered = appState.articles.filter(a => {
         if (appState.filtreVerifiees && !a.verifie) return false;
         if (appState.categorieActive !== "Toutes" && a.categorie !== appState.categorieActive) return false;
-        return !q || `${a.titre} ${a.categorie} ${a.boutique} ${a.lieu || ""}`.toLowerCase().includes(q);
+        return !q || `${a.titre} ${a.categorie} ${a.boutique || ""} ${a.lieu || ""}`.toLowerCase().includes(q);
       });
       $("compteur-vitrine-marche").textContent = `${filtered.length} article${filtered.length > 1 ? "s" : ""}`;
       const cardsHtml = !filtered.length
-        ? `<p style="color:var(--muted);font-size:.84rem;">Aucun article trouvé.</p>`
+        ? `<p style="color:var(--muted);font-size:.84rem;">Aucun article disponible pour le moment.</p>`
         : `<div class="products-grid">${filtered.map(a => `
             <div class="shop-card">
               <div class="shop-img-wrap"><div class="shop-img-placeholder">VZ</div></div>
@@ -638,7 +637,7 @@
                 <div class="shop-title">${escapeHtml(a.titre)}</div>
                 <div class="shop-seller-row">
                   <span class="shop-logo-mini-placeholder">VZ</span>
-                  <span class="shop-seller">${escapeHtml(a.boutique)}</span>
+                  <span class="shop-seller">${escapeHtml(a.boutique || "Boutique")}</span>
                   ${a.verifie ? `<span class="verified-pill">✔</span>` : ""}
                 </div>
                 <div class="shop-footer">
@@ -729,8 +728,8 @@
       const email = $("reg-email").value.trim();
       const password = $("reg-password").value;
 
-      if (!auth) {
-        showToast("Configurez vos clés Firebase dans le script pour activer l'inscription.");
+      if (!auth || !db) {
+        showToast("Ajoutez vos clés Firebase (apiKey, authDomain, projectId...) dans firebaseConfig.");
         return;
       }
       try {
@@ -756,7 +755,7 @@
       const email = $("login-email").value.trim();
       const password = $("login-password").value;
       if (!auth) {
-        showToast("Configurez vos clés Firebase dans le script pour activer la connexion.");
+        showToast("Ajoutez vos clés Firebase (apiKey, authDomain, projectId...) dans firebaseConfig.");
         return;
       }
       try {
@@ -878,11 +877,9 @@
         db.collection("articles").orderBy("created_at", "desc").onSnapshot(snap => {
           const list = [];
           snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-          if (list.length) {
-            appState.articles = list;
-            renderBoutiques();
-            renderArticlesAccueil();
-          }
+          appState.articles = list;
+          renderBoutiques();
+          renderArticlesAccueil();
         });
       }
     });
