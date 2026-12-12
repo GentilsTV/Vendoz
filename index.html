@@ -342,16 +342,27 @@
   <script>
     (function initVandoozFirebase() {
       const firebaseConfig = {
-        apiKey: "VOTRE_API_KEY",
-        authDomain: "VOTRE_PROJET.firebaseapp.com",
-        projectId: "VOTRE_PROJECT_ID",
-        storageBucket: "VOTRE_PROJET.appspot.com",
-        messagingSenderId: "VOTRE_SENDER_ID",
-        appId: "VOTRE_APP_ID"
+        apiKey: "REMPLACER_PAR_API_KEY",
+        authDomain: "REMPLACER_PAR_AUTH_DOMAIN",
+        projectId: "REMPLACER_PAR_PROJECT_ID",
+        storageBucket: "REMPLACER_PAR_STORAGE_BUCKET",
+        messagingSenderId: "REMPLACER_PAR_MESSAGING_SENDER_ID",
+        appId: "REMPLACER_PAR_APP_ID"
+      };
+
+      window.isFirebaseReady = function () {
+        return Boolean(
+          window.firebase &&
+          firebase.apps &&
+          firebase.apps.length &&
+          window.db &&
+          firebaseConfig.apiKey &&
+          !firebaseConfig.apiKey.startsWith("REMPLACER_PAR_")
+        );
       };
 
       try {
-        if (!firebase.apps.length && firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("VOTRE_")) {
+        if (!firebase.apps.length && firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("REMPLACER_PAR_")) {
           firebase.initializeApp(firebaseConfig);
           window.db = firebase.firestore();
         }
@@ -360,6 +371,7 @@
       }
     })();
   </script>
+
 </head>
 <body>
   <div id="bandeau-annonces-defilantes" class="annonce-ticker-wrap hidden">
@@ -1136,22 +1148,38 @@
   <script>
     if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 
+     function allegePourStockage(data) {
+      if (Array.isArray(data)) return data.slice(0, 60).map(allegePourStockage);
+      if (!data || typeof data !== "object") return data;
+      const copie = Object.assign({}, data);
+      for (const cle of Object.keys(copie)) {
+        const val = copie[cle];
+        if (typeof val === "string" && val.startsWith("data:image/") && val.length > 25000) {
+          copie[cle] = "";
+        } else if (Array.isArray(val) || (val && typeof val === "object")) {
+          copie[cle] = allegePourStockage(val);
+        }
+      }
+      return copie;
+    }
+
     async function enregistrerDansFirestore(collectionName, docId, data) {
-      if (!window.db) {
-        throw new Error("Firestore (window.db) n'est pas initialisé.");
+      if (!window.isFirebaseReady || !window.isFirebaseReady()) {
+        return false;
       }
       const cleanId = String(docId || Date.now()).trim();
-      const payloadClean = Object.assign({}, data);
+      const payloadClean = allegePourStockage(Object.assign({}, data));
       delete payloadClean.pin;
       await window.db.collection(collectionName).doc(cleanId).set({
         ...payloadClean,
         date_creation: payloadClean.date_creation || new Date().toISOString()
       }, { merge: true });
+      return true;
     }
     window.enregistrerDansFirestore = enregistrerDansFirestore;
 
     function ecouterCollection(collectionName, onUpdate) {
-      if (!window.db) return;
+      if (!window.isFirebaseReady || !window.isFirebaseReady()) return;
       return window.db.collection(collectionName).onSnapshot(
         (snapshot) => {
           const items = [];
@@ -1237,8 +1265,14 @@
     function loadJsonStorage(key, fallback) {
       try { const v = JSON.parse(localStorage.getItem(key) || "null"); return v ?? fallback; } catch (e) { return fallback; }
     }
-    function saveJsonStorage(key, val) {
-      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+        function saveJsonStorage(key, val) {
+      try {
+        const estCacheLourd = [CONFIG.CACHE_ACCUEIL_KEY, CONFIG.CACHE_PROS_KEY].includes(key) || String(key).startsWith(CONFIG.CACHE_VITRINE_PREFIX);
+        const aSauver = estCacheLourd ? allegePourStockage(val) : val;
+        localStorage.setItem(key, JSON.stringify(aSauver));
+      } catch (e) {
+        console.warn("Quota localStorage atteint pour", key);
+      }
     }
 
     const API = {
@@ -1333,6 +1367,21 @@
       selectValues:{loginProfil:"boutique",livEngin:"Moto",assignLivreurIdx:"",catCategorie:"Maison",editCategorie:"Maison"},
       selection:{"cat-public":"true","edit-public":"true","vente-canal":"wave","membre-role":"catalogue_only","edit-membre-role":"catalogue_only"}
     };
+
+        window.state = state;
+    window.API = API;
+
+    function sauvegarderSessionLocale(sessionType, compteObj) {
+      state.sessionType = sessionType;
+      state.compte = nettoyerObjetSession(compteObj);
+      window.state = state;
+      try {
+        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({
+          sessionType: state.sessionType,
+          compte: state.compte
+        }));
+      } catch (e) {}
+    }
 
     function basculerModeApporteur(mode) {
       const isInscription = mode === "inscription";
@@ -4389,4 +4438,4 @@
     })();
   </script>
 </body>
-</html>
+  </html>
