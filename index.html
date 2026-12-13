@@ -1870,9 +1870,27 @@
       const art = appState.articles.find(x => String(x.id) === String(id));
       if (!art) return;
       const { prixEffectif } = calculerPrixActif(art);
+      const boutiqueNom = art.boutique || "Boutique";
+      const ownerFromMap = Object.values(appState.utilisateursMap).find(
+        u => (u.nom || "").trim().toLowerCase() === boutiqueNom.trim().toLowerCase()
+      );
+      const vendeurUid = art.auteur_uid || ownerFromMap?.uid || "";
+
       const ex = appState.panier.find(x => String(x.id) === String(id));
-      if (ex) ex.qty++;
-      else appState.panier.push({ id: art.id, titre: art.titre, prix: prixEffectif, boutique: art.boutique, qty: 1 });
+      if (ex) {
+        ex.qty++;
+        if (!ex.vendeur_uid && vendeurUid) ex.vendeur_uid = vendeurUid;
+        if (!ex.boutique && boutiqueNom) ex.boutique = boutiqueNom;
+      } else {
+        appState.panier.push({
+          id: art.id,
+          titre: art.titre,
+          prix: prixEffectif,
+          boutique: boutiqueNom,
+          vendeur_uid: vendeurUid,
+          qty: 1
+        });
+      }
       localStorage.setItem("vandooz_panier_fb", JSON.stringify(appState.panier));
       majBadgePanier();
       showToast(`🛒 "${art.titre}" ajouté au panier`);
@@ -1926,16 +1944,35 @@
           showToast("Votre panier est vide.");
           return;
         }
+        const articlesEnrichis = appState.panier.map(item => {
+          const artRef = appState.articles.find(a => String(a.id) === String(item.id));
+          const bNom = item.boutique || artRef?.boutique || "Boutique";
+          const ownerFromMap = Object.values(appState.utilisateursMap).find(
+            u => (u.nom || "").trim().toLowerCase() === bNom.trim().toLowerCase()
+          );
+          return {
+            ...item,
+            boutique: bNom,
+            vendeur_uid: item.vendeur_uid || artRef?.auteur_uid || ownerFromMap?.uid || ""
+          };
+        });
+
+        const vendeursUids = [...new Set(articlesEnrichis.map(x => x.vendeur_uid).filter(Boolean))];
+        const boutiquesNoms = [...new Set(articlesEnrichis.map(x => (x.boutique || "").trim()).filter(Boolean))];
+
         const commandeData = {
           client_uid: appState.user.uid,
           client_email: appState.user.email,
           client_nom: appState.profil?.nom || appState.user.email,
           client_tel: appState.profil?.telephone || "",
-          articles: appState.panier,
+          articles: articlesEnrichis,
+          vendeurs_uids: vendeursUids,
+          boutiques: boutiquesNoms,
           montant_total: total,
           statut: "en_attente",
           created_at: new Date().toISOString()
         };
+
         if (db && appState.user) {
           await db.collection("commandes").add(commandeData);
         }
@@ -1943,12 +1980,112 @@
         localStorage.setItem("vandooz_panier_fb", "[]");
         majBadgePanier();
         fermerModale("modal-panier");
-        showToast("✅ Commande enregistrée avec votre compte !");
+        showToast("✅ Commande transmise à la boutique !");
         chargerCommandesUtilisateur();
+        chargerCommandesVendeur();
       };
 
       if (!exigerCompteConnecte("passer une commande", executerCommande)) return;
       await executerCommande();
+    }
+
+    function commandeConcerneVendeurCourant(cmd) {
+      if (!appState.user || !appState.profil) return false;
+      const myUid = appState.user.uid;
+      const myNom = (appState.profil.nom || "").trim().toLowerCase();
+      if (Array.isArray(cmd.vendeurs_uids) && cmd.vendeurs_uids.includes(myUid)) return true;
+      if (Array.isArray(cmd.articles) && cmd.articles.some(a =>
+        (a.vendeur_uid && a.vendeur_uid === myUid) ||
+        (myNom && (a.boutique || "").trim().toLowerCase() === myNom)
+      )) return true;
+      if (myNom && Array.isArray(cmd.boutiques) && cmd.boutiques.some(b => String(b || "").trim().toLowerCase() === myNom)) return true;
+      return false;
+    }
+
+    function calculerMontantVendeurDansCommande(cmd) {
+      if (!appState.profil) return Number(cmd.montant_total || 0);
+      const myUid = appState.user?.uid || "";
+      const myNom = (appState.profil.nom || "").trim().toLowerCase();
+      if (Array.isArray(cmd.articles) && cmd.articles.length) {
+        const itemsVendeur = cmd.articles.filter(a =>
+          (a.vendeur_uid && a.vendeur_uid === myUid) ||
+          (myNom && (a.boutique || "").trim().toLowerCase() === myNom)
+        );
+        if (itemsVendeur.length) {
+          return itemsVendeur.reduce((s, x) => s + Number(x.prix || 0) * Number(x.qty || 1), 0);
+        }
+      }
+      return Number(cmd.montant_total || 0);
+    }
+
+    async function mettreAJourStatutCommande(cmdId, nouveauStatut) {
+      if (!db || !cmdId) return;
+      try {
+        await db.collection("commandes").doc(cmdId).set({ statut: nouveauStatut }, { merge: true });
+        showToast(`✅ Commande marquée : ${nouveauStatut}`);
+        chargerCommandesVendeur();
+      } catch (err) {
+        showToast("Erreur mise à jour commande : " + err.message);
+      }
+    }
+
+    async function chargerCommandesVendeur() {
+      if (!db || !appState.user || estProfilAcheteur()) return;
+      try {
+        const snap = await db.collection("commandes").get();
+        const toutes = [];
+        snap.forEach(d => toutes.push({ id: d.id, ...d.data() }));
+
+        const mesCommandes = toutes
+          .filter(cmd => commandeConcerneVendeurCourant(cmd))
+          .sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
+
+        const totalEncaisse = mesCommandes
+          .filter(c => c.statut === "paye" || c.statut === "livree")
+          .reduce((s, c) => s + calculerMontantVendeurDansCommande(c), 0);
+        const enAttente = mesCommandes.filter(c => !c.statut || c.statut === "en_attente").length;
+        const livrees = mesCommandes.filter(c => c.statut === "livree").length;
+
+        $("stat-encaisse").textContent = formatFCFA(totalEncaisse);
+        $("stat-attente").textContent = String(enAttente);
+        $("stat-commandes").textContent = String(mesCommandes.length);
+        $("stat-livraisons").textContent = String(livrees);
+
+        const boxVendeur = $("liste-commandes-membre");
+        if (boxVendeur) {
+          boxVendeur.innerHTML = mesCommandes.length
+            ? mesCommandes.map(c => {
+                const montantV = calculerMontantVendeurDansCommande(c);
+                const resume = (c.articles || []).map(x => `${escapeHtml(x.titre)} ×${x.qty}`).join(", ");
+                const statutActuel = c.statut || "en_attente";
+                return `
+                  <div class="list-item">
+                    <div class="list-item-header">
+                      <strong>${formatFCFA(montantV)}</strong>
+                      <span class="badge ${statutActuel === "paye" || statutActuel === "livree" ? "badge-paye" : "badge-nouvelle"}">${escapeHtml(statutActuel)}</span>
+                    </div>
+                    <div style="font-size:.8rem;color:#111827;font-weight:600;margin-bottom:2px;">${resume || "Commande Vandooz"}</div>
+                    <div style="font-size:.75rem;color:var(--muted);">
+                      Client : ${escapeHtml(c.client_nom || c.client_email || "Acheteur")} ${c.client_tel ? `• ${escapeHtml(c.client_tel)}` : ""}
+                    </div>
+                    <div class="btn-row">
+                      ${statutActuel === "en_attente"
+                        ? `<button type="button" class="btn btn-success btn-sm" onclick="mettreAJourStatutCommande('${escapeHtml(c.id)}','paye')">✓ Confirmer paiement</button>`
+                        : ""
+                      }
+                      ${statutActuel !== "livree"
+                        ? `<button type="button" class="btn btn-outline btn-sm" onclick="mettreAJourStatutCommande('${escapeHtml(c.id)}','livree')">🛵 Marquer livrée</button>`
+                        : ""
+                      }
+                    </div>
+                  </div>
+                `;
+              }).join("")
+            : `<p style="color:var(--muted);font-size:.84rem;">Aucune commande enregistrée pour le moment.</p>`;
+        }
+      } catch (err) {
+        console.warn("Lecture commandes vendeur ignorée :", err.message);
+      }
     }
 
     async function chargerCommandesUtilisateur() {
@@ -2367,6 +2504,7 @@
         chargerCommandesUtilisateur();
 
         if (!estProfilAcheteur()) {
+          chargerCommandesVendeur();
           renderMesArticles();
           chargerInvitesBoutique();
           chargerBoutiquesPartageesAvecMoi();
@@ -2394,6 +2532,7 @@
       if (appState.user) {
         chargerCommandesUtilisateur();
         if (!estProfilAcheteur()) {
+          chargerCommandesVendeur();
           renderMesArticles();
           chargerInvitesBoutique();
           chargerBoutiquesPartageesAvecMoi();
@@ -2487,6 +2626,15 @@
           renderArticlesAccueil();
           renderMesArticles();
           if (appState.boutiqueActiveNom) ouvrirPageBoutique(appState.boutiqueActiveNom);
+        });
+
+        db.collection("commandes").onSnapshot(() => {
+          if (appState.user) {
+            chargerCommandesUtilisateur();
+            if (!estProfilAcheteur()) {
+              chargerCommandesVendeur();
+            }
+          }
         });
       }
     });
