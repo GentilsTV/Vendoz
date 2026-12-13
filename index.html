@@ -703,7 +703,7 @@
           </div>
 
           <div class="card hidden" id="bloc-commissions-apporteur">
-            <h3>🤝 Commissions Apporteurs d'Affaires (0,50 % • Max 5 ventes / produit)</h3>
+            <h3>🤝 Commissions Apporteurs d'Affaires (0,50 %)</h3>
             <div id="liste-commissions-apporteur"><p style="color:var(--muted);font-size:.84rem;">Aucune commission enregistrée pour le moment.</p></div>
           </div>
         </div>
@@ -980,7 +980,8 @@
     const WAVE_BASE_LINK = "https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/";
     const ADMIN_WHATSAPP_NUMBER = "2250768485172";
     const COMMISSION_APPORTEUR_TAUX = 0.005; // 0,50 %
-    const MAX_VENTES_COMMISSION_APPORTEUR = 5; // 5 ventes max par produit
+    const MAX_VENTE_PAR_PROFIL_PRODUIT = 1; // 1 vente par profil sur un produit
+    const MAX_VENTES_DIFFERENTES_PRODUIT = 5; // 5 ventes différentes max sur un produit
     const QUOTA_ARTICLES_SANS_ABO = 5;
     const TARIF_ADS_MIN_JOUR = 500;
 
@@ -988,7 +989,7 @@
       vendeur_mensuel: { code: "vendeur_mensuel", titre: "Abonnement Vendeur (+5 articles & mise en vedette)", montant: 3000, cycle: "/ mois", dureeJours: 30, profils: ["vendeur"] },
       livreur_mensuel: { code: "livreur_mensuel", titre: "Abonnement Livreur (Visibilité & contact clients)", montant: 3000, cycle: "/ mois", dureeJours: 30, profils: ["livreur"] },
       createur_mensuel: { code: "createur_mensuel", titre: "Abonnement Créateur de boutiques (Visibilité & contact)", montant: 2500, cycle: "/ mois", dureeJours: 30, profils: ["createur"] },
-      apporteur_trimestriel: { code: "apporteur_trimestriel", titre: "Abonnement Apporteur d'affaires (0,50% • Max 5 ventes/produit)", montant: 5000, cycle: "/ 3 mois", dureeJours: 90, profils: ["apporteur"] },
+      apporteur_trimestriel: { code: "apporteur_trimestriel", titre: "Abonnement Apporteur d'affaires (0,50%)", montant: 5000, cycle: "/ 3 mois", dureeJours: 90, profils: ["apporteur"] },
       badge_certifie: { code: "badge_certifie", titre: "Badge Profil Certifié", montant: 5000, cycle: "", dureeJours: 30, profils: ["vendeur", "livreur", "createur", "apporteur"] }
     };
 
@@ -1066,7 +1067,7 @@
       { value: "vendeur", label: "Vendeur / Boutique", icon: "🏪", sub: "Publier mon catalogue, photos et encaisser" },
       { value: "livreur", label: "Livreur", icon: "🛵", sub: "Effectuer des courses et livraisons vérifiées" },
       { value: "createur", label: "Créateur de boutiques", icon: "✨", sub: "Concevoir et animer des vitrines marchandes" },
-      { value: "apporteur", label: "Apporteur d'affaires", icon: "🤝", sub: "Recommander des produits (0,50% • max 5 ventes/produit)" }
+      { value: "apporteur", label: "Apporteur d'affaires", icon: "🤝", sub: "Recommander des produits (0,50%)" }
     ];
 
     const INVITE_ROLES_DATA = [
@@ -1160,19 +1161,43 @@
       return true;
     }
 
-    function compterVentesCommissionApporteurProduit(apporteurUid, articleId) {
-      if (!apporteurUid || !articleId) return 0;
-      const uniques = new Set();
+    // Ventes différentes totales enregistrées sur un produit
+    function compterVentesDifferentesProduit(articleId) {
+      if (!articleId) return 0;
+      const clesVentes = new Set();
       appState.commissions.forEach(c => {
-        if (String(c.apporteur_uid || "") === String(apporteurUid) && String(c.article_id || "") === String(articleId)) {
-          uniques.add(c.commande_id || c.id);
+        if (String(c.article_id || "") === String(articleId)) {
+          const cle = c.commande_id || c.client_uid || c.id;
+          if (cle) clesVentes.add(String(cle));
         }
       });
-      return uniques.size;
+      return clesVentes.size;
     }
 
-    function commissionEpuiseePourProduit(apporteurUid, articleId) {
-      return compterVentesCommissionApporteurProduit(apporteurUid, articleId) >= MAX_VENTES_COMMISSION_APPORTEUR;
+    // Nombre de ventes déjà réalisées par ce profil apporteur sur ce produit (max 1 par profil / produit)
+    function compterVentesProfilSurProduit(apporteurUid, articleId) {
+      if (!apporteurUid || !articleId) return 0;
+      const clesVentes = new Set();
+      appState.commissions.forEach(c => {
+        if (String(c.apporteur_uid || "") === String(apporteurUid) && String(c.article_id || "") === String(articleId)) {
+          const cle = c.commande_id || c.client_uid || c.id;
+          if (cle) clesVentes.add(String(cle));
+        }
+      });
+      return clesVentes.size;
+    }
+
+    // Plus de commission sur ce produit dès que 5 ventes différentes sont atteintes
+    function commissionEpuiseePourProduit(articleId) {
+      return compterVentesDifferentesProduit(articleId) >= MAX_VENTES_DIFFERENTES_PRODUIT;
+    }
+
+    // Éligibilité d'un profil apporteur à une commission sur un produit :
+    // produit < 5 ventes différentes ET profil < 1 vente sur ce produit
+    function profilApporteurEligibleCommission(apporteurUid, articleId) {
+      if (!apporteurUid || !articleId) return false;
+      if (commissionEpuiseePourProduit(articleId)) return false;
+      return compterVentesProfilSurProduit(apporteurUid, articleId) < MAX_VENTE_PAR_PROFIL_PRODUIT;
     }
 
     function construireLienWavePersonnalise(codeOffre, montantOverride = null) {
@@ -2381,8 +2406,12 @@
         return;
       }
       const uidRef = appState.user?.uid || "apporteur";
-      if (commissionEpuiseePourProduit(uidRef, articleId)) {
-        showToast("⛔ Commission épuisée (5 ventes atteintes) pour ce produit.");
+      if (commissionEpuiseePourProduit(articleId)) {
+        showToast("⛔ Commission épuisée pour ce produit.");
+        return;
+      }
+      if (compterVentesProfilSurProduit(uidRef, articleId) >= MAX_VENTE_PAR_PROFIL_PRODUIT) {
+        showToast("ℹ️ Commission déjà perçue par votre profil pour ce produit.");
         return;
       }
       const baseUrl = `${window.location.origin}${window.location.pathname}`;
@@ -2394,7 +2423,7 @@
       appState.refArticle = String(articleId);
       localStorage.setItem("vandooz_ref_apporteur", uidRef);
       localStorage.setItem("vandooz_ref_article", String(articleId));
-      showToast(`🔗 Lien apporteur (0,50% • max 5 ventes) copié pour "${titre}"`);
+      showToast(`🔗 Lien apporteur (0,50%) copié pour "${titre}"`);
     }
 
     function ouvrirModalModifierArticle(id) {
@@ -2548,8 +2577,8 @@
         const { prixNormal, prixPromo, aPromo, remise } = calculerPrixActif(a);
         const imgSrc = a.image_url || a.photo || "";
         const estProprietaire = a.auteur_uid === myUid;
-        const ventesProduit = compterVentesCommissionApporteurProduit(myUid, a.id);
-        const epuisee = ventesProduit >= MAX_VENTES_COMMISSION_APPORTEUR;
+        const epuisee = commissionEpuiseePourProduit(a.id);
+        const dejaVenduProfil = compterVentesProfilSurProduit(myUid, a.id) >= MAX_VENTE_PAR_PROFIL_PRODUIT;
 
         return `
           <div class="list-item" style="cursor:pointer;" onclick="ouvrirDetailProduit('${escapeHtml(a.id)}')">
@@ -2563,8 +2592,10 @@
                   <strong>${escapeHtml(a.titre)}</strong>
                   ${estApporteur
                     ? (epuisee
-                        ? `<span class="badge badge-epuise">Commission épuisée (${ventesProduit}/${MAX_VENTES_COMMISSION_APPORTEUR})</span>`
-                        : `<span class="badge badge-paye">0,50% • ${ventesProduit}/${MAX_VENTES_COMMISSION_APPORTEUR} ventes</span>`)
+                        ? `<span class="badge badge-epuise">Commission épuisée</span>`
+                        : (dejaVenduProfil
+                            ? `<span class="badge badge-nouvelle">Commission déjà perçue</span>`
+                            : `<span class="badge badge-paye">0,50%</span>`))
                     : (aPromo ? `<span class="badge badge-paye">Promo -${remise}%</span>` : `<span class="badge badge-nouvelle">${escapeHtml(a.categorie)}</span>`)
                   }
                 </div>
@@ -2578,7 +2609,9 @@
               ${estApporteur
                 ? (epuisee
                     ? `<span class="badge badge-epuise">Commission épuisée</span>`
-                    : `<button type="button" class="btn btn-outline btn-sm" onclick="copierLienApporteurProduit('${escapeHtml(a.id)}','${escapeHtml(a.titre)}')">🔗 Lien Apporteur (0,50%)</button>`)
+                    : (dejaVenduProfil
+                        ? `<span class="badge badge-nouvelle">1 vente / profil déjà effectuée</span>`
+                        : `<button type="button" class="btn btn-outline btn-sm" onclick="copierLienApporteurProduit('${escapeHtml(a.id)}','${escapeHtml(a.titre)}')">🔗 Lien Apporteur (0,50%)</button>`))
                 : ""
               }
               ${estProprietaire ? `
@@ -2688,8 +2721,7 @@
         const boutiquesNoms = [...new Set(articlesEnrichis.map(x => (x.boutique || "").trim()).filter(Boolean))];
         const apporteurUid = articlesEnrichis.map(x => x.apporteur_uid).find(Boolean) || appState.refApporteur || "";
         const premierArticleId = articlesEnrichis[0]?.id || appState.refArticle || "";
-        const ventesDeja = compterVentesCommissionApporteurProduit(apporteurUid, premierArticleId);
-        const eligibleCommission = Boolean(apporteurUid && premierArticleId && ventesDeja < MAX_VENTES_COMMISSION_APPORTEUR);
+        const eligibleCommission = profilApporteurEligibleCommission(apporteurUid, premierArticleId);
         const montantCommission = eligibleCommission ? Math.round(Number(total || 0) * COMMISSION_APPORTEUR_TAUX) : 0;
 
         const commandeData = {
@@ -3024,13 +3056,12 @@
       const box = $("liste-commissions-apporteur");
       if (!box || !db || !appState.user || !estProfilApporteur()) return;
       try {
-        const snap = await db.collection("commissions_apporteurs")
-          .where("apporteur_uid", "==", appState.user.uid)
-          .get();
-        const list = [];
-        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-        appState.commissions = list;
+        const snap = await db.collection("commissions_apporteurs").get();
+        const toutesComm = [];
+        snap.forEach(d => toutesComm.push({ id: d.id, ...d.data() }));
+        appState.commissions = toutesComm;
 
+        const list = toutesComm.filter(x => String(x.apporteur_uid || "") === String(appState.user.uid));
         const totalComm = list.reduce((s, x) => s + Number(x.montant_commission || 0), 0);
         const enAttente = list.filter(x => x.statut !== "validee").length;
         const validees = list.filter(x => x.statut === "validee").length;
@@ -3046,23 +3077,22 @@
         }
 
         if (!list.length) {
-          box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucune commission enregistrée (0,50 % • max 5 ventes par produit).</p>`;
+          box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucune commission enregistrée (0,50 %).</p>`;
           return;
         }
 
         box.innerHTML = list.map(item => {
-          const ventesProd = compterVentesCommissionApporteurProduit(appState.user.uid, item.article_id);
-          const epuisee = ventesProd >= MAX_VENTES_COMMISSION_APPORTEUR;
+          const epuisee = commissionEpuiseePourProduit(item.article_id);
           return `
             <div class="list-item">
               <div class="list-item-header">
                 <strong>Commission 0,50% : ${formatFCFA(item.montant_commission)}</strong>
                 ${epuisee
-                  ? `<span class="badge badge-epuise">Commission épuisée (${ventesProd}/5)</span>`
+                  ? `<span class="badge badge-epuise">Commission épuisée</span>`
                   : `<span class="badge ${item.statut === "validee" ? "badge-paye" : "badge-nouvelle"}">${escapeHtml(item.statut || "en_attente_validation")}</span>`
                 }
               </div>
-              <div style="font-size:.76rem;color:var(--muted);">Achat : ${formatFCFA(item.montant_commande)} • Produit : <code>${escapeHtml(item.article_id || "-")}</code> • Ventes : ${ventesProd}/${MAX_VENTES_COMMISSION_APPORTEUR}</div>
+              <div style="font-size:.76rem;color:var(--muted);">Achat : ${formatFCFA(item.montant_commande)} • Produit : <code>${escapeHtml(item.article_id || "-")}</code></div>
             </div>
           `;
         }).join("");
@@ -3474,7 +3504,7 @@
         else $("nav-btn-catalogue").textContent = "Catalogue";
       }
       if ($("titre-liste-catalogue-membre")) {
-        if (apporteur) $("titre-liste-catalogue-membre").textContent = "Produits Apporteur d'affaires (0,50% • Max 5 ventes / produit)";
+        if (apporteur) $("titre-liste-catalogue-membre").textContent = "Produits Apporteur d'affaires (0,50%)";
         else if (createur) $("titre-liste-catalogue-membre").textContent = "Boutiques & Articles gérés";
         else $("titre-liste-catalogue-membre").textContent = "Mes articles publiés";
       }
