@@ -16,6 +16,7 @@
   <meta property="og:image" content="https://www.vandooz.online/icon-512.png" />
   <link rel="canonical" href="https://www.vandooz.online/" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="https://www.vandooz.online/icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="https://www.vandooz.online/icon-512.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="https://www.vandooz.online/icon-192.png" />
@@ -47,6 +48,7 @@
     .topbar-left{min-width:0;flex:1}.topbar-title-wrap{min-width:0;flex:1}.topbar-actions{gap:6px;flex-shrink:0}
     .topbar-avatar{width:38px;height:38px;border-radius:12px;background:var(--primary-soft);color:var(--primary-dark);border:1px solid #dbeafe;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.78rem;overflow:hidden;flex-shrink:0}
     .topbar-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .site-brand-logo{width:20px;height:20px;border-radius:6px;object-fit:cover;display:inline-block;vertical-align:middle;flex-shrink:0;box-shadow:0 2px 6px rgba(91,76,240,.22)}
     .icon-btn{position:relative;width:36px;height:36px;border-radius:12px;border:1px solid var(--border);background:#fff;color:var(--text);display:inline-flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;cursor:pointer;flex-shrink:0;text-decoration:none;transition:all .18s}
     .icon-btn:hover{background:var(--primary-soft);border-color:var(--primary);transform:translateY(-1px)}
     .icon-btn-danger{color:var(--danger);border-color:#fecaca}
@@ -58,7 +60,8 @@
     .verified-pill{background:linear-gradient(135deg,#e0ecff,#eef4ff);border:1px solid #c7dbff;color:var(--verified-text)}
     .pending-pill{background:#fef3c7;color:#92400e}
     .expired-pill{background:#fee2e2;color:#b91c1c}
-    .topbar h1{font-size:.96rem;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .topbar h1{font-size:.96rem;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .topbar h1 span{overflow:hidden;text-overflow:ellipsis}
     .topbar small{color:var(--muted);display:block;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
     .container{max-width:1240px;margin:0 auto;padding:14px}
@@ -286,10 +289,12 @@
     .sheet-option-item.selected .sheet-check{background:var(--primary);border-color:var(--primary);color:#fff}
 
     .site-footer{margin-top:16px;margin-bottom:10px;display:flex;flex-direction:column;gap:10px}
-    .footer-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+    .footer-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-start}
     .footer-pill-btn{background:#f8fafc;border:1px solid var(--border);color:var(--text);padding:7px 12px;border-radius:999px;font-size:.76rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:all .18s}
     .footer-pill-btn:hover,.footer-pill-btn.active{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark)}
-    .footer-copy{font-size:.74rem;color:var(--muted)}
+    .footer-app-btn{background:linear-gradient(135deg,#eef2ff,#faf5ff);border:1px solid #c7d2fe;color:var(--primary-dark);padding:7px 12px;border-radius:999px;font-size:.76rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:all .18s;box-shadow:0 2px 8px rgba(91,76,240,.10)}
+    .footer-app-btn:hover{background:var(--grad);color:#fff;border-color:transparent;transform:translateY(-1px);box-shadow:0 6px 14px rgba(91,76,240,.28)}
+    .footer-copy{font-size:.74rem;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 
     .bottom-nav{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);width:calc(100% - 16px);max-width:620px;background:rgba(255,255,255,.94);border:1px solid rgba(232,234,242,.9);border-radius:22px;box-shadow:0 14px 36px rgba(17,24,39,.18);display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:5px;z-index:20}
     .bottom-nav.buyer-nav{grid-template-columns:repeat(3,1fr);max-width:440px}
@@ -309,13 +314,18 @@
 
   <header class="topbar">
     <div class="topbar-left">
-      <div class="topbar-avatar" id="topbar-avatar-boutique" onclick="fermerPageBoutique()" style="cursor:pointer;">VZ</div>
+      <div class="topbar-avatar" id="topbar-avatar-boutique" onclick="fermerPageBoutique()" style="cursor:pointer;">
+        <img src="./logo.svg" alt="Logo Vandooz" onerror="this.onerror=function(){this.onerror=null;this.src='./icon-192.png';this.onerror=function(){this.parentElement.innerHTML='<span>VZ</span>';};};" />
+      </div>
       <div class="topbar-title-wrap" style="cursor:pointer;" onclick="fermerPageBoutique()">
         <div class="brand-row">
           <span class="brand-badge">VANDOOZ</span>
           <span id="badge-role-session" class="badge badge-nouvelle hidden"></span>
         </div>
-        <h1 id="titre-boutique">Vandooz</h1>
+        <h1>
+          <img src="./logo.svg" alt="" class="site-brand-logo" id="logo-devant-nom" onerror="this.onerror=function(){this.onerror=null;this.src='./icon-192.png';this.onerror=function(){this.style.display='none';};};" />
+          <span id="titre-boutique">Vandooz</span>
+        </h1>
         <small id="sous-titre-boutique">Vendez, encaissez, prouvez</small>
       </div>
     </div>
@@ -969,10 +979,14 @@
     <footer class="site-footer">
       <div class="footer-actions">
         <a class="footer-pill-btn" href="https://wa.me/2250768485172?text=Bonjour%20Administration%20Vandooz%2C%20j%27ai%20besoin%20d%27aide." target="_blank" rel="noopener">💬 Contacter l'Administration</a>
+        <a class="footer-app-btn" href="./Vandooz.apk" download="Vandooz.apk" title="Télécharger l'application Vandooz (APK)">📱 Application Vandooz</a>
         <button type="button" class="footer-pill-btn hidden" id="btn-console-admin-footer" onclick="ouvrirConsoleAdmin()">🛡️ Console Admin</button>
         <button type="button" class="footer-pill-btn hidden" id="btn-installer-app" onclick="installerApplicationPWA()">📲 Installer l'application</button>
       </div>
-      <div class="footer-copy">Vandooz (www.vandooz.online) — Vitrine, encaissements, promotions et livreurs vérifiés.</div>
+      <div class="footer-copy">
+        <img src="./logo.svg" alt="" class="site-brand-logo" style="width:16px;height:16px;border-radius:4px;" onerror="this.onerror=function(){this.onerror=null;this.src='./icon-192.png';this.onerror=function(){this.style.display='none';};};" />
+        <span>Vandooz (www.vandooz.online) — Vitrine, encaissements, promotions et livreurs vérifiés.</span>
+      </div>
     </footer>
   </main>
 
@@ -1161,7 +1175,6 @@
       return true;
     }
 
-    // Ventes différentes totales enregistrées sur un produit
     function compterVentesDifferentesProduit(articleId) {
       if (!articleId) return 0;
       const clesVentes = new Set();
@@ -1174,7 +1187,6 @@
       return clesVentes.size;
     }
 
-    // Nombre de ventes déjà réalisées par ce profil apporteur sur ce produit (max 1 par profil / produit)
     function compterVentesProfilSurProduit(apporteurUid, articleId) {
       if (!apporteurUid || !articleId) return 0;
       const clesVentes = new Set();
@@ -1187,13 +1199,10 @@
       return clesVentes.size;
     }
 
-    // Plus de commission sur ce produit dès que 5 ventes différentes sont atteintes
     function commissionEpuiseePourProduit(articleId) {
       return compterVentesDifferentesProduit(articleId) >= MAX_VENTES_DIFFERENTES_PRODUIT;
     }
 
-    // Éligibilité d'un profil apporteur à une commission sur un produit :
-    // produit < 5 ventes différentes ET profil < 1 vente sur ce produit
     function profilApporteurEligibleCommission(apporteurUid, articleId) {
       if (!apporteurUid || !articleId) return false;
       if (commissionEpuiseePourProduit(articleId)) return false;
@@ -1598,7 +1607,7 @@
     function renderAvatarHtml(logoUrl, nom) {
       const init = escapeHtml(getInitials(nom || "VZ"));
       if (logoUrl) {
-        return `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(nom || "Boutique")}" />`;
+        return `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(nom || "Boutique")}" onerror="this.onerror=null;this.parentElement.innerHTML='<span>${init}</span>';" />`;
       }
       return `<span>${init}</span>`;
     }
@@ -1843,14 +1852,14 @@
       const topAv = $("topbar-avatar-boutique");
       if (!topAv) return;
       const nom = appState.boutiqueActiveNom || appState.profil?.nom || "Vandooz";
-      let logoUrl = "";
+      let logoUrl = "./logo.svg";
       if (appState.boutiqueActiveNom) {
         const foundB = construireCarteBoutiques(false).find(b => b.nom.toLowerCase() === appState.boutiqueActiveNom.toLowerCase());
-        logoUrl = foundB?.logo || "";
+        logoUrl = foundB?.logo || "./logo.svg";
       } else if (appState.user) {
-        logoUrl = appState.logoProfilBase64 || appState.profil?.logo || "";
+        logoUrl = appState.logoProfilBase64 || appState.profil?.logo || "./logo.svg";
       }
-      topAv.innerHTML = renderAvatarHtml(logoUrl, nom);
+      topAv.innerHTML = `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(nom)}" onerror="this.onerror=function(){this.onerror=null;this.src='./icon-192.png';this.onerror=function(){this.parentElement.innerHTML='<span>${escapeHtml(getInitials(nom))}</span>';};};" />`;
     }
 
     function handleSelectionLogoProfil(e) {
