@@ -449,7 +449,8 @@
 
       <div id="portail-vendeur" class="card">
         <h2>Espace Membre — Connexion &amp; Inscription</h2>
-        <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px;">Connectez-vous ou créez votre compte acheteur, vendeur, livreur, créateur ou apporteur.</p>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px;">Connectez-vous ou créez votre compte acheteur, vendeur, livreur, créateur ou apporteur.</p>
+        <div id="banniere-compte-requis" class="info-banner hidden"></div>
         <div class="auth-tabs">
           <button type="button" class="auth-tab-btn active" id="tab-auth-connexion" onclick="basculerOngletAuth('connexion')">Connexion</button>
           <button type="button" class="auth-tab-btn" id="tab-auth-inscription" onclick="basculerOngletAuth('inscription')">Inscription</button>
@@ -775,7 +776,7 @@
     ];
 
     const PROFILS_DATA = [
-      { value: "acheteur", label: "Acheteur / Visiteur", icon: "🛍️", sub: "Commander des produits et suivre mes livraisons" },
+      { value: "acheteur", label: "Acheteur / Visiteur", icon: "🛍️", sub: "Commander des produits et contacter les vendeurs" },
       { value: "vendeur", label: "Vendeur / Boutique", icon: "🏪", sub: "Publier mon catalogue, photos et encaisser" },
       { value: "livreur", label: "Livreur", icon: "🛵", sub: "Effectuer des courses et livraisons vérifiées" },
       { value: "createur", label: "Créateur de boutiques", icon: "✨", sub: "Concevoir et animer des vitrines marchandes" },
@@ -801,7 +802,8 @@
       photoProduitBase64: "",
       editPhotoBase64: "",
       logoProfilBase64: "",
-      selecteurActif: null
+      selecteurActif: null,
+      actionApresConnexion: null
     };
 
     const $ = id => document.getElementById(id);
@@ -825,12 +827,36 @@
       t.textContent = msg;
       t.classList.remove("hidden");
       clearTimeout(window.__tTimer);
-      window.__tTimer = setTimeout(() => t.classList.add("hidden"), 3000);
+      window.__tTimer = setTimeout(() => t.classList.add("hidden"), 3200);
     }
 
     function ouvrirModale(id) { $(id)?.classList.remove("hidden"); }
     function fermerModale(id) { $(id)?.classList.add("hidden"); }
     function allerSection(id) { $(id)?.scrollIntoView({ behavior: "smooth", block: "start" }); }
+
+    /* Garde-fou obligatoire : ouvrir un compte / se connecter avant commande ou contact vendeur */
+    function exigerCompteConnecte(raisonAction, reprendreFn = null) {
+      if (appState.user) return true;
+
+      appState.actionApresConnexion = reprendreFn;
+      fermerModale("modal-panier");
+      fermerModale("modal-detail-produit");
+      appState.boutiqueActiveNom = null;
+      $("section-page-boutique").classList.add("hidden");
+      $("espace-membre-connecte").classList.add("hidden");
+      $("espace-vandooz-admin").classList.add("hidden");
+      $("section-accueil-public").classList.remove("hidden");
+
+      const banniere = $("banniere-compte-requis");
+      if (banniere) {
+        banniere.innerHTML = `🔐 <strong>Compte obligatoire :</strong> Veuillez créer votre compte acheteur/visiteur ou vous connecter pour <strong>${escapeHtml(raisonAction || "continuer")}</strong>.`;
+        banniere.classList.remove("hidden");
+      }
+
+      allerVersAuth("inscription", "acheteur");
+      showToast(`🔐 Ouvrez votre compte pour ${raisonAction || "continuer"}`);
+      return false;
+    }
 
     /* Sélecteur déroulant professionnel (Bottom Sheet) */
     function ouvrirSelecteurPro(type) {
@@ -942,7 +968,6 @@
       reader.readAsDataURL(file);
     }
 
-    /* Compression & Aperçu photo produit */
     function handleSelectionPhotoProduit(e) {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -966,7 +991,6 @@
       $("zone-upload-photo").classList.remove("hidden");
     }
 
-    /* Photo dans la modale de modification */
     function handleSelectionPhotoModification(e) {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -989,7 +1013,6 @@
       $("edit-box-preview-photo").classList.add("hidden");
     }
 
-    /* Logo ou Photo de profil de la boutique / vendeur */
     function rafraichirApercuLogoProfil() {
       const box = $("apercu-logo-profil");
       const btnSuppr = $("btn-supprimer-logo-profil");
@@ -1256,21 +1279,32 @@
     }
 
     function contacterBoutiqueWhatsApp(nomBoutique, tel, produitTitre = "", produitPrix = "") {
-      const cleanTel = String(tel || "2250700000000").replace(/[^\d]/g, "");
-      const phone = cleanTel.length >= 8 ? cleanTel : "2250700000000";
-      const texte = produitTitre
-        ? `Bonjour ${nomBoutique}, je suis intéressé(e) par votre article "${produitTitre}" (${produitPrix}) sur Vandooz.`
-        : `Bonjour ${nomBoutique}, je vous contacte depuis votre boutique sur Vandooz.`;
-      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(texte)}`, "_blank", "noopener");
+      const executerContact = () => {
+        const cleanTel = String(tel || "2250700000000").replace(/[^\d]/g, "");
+        const phone = cleanTel.length >= 8 ? cleanTel : "2250700000000";
+        const acheteurNom = appState.profil?.nom || appState.user?.email || "Client Vandooz";
+        const texte = produitTitre
+          ? `Bonjour ${nomBoutique}, je suis ${acheteurNom} sur Vandooz. Je suis intéressé(e) par l'article "${produitTitre}" (${produitPrix}).`
+          : `Bonjour ${nomBoutique}, je suis ${acheteurNom} et je vous contacte depuis votre boutique sur Vandooz.`;
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(texte)}`, "_blank", "noopener");
+      };
+
+      if (!exigerCompteConnecte("contacter un vendeur", executerContact)) return;
+      executerContact();
     }
 
     function appelerBoutique(tel) {
-      const cleanTel = String(tel || "").trim();
-      if (!cleanTel) {
-        showToast("📞 Numéro de téléphone non renseigné par cette boutique.");
-        return;
-      }
-      window.location.href = `tel:${cleanTel}`;
+      const executerAppel = () => {
+        const cleanTel = String(tel || "").trim();
+        if (!cleanTel) {
+          showToast("📞 Numéro de téléphone non renseigné par cette boutique.");
+          return;
+        }
+        window.location.href = `tel:${cleanTel}`;
+      };
+
+      if (!exigerCompteConnecte("appeler un vendeur", executerAppel)) return;
+      executerAppel();
     }
 
     /* Ouvrir la page complète de la boutique */
@@ -1435,7 +1469,6 @@
       if ($("liste-articles-membre")) $("liste-articles-membre").innerHTML = cardsHtml;
     }
 
-    /* Ouvrir la modale détail produit */
     function ouvrirDetailProduit(id) {
       const art = appState.articles.find(x => String(x.id) === String(id) || String(x._docId) === String(id));
       if (!art) return;
@@ -1508,7 +1541,6 @@
       ouvrirModale("modal-detail-produit");
     }
 
-    /* Modifier et Supprimer un article publié */
     function ouvrirModalModifierArticle(id) {
       const art = appState.articles.find(x => String(x.id) === String(id) || String(x._docId) === String(id));
       if (!art) return;
@@ -1707,21 +1739,31 @@
     }
 
     async function validerCommandePanier(total) {
-      if (db && appState.user) {
-        await db.collection("commandes").add({
-          client_uid: appState.user.uid,
-          client_email: appState.user.email,
-          articles: appState.panier,
-          montant_total: total,
-          statut: "en_attente",
-          created_at: new Date().toISOString()
-        });
-      }
-      appState.panier = [];
-      localStorage.setItem("vandooz_panier_fb", "[]");
-      majBadgePanier();
-      fermerModale("modal-panier");
-      showToast("✅ Commande enregistrée !");
+      const executerCommande = async () => {
+        if (!appState.panier.length) {
+          showToast("Votre panier est vide.");
+          return;
+        }
+        if (db && appState.user) {
+          await db.collection("commandes").add({
+            client_uid: appState.user.uid,
+            client_email: appState.user.email,
+            client_nom: appState.profil?.nom || appState.user.email,
+            articles: appState.panier,
+            montant_total: total,
+            statut: "en_attente",
+            created_at: new Date().toISOString()
+          });
+        }
+        appState.panier = [];
+        localStorage.setItem("vandooz_panier_fb", "[]");
+        majBadgePanier();
+        fermerModale("modal-panier");
+        showToast("✅ Commande enregistrée avec votre compte !");
+      };
+
+      if (!exigerCompteConnecte("passer une commande", executerCommande)) return;
+      await executerCommande();
     }
 
     async function handleInscriptionFirebase(e) {
@@ -1749,6 +1791,7 @@
           created_at: new Date().toISOString()
         };
         await db.collection("utilisateurs").doc(cred.user.uid).set(userDoc);
+        $("banniere-compte-requis")?.classList.add("hidden");
         showToast("Compte Vandooz créé avec succès !");
       } catch (err) {
         showToast("Erreur : " + err.message);
@@ -1765,6 +1808,7 @@
       }
       try {
         await auth.signInWithEmailAndPassword(email, password);
+        $("banniere-compte-requis")?.classList.add("hidden");
         showToast("Connexion réussie !");
       } catch (err) {
         showToast("Identifiants incorrects : " + err.message);
@@ -1776,6 +1820,7 @@
       appState.user = null;
       appState.profil = null;
       appState.logoProfilBase64 = "";
+      appState.actionApresConnexion = null;
       $("btn-console-admin-footer")?.classList.add("hidden");
       afficherVueConnectee(false);
       showToast("Déconnecté");
@@ -2007,6 +2052,7 @@
       $("btn-deconnexion").classList.toggle("hidden", !estConnecte);
 
       if (estConnecte && appState.profil) {
+        $("banniere-compte-requis")?.classList.add("hidden");
         $("titre-boutique").textContent = appState.profil.nom || "Vandooz";
         $("sous-titre-boutique").textContent = appState.profil.email || "";
         const badge = $("badge-role-session");
@@ -2024,6 +2070,12 @@
         renderMesArticles();
         chargerInvitesBoutique();
         chargerBoutiquesPartageesAvecMoi();
+
+        if (typeof appState.actionApresConnexion === "function") {
+          const fn = appState.actionApresConnexion;
+          appState.actionApresConnexion = null;
+          setTimeout(() => fn(), 250);
+        }
       } else {
         $("titre-boutique").textContent = "Vandooz";
         $("sous-titre-boutique").textContent = "Vendez, encaissez, prouvez";
@@ -2070,7 +2122,7 @@
           let profilData = {
             nom: user.email,
             email: user.email,
-            profil: "membre",
+            profil: "acheteur",
             logo: ""
           };
 
