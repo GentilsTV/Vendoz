@@ -45,6 +45,8 @@
     .topbar{background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid rgba(232,234,242,.8);box-shadow:0 4px 24px rgba(17,24,39,.04);padding:10px 14px;position:sticky;top:0;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:58px}
     .topbar-left,.topbar-actions{display:flex;align-items:center;gap:8px}
     .topbar-left{min-width:0;flex:1}.topbar-title-wrap{min-width:0;flex:1}.topbar-actions{gap:6px;flex-shrink:0}
+    .topbar-avatar{width:38px;height:38px;border-radius:12px;background:var(--primary-soft);color:var(--primary-dark);border:1px solid #dbeafe;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.78rem;overflow:hidden;flex-shrink:0}
+    .topbar-avatar img{width:100%;height:100%;object-fit:cover;display:block}
     .icon-btn{position:relative;width:36px;height:36px;border-radius:12px;border:1px solid var(--border);background:#fff;color:var(--text);display:inline-flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;cursor:pointer;flex-shrink:0;text-decoration:none;transition:all .18s}
     .icon-btn:hover{background:var(--primary-soft);border-color:var(--primary);transform:translateY(-1px)}
     .icon-btn-danger{color:var(--danger);border-color:#fecaca}
@@ -52,7 +54,7 @@
 
     .brand-row{display:flex;align-items:center;gap:5px;margin-bottom:1px;flex-wrap:wrap}
     .brand-badge{background:var(--grad);color:#fff;font-weight:800;font-size:.6rem;letter-spacing:.12em;padding:2px 7px;border-radius:999px;box-shadow:0 2px 8px rgba(91,76,240,.35)}
-    .verified-pill,.pending-pill,.expired-pill{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-size:.62rem;padding:2px 6px;border-radius:999px;white-space:nowrap}
+    .verified-pill,.pending-pill,.expired-pill{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-size:.66rem;padding:3px 8px;border-radius:999px;white-space:nowrap}
     .verified-pill{background:linear-gradient(135deg,#e0ecff,#eef4ff);border:1px solid #c7dbff;color:var(--verified-text)}
     .pending-pill{background:#fef3c7;color:#92400e}
     .expired-pill{background:#fee2e2;color:#b91c1c}
@@ -75,8 +77,11 @@
 
     .boutiques-strip,.categories-strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
     .categories-strip{gap:6px;margin-bottom:10px}
-    .boutique-pill-card{min-width:205px;max-width:235px;flex-shrink:0;background:#fff;border:1px solid var(--border);border-radius:16px;padding:10px;cursor:pointer;transition:border-color .15s,transform .12s}
-    .boutique-pill-card:hover{border-color:var(--primary);transform:translateY(-1px)}
+    .boutique-pill-card{min-width:215px;max-width:245px;flex-shrink:0;background:#fff;border:1px solid var(--border);border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:border-color .15s,transform .12s,box-shadow .15s}
+    .boutique-pill-card:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:0 8px 20px rgba(91,76,240,.12)}
+    .btn-voir-boutique{width:100%;padding:8px 10px;border-radius:10px;border:1px solid #c7d2fe;background:var(--primary-soft);color:var(--primary-dark);font-size:.76rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:all .16s}
+    .btn-voir-boutique:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+
     .cat-pill{padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:.76rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .18s}
     .cat-pill:hover{border-color:var(--primary);color:var(--primary-dark)}
     .cat-pill.active{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(91,76,240,.3)}
@@ -97,14 +102,48 @@
     .shop-card-body{padding:9px;display:flex;flex-direction:column;gap:5px;flex:1}
     .shop-cat-tag{font-size:.6rem;font-weight:700;color:var(--primary-dark);background:var(--primary-soft);padding:2px 6px;border-radius:6px;align-self:flex-start}
     .shop-title{font-size:.78rem;font-weight:700;color:var(--text);line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-    .shop-seller-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+    .shop-seller-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
     .shop-seller{font-size:.66rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-    .shop-logo-mini-placeholder{width:18px;height:18px;border-radius:5px;background:var(--primary-soft);color:var(--primary-dark);font-size:.55rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+    .shop-logo-mini{width:18px;height:18px;border-radius:5px;background:var(--primary-soft);color:var(--primary-dark);font-size:.55rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+    .shop-logo-mini img{width:100%;height:100%;object-fit:cover;display:block}
     .shop-footer{margin-top:auto;padding-top:4px;display:flex;flex-direction:column;gap:5px}
     .shop-price-wrap{display:flex;flex-direction:column;gap:1px}
     .shop-price{font-size:.88rem;font-weight:800;color:var(--accent-dark)}
     .shop-old-price{font-size:.7rem;color:var(--muted);text-decoration:line-through;font-weight:600}
-    .shop-link-btn{width:100%;padding:7px 8px;border-radius:10px;border:none;background:var(--primary-soft);color:var(--primary-dark);font-size:.72rem;font-weight:700;text-align:center;cursor:pointer}
+    .shop-link-btn{width:100%;padding:7px 8px;border-radius:10px;border:none;background:var(--primary-soft);color:var(--primary-dark);font-size:.72rem;font-weight:700;text-align:center;cursor:pointer;transition:all .15s}
+    .shop-link-btn:hover{background:var(--primary);color:#fff}
+
+    /* Vue Boutique Complète */
+    .boutique-banner-box{position:relative;width:100%;min-height:190px;border-radius:16px;background:linear-gradient(135deg,#f8fafc,#eef2ff);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:14px}
+    .boutique-banner-logo{width:132px;height:132px;border-radius:24px;background:#fff;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 25px rgba(15,23,42,.08);text-align:center;padding:6px;overflow:hidden}
+    .boutique-banner-logo img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block}
+    .boutique-banner-cta{position:absolute;bottom:12px;right:12px;background:var(--primary);color:#fff;border:none;border-radius:12px;padding:9px 14px;font-size:.78rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 6px 18px rgba(91,76,240,.35)}
+    .boutique-banner-cta:hover{background:var(--primary-dark)}
+    .votes-row{display:flex;align-items:center;gap:8px;margin:10px 0 14px}
+    .vote-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;border:1px solid var(--border);background:#f8fafc;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .15s}
+    .vote-pill:hover{border-color:var(--primary);background:var(--primary-soft)}
+    .vote-pill.like{border-color:#bbf7d0;background:#f0fdf4;color:#15803d}
+    .boutique-actions-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:10px}
+    .btn-whatsapp-solid{background:var(--whatsapp);color:#fff;border:none;border-radius:12px;padding:12px 14px;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 6px 16px rgba(22,163,74,.25)}
+    .btn-whatsapp-solid:hover{filter:brightness(1.05)}
+    .btn-call-outline{background:#fff;color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+    .btn-call-outline:hover{border-color:var(--primary);color:var(--primary-dark)}
+
+    /* Modale Détail Produit */
+    .product-modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+    .product-modal-cat{background:var(--primary-soft);color:var(--primary-dark);font-size:.72rem;font-weight:700;padding:5px 11px;border-radius:999px}
+    .product-modal-close{width:34px;height:34px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:1.1rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+    .product-modal-img-box{width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#f1f5f9;margin-bottom:14px;border:1px solid var(--border)}
+    .product-modal-img-box img{width:100%;height:100%;object-fit:cover;display:block}
+    .product-modal-title{font-size:1.25rem;font-weight:800;color:var(--text);margin-bottom:4px;letter-spacing:-.02em}
+    .product-modal-price{font-size:1.35rem;font-weight:800;color:var(--primary);margin-bottom:8px}
+    .stock-badge{display:inline-flex;align-items:center;gap:4px;background:var(--success-soft);color:var(--success);font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+    .product-modal-desc{font-size:.86rem;color:#4b5563;line-height:1.5;margin-bottom:14px}
+    .product-seller-card{border:1px solid var(--border);border-radius:16px;padding:12px;background:#fafbff;margin-bottom:14px}
+    .product-seller-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+    .product-seller-avatar{width:46px;height:46px;border-radius:999px;background:var(--primary-soft);color:var(--primary-dark);font-weight:800;font-size:.88rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;border:1px solid var(--border)}
+    .product-seller-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .product-modal-bottom-actions{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
 
     .card,.site-footer{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:15px;margin-bottom:12px;box-shadow:var(--shadow)}
     .card.highlight-auth{border-color:var(--primary);box-shadow:0 0 0 3px rgba(91,76,240,.14),var(--shadow)}
@@ -133,7 +172,6 @@
     textarea{min-height:70px;resize:vertical}
     input:focus,textarea:focus,.search-input:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(91,76,240,.12)}
 
-    /* Bouton déclencheur du menu déroulant pro */
     .pro-select-trigger{
       width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:#fafbff;
       color:var(--text);font-size:.88rem;font-weight:600;font-family:inherit;cursor:pointer;
@@ -143,7 +181,6 @@
     .pro-select-trigger .sel-left{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .pro-select-trigger .sel-chevron{width:24px;height:24px;border-radius:8px;background:var(--primary-soft);color:var(--primary-dark);display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0}
 
-    /* Zone d'upload photo produit */
     .upload-dropzone{
       border:1.5px dashed #c7d2fe;border-radius:14px;background:#f8faff;padding:12px;
       display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer;transition:all .18s;
@@ -153,11 +190,16 @@
     .upload-preview-box img{width:100%;height:100%;object-fit:cover;display:block}
     .upload-remove-btn{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:999px;border:none;background:rgba(17,24,39,.78);color:#fff;font-weight:800;cursor:pointer}
 
+    .logo-profile-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px;border:1px dashed #c7d2fe;border-radius:14px;background:#f8faff}
+    .logo-profile-circle{width:76px;height:76px;border-radius:20px;border:1px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:var(--primary-dark);overflow:hidden;position:relative;flex-shrink:0}
+    .logo-profile-circle img{width:100%;height:100%;object-fit:cover;display:block}
+
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:11px 14px;border:none;border-radius:12px;font-size:.86rem;font-weight:700;font-family:inherit;cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .18s,filter .18s}
     .btn:hover{filter:brightness(1.05)}.btn:active{transform:scale(.98)}
     .btn-primary{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(91,76,240,.28)}
     .btn-success{background:linear-gradient(135deg,#059669,#10b981);color:#fff;box-shadow:0 6px 16px rgba(5,150,105,.25)}
     .btn-danger-outline{background:transparent;border:1px solid #fecaca;color:var(--danger)}
+    .btn-danger-outline:hover{background:#fef2f2}
     .btn-outline{background:#fff;border:1px solid var(--border);color:var(--text)}
     .btn-outline:hover{border-color:var(--primary);color:var(--primary-dark)}
     .btn-sm{padding:8px 12px;font-size:.8rem;width:auto;border-radius:10px}
@@ -172,9 +214,8 @@
     .badge-nouvelle{background:var(--primary-soft);color:var(--primary-dark)}
 
     .modal-backdrop{position:fixed;inset:0;background:rgba(17,24,39,.55);backdrop-filter:blur(4px);z-index:55;display:flex;align-items:center;justify-content:center;padding:14px}
-    .modal-box{width:100%;max-width:500px;max-height:88vh;overflow-y:auto;background:#fff;border-radius:22px;padding:16px;box-shadow:0 20px 45px rgba(15,23,42,.25);animation:vzPop .22s ease both}
+    .modal-box{width:100%;max-width:500px;max-height:90vh;overflow-y:auto;background:#fff;border-radius:22px;padding:16px;box-shadow:0 20px 45px rgba(15,23,42,.25);animation:vzPop .22s ease both}
 
-    /* Bottom sheet pro pour les menus déroulants */
     .sheet-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);z-index:75;display:flex;align-items:flex-end;justify-content:center}
     @media(min-width:600px){.sheet-backdrop{align-items:center;padding:16px}}
     .sheet-box{
@@ -221,7 +262,8 @@
 
   <header class="topbar">
     <div class="topbar-left">
-      <div class="topbar-title-wrap">
+      <div class="topbar-avatar" id="topbar-avatar-boutique" onclick="fermerPageBoutique()" style="cursor:pointer;">VZ</div>
+      <div class="topbar-title-wrap" style="cursor:pointer;" onclick="fermerPageBoutique()">
         <div class="brand-row">
           <span class="brand-badge">VANDOOZ</span>
           <span id="badge-role-session" class="badge badge-nouvelle hidden"></span>
@@ -256,6 +298,79 @@
     </div>
   </div>
 
+  <!-- Modale Modifier un Article -->
+  <div id="modal-modifier-article" class="modal-backdrop hidden" onclick="if(event.target===this) fermerModale('modal-modifier-article')">
+    <div class="modal-box">
+      <div class="list-item-header" style="margin-bottom:10px;">
+        <h3>✏️ Modifier l'article</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="fermerModale('modal-modifier-article')">×</button>
+      </div>
+      <form id="form-modifier-article" onsubmit="handleSauvegarderModificationArticle(event)">
+        <input type="hidden" id="edit-art-id" />
+        <input type="hidden" id="edit-art-firestore-id" />
+
+        <div class="form-group">
+          <label>Photo du produit</label>
+          <input type="file" id="edit-art-photo-file" accept="image/*" class="hidden" onchange="handleSelectionPhotoModification(event)" />
+          <div id="edit-zone-upload-photo" class="upload-dropzone" onclick="$('edit-art-photo-file').click()">
+            <span style="font-size:1.3rem;">📸</span>
+            <strong style="font-size:.82rem;color:var(--primary-dark);">Changer la photo du produit</strong>
+          </div>
+          <div id="edit-box-preview-photo" class="upload-preview-box hidden" style="margin-top:8px;">
+            <img id="edit-img-preview-photo" alt="Aperçu modification" />
+            <button type="button" class="upload-remove-btn" title="Supprimer la photo" onclick="supprimerPhotoModification()">×</button>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Titre de l'article *</label>
+            <input type="text" id="edit-art-titre" required />
+          </div>
+          <div class="form-group">
+            <label>Catégorie *</label>
+            <input type="hidden" id="edit-art-categorie" value="Mode & Vêtements" />
+            <button type="button" class="pro-select-trigger" id="trigger-edit-art-categorie" onclick="ouvrirSelecteurPro('edit_categorie')">
+              <span class="sel-left"><span id="label-edit-art-categorie">👕 Mode &amp; Vêtements</span></span>
+              <span class="sel-chevron">▾</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Prix normal (FCFA) *</label>
+            <input type="number" id="edit-art-prix" min="0" required />
+          </div>
+          <div class="form-group">
+            <label>Prix promo (FCFA) — facultatif</label>
+            <input type="number" id="edit-art-prix-promo" min="0" placeholder="Ex. 2500" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Lieu / Commune</label>
+          <input type="text" id="edit-art-lieu" placeholder="Ex. Yopougon / Port-Bouët" />
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="edit-art-desc" placeholder="Décrivez votre produit ou service..."></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary" id="btn-enregistrer-modif-article">💾 Enregistrer les modifications</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale Détail Produit -->
+  <div id="modal-detail-produit" class="modal-backdrop hidden" onclick="if(event.target===this) fermerModale('modal-detail-produit')">
+    <div class="modal-box" id="contenu-detail-produit"></div>
+  </div>
+
+  <!-- Modale Panier -->
   <div id="modal-panier" class="modal-backdrop hidden" onclick="if(event.target===this) fermerModale('modal-panier')">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:10px;">
@@ -267,6 +382,7 @@
     </div>
   </div>
 
+  <!-- Modale Notifications -->
   <div id="modal-notifications" class="modal-backdrop hidden" onclick="if(event.target===this) fermerModale('modal-notifications')">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:10px;">
@@ -277,6 +393,7 @@
     </div>
   </div>
 
+  <!-- Modale Aide iOS -->
   <div id="modal-aide-ios" class="modal-backdrop hidden" onclick="if(event.target===this) fermerModale('modal-aide-ios')">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:10px;">
@@ -296,6 +413,7 @@
   </div>
 
   <main class="container">
+    <!-- SECTION 1 : ACCUEIL PUBLIC -->
     <section id="section-accueil-public">
       <div class="hero">
         <h2>Vendez, encaissez, faites-vous livrer.</h2>
@@ -383,6 +501,12 @@
       </div>
     </section>
 
+    <!-- SECTION 2 : PAGE BOUTIQUE DÉDIÉE -->
+    <section id="section-page-boutique" class="hidden">
+      <div id="contenu-page-boutique"></div>
+    </section>
+
+    <!-- SECTION 3 : ESPACE MEMBRE CONNECTÉ -->
     <section id="espace-membre-connecte" class="hidden">
       <div class="stats-grid">
         <div class="stat-box"><div class="label">Total encaissé</div><div class="value" id="stat-encaisse">0 FCFA</div></div>
@@ -400,6 +524,7 @@
           <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px;" id="dash-email-tel"></p>
           <div class="btn-row">
             <button type="button" class="btn btn-primary btn-sm" onclick="basculerTabMembre('tab-membre-catalogue')">+ Publier un article</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="voirMaBoutiqueConnectee()">🏪 Voir ma boutique</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="basculerTabMembre('tab-membre-invites')">👥 Gérer les invités</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="basculerTabMembre('tab-membre-vitrine')">🛍️ Voir le marché</button>
           </div>
@@ -457,7 +582,7 @@
 
             <div class="form-group">
               <label>Lieu / Commune</label>
-              <input type="text" id="art-lieu" placeholder="Ex. Abidjan — Yopougon / Port-Bouët" />
+              <input type="text" id="art-lieu" placeholder="Ex. Port-Bouët Gonzagueville 2 poteaux" />
             </div>
 
             <div class="form-group">
@@ -534,11 +659,40 @@
       <div id="tab-membre-profil" class="membre-tab hidden">
         <div class="card">
           <h3>Mon profil &amp; Lien Wave / Mobile Money</h3>
+
+          <div class="form-group">
+            <label>Logo ou photo de profil de la boutique</label>
+            <input type="file" id="profil-logo-file" accept="image/*" class="hidden" onchange="handleSelectionLogoProfil(event)" />
+            <div class="logo-profile-row">
+              <div class="logo-profile-circle" id="apercu-logo-profil">VZ</div>
+              <div style="flex:1;min-width:180px;">
+                <div style="font-size:.82rem;font-weight:700;color:var(--text);margin-bottom:3px;">Photo ou logo visible sur votre boutique</div>
+                <div style="font-size:.73rem;color:var(--muted);margin-bottom:8px;">Affiché dans la barre supérieure, sur votre fiche boutique et vos articles.</div>
+                <div class="btn-row" style="margin-top:0;">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="$('profil-logo-file').click()">🖼️ Choisir un logo / photo</button>
+                  <button type="button" class="btn btn-danger-outline btn-sm hidden" id="btn-supprimer-logo-profil" onclick="supprimerLogoProfil()">Supprimer</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Nom de ma boutique</label>
+            <input type="text" id="profil-nom-boutique" placeholder="Ex. Gentils Services" />
+          </div>
+          <div class="form-group">
+            <label>Téléphone / WhatsApp de la boutique</label>
+            <input type="tel" id="profil-tel-boutique" placeholder="+225 07 00 00 00 00" />
+          </div>
+          <div class="form-group">
+            <label>Adresse / Commune de la boutique</label>
+            <input type="text" id="profil-lieu-boutique" placeholder="Ex. Port-Bouët Gonzagueville 2 poteaux" />
+          </div>
           <div class="form-group">
             <label>Lien d'encaissement Wave / Mobile Money</label>
             <input type="url" id="profil-lien-wave" placeholder="https://pay.wave.com/m/..." />
           </div>
-          <button type="button" class="btn btn-success btn-sm" onclick="sauvegarderLienPaiementProfil()">💾 Enregistrer le lien</button>
+          <button type="button" class="btn btn-success btn-sm" id="btn-sauvegarder-profil" onclick="sauvegarderLienPaiementProfil()">💾 Enregistrer mes informations</button>
         </div>
       </div>
 
@@ -551,6 +705,7 @@
       </nav>
     </section>
 
+    <!-- SECTION 4 : CONSOLE ADMIN -->
     <section id="espace-vandooz-admin" class="hidden">
       <div class="card">
         <div class="section-header-row">
@@ -640,13 +795,30 @@
       filtreVerifiees: false,
       panier: JSON.parse(localStorage.getItem("vandooz_panier_fb") || "[]"),
       articles: [],
+      utilisateursMap: {},
+      votesBoutiques: JSON.parse(localStorage.getItem("vandooz_votes_boutiques") || "{}"),
+      boutiqueActiveNom: null,
       photoProduitBase64: "",
+      editPhotoBase64: "",
+      logoProfilBase64: "",
       selecteurActif: null
     };
 
     const $ = id => document.getElementById(id);
     const escapeHtml = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const formatFCFA = n => `${Number(n || 0).toLocaleString("fr-FR")} FCFA`;
+    const getInitials = name => {
+      const words = String(name || "VZ").trim().split(/\s+/).filter(Boolean);
+      return words.length >= 2 ? (words[0][0] + words[1][0]).toUpperCase() : (words[0] || "VZ").slice(0, 2).toUpperCase();
+    };
+
+    function renderAvatarHtml(logoUrl, nom) {
+      const init = escapeHtml(getInitials(nom || "VZ"));
+      if (logoUrl) {
+        return `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(nom || "Boutique")}" />`;
+      }
+      return `<span>${init}</span>`;
+    }
 
     function showToast(msg) {
       const t = $("toast");
@@ -667,7 +839,7 @@
       const searchInp = $("sheet-search-input");
       searchInp.value = "";
 
-      if (type === "categorie") {
+      if (type === "categorie" || type === "edit_categorie") {
         $("sheet-selecteur-titre").textContent = "Choisir une catégorie";
         searchWrap.classList.remove("hidden");
       } else if (type === "profil") {
@@ -696,6 +868,9 @@
       if (type === "categorie") {
         items = CATEGORIES_DATA;
         currentVal = $("art-categorie").value;
+      } else if (type === "edit_categorie") {
+        items = CATEGORIES_DATA;
+        currentVal = $("edit-art-categorie").value;
       } else if (type === "profil") {
         items = PROFILS_DATA;
         currentVal = $("reg-profil").value;
@@ -728,6 +903,10 @@
         const found = CATEGORIES_DATA.find(x => x.value === val);
         $("art-categorie").value = val;
         if (found) $("label-art-categorie").textContent = `${found.icon} ${found.label}`;
+      } else if (type === "edit_categorie") {
+        const found = CATEGORIES_DATA.find(x => x.value === val);
+        $("edit-art-categorie").value = val;
+        if (found) $("label-edit-art-categorie").textContent = `${found.icon} ${found.label}`;
       } else if (type === "profil") {
         const found = PROFILS_DATA.find(x => x.value === val);
         $("reg-profil").value = val;
@@ -741,20 +920,11 @@
       fermerSelecteurPro();
     }
 
-    /* Compression & Aperçu photo produit */
-    function handleSelectionPhotoProduit(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      if (!file.type.startsWith("image/")) {
-        showToast("Veuillez sélectionner un fichier image valide.");
-        return;
-      }
-
+    function compresserImageVersDataUrl(file, maxDim, quality, callback) {
       const reader = new FileReader();
       reader.onload = ev => {
         const img = new Image();
         img.onload = () => {
-          const maxDim = 800;
           let w = img.width, h = img.height;
           if (w > maxDim || h > maxDim) {
             if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
@@ -765,17 +935,28 @@
           canvas.height = h;
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, w, h);
-
-          const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
-          appState.photoProduitBase64 = compressedDataUrl;
-          $("img-preview-photo").src = compressedDataUrl;
-          $("zone-upload-photo").classList.add("hidden");
-          $("box-preview-photo").classList.remove("hidden");
-          showToast("✅ Photo prête à être publiée !");
+          callback(canvas.toDataURL("image/jpeg", quality));
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
+    }
+
+    /* Compression & Aperçu photo produit */
+    function handleSelectionPhotoProduit(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        showToast("Veuillez sélectionner un fichier image valide.");
+        return;
+      }
+      compresserImageVersDataUrl(file, 800, 0.78, compressedDataUrl => {
+        appState.photoProduitBase64 = compressedDataUrl;
+        $("img-preview-photo").src = compressedDataUrl;
+        $("zone-upload-photo").classList.add("hidden");
+        $("box-preview-photo").classList.remove("hidden");
+        showToast("✅ Photo prête à être publiée !");
+      });
     }
 
     function supprimerPhotoProduit() {
@@ -783,6 +964,80 @@
       if ($("art-photo-file")) $("art-photo-file").value = "";
       $("box-preview-photo").classList.add("hidden");
       $("zone-upload-photo").classList.remove("hidden");
+    }
+
+    /* Photo dans la modale de modification */
+    function handleSelectionPhotoModification(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        showToast("Veuillez sélectionner une image valide.");
+        return;
+      }
+      compresserImageVersDataUrl(file, 800, 0.78, compressedDataUrl => {
+        appState.editPhotoBase64 = compressedDataUrl;
+        $("edit-img-preview-photo").src = compressedDataUrl;
+        $("edit-box-preview-photo").classList.remove("hidden");
+        showToast("✅ Nouvelle photo chargée");
+      });
+    }
+
+    function supprimerPhotoModification() {
+      appState.editPhotoBase64 = "";
+      if ($("edit-art-photo-file")) $("edit-art-photo-file").value = "";
+      $("edit-img-preview-photo").src = "";
+      $("edit-box-preview-photo").classList.add("hidden");
+    }
+
+    /* Logo ou Photo de profil de la boutique / vendeur */
+    function rafraichirApercuLogoProfil() {
+      const box = $("apercu-logo-profil");
+      const btnSuppr = $("btn-supprimer-logo-profil");
+      const nom = ($("profil-nom-boutique")?.value || appState.profil?.nom || "VZ").trim();
+      if (!box) return;
+      if (appState.logoProfilBase64) {
+        box.innerHTML = `<img src="${escapeHtml(appState.logoProfilBase64)}" alt="${escapeHtml(nom)}" />`;
+        btnSuppr?.classList.remove("hidden");
+      } else {
+        box.innerHTML = `<span>${escapeHtml(getInitials(nom))}</span>`;
+        btnSuppr?.classList.add("hidden");
+      }
+      majTopbarAvatar();
+    }
+
+    function majTopbarAvatar() {
+      const topAv = $("topbar-avatar-boutique");
+      if (!topAv) return;
+      const nom = appState.boutiqueActiveNom || appState.profil?.nom || "Vandooz";
+      let logoUrl = "";
+      if (appState.boutiqueActiveNom) {
+        const foundB = construireCarteBoutiques().find(b => b.nom.toLowerCase() === appState.boutiqueActiveNom.toLowerCase());
+        logoUrl = foundB?.logo || "";
+      } else if (appState.user) {
+        logoUrl = appState.logoProfilBase64 || appState.profil?.logo || "";
+      }
+      topAv.innerHTML = renderAvatarHtml(logoUrl, nom);
+    }
+
+    function handleSelectionLogoProfil(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        showToast("Veuillez sélectionner une image (JPG, PNG, WebP).");
+        return;
+      }
+      compresserImageVersDataUrl(file, 420, 0.78, compressedDataUrl => {
+        appState.logoProfilBase64 = compressedDataUrl;
+        rafraichirApercuLogoProfil();
+        showToast("✅ Logo / photo de profil sélectionné(e) ! Pensez à enregistrer.");
+      });
+    }
+
+    function supprimerLogoProfil() {
+      appState.logoProfilBase64 = "";
+      if ($("profil-logo-file")) $("profil-logo-file").value = "";
+      rafraichirApercuLogoProfil();
+      showToast("Logo / photo de profil retiré(e)");
     }
 
     let deferredPromptPWA = null;
@@ -831,6 +1086,7 @@
     }
 
     function allerVersAuth(tab, profilDefault) {
+      fermerPageBoutique();
       basculerOngletAuth(tab);
       if (profilDefault) {
         const found = PROFILS_DATA.find(x => x.value === profilDefault);
@@ -845,6 +1101,8 @@
     }
 
     function basculerTabMembre(tabId, btnEl) {
+      $("section-page-boutique").classList.add("hidden");
+      $("espace-membre-connecte").classList.remove("hidden");
       document.querySelectorAll(".membre-tab").forEach(el => el.classList.add("hidden"));
       $(tabId)?.classList.remove("hidden");
       document.querySelectorAll(".bottom-nav .nav-btn").forEach(b => b.classList.remove("active"));
@@ -856,6 +1114,9 @@
       }
       if (tabId === "tab-membre-catalogue") {
         renderMesArticles();
+      }
+      if (tabId === "tab-membre-profil") {
+        rafraichirApercuLogoProfil();
       }
     }
 
@@ -889,33 +1150,230 @@
       appState.filtreVerifiees = !appState.filtreVerifiees;
       $("btn-filtre-verifiees").classList.toggle("active", appState.filtreVerifiees);
       renderArticlesAccueil();
+      showToast(appState.filtreVerifiees ? "✔ Filtre boutiques vérifiées activé" : "Toutes les boutiques affichées");
     }
 
-    function renderBoutiques() {
+    function getLogoBoutique(nomBoutique, uid = "", articleLogo = "") {
+      if (articleLogo) return articleLogo;
+      if (uid && appState.utilisateursMap[uid]?.logo) return appState.utilisateursMap[uid].logo;
+      const found = Object.values(appState.utilisateursMap).find(u => (u.nom || "").trim().toLowerCase() === String(nomBoutique || "").trim().toLowerCase() && u.logo);
+      return found?.logo || "";
+    }
+
+    function construireCarteBoutiques() {
       const map = new Map();
+      Object.values(appState.utilisateursMap).forEach(u => {
+        const nom = (u.nom || "").trim();
+        if (!nom) return;
+        if (u.profil === "vendeur" || u.profil === "createur" || u.profil === "admin") {
+          map.set(nom.toLowerCase(), {
+            nom,
+            uid: u.uid || "",
+            lieu: u.lieu || "Abidjan",
+            telephone: u.telephone || "",
+            verifie: Boolean(u.verifie),
+            logo: u.logo || "",
+            articles: []
+          });
+        }
+      });
+
       appState.articles.forEach(a => {
         const nom = (a.boutique || "").trim();
         if (!nom) return;
-        if (!map.has(nom)) map.set(nom, { nom, lieu: a.lieu || "Abidjan", verifie: Boolean(a.verifie), count: 1 });
-        else map.get(nom).count++;
+        const key = nom.toLowerCase();
+        const ownerInfo = a.auteur_uid ? appState.utilisateursMap[a.auteur_uid] : null;
+        const logoResolve = ownerInfo?.logo || a.logo_boutique || "";
+        if (!map.has(key)) {
+          map.set(key, {
+            nom,
+            uid: a.auteur_uid || "",
+            lieu: a.lieu || ownerInfo?.lieu || "Abidjan",
+            telephone: a.telephone || ownerInfo?.telephone || "",
+            verifie: Boolean(a.verifie || ownerInfo?.verifie),
+            logo: logoResolve,
+            articles: [a]
+          });
+        } else {
+          const entry = map.get(key);
+          entry.articles.push(a);
+          if (a.lieu && entry.lieu === "Abidjan") entry.lieu = a.lieu;
+          if (a.verifie) entry.verifie = true;
+          if (a.telephone && !entry.telephone) entry.telephone = a.telephone;
+          if (logoResolve && !entry.logo) entry.logo = logoResolve;
+        }
       });
-      const list = Array.from(map.values());
+
+      return Array.from(map.values());
+    }
+
+    function renderBoutiques() {
+      const list = construireCarteBoutiques();
       $("compteur-public-boutiques").textContent = `${list.length} boutique${list.length > 1 ? "s" : ""}`;
       $("liste-public-boutiques").innerHTML = list.length
-        ? list.map(b => `
-            <div class="boutique-pill-card" onclick="allerSection('vitrine-marche-section')">
-              <div class="profile-head-row" style="margin-bottom:6px;">
-                <span class="shop-logo-mini-placeholder" style="width:28px;height:28px;border-radius:7px;">VZ</span>
-                <div style="min-width:0;">
-                  <strong style="display:block;font-size:.82rem;">${escapeHtml(b.nom)}</strong>
-                  <span style="font-size:.7rem;color:var(--muted);">${b.count} article${b.count > 1 ? "s" : ""}</span>
+        ? list.map(b => {
+            const count = b.articles.length;
+            return `
+              <div class="boutique-pill-card">
+                <div>
+                  <div class="profile-head-row" style="margin-bottom:6px;">
+                    <span class="shop-logo-mini" style="width:34px;height:34px;border-radius:10px;font-size:.72rem;">${renderAvatarHtml(b.logo, b.nom)}</span>
+                    <div style="min-width:0;flex:1;">
+                      <strong style="display:block;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(b.nom)}</strong>
+                      <span style="font-size:.72rem;color:var(--muted);">${count} article${count > 1 ? "s" : ""}</span>
+                    </div>
+                  </div>
+                  ${b.verifie ? `<div style="margin-bottom:4px;"><span class="verified-pill">✔ Boutique vérifiée</span></div>` : ""}
+                  <div style="font-size:.72rem;color:#475569;">📍 ${escapeHtml(b.lieu)}</div>
                 </div>
+                <button type="button" class="btn-voir-boutique" onclick="ouvrirPageBoutique('${escapeHtml(b.nom)}')">
+                  🏪 Voir la boutique
+                </button>
               </div>
-              ${b.verifie ? `<div style="margin-bottom:4px;"><span class="verified-pill">✔ Vérifiée</span></div>` : ""}
-              <div style="font-size:.7rem;color:#475569;">📍 ${escapeHtml(b.lieu)}</div>
-            </div>
-          `).join("")
+            `;
+          }).join("")
         : `<p style="color:var(--muted);font-size:.82rem;">Aucune boutique enregistrée pour le moment.</p>`;
+      majTopbarAvatar();
+    }
+
+    function getVotesBoutique(nomBoutique) {
+      const key = String(nomBoutique || "").toLowerCase();
+      if (!appState.votesBoutiques[key]) {
+        appState.votesBoutiques[key] = { likes: 1, dislikes: 0 };
+      }
+      return appState.votesBoutiques[key];
+    }
+
+    function voterBoutique(nomBoutique, type) {
+      const key = String(nomBoutique || "").toLowerCase();
+      const v = getVotesBoutique(nomBoutique);
+      if (type === "like") v.likes++;
+      else v.dislikes++;
+      appState.votesBoutiques[key] = v;
+      localStorage.setItem("vandooz_votes_boutiques", JSON.stringify(appState.votesBoutiques));
+      if (appState.boutiqueActiveNom) ouvrirPageBoutique(appState.boutiqueActiveNom);
+      showToast(type === "like" ? "👍 Merci pour votre avis positif !" : "👎 Avis enregistré");
+    }
+
+    function contacterBoutiqueWhatsApp(nomBoutique, tel, produitTitre = "", produitPrix = "") {
+      const cleanTel = String(tel || "2250700000000").replace(/[^\d]/g, "");
+      const phone = cleanTel.length >= 8 ? cleanTel : "2250700000000";
+      const texte = produitTitre
+        ? `Bonjour ${nomBoutique}, je suis intéressé(e) par votre article "${produitTitre}" (${produitPrix}) sur Vandooz.`
+        : `Bonjour ${nomBoutique}, je vous contacte depuis votre boutique sur Vandooz.`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(texte)}`, "_blank", "noopener");
+    }
+
+    function appelerBoutique(tel) {
+      const cleanTel = String(tel || "").trim();
+      if (!cleanTel) {
+        showToast("📞 Numéro de téléphone non renseigné par cette boutique.");
+        return;
+      }
+      window.location.href = `tel:${cleanTel}`;
+    }
+
+    /* Ouvrir la page complète de la boutique */
+    function ouvrirPageBoutique(nomBoutique) {
+      const toutes = construireCarteBoutiques();
+      const boutique = toutes.find(b => b.nom.toLowerCase() === String(nomBoutique || "").toLowerCase()) || {
+        nom: nomBoutique || "Boutique Vandooz",
+        lieu: "Abidjan",
+        telephone: "",
+        verifie: false,
+        logo: getLogoBoutique(nomBoutique),
+        articles: appState.articles.filter(a => (a.boutique || "").toLowerCase() === String(nomBoutique || "").toLowerCase())
+      };
+
+      appState.boutiqueActiveNom = boutique.nom;
+      const votes = getVotesBoutique(boutique.nom);
+      const initiales = getInitials(boutique.nom);
+      const articles = boutique.articles || [];
+
+      $("section-accueil-public").classList.add("hidden");
+      $("espace-membre-connecte").classList.add("hidden");
+      $("espace-vandooz-admin").classList.add("hidden");
+      $("section-page-boutique").classList.remove("hidden");
+
+      $("titre-boutique").textContent = `${boutique.nom} • boutique`;
+      $("sous-titre-boutique").textContent = boutique.lieu || "Vandooz";
+      majTopbarAvatar();
+
+      const articlesGridHtml = articles.length
+        ? `<div class="products-grid" style="margin-top:10px;">${articles.map(a => genererCarteProduitHtml(a)).join("")}</div>`
+        : `<p style="color:var(--muted);font-size:.86rem;margin-top:4px;">Aucun article disponible.</p>`;
+
+      $("contenu-page-boutique").innerHTML = `
+        <div class="card">
+          <div class="boutique-banner-box">
+            <div class="boutique-banner-logo">
+              ${boutique.logo
+                ? `<img src="${escapeHtml(boutique.logo)}" alt="${escapeHtml(boutique.nom)}" />`
+                : `<span style="font-size:2.1rem;font-weight:800;color:var(--primary-dark);letter-spacing:-.03em;">${escapeHtml(initiales)}</span>
+                   <span style="font-size:.62rem;font-weight:800;color:var(--muted);text-transform:uppercase;margin-top:2px;">${escapeHtml(boutique.nom)}</span>`
+              }
+            </div>
+            <button type="button" class="boutique-banner-cta" onclick="contacterBoutiqueWhatsApp('${escapeHtml(boutique.nom)}','${escapeHtml(boutique.telephone)}')">
+              💬 Contacter la boutique
+            </button>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <h2 style="margin:0;font-size:1.3rem;">${escapeHtml(boutique.nom)}</h2>
+            ${boutique.verifie ? `<span class="verified-pill">✔ Boutique vérifiée</span>` : `<span class="badge badge-nouvelle">Boutique Vandooz</span>`}
+          </div>
+
+          <div style="font-size:.84rem;color:#475569;">📍 ${escapeHtml(boutique.lieu || "Abidjan")}</div>
+
+          <div class="votes-row">
+            <button type="button" class="vote-pill like" onclick="voterBoutique('${escapeHtml(boutique.nom)}','like')">👍 ${votes.likes}</button>
+            <button type="button" class="vote-pill" onclick="voterBoutique('${escapeHtml(boutique.nom)}','dislike')">👎 ${votes.dislikes}</button>
+          </div>
+
+          <div class="boutique-actions-grid">
+            <button type="button" class="btn-whatsapp-solid" onclick="contacterBoutiqueWhatsApp('${escapeHtml(boutique.nom)}','${escapeHtml(boutique.telephone)}')">
+              💬 Contacter la boutique
+            </button>
+            <button type="button" class="btn-call-outline" onclick="appelerBoutique('${escapeHtml(boutique.telephone)}')">
+              📞 Appeler
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Articles (${articles.length})</h3>
+          ${articlesGridHtml}
+        </div>
+
+        <div class="btn-row" style="margin-bottom:10px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="fermerPageBoutique()">← Retour à l'accueil Vandooz</button>
+        </div>
+
+        <div class="card" style="text-align:center;">
+          <button type="button" class="btn btn-outline" onclick="fermerPageBoutique()">🛍️ Visiter la vitrine Vandooz</button>
+        </div>
+      `;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function fermerPageBoutique() {
+      appState.boutiqueActiveNom = null;
+      $("section-page-boutique").classList.add("hidden");
+      if (appState.user) {
+        afficherVueConnectee(true);
+      } else {
+        $("section-accueil-public").classList.remove("hidden");
+        $("titre-boutique").textContent = "Vandooz";
+        $("sous-titre-boutique").textContent = "Vendez, encaissez, prouvez";
+      }
+      majTopbarAvatar();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function voirMaBoutiqueConnectee() {
+      const nom = appState.profil?.nom || "Ma Boutique";
+      ouvrirPageBoutique(nom);
     }
 
     function calculerPrixActif(a) {
@@ -924,6 +1382,42 @@
       const aPromo = prixPromo > 0 && prixPromo < prixNormal;
       const remise = aPromo ? Math.round(((prixNormal - prixPromo) / prixNormal) * 100) : 0;
       return { prixNormal, prixPromo, aPromo, remise, prixEffectif: aPromo ? prixPromo : prixNormal };
+    }
+
+    function genererCarteProduitHtml(a) {
+      const { prixNormal, prixPromo, aPromo, remise } = calculerPrixActif(a);
+      const imgSrc = a.image_url || a.photo || "";
+      const boutiqueNom = a.boutique || "Boutique";
+      const logoBoutique = getLogoBoutique(boutiqueNom, a.auteur_uid, a.logo_boutique);
+      return `
+        <div class="shop-card" onclick="ouvrirDetailProduit('${escapeHtml(a.id)}')">
+          <div class="shop-img-wrap">
+            ${imgSrc
+              ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(a.titre)}" class="shop-img" loading="lazy" />`
+              : `<div class="shop-img-placeholder">${escapeHtml(getInitials(a.titre || "VZ"))}</div>`
+            }
+            ${aPromo ? `<span class="promo-ribbon">-${remise}% PROMO</span>` : ""}
+          </div>
+          <div class="shop-card-body">
+            <span class="shop-cat-tag">${escapeHtml(a.categorie)}</span>
+            <div class="shop-title">${escapeHtml(a.titre)}</div>
+            <div class="shop-seller-row">
+              <span class="shop-logo-mini">${renderAvatarHtml(logoBoutique, boutiqueNom)}</span>
+              <span class="shop-seller">${escapeHtml(boutiqueNom)}</span>
+              ${a.verifie ? `<span class="verified-pill">✔</span>` : ""}
+            </div>
+            <div class="shop-footer">
+              <div class="shop-price-wrap">
+                ${aPromo
+                  ? `<span class="shop-price">${formatFCFA(prixPromo)}</span><span class="shop-old-price">${formatFCFA(prixNormal)}</span>`
+                  : `<span class="shop-price">${formatFCFA(prixNormal)}</span>`
+                }
+              </div>
+              <button type="button" class="shop-link-btn" onclick="event.stopPropagation(); ajouterPanier('${escapeHtml(a.id)}')">🛒 Ajouter</button>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function renderArticlesAccueil() {
@@ -936,41 +1430,189 @@
       $("compteur-vitrine-marche").textContent = `${filtered.length} article${filtered.length > 1 ? "s" : ""}`;
       const cardsHtml = !filtered.length
         ? `<p style="color:var(--muted);font-size:.84rem;">Aucun article disponible pour le moment.</p>`
-        : `<div class="products-grid">${filtered.map(a => {
-            const { prixNormal, prixPromo, aPromo, remise } = calculerPrixActif(a);
-            const imgSrc = a.image_url || a.photo || "";
-            return `
-            <div class="shop-card">
-              <div class="shop-img-wrap">
-                ${imgSrc
-                  ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(a.titre)}" class="shop-img" loading="lazy" />`
-                  : `<div class="shop-img-placeholder">VZ</div>`
-                }
-                ${aPromo ? `<span class="promo-ribbon">-${remise}% PROMO</span>` : ""}
-              </div>
-              <div class="shop-card-body">
-                <span class="shop-cat-tag">${escapeHtml(a.categorie)}</span>
-                <div class="shop-title">${escapeHtml(a.titre)}</div>
-                <div class="shop-seller-row">
-                  <span class="shop-logo-mini-placeholder">VZ</span>
-                  <span class="shop-seller">${escapeHtml(a.boutique || "Boutique")}</span>
-                  ${a.verifie ? `<span class="verified-pill">✔</span>` : ""}
-                </div>
-                <div class="shop-footer">
-                  <div class="shop-price-wrap">
-                    ${aPromo
-                      ? `<span class="shop-price">${formatFCFA(prixPromo)}</span><span class="shop-old-price">${formatFCFA(prixNormal)}</span>`
-                      : `<span class="shop-price">${formatFCFA(prixNormal)}</span>`
-                    }
-                  </div>
-                  <button type="button" class="shop-link-btn" onclick="ajouterPanier('${escapeHtml(a.id)}')">🛒 Ajouter</button>
-                </div>
-              </div>
-            </div>
-          `;
-          }).join("")}</div>`;
+        : `<div class="products-grid">${filtered.map(a => genererCarteProduitHtml(a)).join("")}</div>`;
       $("liste-articles-accueil").innerHTML = cardsHtml;
       if ($("liste-articles-membre")) $("liste-articles-membre").innerHTML = cardsHtml;
+    }
+
+    /* Ouvrir la modale détail produit */
+    function ouvrirDetailProduit(id) {
+      const art = appState.articles.find(x => String(x.id) === String(id) || String(x._docId) === String(id));
+      if (!art) return;
+
+      const { prixNormal, prixPromo, aPromo, prixEffectif } = calculerPrixActif(art);
+      const imgSrc = art.image_url || art.photo || "";
+      const boutiqueNom = art.boutique || "Boutique Vandooz";
+      const ownerInfo = art.auteur_uid ? appState.utilisateursMap[art.auteur_uid] : null;
+      const boutiqueTel = art.telephone || ownerInfo?.telephone || "";
+      const boutiqueLieu = art.lieu || ownerInfo?.lieu || "Abidjan";
+      const logoBoutique = getLogoBoutique(boutiqueNom, art.auteur_uid, art.logo_boutique);
+      const votes = getVotesBoutique(boutiqueNom);
+
+      $("contenu-detail-produit").innerHTML = `
+        <div class="product-modal-top">
+          <span class="product-modal-cat">${escapeHtml(art.categorie || "Article")}</span>
+          <button type="button" class="product-modal-close" title="Fermer" onclick="fermerModale('modal-detail-produit')">×</button>
+        </div>
+
+        <div class="product-modal-img-box">
+          ${imgSrc
+            ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(art.titre)}" />`
+            : `<div class="shop-img-placeholder" style="font-size:2rem;">${escapeHtml(getInitials(art.titre || "VZ"))}</div>`
+          }
+        </div>
+
+        <h2 class="product-modal-title">${escapeHtml(art.titre)}</h2>
+
+        <div class="product-modal-price">
+          ${aPromo
+            ? `${formatFCFA(prixPromo)} <span style="font-size:.86rem;color:var(--muted);text-decoration:line-through;font-weight:600;">${formatFCFA(prixNormal)}</span>`
+            : formatFCFA(prixNormal)
+          }
+        </div>
+
+        <div><span class="stock-badge">✓ En stock</span></div>
+
+        <p class="product-modal-desc">${escapeHtml(art.description || "Article disponible immédiatement sur Vandooz.")}</p>
+
+        <div class="product-seller-card">
+          <div class="product-seller-head">
+            <div class="product-seller-avatar">${renderAvatarHtml(logoBoutique, boutiqueNom)}</div>
+            <div style="min-width:0;flex:1;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                <strong style="font-size:.94rem;">${escapeHtml(boutiqueNom)}</strong>
+                <button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px;font-size:.72rem;" onclick="fermerModale('modal-detail-produit'); ouvrirPageBoutique('${escapeHtml(boutiqueNom)}')">Voir la boutique</button>
+              </div>
+              <div style="font-size:.78rem;color:#475569;margin-top:2px;">📍 ${escapeHtml(boutiqueLieu)}</div>
+              <div class="votes-row" style="margin:6px 0 0;">
+                <button type="button" class="vote-pill like" onclick="voterBoutique('${escapeHtml(boutiqueNom)}','like'); ouvrirDetailProduit('${escapeHtml(art.id)}')">👍 ${votes.likes}</button>
+                <button type="button" class="vote-pill" onclick="voterBoutique('${escapeHtml(boutiqueNom)}','dislike'); ouvrirDetailProduit('${escapeHtml(art.id)}')">👎 ${votes.dislikes}</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-call-outline" style="width:auto;padding:8px 14px;font-size:.8rem;" onclick="appelerBoutique('${escapeHtml(boutiqueTel)}')">
+            📞 Appeler
+          </button>
+        </div>
+
+        <div class="product-modal-bottom-actions">
+          <button type="button" class="btn btn-outline" onclick="ajouterPanier('${escapeHtml(art.id)}')">
+            🛒 Ajouter
+          </button>
+          <button type="button" class="btn-whatsapp-solid" onclick="contacterBoutiqueWhatsApp('${escapeHtml(boutiqueNom)}','${escapeHtml(boutiqueTel)}','${escapeHtml(art.titre)}','${formatFCFA(prixEffectif)}')">
+            💬 Contacter le vendeur
+          </button>
+        </div>
+      `;
+
+      ouvrirModale("modal-detail-produit");
+    }
+
+    /* Modifier et Supprimer un article publié */
+    function ouvrirModalModifierArticle(id) {
+      const art = appState.articles.find(x => String(x.id) === String(id) || String(x._docId) === String(id));
+      if (!art) return;
+
+      $("edit-art-id").value = art.id || "";
+      $("edit-art-firestore-id").value = art._docId || "";
+      $("edit-art-titre").value = art.titre || "";
+
+      const catVal = art.categorie || "Mode & Vêtements";
+      $("edit-art-categorie").value = catVal;
+      const foundCat = CATEGORIES_DATA.find(c => c.value === catVal);
+      $("label-edit-art-categorie").textContent = foundCat ? `${foundCat.icon} ${foundCat.label}` : `👕 ${catVal}`;
+
+      $("edit-art-prix").value = art.prix ?? 0;
+      $("edit-art-prix-promo").value = art.prix_promo ?? "";
+      $("edit-art-lieu").value = art.lieu || "";
+      $("edit-art-desc").value = art.description || "";
+
+      const imgSrc = art.image_url || art.photo || "";
+      appState.editPhotoBase64 = imgSrc;
+      if ($("edit-art-photo-file")) $("edit-art-photo-file").value = "";
+      if (imgSrc) {
+        $("edit-img-preview-photo").src = imgSrc;
+        $("edit-box-preview-photo").classList.remove("hidden");
+      } else {
+        $("edit-img-preview-photo").src = "";
+        $("edit-box-preview-photo").classList.add("hidden");
+      }
+
+      ouvrirModale("modal-modifier-article");
+    }
+
+    async function handleSauvegarderModificationArticle(e) {
+      e.preventDefault();
+      const artId = $("edit-art-id").value;
+      const docId = $("edit-art-firestore-id").value;
+      const prixNormal = Number($("edit-art-prix").value || 0);
+      const prixPromoVal = $("edit-art-prix-promo").value.trim();
+      const prixPromo = prixPromoVal !== "" ? Number(prixPromoVal) : null;
+
+      if (prixPromo !== null && prixPromo >= prixNormal) {
+        showToast("⚠️ Le prix promo doit être inférieur au prix normal.");
+        return;
+      }
+
+      const btn = $("btn-enregistrer-modif-article");
+      btn.disabled = true;
+      btn.textContent = "Enregistrement...";
+
+      const updates = {
+        titre: $("edit-art-titre").value.trim(),
+        categorie: $("edit-art-categorie").value,
+        prix: prixNormal,
+        prix_promo: prixPromo,
+        image_url: appState.editPhotoBase64 || "",
+        photo: appState.editPhotoBase64 || "",
+        lieu: $("edit-art-lieu").value.trim() || "Abidjan",
+        description: $("edit-art-desc").value.trim(),
+        updated_at: new Date().toISOString()
+      };
+
+      try {
+        if (db && docId) {
+          await db.collection("articles").doc(docId).set(updates, { merge: true });
+        }
+        appState.articles = appState.articles.map(a => {
+          if (String(a.id) === String(artId) || (docId && String(a._docId) === String(docId))) {
+            return Object.assign({}, a, updates);
+          }
+          return a;
+        });
+
+        renderBoutiques();
+        renderArticlesAccueil();
+        renderMesArticles();
+        if (appState.boutiqueActiveNom) ouvrirPageBoutique(appState.boutiqueActiveNom);
+        fermerModale("modal-modifier-article");
+        showToast("✅ Article modifié avec succès !");
+      } catch (err) {
+        showToast("Erreur modification : " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 Enregistrer les modifications";
+      }
+    }
+
+    async function supprimerArticlePublie(id) {
+      const art = appState.articles.find(x => String(x.id) === String(id) || String(x._docId) === String(id));
+      if (!art) return;
+      if (!confirm(`Supprimer définitivement l'article "${art.titre}" ?`)) return;
+
+      try {
+        if (db && art._docId) {
+          await db.collection("articles").doc(art._docId).delete();
+        }
+        appState.articles = appState.articles.filter(x => !(String(x.id) === String(art.id) && String(x._docId || "") === String(art._docId || "")));
+        renderBoutiques();
+        renderArticlesAccueil();
+        renderMesArticles();
+        if (appState.boutiqueActiveNom) ouvrirPageBoutique(appState.boutiqueActiveNom);
+        showToast("🗑️ Article supprimé");
+      } catch (err) {
+        showToast("Erreur suppression : " + err.message);
+      }
     }
 
     function renderMesArticles() {
@@ -985,20 +1627,26 @@
         const { prixNormal, prixPromo, aPromo, remise } = calculerPrixActif(a);
         const imgSrc = a.image_url || a.photo || "";
         return `
-          <div class="list-item" style="display:flex;gap:10px;align-items:center;">
-            ${imgSrc
-              ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(a.titre)}" style="width:58px;height:58px;border-radius:12px;object-fit:cover;flex-shrink:0;" />`
-              : `<div class="shop-img-placeholder" style="width:58px;height:58px;border-radius:12px;flex-shrink:0;font-size:.85rem;">VZ</div>`
-            }
-            <div style="min-width:0;flex:1;">
-              <div class="list-item-header">
-                <strong>${escapeHtml(a.titre)}</strong>
-                ${aPromo ? `<span class="badge badge-paye">Promo -${remise}%</span>` : `<span class="badge badge-nouvelle">${escapeHtml(a.categorie)}</span>`}
+          <div class="list-item" style="cursor:pointer;" onclick="ouvrirDetailProduit('${escapeHtml(a.id)}')">
+            <div style="display:flex;gap:10px;align-items:center;">
+              ${imgSrc
+                ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(a.titre)}" style="width:58px;height:58px;border-radius:12px;object-fit:cover;flex-shrink:0;" />`
+                : `<div class="shop-img-placeholder" style="width:58px;height:58px;border-radius:12px;flex-shrink:0;font-size:.85rem;">VZ</div>`
+              }
+              <div style="min-width:0;flex:1;">
+                <div class="list-item-header">
+                  <strong>${escapeHtml(a.titre)}</strong>
+                  ${aPromo ? `<span class="badge badge-paye">Promo -${remise}%</span>` : `<span class="badge badge-nouvelle">${escapeHtml(a.categorie)}</span>`}
+                </div>
+                <div style="font-size:.8rem;color:var(--text);font-weight:700;">
+                  ${aPromo ? `${formatFCFA(prixPromo)} <span style="text-decoration:line-through;color:var(--muted);font-weight:500;">${formatFCFA(prixNormal)}</span>` : formatFCFA(prixNormal)}
+                </div>
+                <div style="font-size:.73rem;color:var(--muted);">📍 ${escapeHtml(a.lieu || "Abidjan")}</div>
               </div>
-              <div style="font-size:.8rem;color:var(--text);font-weight:700;">
-                ${aPromo ? `${formatFCFA(prixPromo)} <span style="text-decoration:line-through;color:var(--muted);font-weight:500;">${formatFCFA(prixNormal)}</span>` : formatFCFA(prixNormal)}
-              </div>
-              <div style="font-size:.73rem;color:var(--muted);">📍 ${escapeHtml(a.lieu || "Abidjan")}</div>
+            </div>
+            <div class="btn-row" onclick="event.stopPropagation();">
+              <button type="button" class="btn btn-outline btn-sm" onclick="ouvrirModalModifierArticle('${escapeHtml(a.id)}')">✏️ Modifier</button>
+              <button type="button" class="btn btn-danger-outline btn-sm" onclick="supprimerArticlePublie('${escapeHtml(a.id)}')">🗑️ Supprimer</button>
             </div>
           </div>
         `;
@@ -1036,6 +1684,7 @@
           total += st;
           return `<div class="list-item">
             <div class="list-item-header"><strong>${escapeHtml(item.titre)}</strong><strong>${formatFCFA(st)}</strong></div>
+            <div style="font-size:.74rem;color:var(--muted);margin-bottom:4px;">🏪 ${escapeHtml(item.boutique || "Boutique")}</div>
             <div class="btn-row">
               <button type="button" class="btn btn-outline btn-sm" onclick="changerQtyPanier(${idx},-1)">-</button>
               <span style="font-weight:700;">${item.qty}</span>
@@ -1095,6 +1744,7 @@
           telephone: tel,
           profil,
           email,
+          logo: "",
           verifie: false,
           created_at: new Date().toISOString()
         };
@@ -1125,6 +1775,7 @@
       if (auth) await auth.signOut();
       appState.user = null;
       appState.profil = null;
+      appState.logoProfilBase64 = "";
       $("btn-console-admin-footer")?.classList.add("hidden");
       afficherVueConnectee(false);
       showToast("Déconnecté");
@@ -1145,23 +1796,28 @@
       btn.disabled = true;
       btn.textContent = "Publication en cours...";
 
+      const artId = "art-" + Date.now();
+      const nomBoutique = appState.profil?.nom || "Ma Boutique";
       const nouv = {
-        id: "art-" + Date.now(),
+        id: artId,
+        _docId: artId,
         titre: $("art-titre").value.trim(),
         categorie: $("art-categorie").value,
         prix: prixNormal,
         prix_promo: prixPromo,
         image_url: appState.photoProduitBase64 || "",
-        lieu: $("art-lieu").value.trim() || "Abidjan",
+        lieu: $("art-lieu").value.trim() || appState.profil?.lieu || "Abidjan",
         description: $("art-desc").value.trim(),
-        boutique: appState.profil?.nom || "Ma Boutique",
+        boutique: nomBoutique,
+        telephone: appState.profil?.telephone || "",
+        logo_boutique: appState.logoProfilBase64 || appState.profil?.logo || "",
         auteur_uid: appState.user?.uid || "",
         verifie: Boolean(appState.profil?.verifie),
         created_at: new Date().toISOString()
       };
 
       try {
-        if (db) await db.collection("articles").add(nouv);
+        if (db) await db.collection("articles").doc(artId).set(nouv);
         appState.articles.unshift(nouv);
         renderBoutiques();
         renderArticlesAccueil();
@@ -1277,6 +1933,9 @@
             <div style="font-size:.78rem;color:var(--muted);">
               Propriétaire : ${escapeHtml(item.owner_email || "-")}
             </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" onclick="ouvrirPageBoutique('${escapeHtml(item.boutique || "")}')">Voir la boutique</button>
+            </div>
           </div>
         `).join("");
       } catch (err) {
@@ -1295,16 +1954,43 @@
       }
     }
 
-    function sauvegarderLienPaiementProfil() {
-      const lien = $("profil-lien-wave").value.trim();
-      if (db && appState.user) {
-        db.collection("utilisateurs").doc(appState.user.uid).set({ lien_wave: lien }, { merge: true });
+    async function sauvegarderLienPaiementProfil() {
+      const btn = $("btn-sauvegarder-profil");
+      if (btn) { btn.disabled = true; btn.textContent = "Enregistrement..."; }
+
+      const nom = ($("profil-nom-boutique")?.value || appState.profil?.nom || "").trim();
+      const tel = ($("profil-tel-boutique")?.value || appState.profil?.telephone || "").trim();
+      const lieu = ($("profil-lieu-boutique")?.value || appState.profil?.lieu || "").trim();
+      const lien = ($("profil-lien-wave")?.value || "").trim();
+      const logo = appState.logoProfilBase64 || "";
+
+      const updates = { nom, telephone: tel, lieu, lien_wave: lien, logo };
+      appState.profil = Object.assign(appState.profil || {}, updates);
+      if (appState.user?.uid) {
+        appState.utilisateursMap[appState.user.uid] = Object.assign(appState.utilisateursMap[appState.user.uid] || { uid: appState.user.uid }, updates);
       }
-      showToast("Lien d'encaissement enregistré !");
+
+      try {
+        if (db && appState.user) {
+          await db.collection("utilisateurs").doc(appState.user.uid).set(updates, { merge: true });
+        }
+        $("titre-boutique").textContent = nom || "Vandooz";
+        $("dash-nom-profil").textContent = nom || "Mon espace";
+        $("dash-email-tel").textContent = `${appState.profil.email || ""} • ${tel || ""}`;
+        rafraichirApercuLogoProfil();
+        renderBoutiques();
+        renderArticlesAccueil();
+        showToast("✅ Logo / photo de profil et informations enregistrés !");
+      } catch (err) {
+        showToast("Erreur d'enregistrement : " + err.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "💾 Enregistrer mes informations"; }
+      }
     }
 
     function ouvrirConsoleAdmin() {
       $("section-accueil-public").classList.add("hidden");
+      $("section-page-boutique").classList.add("hidden");
       $("espace-membre-connecte").classList.add("hidden");
       $("espace-vandooz-admin").classList.remove("hidden");
       $("btn-deconnexion").classList.remove("hidden");
@@ -1315,6 +2001,7 @@
 
     function afficherVueConnectee(estConnecte) {
       $("section-accueil-public").classList.toggle("hidden", estConnecte);
+      $("section-page-boutique").classList.add("hidden");
       $("espace-membre-connecte").classList.toggle("hidden", !estConnecte);
       $("espace-vandooz-admin").classList.add("hidden");
       $("btn-deconnexion").classList.toggle("hidden", !estConnecte);
@@ -1328,6 +2015,12 @@
         $("dash-nom-profil").textContent = appState.profil.nom || "Mon espace";
         $("dash-badge-role").textContent = appState.profil.profil || "Membre";
         $("dash-email-tel").textContent = `${appState.profil.email || ""} • ${appState.profil.telephone || ""}`;
+        appState.logoProfilBase64 = appState.profil.logo || "";
+        if ($("profil-nom-boutique")) $("profil-nom-boutique").value = appState.profil.nom || "";
+        if ($("profil-tel-boutique")) $("profil-tel-boutique").value = appState.profil.telephone || "";
+        if ($("profil-lieu-boutique")) $("profil-lieu-boutique").value = appState.profil.lieu || "";
+        if ($("profil-lien-wave")) $("profil-lien-wave").value = appState.profil.lien_wave || "";
+        rafraichirApercuLogoProfil();
         renderMesArticles();
         chargerInvitesBoutique();
         chargerBoutiquesPartageesAvecMoi();
@@ -1335,6 +2028,7 @@
         $("titre-boutique").textContent = "Vandooz";
         $("sous-titre-boutique").textContent = "Vendez, encaissez, prouvez";
         $("badge-role-session").classList.add("hidden");
+        majTopbarAvatar();
       }
     }
 
@@ -1343,6 +2037,7 @@
       btn.classList.add("spinning");
       renderBoutiques();
       renderArticlesAccueil();
+      if (appState.boutiqueActiveNom) ouvrirPageBoutique(appState.boutiqueActiveNom);
       if (appState.user) {
         renderMesArticles();
         chargerInvitesBoutique();
@@ -1375,7 +2070,8 @@
           let profilData = {
             nom: user.email,
             email: user.email,
-            profil: "membre"
+            profil: "membre",
+            logo: ""
           };
 
           try {
@@ -1392,6 +2088,7 @@
           }
 
           appState.profil = profilData;
+          appState.utilisateursMap[user.uid] = Object.assign(appState.utilisateursMap[user.uid] || { uid: user.uid }, profilData);
           const estAdmin = String(profilData.profil || profilData.role || "").toLowerCase() === "admin";
           btnAdminFooter?.classList.toggle("hidden", !estAdmin);
 
@@ -1404,16 +2101,36 @@
       }
 
       if (db) {
+        db.collection("utilisateurs").onSnapshot(snap => {
+          const map = {};
+          snap.forEach(d => { map[d.id] = { uid: d.id, ...d.data() }; });
+          appState.utilisateursMap = map;
+          if (appState.user && map[appState.user.uid]) {
+            appState.profil = Object.assign(appState.profil || {}, map[appState.user.uid]);
+            if (!appState.logoProfilBase64 && appState.profil.logo) {
+              appState.logoProfilBase64 = appState.profil.logo;
+            }
+            rafraichirApercuLogoProfil();
+          }
+          renderBoutiques();
+          renderArticlesAccueil();
+          if (appState.boutiqueActiveNom) ouvrirPageBoutique(appState.boutiqueActiveNom);
+        });
+
         db.collection("articles").orderBy("created_at", "desc").onSnapshot(snap => {
           const list = [];
-          snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+          snap.forEach(d => {
+            const data = d.data();
+            list.push({ id: data.id || d.id, _docId: d.id, ...data });
+          });
           appState.articles = list;
           renderBoutiques();
           renderArticlesAccueil();
           renderMesArticles();
+          if (appState.boutiqueActiveNom) ouvrirPageBoutique(appState.boutiqueActiveNom);
         });
       }
     });
   </script>
 </body>
-            </html>
+</html>
