@@ -164,6 +164,21 @@
     .stat-box .value{font-size:1.3rem;font-weight:800;margin-top:3px;letter-spacing:-.02em}
     .stat-box:nth-child(1) .value{color:var(--success)}
 
+    .buyer-banner{
+      border:1px solid #c7d2fe;
+      background:linear-gradient(135deg,#f5f3ff 0%,#eff6ff 100%);
+      border-radius:16px;
+      padding:14px;
+      margin-bottom:12px;
+    }
+    .buyer-upgrade-box{
+      border:1px dashed #c7d2fe;
+      background:#fafbff;
+      border-radius:14px;
+      padding:12px;
+      margin-top:12px;
+    }
+
     .form-group{margin-bottom:12px}
     .form-grid-2{display:grid;grid-template-columns:1fr;gap:8px}
     @media(min-width:600px){.form-grid-2{grid-template-columns:1fr 1fr}}
@@ -171,6 +186,14 @@
     input,textarea{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:12px;font-size:.88rem;font-family:inherit;color:var(--text);background:#fafbff;outline:none}
     textarea{min-height:70px;resize:vertical}
     input:focus,textarea:focus,.search-input:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(91,76,240,.12)}
+
+    .phone-combo{display:grid;grid-template-columns:126px 1fr;gap:8px;align-items:stretch}
+    .phone-dial-trigger{
+      padding:10px 10px;border:1px solid var(--border);border-radius:12px;background:#fff;
+      color:var(--text);font-size:.84rem;font-weight:700;font-family:inherit;cursor:pointer;
+      display:flex;align-items:center;justify-content:space-between;gap:4px;white-space:nowrap;
+    }
+    .phone-dial-trigger:hover,.phone-dial-trigger:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(91,76,240,.12);outline:none}
 
     .pro-select-trigger{
       width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:#fafbff;
@@ -246,6 +269,7 @@
     .footer-copy{font-size:.74rem;color:var(--muted)}
 
     .bottom-nav{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);width:calc(100% - 16px);max-width:620px;background:rgba(255,255,255,.94);border:1px solid rgba(232,234,242,.9);border-radius:22px;box-shadow:0 14px 36px rgba(17,24,39,.18);display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:5px;z-index:20}
+    .bottom-nav.buyer-nav{grid-template-columns:repeat(3,1fr);max-width:440px}
     .nav-btn{padding:8px 2px;border:none;background:transparent;border-radius:16px;font-size:.69rem;font-weight:600;font-family:inherit;color:var(--muted);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all .2s}
     .nav-btn.active{color:#fff;background:var(--grad);box-shadow:0 6px 14px rgba(91,76,240,.35)}
     .hidden{display:none!important}
@@ -472,11 +496,18 @@
           <div class="form-grid-2">
             <div class="form-group">
               <label for="reg-nom">Nom complet ou Boutique *</label>
-              <input type="text" id="reg-nom" placeholder="Ex. Koné Aya / Gentils Services" required />
+              <input type="text" id="reg-nom" placeholder="Ex. Dame Nacky / Gentils Services" required />
             </div>
             <div class="form-group">
-              <label for="reg-tel">Téléphone (Wave / Orange Money) *</label>
-              <input type="tel" id="reg-tel" placeholder="+225 07 00 00 00 00" required />
+              <label>Indicatif &amp; Téléphone (WhatsApp / Wave) *</label>
+              <input type="hidden" id="reg-dial" value="+225" />
+              <div class="phone-combo">
+                <button type="button" class="phone-dial-trigger" id="trigger-reg-dial" onclick="ouvrirSelecteurPro('dial_reg')">
+                  <span id="label-reg-dial">🇨🇮 +225</span>
+                  <span>▾</span>
+                </button>
+                <input type="tel" id="reg-tel" placeholder="01 31 10 57 75" required />
+              </div>
             </div>
           </div>
           <div class="form-group">
@@ -510,30 +541,61 @@
     <!-- SECTION 3 : ESPACE MEMBRE CONNECTÉ -->
     <section id="espace-membre-connecte" class="hidden">
       <div class="stats-grid">
-        <div class="stat-box"><div class="label">Total encaissé</div><div class="value" id="stat-encaisse">0 FCFA</div></div>
-        <div class="stat-box"><div class="label">En attente</div><div class="value" id="stat-attente">0</div></div>
-        <div class="stat-box"><div class="label">Commandes</div><div class="value" id="stat-commandes">0</div></div>
-        <div class="stat-box"><div class="label">Livrées</div><div class="value" id="stat-livraisons">0</div></div>
+        <div class="stat-box"><div class="label" id="stat-label-1">Total encaissé</div><div class="value" id="stat-encaisse">0 FCFA</div></div>
+        <div class="stat-box"><div class="label" id="stat-label-2">En attente</div><div class="value" id="stat-attente">0</div></div>
+        <div class="stat-box"><div class="label" id="stat-label-3">Commandes</div><div class="value" id="stat-commandes">0</div></div>
+        <div class="stat-box"><div class="label" id="stat-label-4">Livrées</div><div class="value" id="stat-livraisons">0</div></div>
       </div>
 
       <div id="tab-membre-accueil" class="membre-tab">
-        <div class="card">
-          <div class="section-header-row">
-            <h3>Tableau de bord — <span id="dash-nom-profil">Mon espace</span></h3>
-            <span class="badge badge-paye" id="dash-badge-role">Vendeur</span>
+        <!-- Bloc spécifique ACHETEUR -->
+        <div id="bloc-dashboard-acheteur" class="hidden">
+          <div class="buyer-banner">
+            <div class="section-header-row" style="margin-bottom:6px;">
+              <h3 style="margin:0;">🛍️ Espace Acheteur — <span id="buyer-dash-nom">Acheteur</span></h3>
+              <span class="badge badge-nouvelle">Compte Acheteur</span>
+            </div>
+            <p style="font-size:.82rem;color:#334155;margin-bottom:10px;" id="buyer-dash-infos"></p>
+            <div class="btn-row" style="margin-top:0;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="basculerTabMembre('tab-membre-vitrine')">🛍️ Parcourir le marché</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="ouvrirModalePanier()">🛒 Mon panier (<span id="buyer-panier-count">0</span>)</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="basculerTabMembre('tab-membre-profil')">👤 Mon profil</button>
+            </div>
           </div>
-          <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px;" id="dash-email-tel"></p>
-          <div class="btn-row">
-            <button type="button" class="btn btn-primary btn-sm" onclick="basculerTabMembre('tab-membre-catalogue')">+ Publier un article</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="voirMaBoutiqueConnectee()">🏪 Voir ma boutique</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="basculerTabMembre('tab-membre-invites')">👥 Gérer les invités</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="basculerTabMembre('tab-membre-vitrine')">🛍️ Voir le marché</button>
+
+          <div class="card">
+            <h3>📦 Mes commandes passées</h3>
+            <div id="liste-commandes-acheteur">
+              <p style="color:var(--muted);font-size:.84rem;">Vous n'avez pas encore passé de commande sur Vandooz.</p>
+            </div>
+            <div class="buyer-upgrade-box">
+              <strong style="display:block;font-size:.84rem;margin-bottom:4px;">Vous souhaitez aussi vendre vos produits ?</strong>
+              <p style="font-size:.76rem;color:var(--muted);margin-bottom:8px;">Passez votre compte en mode Boutique / Vendeur à tout moment depuis votre profil.</p>
+              <button type="button" class="btn btn-outline btn-sm" onclick="activerModeBoutiqueDepuisAcheteur()">🏪 Devenir vendeur / Ouvrir une boutique</button>
+            </div>
           </div>
         </div>
 
-        <div class="card">
-          <h3>Dernières commandes &amp; paiements</h3>
-          <div id="liste-commandes-membre"><p style="color:var(--muted);font-size:.84rem;">Aucune commande enregistrée pour le moment.</p></div>
+        <!-- Bloc spécifique VENDEUR / CRÉATEUR / LIVREUR / APPORTEUR -->
+        <div id="bloc-dashboard-vendeur">
+          <div class="card">
+            <div class="section-header-row">
+              <h3>Tableau de bord — <span id="dash-nom-profil">Mon espace</span></h3>
+              <span class="badge badge-paye" id="dash-badge-role">Vendeur</span>
+            </div>
+            <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px;" id="dash-email-tel"></p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" onclick="basculerTabMembre('tab-membre-catalogue')">+ Publier un article</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="voirMaBoutiqueConnectee()">🏪 Voir ma boutique</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="basculerTabMembre('tab-membre-invites')">👥 Gérer les invités</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="basculerTabMembre('tab-membre-vitrine')">🛍️ Voir le marché</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Dernières commandes &amp; paiements</h3>
+            <div id="liste-commandes-membre"><p style="color:var(--muted);font-size:.84rem;">Aucune commande enregistrée pour le moment.</p></div>
+          </div>
         </div>
       </div>
 
@@ -659,16 +721,16 @@
 
       <div id="tab-membre-profil" class="membre-tab hidden">
         <div class="card">
-          <h3>Mon profil &amp; Lien Wave / Mobile Money</h3>
+          <h3 id="titre-profil-membre">Mon profil &amp; Lien Wave / Mobile Money</h3>
 
-          <div class="form-group">
-            <label>Logo ou photo de profil de la boutique</label>
+          <div id="bloc-logo-boutique-profil" class="form-group">
+            <label>Logo ou photo de profil</label>
             <input type="file" id="profil-logo-file" accept="image/*" class="hidden" onchange="handleSelectionLogoProfil(event)" />
             <div class="logo-profile-row">
               <div class="logo-profile-circle" id="apercu-logo-profil">VZ</div>
               <div style="flex:1;min-width:180px;">
-                <div style="font-size:.82rem;font-weight:700;color:var(--text);margin-bottom:3px;">Photo ou logo visible sur votre boutique</div>
-                <div style="font-size:.73rem;color:var(--muted);margin-bottom:8px;">Affiché dans la barre supérieure, sur votre fiche boutique et vos articles.</div>
+                <div style="font-size:.82rem;font-weight:700;color:var(--text);margin-bottom:3px;">Photo ou logo visible sur votre profil</div>
+                <div style="font-size:.73rem;color:var(--muted);margin-bottom:8px;">Affiché dans la barre supérieure et sur vos fiches.</div>
                 <div class="btn-row" style="margin-top:0;">
                   <button type="button" class="btn btn-outline btn-sm" onclick="$('profil-logo-file').click()">🖼️ Choisir un logo / photo</button>
                   <button type="button" class="btn btn-danger-outline btn-sm hidden" id="btn-supprimer-logo-profil" onclick="supprimerLogoProfil()">Supprimer</button>
@@ -678,18 +740,25 @@
           </div>
 
           <div class="form-group">
-            <label>Nom de ma boutique</label>
-            <input type="text" id="profil-nom-boutique" placeholder="Ex. Gentils Services" />
+            <label id="label-profil-nom">Nom complet ou Nom de la boutique</label>
+            <input type="text" id="profil-nom-boutique" placeholder="Ex. Dame Nacky / Gentils Services" />
           </div>
           <div class="form-group">
-            <label>Téléphone / WhatsApp de la boutique</label>
-            <input type="tel" id="profil-tel-boutique" placeholder="+225 07 00 00 00 00" />
+            <label>Indicatif &amp; Téléphone (WhatsApp / Mobile Money)</label>
+            <input type="hidden" id="profil-dial" value="+225" />
+            <div class="phone-combo">
+              <button type="button" class="phone-dial-trigger" id="trigger-profil-dial" onclick="ouvrirSelecteurPro('dial_profil')">
+                <span id="label-profil-dial">🇨🇮 +225</span>
+                <span>▾</span>
+              </button>
+              <input type="tel" id="profil-tel-boutique" placeholder="01 31 10 57 75" />
+            </div>
           </div>
           <div class="form-group">
-            <label>Adresse / Commune de la boutique</label>
+            <label>Adresse / Commune / Quartier</label>
             <input type="text" id="profil-lieu-boutique" placeholder="Ex. Port-Bouët Gonzagueville 2 poteaux" />
           </div>
-          <div class="form-group">
+          <div id="bloc-lien-wave-profil" class="form-group">
             <label>Lien d'encaissement Wave / Mobile Money</label>
             <input type="url" id="profil-lien-wave" placeholder="https://pay.wave.com/m/..." />
           </div>
@@ -697,12 +766,12 @@
         </div>
       </div>
 
-      <nav class="bottom-nav">
-        <button type="button" class="nav-btn active" data-target="tab-membre-accueil" onclick="basculerTabMembre('tab-membre-accueil',this)">Accueil</button>
-        <button type="button" class="nav-btn" data-target="tab-membre-catalogue" onclick="basculerTabMembre('tab-membre-catalogue',this)">Catalogue</button>
-        <button type="button" class="nav-btn" data-target="tab-membre-invites" onclick="basculerTabMembre('tab-membre-invites',this)">Invités</button>
-        <button type="button" class="nav-btn" data-target="tab-membre-vitrine" onclick="basculerTabMembre('tab-membre-vitrine',this)">Marché</button>
-        <button type="button" class="nav-btn" data-target="tab-membre-profil" onclick="basculerTabMembre('tab-membre-profil',this)">Profil</button>
+      <nav class="bottom-nav" id="nav-membre-bottom">
+        <button type="button" class="nav-btn active" id="nav-btn-accueil" data-target="tab-membre-accueil" onclick="basculerTabMembre('tab-membre-accueil',this)">Accueil</button>
+        <button type="button" class="nav-btn" id="nav-btn-catalogue" data-target="tab-membre-catalogue" onclick="basculerTabMembre('tab-membre-catalogue',this)">Catalogue</button>
+        <button type="button" class="nav-btn" id="nav-btn-invites" data-target="tab-membre-invites" onclick="basculerTabMembre('tab-membre-invites',this)">Invités</button>
+        <button type="button" class="nav-btn" id="nav-btn-vitrine" data-target="tab-membre-vitrine" onclick="basculerTabMembre('tab-membre-vitrine',this)">Marché</button>
+        <button type="button" class="nav-btn" id="nav-btn-profil" data-target="tab-membre-profil" onclick="basculerTabMembre('tab-membre-profil',this)">Profil</button>
       </nav>
     </section>
 
@@ -760,6 +829,39 @@
       console.warn("Erreur initialisation Firebase :", e.message);
     }
 
+    const PAYS_INDICATIFS = [
+      { dial: "+225", country: "Côte d'Ivoire", flag: "🇨🇮" },
+      { dial: "+221", country: "Sénégal", flag: "🇸🇳" },
+      { dial: "+223", country: "Mali", flag: "🇲🇱" },
+      { dial: "+226", country: "Burkina Faso", flag: "🇧🇫" },
+      { dial: "+228", country: "Togo", flag: "🇹🇬" },
+      { dial: "+229", country: "Bénin", flag: "🇧🇯" },
+      { dial: "+227", country: "Niger", flag: "🇳🇪" },
+      { dial: "+224", country: "Guinée", flag: "🇬🇳" },
+      { dial: "+237", country: "Cameroun", flag: "🇨🇲" },
+      { dial: "+241", country: "Gabon", flag: "🇬🇦" },
+      { dial: "+242", country: "Congo-Brazzaville", flag: "🇨🇬" },
+      { dial: "+243", country: "RD Congo", flag: "🇨🇩" },
+      { dial: "+212", country: "Maroc", flag: "🇲🇦" },
+      { dial: "+216", country: "Tunisie", flag: "🇹🇳" },
+      { dial: "+213", country: "Algérie", flag: "🇩🇿" },
+      { dial: "+234", country: "Nigeria", flag: "🇳🇬" },
+      { dial: "+233", country: "Ghana", flag: "🇬🇭" },
+      { dial: "+254", country: "Kenya", flag: "🇰🇪" },
+      { dial: "+250", country: "Rwanda", flag: "🇷🇼" },
+      { dial: "+261", country: "Madagascar", flag: "🇲🇬" },
+      { dial: "+33", country: "France", flag: "🇫🇷" },
+      { dial: "+32", country: "Belgique", flag: "🇧🇪" },
+      { dial: "+41", country: "Suisse", flag: "🇨🇭" },
+      { dial: "+1", country: "Canada / États-Unis", flag: "🇨🇦" },
+      { dial: "+44", country: "Royaume-Uni", flag: "🇬🇧" },
+      { dial: "+49", country: "Allemagne", flag: "🇩🇪" },
+      { dial: "+34", country: "Espagne", flag: "🇪🇸" },
+      { dial: "+39", country: "Italie", flag: "🇮🇹" },
+      { dial: "+351", country: "Portugal", flag: "🇵🇹" },
+      { dial: "+971", country: "Émirats arabes unis", flag: "🇦🇪" }
+    ];
+
     const CATEGORIES_DATA = [
       { value: "Maison", label: "Maison", icon: "🏠", sub: "Décoration, linge et équipement" },
       { value: "Voiture", label: "Voiture", icon: "🚗", sub: "Véhicules, pièces et accessoires" },
@@ -814,6 +916,54 @@
       return words.length >= 2 ? (words[0][0] + words[1][0]).toUpperCase() : (words[0] || "VZ").slice(0, 2).toUpperCase();
     };
 
+    function estProfilAcheteur(profilObj = appState.profil) {
+      return String(profilObj?.profil || "").toLowerCase() === "acheteur";
+    }
+
+    function parserTelephoneAvecIndicatif(rawTel, dialFallback = "+225") {
+      const cleaned = String(rawTel || "").trim();
+      const sorted = [...PAYS_INDICATIFS].sort((a, b) => b.dial.length - a.dial.length);
+      if (cleaned.startsWith("+")) {
+        const matched = sorted.find(p => cleaned.startsWith(p.dial));
+        if (matched) {
+          const rest = cleaned.slice(matched.dial.length).replace(/[^\d]/g, "");
+          return { dial: matched.dial, localNumber: rest, full: `${matched.dial}${rest}` };
+        }
+        const m = cleaned.match(/^(\+\d{1,4})\s*(.*)$/);
+        if (m) {
+          const rest = (m[2] || "").replace(/[^\d]/g, "");
+          return { dial: m[1], localNumber: rest, full: `${m[1]}${rest}` };
+        }
+      }
+      const digitsOnly = cleaned.replace(/[^\d]/g, "");
+      const dialClean = dialFallback.startsWith("+") ? dialFallback : `+${dialFallback.replace(/[^\d]/g, "") || "225"}`;
+      return { dial: dialClean, localNumber: digitsOnly, full: digitsOnly ? `${dialClean}${digitsOnly}` : "" };
+    }
+
+    function composerNumeroInternational(dialVal, rawLocal) {
+      const dialClean = String(dialVal || "+225").trim();
+      const normalizedDial = dialClean.startsWith("+") ? dialClean : `+${dialClean.replace(/[^\d]/g, "") || "225"}`;
+      const parsed = parserTelephoneAvecIndicatif(rawLocal, normalizedDial);
+      const localDigits = parsed.full.startsWith(normalizedDial)
+        ? parsed.full.slice(normalizedDial.length)
+        : rawLocal.replace(/[^\d]/g, "");
+      if (!localDigits || localDigits.length < 6) {
+        return { error: `Veuillez saisir votre numéro après l'indicatif ${normalizedDial}.`, full: "" };
+      }
+      return { error: "", full: `${normalizedDial}${localDigits}`, dial: normalizedDial, local: localDigits };
+    }
+
+    function mettreAJourAffichageIndicatif(cible, dialVal) {
+      const found = PAYS_INDICATIFS.find(p => p.dial === dialVal) || { dial: dialVal || "+225", country: "", flag: "🌍" };
+      if (cible === "dial_reg") {
+        $("reg-dial").value = found.dial;
+        $("label-reg-dial").textContent = `${found.flag} ${found.dial}`;
+      } else if (cible === "dial_profil") {
+        $("profil-dial").value = found.dial;
+        $("label-profil-dial").textContent = `${found.flag} ${found.dial}`;
+      }
+    }
+
     function renderAvatarHtml(logoUrl, nom) {
       const init = escapeHtml(getInitials(nom || "VZ"));
       if (logoUrl) {
@@ -834,7 +984,6 @@
     function fermerModale(id) { $(id)?.classList.add("hidden"); }
     function allerSection(id) { $(id)?.scrollIntoView({ behavior: "smooth", block: "start" }); }
 
-    /* Garde-fou obligatoire : ouvrir un compte / se connecter avant commande ou contact vendeur */
     function exigerCompteConnecte(raisonAction, reprendreFn = null) {
       if (appState.user) return true;
 
@@ -868,6 +1017,9 @@
       if (type === "categorie" || type === "edit_categorie") {
         $("sheet-selecteur-titre").textContent = "Choisir une catégorie";
         searchWrap.classList.remove("hidden");
+      } else if (type === "dial_reg" || type === "dial_profil") {
+        $("sheet-selecteur-titre").textContent = "Choisir l'indicatif du pays";
+        searchWrap.classList.remove("hidden");
       } else if (type === "profil") {
         $("sheet-selecteur-titre").textContent = "Choisir votre profil Vandooz";
         searchWrap.classList.add("hidden");
@@ -888,6 +1040,31 @@
     function filtrerOptionsSelecteurPro() {
       const type = appState.selecteurActif;
       const q = ($("sheet-search-input")?.value || "").trim().toLowerCase();
+
+      if (type === "dial_reg" || type === "dial_profil") {
+        const currentDial = type === "dial_reg" ? $("reg-dial").value : $("profil-dial").value;
+        const filteredPays = PAYS_INDICATIFS.filter(p =>
+          !q || `${p.country} ${p.dial}`.toLowerCase().includes(q)
+        );
+        $("sheet-options-container").innerHTML = filteredPays.map(p => {
+          const selected = p.dial === currentDial;
+          return `
+            <button type="button" class="sheet-option-item ${selected ? "selected" : ""}" onclick="selectionnerOptionPro('${escapeHtml(p.dial)}')">
+              <span class="sheet-opt-main">
+                <span class="sheet-opt-icon">${p.flag}</span>
+                <span>
+                  <span class="sheet-opt-title">${escapeHtml(p.country)}</span>
+                  <span class="sheet-opt-sub">Indicatif ${escapeHtml(p.dial)}</span>
+                </span>
+              </span>
+              <span style="font-weight:800;font-size:.82rem;margin-left:auto;margin-right:6px;">${escapeHtml(p.dial)}</span>
+              <span class="sheet-check">${selected ? "✓" : ""}</span>
+            </button>
+          `;
+        }).join("");
+        return;
+      }
+
       let items = [];
       let currentVal = "";
 
@@ -925,7 +1102,9 @@
 
     function selectionnerOptionPro(val) {
       const type = appState.selecteurActif;
-      if (type === "categorie") {
+      if (type === "dial_reg" || type === "dial_profil") {
+        mettreAJourAffichageIndicatif(type, val);
+      } else if (type === "categorie") {
         const found = CATEGORIES_DATA.find(x => x.value === val);
         $("art-categorie").value = val;
         if (found) $("label-art-categorie").textContent = `${found.icon} ${found.label}`;
@@ -1052,7 +1231,7 @@
       compresserImageVersDataUrl(file, 420, 0.78, compressedDataUrl => {
         appState.logoProfilBase64 = compressedDataUrl;
         rafraichirApercuLogoProfil();
-        showToast("✅ Logo / photo de profil sélectionné(e) ! Pensez à enregistrer.");
+        showToast("✅ Photo / logo sélectionné(e) ! Pensez à enregistrer.");
       });
     }
 
@@ -1060,7 +1239,7 @@
       appState.logoProfilBase64 = "";
       if ($("profil-logo-file")) $("profil-logo-file").value = "";
       rafraichirApercuLogoProfil();
-      showToast("Logo / photo de profil retiré(e)");
+      showToast("Photo / logo retiré(e)");
     }
 
     let deferredPromptPWA = null;
@@ -1124,6 +1303,9 @@
     }
 
     function basculerTabMembre(tabId, btnEl) {
+      if (estProfilAcheteur() && (tabId === "tab-membre-catalogue" || tabId === "tab-membre-invites")) {
+        tabId = "tab-membre-accueil";
+      }
       $("section-page-boutique").classList.add("hidden");
       $("espace-membre-connecte").classList.remove("hidden");
       document.querySelectorAll(".membre-tab").forEach(el => el.classList.add("hidden"));
@@ -1280,8 +1462,8 @@
 
     function contacterBoutiqueWhatsApp(nomBoutique, tel, produitTitre = "", produitPrix = "") {
       const executerContact = () => {
-        const cleanTel = String(tel || "2250700000000").replace(/[^\d]/g, "");
-        const phone = cleanTel.length >= 8 ? cleanTel : "2250700000000";
+        const parsed = parserTelephoneAvecIndicatif(tel, "+225");
+        const phone = parsed.full.replace(/[^\d]/g, "") || "2250700000000";
         const acheteurNom = appState.profil?.nom || appState.user?.email || "Client Vandooz";
         const texte = produitTitre
           ? `Bonjour ${nomBoutique}, je suis ${acheteurNom} sur Vandooz. Je suis intéressé(e) par l'article "${produitTitre}" (${produitPrix}).`
@@ -1295,19 +1477,18 @@
 
     function appelerBoutique(tel) {
       const executerAppel = () => {
-        const cleanTel = String(tel || "").trim();
-        if (!cleanTel) {
+        const parsed = parserTelephoneAvecIndicatif(tel, "+225");
+        if (!parsed.full) {
           showToast("📞 Numéro de téléphone non renseigné par cette boutique.");
           return;
         }
-        window.location.href = `tel:${cleanTel}`;
+        window.location.href = `tel:${parsed.full}`;
       };
 
       if (!exigerCompteConnecte("appeler un vendeur", executerAppel)) return;
       executerAppel();
     }
 
-    /* Ouvrir la page complète de la boutique */
     function ouvrirPageBoutique(nomBoutique) {
       const toutes = construireCarteBoutiques();
       const boutique = toutes.find(b => b.nom.toLowerCase() === String(nomBoutique || "").toLowerCase()) || {
@@ -1702,6 +1883,7 @@
       const b = $("badge-panier-count");
       b.textContent = total;
       b.classList.toggle("hidden", total <= 0);
+      if ($("buyer-panier-count")) $("buyer-panier-count").textContent = total;
     }
 
     function ouvrirModalePanier() {
@@ -1744,32 +1926,95 @@
           showToast("Votre panier est vide.");
           return;
         }
+        const commandeData = {
+          client_uid: appState.user.uid,
+          client_email: appState.user.email,
+          client_nom: appState.profil?.nom || appState.user.email,
+          client_tel: appState.profil?.telephone || "",
+          articles: appState.panier,
+          montant_total: total,
+          statut: "en_attente",
+          created_at: new Date().toISOString()
+        };
         if (db && appState.user) {
-          await db.collection("commandes").add({
-            client_uid: appState.user.uid,
-            client_email: appState.user.email,
-            client_nom: appState.profil?.nom || appState.user.email,
-            articles: appState.panier,
-            montant_total: total,
-            statut: "en_attente",
-            created_at: new Date().toISOString()
-          });
+          await db.collection("commandes").add(commandeData);
         }
         appState.panier = [];
         localStorage.setItem("vandooz_panier_fb", "[]");
         majBadgePanier();
         fermerModale("modal-panier");
         showToast("✅ Commande enregistrée avec votre compte !");
+        chargerCommandesUtilisateur();
       };
 
       if (!exigerCompteConnecte("passer une commande", executerCommande)) return;
       await executerCommande();
     }
 
+    async function chargerCommandesUtilisateur() {
+      if (!db || !appState.user) return;
+      try {
+        const snap = await db.collection("commandes")
+          .where("client_uid", "==", appState.user.uid)
+          .get();
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
+
+        const totalDepense = list.reduce((s, c) => s + Number(c.montant_total || 0), 0);
+        const enAttente = list.filter(c => c.statut === "en_attente").length;
+        const livrees = list.filter(c => c.statut === "livree").length;
+
+        if (estProfilAcheteur()) {
+          $("stat-encaisse").textContent = formatFCFA(totalDepense);
+          $("stat-attente").textContent = String(enAttente);
+          $("stat-commandes").textContent = String(list.length);
+          $("stat-livraisons").textContent = String(livrees);
+
+          const boxAcheteur = $("liste-commandes-acheteur");
+          if (boxAcheteur) {
+            boxAcheteur.innerHTML = list.length
+              ? list.map(c => {
+                  const resume = (c.articles || []).map(x => `${escapeHtml(x.titre)} ×${x.qty}`).join(", ");
+                  return `
+                    <div class="list-item">
+                      <div class="list-item-header">
+                        <strong>${formatFCFA(c.montant_total)}</strong>
+                        <span class="badge badge-nouvelle">${escapeHtml(c.statut || "en_attente")}</span>
+                      </div>
+                      <div style="font-size:.78rem;color:#475569;">${resume || "Commande Vandooz"}</div>
+                    </div>
+                  `;
+                }).join("")
+              : `<p style="color:var(--muted);font-size:.84rem;">Vous n'avez pas encore passé de commande sur Vandooz.</p>`;
+          }
+        }
+      } catch (err) {
+        console.warn("Lecture commandes ignorée :", err.message);
+      }
+    }
+
+    async function activerModeBoutiqueDepuisAcheteur() {
+      if (!appState.user || !db) return;
+      try {
+        await db.collection("utilisateurs").doc(appState.user.uid).set({ profil: "vendeur" }, { merge: true });
+        appState.profil = Object.assign(appState.profil || {}, { profil: "vendeur" });
+        afficherVueConnectee(true);
+        showToast("🏪 Votre espace est passé en mode Boutique / Vendeur !");
+      } catch (err) {
+        showToast("Erreur : " + err.message);
+      }
+    }
+
     async function handleInscriptionFirebase(e) {
       e.preventDefault();
       const nom = $("reg-nom").value.trim();
-      const tel = $("reg-tel").value.trim();
+      const dial = $("reg-dial").value || "+225";
+      const telParsed = composerNumeroInternational(dial, $("reg-tel").value.trim());
+      if (telParsed.error) {
+        showToast("⚠️ " + telParsed.error);
+        return;
+      }
       const profil = $("reg-profil").value;
       const email = $("reg-email").value.trim();
       const password = $("reg-password").value;
@@ -1783,7 +2028,8 @@
         const userDoc = {
           uid: cred.user.uid,
           nom,
-          telephone: tel,
+          telephone: telParsed.full,
+          indicatif: telParsed.dial,
           profil,
           email,
           logo: "",
@@ -1828,6 +2074,10 @@
 
     async function handlePublierArticle(e) {
       e.preventDefault();
+      if (estProfilAcheteur()) {
+        showToast("Passez votre compte en mode Boutique / Vendeur pour publier un article.");
+        return;
+      }
       const prixNormal = Number($("art-prix").value || 0);
       const prixPromoVal = $("art-prix-promo").value.trim();
       const prixPromo = prixPromoVal !== "" ? Number(prixPromoVal) : null;
@@ -2001,15 +2251,22 @@
 
     async function sauvegarderLienPaiementProfil() {
       const btn = $("btn-sauvegarder-profil");
+      const dial = $("profil-dial")?.value || "+225";
+      const telParsed = composerNumeroInternational(dial, ($("profil-tel-boutique")?.value || "").trim());
+      if (telParsed.error) {
+        showToast("⚠️ " + telParsed.error);
+        return;
+      }
+
       if (btn) { btn.disabled = true; btn.textContent = "Enregistrement..."; }
 
       const nom = ($("profil-nom-boutique")?.value || appState.profil?.nom || "").trim();
-      const tel = ($("profil-tel-boutique")?.value || appState.profil?.telephone || "").trim();
+      const tel = telParsed.full;
       const lieu = ($("profil-lieu-boutique")?.value || appState.profil?.lieu || "").trim();
       const lien = ($("profil-lien-wave")?.value || "").trim();
       const logo = appState.logoProfilBase64 || "";
 
-      const updates = { nom, telephone: tel, lieu, lien_wave: lien, logo };
+      const updates = { nom, telephone: tel, indicatif: telParsed.dial, lieu, lien_wave: lien, logo };
       appState.profil = Object.assign(appState.profil || {}, updates);
       if (appState.user?.uid) {
         appState.utilisateursMap[appState.user.uid] = Object.assign(appState.utilisateursMap[appState.user.uid] || { uid: appState.user.uid }, updates);
@@ -2022,10 +2279,12 @@
         $("titre-boutique").textContent = nom || "Vandooz";
         $("dash-nom-profil").textContent = nom || "Mon espace";
         $("dash-email-tel").textContent = `${appState.profil.email || ""} • ${tel || ""}`;
+        if ($("buyer-dash-nom")) $("buyer-dash-nom").textContent = nom || "Acheteur";
+        if ($("buyer-dash-infos")) $("buyer-dash-infos").textContent = `${appState.profil.email || ""} • ${tel || ""}`;
         rafraichirApercuLogoProfil();
         renderBoutiques();
         renderArticlesAccueil();
-        showToast("✅ Logo / photo de profil et informations enregistrés !");
+        showToast("✅ Informations enregistrées avec indicatif !");
       } catch (err) {
         showToast("Erreur d'enregistrement : " + err.message);
       } finally {
@@ -2044,12 +2303,40 @@
       $("admin-stat-articles").textContent = appState.articles.length;
     }
 
+    function adapterInterfaceSelonRole(estConnecte) {
+      const acheteur = estConnecte && estProfilAcheteur();
+      $("bloc-dashboard-acheteur")?.classList.toggle("hidden", !acheteur);
+      $("bloc-dashboard-vendeur")?.classList.toggle("hidden", acheteur);
+      $("nav-btn-catalogue")?.classList.toggle("hidden", acheteur);
+      $("nav-btn-invites")?.classList.toggle("hidden", acheteur);
+      $("nav-membre-bottom")?.classList.toggle("buyer-nav", acheteur);
+      $("bloc-lien-wave-profil")?.classList.toggle("hidden", acheteur);
+
+      if (acheteur) {
+        $("stat-label-1").textContent = "Total dépensé";
+        $("stat-label-2").textContent = "En cours";
+        $("stat-label-3").textContent = "Mes commandes";
+        $("stat-label-4").textContent = "Livrées";
+        $("titre-profil-membre").textContent = "Mon profil acheteur & Numéro WhatsApp";
+        $("label-profil-nom").textContent = "Nom complet";
+      } else {
+        $("stat-label-1").textContent = "Total encaissé";
+        $("stat-label-2").textContent = "En attente";
+        $("stat-label-3").textContent = "Commandes";
+        $("stat-label-4").textContent = "Livrées";
+        $("titre-profil-membre").textContent = "Mon profil boutique & Lien Wave / Mobile Money";
+        $("label-profil-nom").textContent = "Nom de ma boutique";
+      }
+    }
+
     function afficherVueConnectee(estConnecte) {
       $("section-accueil-public").classList.toggle("hidden", estConnecte);
       $("section-page-boutique").classList.add("hidden");
       $("espace-membre-connecte").classList.toggle("hidden", !estConnecte);
       $("espace-vandooz-admin").classList.add("hidden");
       $("btn-deconnexion").classList.toggle("hidden", !estConnecte);
+
+      adapterInterfaceSelonRole(estConnecte);
 
       if (estConnecte && appState.profil) {
         $("banniere-compte-requis")?.classList.add("hidden");
@@ -2058,18 +2345,32 @@
         const badge = $("badge-role-session");
         badge.textContent = (appState.profil.profil || "Membre").toUpperCase();
         badge.classList.remove("hidden");
+
         $("dash-nom-profil").textContent = appState.profil.nom || "Mon espace";
         $("dash-badge-role").textContent = appState.profil.profil || "Membre";
         $("dash-email-tel").textContent = `${appState.profil.email || ""} • ${appState.profil.telephone || ""}`;
+
+        if ($("buyer-dash-nom")) $("buyer-dash-nom").textContent = appState.profil.nom || "Acheteur";
+        if ($("buyer-dash-infos")) $("buyer-dash-infos").textContent = `${appState.profil.email || ""} • ${appState.profil.telephone || ""}`;
+        majBadgePanier();
+
         appState.logoProfilBase64 = appState.profil.logo || "";
         if ($("profil-nom-boutique")) $("profil-nom-boutique").value = appState.profil.nom || "";
-        if ($("profil-tel-boutique")) $("profil-tel-boutique").value = appState.profil.telephone || "";
+        const parsedTel = parserTelephoneAvecIndicatif(appState.profil.telephone || "", appState.profil.indicatif || "+225");
+        mettreAJourAffichageIndicatif("dial_profil", parsedTel.dial);
+        if ($("profil-tel-boutique")) $("profil-tel-boutique").value = parsedTel.localNumber || "";
         if ($("profil-lieu-boutique")) $("profil-lieu-boutique").value = appState.profil.lieu || "";
         if ($("profil-lien-wave")) $("profil-lien-wave").value = appState.profil.lien_wave || "";
+
         rafraichirApercuLogoProfil();
-        renderMesArticles();
-        chargerInvitesBoutique();
-        chargerBoutiquesPartageesAvecMoi();
+        basculerTabMembre("tab-membre-accueil");
+        chargerCommandesUtilisateur();
+
+        if (!estProfilAcheteur()) {
+          renderMesArticles();
+          chargerInvitesBoutique();
+          chargerBoutiquesPartageesAvecMoi();
+        }
 
         if (typeof appState.actionApresConnexion === "function") {
           const fn = appState.actionApresConnexion;
@@ -2091,9 +2392,12 @@
       renderArticlesAccueil();
       if (appState.boutiqueActiveNom) ouvrirPageBoutique(appState.boutiqueActiveNom);
       if (appState.user) {
-        renderMesArticles();
-        chargerInvitesBoutique();
-        chargerBoutiquesPartageesAvecMoi();
+        chargerCommandesUtilisateur();
+        if (!estProfilAcheteur()) {
+          renderMesArticles();
+          chargerInvitesBoutique();
+          chargerBoutiquesPartageesAvecMoi();
+        }
       }
       setTimeout(() => { btn.classList.remove("spinning"); showToast("Actualisé"); }, 400);
     }
@@ -2102,6 +2406,9 @@
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
       }
+
+      mettreAJourAffichageIndicatif("dial_reg", "+225");
+      mettreAJourAffichageIndicatif("dial_profil", "+225");
 
       rafraichirBoutonInstallPWA();
       renderCategories();
