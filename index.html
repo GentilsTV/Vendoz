@@ -169,12 +169,33 @@
       padding:14px;
       margin-bottom:12px;
     }
+    .creator-banner{
+      border:1px solid #ddd6fe;
+      background:linear-gradient(135deg,#faf5ff 0%,#eef2ff 100%);
+      border-radius:18px;
+      padding:16px;
+      margin-bottom:12px;
+    }
+    .creator-actions-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:8px;
+      margin-top:10px;
+    }
+    @media(min-width:640px){.creator-actions-grid{grid-template-columns:repeat(4,1fr)}}
     .buyer-upgrade-box{
       border:1px dashed #c7d2fe;
       background:#fafbff;
       border-radius:14px;
       padding:12px;
       margin-top:12px;
+    }
+    .ads-box{
+      border:1px solid #fed7aa;
+      background:linear-gradient(135deg,#fff7ed 0%,#faf5ff 100%);
+      border-radius:16px;
+      padding:14px;
+      margin-bottom:12px;
     }
 
     .form-group{margin-bottom:12px}
@@ -229,12 +250,14 @@
     .list-item{border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
     .list-item-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
     .info-banner{padding:10px 12px;border-radius:10px;font-size:.8rem;margin-bottom:12px;background:var(--primary-soft);border:1px solid #c7d2fe;color:var(--primary-dark)}
+    .warn-banner{padding:10px 12px;border-radius:10px;font-size:.8rem;margin-bottom:12px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
     .sub-offer-card{border:1px solid var(--border);border-radius:14px;padding:12px;background:#fafbff;margin-bottom:10px}
     .gps-box{background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:10px;margin-top:8px;font-size:.78rem}
 
     .badge{font-size:.68rem;padding:3px 8px;border-radius:999px;font-weight:600;white-space:nowrap}
     .badge-paye{background:var(--success-soft);color:#047857}
     .badge-nouvelle{background:var(--primary-soft);color:var(--primary-dark)}
+    .badge-epuise{background:#fee2e2;color:#b91c1c;font-weight:700}
 
     .modal-backdrop{position:fixed;inset:0;background:rgba(17,24,39,.55);backdrop-filter:blur(4px);z-index:55;display:flex;align-items:center;justify-content:center;padding:14px}
     .modal-box{width:100%;max-width:500px;max-height:90vh;overflow-y:auto;background:#fff;border-radius:22px;padding:16px;box-shadow:0 20px 45px rgba(15,23,42,.25);animation:vzPop .22s ease both}
@@ -319,6 +342,55 @@
         <input type="search" id="sheet-search-input" class="search-input" placeholder="Filtrer rapidement..." oninput="filtrerOptionsSelecteurPro()" />
       </div>
       <div id="sheet-options-container" class="sheet-options-list"></div>
+    </div>
+  </div>
+
+  <!-- Modale Mot de passe Boutique (Créateur / Propriétaire) -->
+  <div id="modal-mdp-boutique" class="modal-backdrop hidden" onclick="if(event.target===this) fermerModale('modal-mdp-boutique')">
+    <div class="modal-box">
+      <div class="list-item-header" style="margin-bottom:10px;">
+        <h3>🔑 Protéger la boutique par mot de passe</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="fermerModale('modal-mdp-boutique')">×</button>
+      </div>
+      <form onsubmit="handleSauvegarderMotDePasseBoutique(event)">
+        <div class="form-group">
+          <label>Nom de la boutique concernée</label>
+          <input type="text" id="mdp-boutique-nom" required placeholder="Ex. Gentils Services" />
+        </div>
+        <div class="form-group">
+          <label>Nouveau mot de passe de protection (laisser vide pour retirer)</label>
+          <input type="password" id="mdp-boutique-valeur" placeholder="••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary">💾 Enregistrer la protection</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale Transfert Boutique au Propriétaire -->
+  <div id="modal-transfert-boutique" class="modal-backdrop hidden" onclick="if(event.target===this) fermerModale('modal-transfert-boutique')">
+    <div class="modal-box">
+      <div class="list-item-header" style="margin-bottom:10px;">
+        <h3>🔄 Transférer la boutique au propriétaire</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="fermerModale('modal-transfert-boutique')">×</button>
+      </div>
+      <p style="font-size:.8rem;color:var(--muted);margin-bottom:10px;">
+        Transférez la propriété de la boutique au compte du propriétaire final (par e-mail ou identifiant utilisateur).
+      </p>
+      <form onsubmit="handleTransfererBoutiqueProprietaire(event)">
+        <div class="form-group">
+          <label>Nom de la boutique à transférer *</label>
+          <input type="text" id="transfert-boutique-nom" required placeholder="Ex. Gentils Services" />
+        </div>
+        <div class="form-group">
+          <label>E-mail ou UID du nouveau propriétaire *</label>
+          <input type="text" id="transfert-proprietaire-cible" required placeholder="proprietaire@domaine.com ou UID" />
+        </div>
+        <div class="form-group">
+          <label>Mot de passe de la boutique (si protégée)</label>
+          <input type="password" id="transfert-mdp-boutique" placeholder="Optionnel si non protégée" />
+        </div>
+        <button type="submit" class="btn btn-success">🔄 Confirmer le transfert au propriétaire</button>
+      </form>
     </div>
   </div>
 
@@ -541,7 +613,7 @@
 
     <!-- SECTION 3 : ESPACE MEMBRE CONNECTÉ -->
     <section id="espace-membre-connecte" class="hidden">
-      <div class="stats-grid">
+      <div class="stats-grid" id="grille-stats-membre">
         <div class="stat-box"><div class="label" id="stat-label-1">Total encaissé</div><div class="value" id="stat-encaisse">0 FCFA</div></div>
         <div class="stat-box"><div class="label" id="stat-label-2">En attente</div><div class="value" id="stat-attente">0</div></div>
         <div class="stat-box"><div class="label" id="stat-label-3">Commandes</div><div class="value" id="stat-commandes">0</div></div>
@@ -549,6 +621,38 @@
       </div>
 
       <div id="tab-membre-accueil" class="membre-tab">
+        <!-- TABLEAU DE BORD DÉDIÉ CRÉATEUR DE BOUTIQUES -->
+        <div id="bloc-dashboard-createur" class="hidden">
+          <div class="creator-banner">
+            <div class="section-header-row" style="margin-bottom:6px;">
+              <h3 style="margin:0;">✨ Studio Créateur de Boutiques — <span id="creator-dash-nom">Créateur</span></h3>
+              <span class="badge badge-nouvelle">Créateur dédié</span>
+            </div>
+            <p style="font-size:.82rem;color:#334155;margin-bottom:4px;" id="creator-dash-infos"></p>
+            <p style="font-size:.76rem;color:var(--muted);">
+              Concevez des boutiques, protégez-les par mot de passe et transférez-les au propriétaire.
+            </p>
+            <div class="creator-actions-grid">
+              <button type="button" class="btn btn-primary btn-sm" onclick="basculerTabMembre('tab-membre-catalogue')">🏪 Créer / Gérer boutiques</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="ouvrirModaleMotDePasseBoutique()">🔑 Mot de passe boutique</button>
+              <button type="button" class="btn btn-success btn-sm" onclick="ouvrirModaleTransfertBoutique()">🔄 Transfert au propriétaire</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="basculerTabMembre('tab-membre-invites')">👥 Invités boutique</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>🔐 Sécurité &amp; Transfert de Boutiques Créées</h3>
+            <p style="font-size:.8rem;color:var(--muted);margin-bottom:10px;">
+              Protégez une boutique par mot de passe pour sécuriser sa gestion, puis transférez-la à son propriétaire.
+            </p>
+            <div class="btn-row" style="margin-top:0;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="ouvrirModaleMotDePasseBoutique()">🔑 Définir / Modifier mot de passe</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirModaleTransfertBoutique()">🔄 Transférer la boutique au propriétaire</button>
+            </div>
+            <div id="liste-boutiques-createur" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
         <!-- Bloc spécifique ACHETEUR -->
         <div id="bloc-dashboard-acheteur" class="hidden">
           <div class="buyer-banner">
@@ -577,7 +681,7 @@
           </div>
         </div>
 
-        <!-- Bloc spécifique VENDEUR / CRÉATEUR / LIVREUR / APPORTEUR -->
+        <!-- Bloc spécifique VENDEUR / LIVREUR / APPORTEUR -->
         <div id="bloc-dashboard-vendeur">
           <div class="card">
             <div class="section-header-row">
@@ -599,13 +703,17 @@
           </div>
 
           <div class="card hidden" id="bloc-commissions-apporteur">
-            <h3>🤝 Commissions Apporteurs d'Affaires (1 %)</h3>
+            <h3>🤝 Commissions Apporteurs d'Affaires (0,50 % • Max 5 ventes / produit)</h3>
             <div id="liste-commissions-apporteur"><p style="color:var(--muted);font-size:.84rem;">Aucune commission enregistrée pour le moment.</p></div>
           </div>
         </div>
       </div>
 
       <div id="tab-membre-catalogue" class="membre-tab hidden">
+        <div id="bloc-alerte-apporteur-inactif" class="warn-banner hidden">
+          🔒 <strong>Abonnement Apporteur requis (5 000 FCFA / 3 mois) :</strong> Tant que votre abonnement apporteur d'affaires n'est pas actif, aucun produit n'est affiché. Activez-le dans votre onglet <strong>Profil</strong>.
+        </div>
+
         <div class="card" id="bloc-form-publication">
           <div class="section-header-row">
             <h3 id="titre-form-publication">Publier un article sur Vandooz</h3>
@@ -774,6 +882,50 @@
           <button type="button" class="btn btn-success btn-sm" id="btn-sauvegarder-profil" onclick="sauvegarderLienPaiementProfil()">💾 Enregistrer mes informations</button>
         </div>
 
+        <!-- RUBRIQUE VANDOÖZ ADS (VENDEURS) -->
+        <div class="card hidden" id="bloc-vandooz-ads">
+          <div class="ads-box">
+            <div class="section-header-row" style="margin-bottom:6px;">
+              <h3 style="margin:0;">📣 Vandooz Ads — Publicité Boutique &amp; Articles</h3>
+              <span class="badge badge-nouvelle">À partir de 500 FCFA / jour</span>
+            </div>
+            <p style="font-size:.78rem;color:#334155;margin-bottom:10px;">
+              Promouvez votre boutique ou un seul article. Choisissez librement le <strong>nombre de jours</strong> et le <strong>nombre d'articles</strong>.
+            </p>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Cible de la publicité</label>
+                <select id="ads-cible" onchange="mettreAJourSimulateurAds()">
+                  <option value="boutique">🏪 Ma boutique complète</option>
+                  <option value="article_unique">🏷️ Un seul article</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Nombre de jours (min. 1 jour)</label>
+                <input type="number" id="ads-jours" min="1" value="3" oninput="mettreAJourSimulateurAds()" />
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Nombre d'articles à promouvoir (min. 1)</label>
+                <input type="number" id="ads-nb-articles" min="1" value="1" oninput="mettreAJourSimulateurAds()" />
+              </div>
+              <div class="form-group">
+                <label>Tarif journalier (FCFA / jour)</label>
+                <input type="number" id="ads-tarif-jour" min="500" step="500" value="500" oninput="mettreAJourSimulateurAds()" />
+              </div>
+            </div>
+            <div style="font-size:.82rem;font-weight:700;color:var(--primary-dark);margin-bottom:10px;" id="ads-resume-cout">
+              Budget estimé : 1 500 FCFA (3 jours × 500 FCFA/j • 1 article)
+            </div>
+            <div class="btn-row" style="margin-top:0;">
+              <a class="btn btn-primary btn-sm" id="btn-ads-payer-wave" href="#" target="_blank" rel="noopener" onclick="lancerCampagneVandoozAds()">💳 Payer ma campagne sur Wave</a>
+              <a class="btn btn-outline btn-sm" id="btn-ads-wa-admin" href="#" target="_blank" rel="noopener">💬 Admin WhatsApp (si &gt; 1h)</a>
+            </div>
+            <div id="liste-campagnes-ads" style="margin-top:10px;"></div>
+          </div>
+        </div>
+
         <div class="card hidden" id="bloc-abonnements-certification">
           <h3>💳 Abonnements &amp; Certification Wave</h3>
           <p style="font-size:.78rem;color:var(--muted);margin-bottom:10px;">
@@ -816,7 +968,6 @@
 
     <footer class="site-footer">
       <div class="footer-actions">
-        <button type="button" class="footer-pill-btn" id="btn-filtre-verifiees" onclick="toggleFiltreVerifiees()">✔ boutique vérifiée</button>
         <a class="footer-pill-btn" href="https://wa.me/2250768485172?text=Bonjour%20Administration%20Vandooz%2C%20j%27ai%20besoin%20d%27aide." target="_blank" rel="noopener">💬 Contacter l'Administration</a>
         <button type="button" class="footer-pill-btn hidden" id="btn-console-admin-footer" onclick="ouvrirConsoleAdmin()">🛡️ Console Admin</button>
         <button type="button" class="footer-pill-btn hidden" id="btn-installer-app" onclick="installerApplicationPWA()">📲 Installer l'application</button>
@@ -828,14 +979,17 @@
   <script>
     const WAVE_BASE_LINK = "https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/";
     const ADMIN_WHATSAPP_NUMBER = "2250768485172";
-    const COMMISSION_APPORTEUR_TAUX = 0.01;
+    const COMMISSION_APPORTEUR_TAUX = 0.005; // 0,50 %
+    const MAX_VENTES_COMMISSION_APPORTEUR = 5; // 5 ventes max par produit
     const QUOTA_ARTICLES_SANS_ABO = 5;
+    const TARIF_ADS_MIN_JOUR = 500;
 
     const TARIFS_ABONNEMENT = {
-      vendeur_mensuel: { code: "vendeur_mensuel", titre: "Abonnement Vendeur (+5 articles & mise en vedette)", montant: 3000, cycle: "/ mois", profils: ["vendeur"] },
-      livreur_mensuel: { code: "livreur_mensuel", titre: "Abonnement Livreur (Visibilité & contact clients)", montant: 3000, cycle: "/ mois", profils: ["livreur"] },
-      createur_mensuel: { code: "createur_mensuel", titre: "Abonnement Créateur de boutiques (Visibilité & contact)", montant: 2500, cycle: "/ mois", profils: ["createur"] },
-      badge_certifie: { code: "badge_certifie", titre: "Badge Profil Certifié", montant: 5000, cycle: "", profils: ["vendeur", "livreur", "createur", "apporteur"] }
+      vendeur_mensuel: { code: "vendeur_mensuel", titre: "Abonnement Vendeur (+5 articles & mise en vedette)", montant: 3000, cycle: "/ mois", dureeJours: 30, profils: ["vendeur"] },
+      livreur_mensuel: { code: "livreur_mensuel", titre: "Abonnement Livreur (Visibilité & contact clients)", montant: 3000, cycle: "/ mois", dureeJours: 30, profils: ["livreur"] },
+      createur_mensuel: { code: "createur_mensuel", titre: "Abonnement Créateur de boutiques (Visibilité & contact)", montant: 2500, cycle: "/ mois", dureeJours: 30, profils: ["createur"] },
+      apporteur_trimestriel: { code: "apporteur_trimestriel", titre: "Abonnement Apporteur d'affaires (0,50% • Max 5 ventes/produit)", montant: 5000, cycle: "/ 3 mois", dureeJours: 90, profils: ["apporteur"] },
+      badge_certifie: { code: "badge_certifie", titre: "Badge Profil Certifié", montant: 5000, cycle: "", dureeJours: 30, profils: ["vendeur", "livreur", "createur", "apporteur"] }
     };
 
     const firebaseConfig = {
@@ -912,7 +1066,7 @@
       { value: "vendeur", label: "Vendeur / Boutique", icon: "🏪", sub: "Publier mon catalogue, photos et encaisser" },
       { value: "livreur", label: "Livreur", icon: "🛵", sub: "Effectuer des courses et livraisons vérifiées" },
       { value: "createur", label: "Créateur de boutiques", icon: "✨", sub: "Concevoir et animer des vitrines marchandes" },
-      { value: "apporteur", label: "Apporteur d'affaires", icon: "🤝", sub: "Recommander des clients et toucher 1% de commission" }
+      { value: "apporteur", label: "Apporteur d'affaires", icon: "🤝", sub: "Recommander des produits (0,50% • max 5 ventes/produit)" }
     ];
 
     const INVITE_ROLES_DATA = [
@@ -923,20 +1077,26 @@
 
     const urlParams = new URLSearchParams(window.location.search);
     const refApporteurUrl = (urlParams.get("ref_apporteur") || "").trim();
+    const articleRefUrl = (urlParams.get("article") || "").trim();
     if (refApporteurUrl) {
       localStorage.setItem("vandooz_ref_apporteur", refApporteurUrl);
+    }
+    if (articleRefUrl) {
+      localStorage.setItem("vandooz_ref_article", articleRefUrl);
     }
 
     const appState = {
       user: null,
       profil: null,
       categorieActive: "Toutes",
-      filtreVerifiees: false,
       panier: JSON.parse(localStorage.getItem("vandooz_panier_fb") || "[]"),
       refApporteur: refApporteurUrl || localStorage.getItem("vandooz_ref_apporteur") || "",
+      refArticle: articleRefUrl || localStorage.getItem("vandooz_ref_article") || "",
       articles: [],
       utilisateursMap: {},
       commissions: [],
+      campagnesAds: [],
+      boutiquesMeta: JSON.parse(localStorage.getItem("vandooz_boutiques_meta") || "{}"),
       votesBoutiques: JSON.parse(localStorage.getItem("vandooz_votes_boutiques") || "{}"),
       boutiqueActiveNom: null,
       photoProduitBase64: "",
@@ -966,6 +1126,14 @@
       return getProfilCourant(profilObj) === "apporteur";
     }
 
+    function estProfilCreateur(profilObj = appState.profil) {
+      return getProfilCourant(profilObj) === "createur";
+    }
+
+    function estProfilVendeur(profilObj = appState.profil) {
+      return getProfilCourant(profilObj) === "vendeur";
+    }
+
     function estProfilAvecAbonnement(profilObj = appState.profil) {
       return ["vendeur", "livreur", "createur", "apporteur"].includes(getProfilCourant(profilObj));
     }
@@ -992,21 +1160,38 @@
       return true;
     }
 
-    function construireLienWavePersonnalise(codeOffre) {
-      const offre = TARIFS_ABONNEMENT[codeOffre];
-      if (!offre) return WAVE_BASE_LINK;
-      const uid = appState.user?.uid || "invite";
-      const sep = WAVE_BASE_LINK.includes("?") ? "&" : "?";
-      return `${WAVE_BASE_LINK}${sep}amount=${offre.montant}&label=${encodeURIComponent(offre.code + "_" + uid)}`;
+    function compterVentesCommissionApporteurProduit(apporteurUid, articleId) {
+      if (!apporteurUid || !articleId) return 0;
+      const uniques = new Set();
+      appState.commissions.forEach(c => {
+        if (String(c.apporteur_uid || "") === String(apporteurUid) && String(c.article_id || "") === String(articleId)) {
+          uniques.add(c.commande_id || c.id);
+        }
+      });
+      return uniques.size;
     }
 
-    function construireLienWhatsAppAdmin(codeOffre) {
+    function commissionEpuiseePourProduit(apporteurUid, articleId) {
+      return compterVentesCommissionApporteurProduit(apporteurUid, articleId) >= MAX_VENTES_COMMISSION_APPORTEUR;
+    }
+
+    function construireLienWavePersonnalise(codeOffre, montantOverride = null) {
+      const offre = TARIFS_ABONNEMENT[codeOffre];
+      const montant = montantOverride !== null ? Number(montantOverride) : Number(offre?.montant || 0);
+      if (!montant) return WAVE_BASE_LINK;
+      const uid = appState.user?.uid || "invite";
+      const label = codeOffre || "paiement_vandooz";
+      const sep = WAVE_BASE_LINK.includes("?") ? "&" : "?";
+      return `${WAVE_BASE_LINK}${sep}amount=${montant}&label=${encodeURIComponent(label + "_" + uid)}`;
+    }
+
+    function construireLienWhatsAppAdmin(codeOffre, customText = "") {
       const offre = TARIFS_ABONNEMENT[codeOffre];
       const nom = appState.profil?.nom || appState.user?.email || "Utilisateur";
       const uid = appState.user?.uid || "";
-      const txt = offre
+      const txt = customText || (offre
         ? `Bonjour Administration Vandooz, je suis ${nom} (UID: ${uid}). J'ai payé ${offre.montant} FCFA via Wave pour "${offre.titre}". Merci de valider mon compte.`
-        : `Bonjour Administration Vandooz, je suis ${nom} (UID: ${uid}). Mon paiement n'est pas encore validé après 1h.`;
+        : `Bonjour Administration Vandooz, je suis ${nom} (UID: ${uid}). Mon paiement n'est pas encore validé après 1h.`);
       return `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(txt)}`;
     }
 
@@ -1033,6 +1218,8 @@
           let etat = "";
           if (o.code === "badge_certifie") {
             etat = certifie ? "✓ Profil certifié" : "Non certifié";
+          } else if (o.code === "apporteur_trimestriel") {
+            etat = actif ? "✓ Abonnement actif (3 mois)" : "Inactif — Aucun produit visible sans abonnement";
           } else if (o.code === "vendeur_mensuel") {
             etat = actif ? "✓ Abonnement actif" : "Sans abonnement (max 5 articles)";
           } else if (o.code === "livreur_mensuel") {
@@ -1075,6 +1262,7 @@
           type_offre: offre.code,
           libelle_offre: offre.titre,
           montant: offre.montant,
+          duree_jours: offre.dureeJours || 30,
           statut: "en_attente_validation_admin",
           created_at: new Date().toISOString()
         });
@@ -1082,6 +1270,260 @@
       } catch (err) {
         console.warn("Enregistrement demande paiement :", err.message);
       }
+    }
+
+    function mettreAJourSimulateurAds() {
+      const bloc = $("bloc-vandooz-ads");
+      if (!bloc || !estProfilVendeur()) {
+        bloc?.classList.add("hidden");
+        return;
+      }
+      bloc.classList.remove("hidden");
+
+      const cible = $("ads-cible")?.value || "boutique";
+      const jours = Math.max(1, Number($("ads-jours")?.value || 1));
+      const nbArticles = cible === "article_unique" ? 1 : Math.max(1, Number($("ads-nb-articles")?.value || 1));
+      const tarifJour = Math.max(TARIF_ADS_MIN_JOUR, Number($("ads-tarif-jour")?.value || TARIF_ADS_MIN_JOUR));
+      if ($("ads-nb-articles")) {
+        $("ads-nb-articles").value = nbArticles;
+        $("ads-nb-articles").disabled = cible === "article_unique";
+      }
+
+      const budgetTotal = jours * tarifJour;
+      const cibleLabel = cible === "boutique" ? `Boutique (${nbArticles} article(s))` : "1 seul article";
+
+      if ($("ads-resume-cout")) {
+        $("ads-resume-cout").textContent = `Budget estimé : ${formatFCFA(budgetTotal)} (${jours} jour(s) × ${formatFCFA(tarifJour)}/j • ${cibleLabel})`;
+      }
+
+      const waveUrl = construireLienWavePersonnalise("vandooz_ads", budgetTotal);
+      const waText = `Bonjour Administration Vandooz, je suis ${appState.profil?.nom || appState.user?.email} (UID: ${appState.user?.uid || ""}). Campagne Vandooz Ads : ${cibleLabel}, ${jours} jour(s) à ${tarifJour} FCFA/j = ${budgetTotal} FCFA payés via Wave.`;
+      const waUrl = construireLienWhatsAppAdmin("vandooz_ads", waText);
+
+      if ($("btn-ads-payer-wave")) $("btn-ads-payer-wave").href = waveUrl;
+      if ($("btn-ads-wa-admin")) $("btn-ads-wa-admin").href = waUrl;
+    }
+
+    async function lancerCampagneVandoozAds() {
+      if (!estProfilVendeur() || !appState.user) return;
+      const cible = $("ads-cible")?.value || "boutique";
+      const jours = Math.max(1, Number($("ads-jours")?.value || 1));
+      const nbArticles = cible === "article_unique" ? 1 : Math.max(1, Number($("ads-nb-articles")?.value || 1));
+      const tarifJour = Math.max(TARIF_ADS_MIN_JOUR, Number($("ads-tarif-jour")?.value || TARIF_ADS_MIN_JOUR));
+      const budgetTotal = jours * tarifJour;
+
+      const campagne = {
+        vendeur_uid: appState.user.uid,
+        boutique: appState.profil?.nom || appState.user.email,
+        cible,
+        jours,
+        nb_articles: nbArticles,
+        tarif_jour: tarifJour,
+        budget_total: budgetTotal,
+        statut: "en_attente_validation_admin",
+        created_at: new Date().toISOString()
+      };
+
+      try {
+        if (db) {
+          await db.collection("campagnes_ads").add(campagne);
+          await db.collection("paiements").add({
+            user_uid: appState.user.uid,
+            user_email: appState.user.email || "",
+            user_nom: appState.profil?.nom || appState.user.email || "",
+            type_offre: "vandooz_ads",
+            libelle_offre: `Vandooz Ads (${cible}, ${jours}j, ${nbArticles} art.)`,
+            montant: budgetTotal,
+            duree_jours: jours,
+            statut: "en_attente_validation_admin",
+            created_at: new Date().toISOString()
+          });
+        }
+        showToast(`📣 Campagne Vandooz Ads (${formatFCFA(budgetTotal)}) enregistrée. Validation sous 1h.`);
+        chargerCampagnesAds();
+      } catch (err) {
+        console.warn("Erreur campagne Ads :", err.message);
+      }
+    }
+
+    async function chargerCampagnesAds() {
+      const box = $("liste-campagnes-ads");
+      if (!box || !db || !appState.user || !estProfilVendeur()) return;
+      try {
+        const snap = await db.collection("campagnes_ads").where("vendeur_uid", "==", appState.user.uid).get();
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        appState.campagnesAds = list;
+        box.innerHTML = list.length
+          ? list.map(c => `
+              <div class="list-item" style="margin-bottom:6px;padding:9px;">
+                <div class="list-item-header">
+                  <strong>${c.cible === "boutique" ? "🏪 Boutique" : "🏷️ 1 Article"} • ${escapeHtml(c.jours)}j • ${escapeHtml(c.nb_articles)} art.</strong>
+                  <span class="badge badge-nouvelle">${formatFCFA(c.budget_total)}</span>
+                </div>
+                <div style="font-size:.72rem;color:var(--muted);">Statut : ${escapeHtml(c.statut || "en_attente_validation_admin")}</div>
+              </div>
+            `).join("")
+          : "";
+      } catch (err) {
+        console.warn("Erreur lecture campagnes Ads :", err.message);
+      }
+    }
+
+    function ouvrirModaleMotDePasseBoutique(nomPredef = "") {
+      if ($("mdp-boutique-nom")) {
+        $("mdp-boutique-nom").value = nomPredef || appState.profil?.nom || "";
+      }
+      if ($("mdp-boutique-valeur")) {
+        const key = ($("mdp-boutique-nom")?.value || "").trim().toLowerCase();
+        $("mdp-boutique-valeur").value = appState.boutiquesMeta[key]?.password || "";
+      }
+      ouvrirModale("modal-mdp-boutique");
+    }
+
+    async function handleSauvegarderMotDePasseBoutique(e) {
+      e.preventDefault();
+      const nom = ($("mdp-boutique-nom")?.value || "").trim();
+      const mdp = ($("mdp-boutique-valeur")?.value || "").trim();
+      if (!nom) return;
+
+      const key = nom.toLowerCase();
+      appState.boutiquesMeta[key] = Object.assign(appState.boutiquesMeta[key] || { nom }, {
+        nom,
+        password: mdp,
+        protected: Boolean(mdp),
+        updated_at: new Date().toISOString()
+      });
+      localStorage.setItem("vandooz_boutiques_meta", JSON.stringify(appState.boutiquesMeta));
+
+      if (db && appState.user) {
+        try {
+          await db.collection("boutiques_gestion").doc(key.replace(/[^a-z0-9_-]/g, "_")).set({
+            nom,
+            createur_uid: appState.user.uid,
+            password_set: Boolean(mdp),
+            password: mdp,
+            updated_at: new Date().toISOString()
+          }, { merge: true });
+        } catch (err) {
+          console.warn("Erreur sauvegarde mdp boutique :", err.message);
+        }
+      }
+
+      fermerModale("modal-mdp-boutique");
+      renderBoutiquesCreateur();
+      showToast(mdp ? `🔑 Mot de passe défini pour "${nom}"` : `🔓 Protection par mot de passe retirée pour "${nom}"`);
+    }
+
+    function ouvrirModaleTransfertBoutique(nomPredef = "") {
+      if ($("transfert-boutique-nom")) {
+        $("transfert-boutique-nom").value = nomPredef || appState.profil?.nom || "";
+      }
+      if ($("transfert-proprietaire-cible")) $("transfert-proprietaire-cible").value = "";
+      if ($("transfert-mdp-boutique")) $("transfert-mdp-boutique").value = "";
+      ouvrirModale("modal-transfert-boutique");
+    }
+
+    async function handleTransfererBoutiqueProprietaire(e) {
+      e.preventDefault();
+      const nomBoutique = ($("transfert-boutique-nom")?.value || "").trim();
+      const cible = ($("transfert-proprietaire-cible")?.value || "").trim();
+      const mdpSaisi = ($("transfert-mdp-boutique")?.value || "").trim();
+      if (!nomBoutique || !cible) return;
+
+      const key = nomBoutique.toLowerCase();
+      const meta = appState.boutiquesMeta[key] || {};
+      if (meta.protected && meta.password && mdpSaisi !== meta.password) {
+        showToast("🔒 Mot de passe de la boutique incorrect.");
+        return;
+      }
+
+      const cibleLower = cible.toLowerCase();
+      const nouveauProprietaire = Object.values(appState.utilisateursMap).find(
+        u => String(u.uid || "").toLowerCase() === cibleLower || String(u.email || "").toLowerCase() === cibleLower
+      );
+
+      const nouveauOwnerUid = nouveauProprietaire?.uid || cible;
+      const nouveauOwnerEmail = nouveauProprietaire?.email || (cible.includes("@") ? cible : "");
+
+      try {
+        if (db) {
+          const articlesSnap = await db.collection("articles").where("boutique", "==", nomBoutique).get();
+          for (const doc of articlesSnap.docs) {
+            await doc.ref.set({
+              auteur_uid: nouveauOwnerUid,
+              transfere_par_createur_uid: appState.user?.uid || "",
+              transfere_at: new Date().toISOString()
+            }, { merge: true });
+          }
+
+          await db.collection("boutiques_gestion").doc(key.replace(/[^a-z0-9_-]/g, "_")).set({
+            nom: nomBoutique,
+            proprietaire_uid: nouveauOwnerUid,
+            proprietaire_email: nouveauOwnerEmail,
+            transfere_par_createur_uid: appState.user?.uid || "",
+            transfere_at: new Date().toISOString()
+          }, { merge: true });
+
+          if (nouveauProprietaire?.uid) {
+            await db.collection("utilisateurs").doc(nouveauProprietaire.uid).set({
+              profil: "vendeur",
+              nom: nouveauProprietaire.nom || nomBoutique
+            }, { merge: true });
+          }
+        }
+
+        appState.boutiquesMeta[key] = Object.assign(meta, {
+          nom: nomBoutique,
+          proprietaire_uid: nouveauOwnerUid,
+          proprietaire_email: nouveauOwnerEmail,
+          transfere_at: new Date().toISOString()
+        });
+        localStorage.setItem("vandooz_boutiques_meta", JSON.stringify(appState.boutiquesMeta));
+
+        appState.articles = appState.articles.map(a => {
+          if ((a.boutique || "").trim().toLowerCase() === key) {
+            return Object.assign({}, a, { auteur_uid: nouveauOwnerUid });
+          }
+          return a;
+        });
+
+        fermerModale("modal-transfert-boutique");
+        renderBoutiquesCreateur();
+        renderBoutiques();
+        renderArticlesAccueil();
+        showToast(`🔄 Boutique "${nomBoutique}" transférée au propriétaire (${cible}) !`);
+      } catch (err) {
+        showToast("Erreur transfert : " + err.message);
+      }
+    }
+
+    function renderBoutiquesCreateur() {
+      const box = $("liste-boutiques-createur");
+      if (!box || !estProfilCreateur()) return;
+      const boutiques = construireCarteBoutiques(false);
+      if (!boutiques.length) {
+        box.innerHTML = `<p style="color:var(--muted);font-size:.82rem;">Aucune boutique disponible pour le moment.</p>`;
+        return;
+      }
+      box.innerHTML = boutiques.map(b => {
+        const meta = appState.boutiquesMeta[b.nom.toLowerCase()] || {};
+        return `
+          <div class="list-item">
+            <div class="list-item-header">
+              <strong>🏪 ${escapeHtml(b.nom)}</strong>
+              <span class="badge ${meta.protected ? "badge-paye" : "badge-nouvelle"}">${meta.protected ? "🔑 Protégée" : "Libre"}</span>
+            </div>
+            <div style="font-size:.76rem;color:var(--muted);">
+              📍 ${escapeHtml(b.lieu)} ${meta.proprietaire_uid ? `• Propriétaire : <code>${escapeHtml(meta.proprietaire_uid)}</code>` : ""}
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" onclick="ouvrirModaleMotDePasseBoutique('${escapeHtml(b.nom)}')">🔑 Mot de passe</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirModaleTransfertBoutique('${escapeHtml(b.nom)}')">🔄 Transférer</button>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     function parserTelephoneAvecIndicatif(rawTel, dialFallback = "+225") {
@@ -1369,6 +1811,7 @@
       }
       majTopbarAvatar();
       renderOffresAbonnement();
+      mettreAJourSimulateurAds();
     }
 
     function majTopbarAvatar() {
@@ -1517,13 +1960,6 @@
       appState.categorieActive = cat;
       renderCategories();
       renderArticlesAccueil();
-    }
-
-    function toggleFiltreVerifiees() {
-      appState.filtreVerifiees = !appState.filtreVerifiees;
-      $("btn-filtre-verifiees").classList.toggle("active", appState.filtreVerifiees);
-      renderArticlesAccueil();
-      showToast(appState.filtreVerifiees ? "✔ Filtre boutiques vérifiées activé" : "Toutes les boutiques affichées");
     }
 
     function getLogoBoutique(nomBoutique, uid = "", articleLogo = "") {
@@ -1852,9 +2288,6 @@
     function renderArticlesAccueil() {
       const q = ($("inp-recherche-marche")?.value || "").trim().toLowerCase();
       const filtered = appState.articles.filter(a => {
-        const ownerInfo = a.auteur_uid ? appState.utilisateursMap[a.auteur_uid] : null;
-        const estCertifie = Boolean(a.verifie || aBadgeCertifie(ownerInfo));
-        if (appState.filtreVerifiees && !estCertifie) return false;
         if (appState.categorieActive !== "Toutes" && a.categorie !== appState.categorieActive) return false;
         return !q || `${a.titre} ${a.categorie} ${a.boutique || ""} ${a.lieu || ""} ${a.description || ""}`.toLowerCase().includes(q);
       });
@@ -1943,15 +2376,25 @@
         showToast("🔒 Réservé aux comptes Apporteur d'affaires.");
         return;
       }
+      if (!aAbonnementActif(appState.profil)) {
+        showToast("🔒 Activez votre abonnement Apporteur (5 000 FCFA / 3 mois) dans Profil.");
+        return;
+      }
       const uidRef = appState.user?.uid || "apporteur";
+      if (commissionEpuiseePourProduit(uidRef, articleId)) {
+        showToast("⛔ Commission épuisée (5 ventes atteintes) pour ce produit.");
+        return;
+      }
       const baseUrl = `${window.location.origin}${window.location.pathname}`;
       const lien = `${baseUrl}?ref_apporteur=${encodeURIComponent(uidRef)}&article=${encodeURIComponent(articleId)}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(lien).catch(() => {});
       }
       appState.refApporteur = uidRef;
+      appState.refArticle = String(articleId);
       localStorage.setItem("vandooz_ref_apporteur", uidRef);
-      showToast(`🔗 Lien apporteur (1%) copié pour "${titre}"`);
+      localStorage.setItem("vandooz_ref_article", String(articleId));
+      showToast(`🔗 Lien apporteur (0,50% • max 5 ventes) copié pour "${titre}"`);
     }
 
     function ouvrirModalModifierArticle(id) {
@@ -2074,9 +2517,23 @@
 
     function renderMesArticles() {
       const box = $("liste-mes-articles");
+      const alerteApporteur = $("bloc-alerte-apporteur-inactif");
       if (!box || !appState.user) return;
       majQuotaArticlesBadge();
+
       const estApporteur = estProfilApporteur();
+      if (estApporteur) {
+        const aboActif = aAbonnementActif(appState.profil);
+        if (!aboActif) {
+          alerteApporteur?.classList.remove("hidden");
+          box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun produit visible sans abonnement Apporteur actif (5 000 FCFA / 3 mois).</p>`;
+          return;
+        }
+        alerteApporteur?.classList.add("hidden");
+      } else {
+        alerteApporteur?.classList.add("hidden");
+      }
+
       const sourceListe = estApporteur
         ? appState.articles
         : appState.articles.filter(a => a.auteur_uid === appState.user.uid);
@@ -2086,10 +2543,14 @@
         return;
       }
 
+      const myUid = appState.user.uid;
       box.innerHTML = sourceListe.map(a => {
         const { prixNormal, prixPromo, aPromo, remise } = calculerPrixActif(a);
         const imgSrc = a.image_url || a.photo || "";
-        const estProprietaire = a.auteur_uid === appState.user.uid;
+        const estProprietaire = a.auteur_uid === myUid;
+        const ventesProduit = compterVentesCommissionApporteurProduit(myUid, a.id);
+        const epuisee = ventesProduit >= MAX_VENTES_COMMISSION_APPORTEUR;
+
         return `
           <div class="list-item" style="cursor:pointer;" onclick="ouvrirDetailProduit('${escapeHtml(a.id)}')">
             <div style="display:flex;gap:10px;align-items:center;">
@@ -2100,7 +2561,12 @@
               <div style="min-width:0;flex:1;">
                 <div class="list-item-header">
                   <strong>${escapeHtml(a.titre)}</strong>
-                  ${aPromo ? `<span class="badge badge-paye">Promo -${remise}%</span>` : `<span class="badge badge-nouvelle">${escapeHtml(a.categorie)}</span>`}
+                  ${estApporteur
+                    ? (epuisee
+                        ? `<span class="badge badge-epuise">Commission épuisée (${ventesProduit}/${MAX_VENTES_COMMISSION_APPORTEUR})</span>`
+                        : `<span class="badge badge-paye">0,50% • ${ventesProduit}/${MAX_VENTES_COMMISSION_APPORTEUR} ventes</span>`)
+                    : (aPromo ? `<span class="badge badge-paye">Promo -${remise}%</span>` : `<span class="badge badge-nouvelle">${escapeHtml(a.categorie)}</span>`)
+                  }
                 </div>
                 <div style="font-size:.8rem;color:var(--text);font-weight:700;">
                   ${aPromo ? `${formatFCFA(prixPromo)} <span style="text-decoration:line-through;color:var(--muted);font-weight:500;">${formatFCFA(prixNormal)}</span>` : formatFCFA(prixNormal)}
@@ -2110,7 +2576,9 @@
             </div>
             <div class="btn-row" onclick="event.stopPropagation();">
               ${estApporteur
-                ? `<button type="button" class="btn btn-outline btn-sm" onclick="copierLienApporteurProduit('${escapeHtml(a.id)}','${escapeHtml(a.titre)}')">🔗 Lien Apporteur (1%)</button>`
+                ? (epuisee
+                    ? `<span class="badge badge-epuise">Commission épuisée</span>`
+                    : `<button type="button" class="btn btn-outline btn-sm" onclick="copierLienApporteurProduit('${escapeHtml(a.id)}','${escapeHtml(a.titre)}')">🔗 Lien Apporteur (0,50%)</button>`)
                 : ""
               }
               ${estProprietaire ? `
@@ -2219,7 +2687,10 @@
         const vendeursUids = [...new Set(articlesEnrichis.map(x => x.vendeur_uid).filter(Boolean))];
         const boutiquesNoms = [...new Set(articlesEnrichis.map(x => (x.boutique || "").trim()).filter(Boolean))];
         const apporteurUid = articlesEnrichis.map(x => x.apporteur_uid).find(Boolean) || appState.refApporteur || "";
-        const montantCommission = Math.round(Number(total || 0) * COMMISSION_APPORTEUR_TAUX);
+        const premierArticleId = articlesEnrichis[0]?.id || appState.refArticle || "";
+        const ventesDeja = compterVentesCommissionApporteurProduit(apporteurUid, premierArticleId);
+        const eligibleCommission = Boolean(apporteurUid && premierArticleId && ventesDeja < MAX_VENTES_COMMISSION_APPORTEUR);
+        const montantCommission = eligibleCommission ? Math.round(Number(total || 0) * COMMISSION_APPORTEUR_TAUX) : 0;
 
         const commandeData = {
           client_uid: appState.user.uid,
@@ -2231,8 +2702,9 @@
           vendeurs_uids: vendeursUids,
           boutiques: boutiquesNoms,
           apporteur_uid: apporteurUid,
+          article_id: premierArticleId,
           commission_taux: COMMISSION_APPORTEUR_TAUX,
-          commission_montant: apporteurUid ? montantCommission : 0,
+          commission_montant: montantCommission,
           commission_validee: false,
           livreur_uid: "",
           livreur_nom: "",
@@ -2245,10 +2717,11 @@
 
         if (db && appState.user) {
           const docRef = await db.collection("commandes").add(commandeData);
-          if (apporteurUid) {
+          if (eligibleCommission) {
             await db.collection("commissions_apporteurs").add({
               commande_id: docRef.id,
               apporteur_uid: apporteurUid,
+              article_id: premierArticleId,
               vendeur_uid: vendeursUids[0] || "",
               client_uid: appState.user.uid,
               montant_commande: total,
@@ -2413,7 +2886,7 @@
     }
 
     async function chargerCommandesVendeur() {
-      if (!db || !appState.user || estProfilAcheteur()) return;
+      if (!db || !appState.user || estProfilAcheteur() || estProfilCreateur() || estProfilApporteur()) return;
       try {
         const snap = await db.collection("commandes").get();
         const toutes = [];
@@ -2448,7 +2921,7 @@
                 const montantV = calculerMontantVendeurDansCommande(c);
                 const resume = (c.articles || []).map(x => `${escapeHtml(x.titre)} ×${x.qty}`).join(", ");
                 const statutActuel = c.statut || "en_attente";
-                const commMontant = Number(c.commission_montant || Math.round(montantV * COMMISSION_APPORTEUR_TAUX));
+                const commMontant = Number(c.commission_montant || 0);
                 const aApporteur = Boolean(c.apporteur_uid);
 
                 return `
@@ -2461,12 +2934,12 @@
                     <div style="font-size:.75rem;color:var(--muted);">
                       Client : ${escapeHtml(c.client_nom || c.client_email || "Acheteur")} ${c.client_tel ? `• ${escapeHtml(c.client_tel)}` : ""}
                     </div>
-                    ${aApporteur ? `
+                    ${aApporteur && commMontant > 0 ? `
                       <div style="font-size:.75rem;margin-top:4px;color:var(--primary-dark);">
-                        🤝 Apporteur : <code>${escapeHtml(c.apporteur_uid)}</code> • Commission 1% : <strong>${formatFCFA(commMontant)}</strong>
+                        🤝 Apporteur : <code>${escapeHtml(c.apporteur_uid)}</code> • Commission 0,50% : <strong>${formatFCFA(commMontant)}</strong>
                         ${c.commission_validee
                           ? `<span class="badge badge-paye">Commission validée</span>`
-                          : `<button type="button" class="btn btn-outline btn-sm" style="margin-left:6px;padding:3px 8px;font-size:.7rem;" onclick="validerCommissionApporteur('${escapeHtml(c.id)}',${commMontant})">Valider commission 1%</button>`
+                          : `<button type="button" class="btn btn-outline btn-sm" style="margin-left:6px;padding:3px 8px;font-size:.7rem;" onclick="validerCommissionApporteur('${escapeHtml(c.id)}',${commMontant})">Valider commission 0,50%</button>`
                         }
                       </div>
                     ` : ""}
@@ -2556,19 +3029,45 @@
           .get();
         const list = [];
         snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-        if (!list.length) {
-          box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucune commission enregistrée pour votre lien apporteur (1 %).</p>`;
+        appState.commissions = list;
+
+        const totalComm = list.reduce((s, x) => s + Number(x.montant_commission || 0), 0);
+        const enAttente = list.filter(x => x.statut !== "validee").length;
+        const validees = list.filter(x => x.statut === "validee").length;
+
+        $("stat-encaisse").textContent = formatFCFA(totalComm);
+        $("stat-attente").textContent = String(enAttente);
+        $("stat-commandes").textContent = String(list.length);
+        $("stat-livraisons").textContent = String(validees);
+
+        if (!aAbonnementActif(appState.profil)) {
+          box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Activez votre abonnement Apporteur (5 000 FCFA / 3 mois) dans Profil pour accéder aux produits et commissions.</p>`;
           return;
         }
-        box.innerHTML = list.map(item => `
-          <div class="list-item">
-            <div class="list-item-header">
-              <strong>Commission 1% : ${formatFCFA(item.montant_commission)}</strong>
-              <span class="badge ${item.statut === "validee" ? "badge-paye" : "badge-nouvelle"}">${escapeHtml(item.statut || "en_attente_validation")}</span>
+
+        if (!list.length) {
+          box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucune commission enregistrée (0,50 % • max 5 ventes par produit).</p>`;
+          return;
+        }
+
+        box.innerHTML = list.map(item => {
+          const ventesProd = compterVentesCommissionApporteurProduit(appState.user.uid, item.article_id);
+          const epuisee = ventesProd >= MAX_VENTES_COMMISSION_APPORTEUR;
+          return `
+            <div class="list-item">
+              <div class="list-item-header">
+                <strong>Commission 0,50% : ${formatFCFA(item.montant_commission)}</strong>
+                ${epuisee
+                  ? `<span class="badge badge-epuise">Commission épuisée (${ventesProd}/5)</span>`
+                  : `<span class="badge ${item.statut === "validee" ? "badge-paye" : "badge-nouvelle"}">${escapeHtml(item.statut || "en_attente_validation")}</span>`
+                }
+              </div>
+              <div style="font-size:.76rem;color:var(--muted);">Achat : ${formatFCFA(item.montant_commande)} • Produit : <code>${escapeHtml(item.article_id || "-")}</code> • Ventes : ${ventesProd}/${MAX_VENTES_COMMISSION_APPORTEUR}</div>
             </div>
-            <div style="font-size:.76rem;color:var(--muted);">Achat : ${formatFCFA(item.montant_commande)} • Commande : <code>${escapeHtml(item.commande_id)}</code></div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
+
+        renderMesArticles();
       } catch (err) {
         console.warn("Erreur lecture commissions :", err.message);
       }
@@ -2872,6 +3371,8 @@
         $("dash-email-tel").textContent = `${appState.profil.email || ""} • ${tel || ""}`;
         if ($("buyer-dash-nom")) $("buyer-dash-nom").textContent = nom || "Acheteur";
         if ($("buyer-dash-infos")) $("buyer-dash-infos").textContent = `${appState.profil.email || ""} • ${tel || ""}`;
+        if ($("creator-dash-nom")) $("creator-dash-nom").textContent = nom || "Créateur";
+        if ($("creator-dash-infos")) $("creator-dash-infos").textContent = `${appState.profil.email || ""} • ${tel || ""}`;
         rafraichirApercuLogoProfil();
         renderBoutiques();
         renderArticlesAccueil();
@@ -2896,6 +3397,7 @@
         ? users.map(u => {
             const abo = aAbonnementActif(u);
             const cert = aBadgeCertifie(u);
+            const dureeJours = String(u.profil || "").toLowerCase() === "apporteur" ? 90 : 30;
             return `
               <div class="list-item">
                 <div class="list-item-header">
@@ -2907,7 +3409,7 @@
                   Abonnement : <strong>${abo ? "Actif" : "Inactif"}</strong> • Badge certifié : <strong>${cert ? "Oui" : "Non"}</strong>
                 </div>
                 <div class="btn-row">
-                  <button type="button" class="btn btn-success btn-sm" onclick="adminToggleAbonnement('${escapeHtml(u.uid)}',${!abo})">${abo ? "Désactiver abo" : "Activer abo (30j)"}</button>
+                  <button type="button" class="btn btn-success btn-sm" onclick="adminToggleAbonnement('${escapeHtml(u.uid)}',${!abo},${dureeJours})">${abo ? "Désactiver abo" : `Activer abo (${dureeJours}j)`}</button>
                   <button type="button" class="btn btn-outline btn-sm" onclick="adminToggleCertifie('${escapeHtml(u.uid)}',${!cert})">${cert ? "Retirer badge certifié" : "Activer badge certifié"}</button>
                 </div>
               </div>
@@ -2916,11 +3418,11 @@
         : `<p style="color:var(--muted);font-size:.84rem;">Aucun compte trouvé.</p>`;
     }
 
-    async function adminToggleAbonnement(uid, actif) {
+    async function adminToggleAbonnement(uid, actif, dureeJours = 30) {
       if (!db || !uid) return;
-      const expireAt = actif ? new Date(Date.now() + 30 * 86400000).toISOString() : null;
+      const expireAt = actif ? new Date(Date.now() + Number(dureeJours || 30) * 86400000).toISOString() : null;
       await db.collection("utilisateurs").doc(uid).set({ abonnement_actif: actif, abonnement_expire_at: expireAt }, { merge: true });
-      showToast(actif ? "✅ Abonnement activé (30 jours)" : "Abonnement désactivé");
+      showToast(actif ? `✅ Abonnement activé (${dureeJours} jours)` : "Abonnement désactivé");
     }
 
     async function adminToggleCertifie(uid, cert) {
@@ -2944,16 +3446,21 @@
       const p = getProfilCourant();
       const acheteur = estConnecte && p === "acheteur";
       const apporteur = estConnecte && p === "apporteur";
+      const createur = estConnecte && p === "createur";
+      const vendeur = estConnecte && p === "vendeur";
 
+      $("grille-stats-membre")?.classList.toggle("hidden", createur);
+      $("bloc-dashboard-createur")?.classList.toggle("hidden", !createur);
       $("bloc-dashboard-acheteur")?.classList.toggle("hidden", !acheteur);
-      $("bloc-dashboard-vendeur")?.classList.toggle("hidden", acheteur);
+      $("bloc-dashboard-vendeur")?.classList.toggle("hidden", acheteur || createur);
 
-      $("bloc-form-publication")?.classList.toggle("hidden", acheteur || apporteur);
-      $("bloc-commandes-vendeur-card")?.classList.toggle("hidden", acheteur || apporteur);
+      $("bloc-form-publication")?.classList.toggle("hidden", acheteur || apporteur || createur);
+      $("bloc-commandes-vendeur-card")?.classList.toggle("hidden", acheteur || apporteur || createur);
       $("bloc-commissions-apporteur")?.classList.toggle("hidden", !apporteur);
+      $("bloc-vandooz-ads")?.classList.toggle("hidden", !vendeur);
 
-      $("btn-dash-publier")?.classList.toggle("hidden", acheteur || apporteur);
-      $("btn-dash-voir-boutique")?.classList.toggle("hidden", acheteur || apporteur);
+      $("btn-dash-publier")?.classList.toggle("hidden", acheteur || apporteur || createur);
+      $("btn-dash-voir-boutique")?.classList.toggle("hidden", acheteur || apporteur || createur);
       $("btn-dash-invites")?.classList.toggle("hidden", acheteur || apporteur);
 
       $("nav-btn-catalogue")?.classList.toggle("hidden", acheteur);
@@ -2962,12 +3469,14 @@
       $("bloc-lien-wave-profil")?.classList.toggle("hidden", acheteur || apporteur);
 
       if ($("nav-btn-catalogue")) {
-        $("nav-btn-catalogue").textContent = apporteur ? "Liens 1%" : "Catalogue";
+        if (apporteur) $("nav-btn-catalogue").textContent = "Liens 0,5%";
+        else if (createur) $("nav-btn-catalogue").textContent = "Boutiques";
+        else $("nav-btn-catalogue").textContent = "Catalogue";
       }
       if ($("titre-liste-catalogue-membre")) {
-        $("titre-liste-catalogue-membre").textContent = apporteur
-          ? "Liens produits Apporteur d'affaires (Commission 1 %)"
-          : "Mes articles publiés";
+        if (apporteur) $("titre-liste-catalogue-membre").textContent = "Produits Apporteur d'affaires (0,50% • Max 5 ventes / produit)";
+        else if (createur) $("titre-liste-catalogue-membre").textContent = "Boutiques & Articles gérés";
+        else $("titre-liste-catalogue-membre").textContent = "Mes articles publiés";
       }
 
       if (acheteur) {
@@ -2978,7 +3487,7 @@
         $("titre-profil-membre").textContent = "Mon profil acheteur & Numéro WhatsApp";
         $("label-profil-nom").textContent = "Nom complet";
       } else if (apporteur) {
-        $("stat-label-1").textContent = "Commissions (1%)";
+        $("stat-label-1").textContent = "Commissions (0,50%)";
         $("stat-label-2").textContent = "En attente";
         $("stat-label-3").textContent = "Ventes référées";
         $("stat-label-4").textContent = "Validées";
@@ -2994,6 +3503,8 @@
       }
 
       renderOffresAbonnement();
+      mettreAJourSimulateurAds();
+      renderBoutiquesCreateur();
     }
 
     function afficherVueConnectee(estConnecte) {
@@ -3019,8 +3530,13 @@
 
         if ($("buyer-dash-nom")) $("buyer-dash-nom").textContent = appState.profil.nom || "Acheteur";
         if ($("buyer-dash-infos")) $("buyer-dash-infos").textContent = `${appState.profil.email || ""} • ${appState.profil.telephone || ""}`;
+        if ($("creator-dash-nom")) $("creator-dash-nom").textContent = appState.profil.nom || "Créateur";
+        if ($("creator-dash-infos")) $("creator-dash-infos").textContent = `${appState.profil.email || ""} • ${appState.profil.telephone || ""}`;
+
         majBadgePanier();
         renderOffresAbonnement();
+        mettreAJourSimulateurAds();
+        renderBoutiquesCreateur();
 
         appState.logoProfilBase64 = appState.profil.logo || "";
         if ($("profil-nom-boutique")) $("profil-nom-boutique").value = appState.profil.nom || "";
@@ -3034,11 +3550,15 @@
         basculerTabMembre("tab-membre-accueil");
         chargerCommandesUtilisateur();
         chargerCommissionsApporteur();
+        chargerCampagnesAds();
 
         if (!estProfilAcheteur()) {
-          if (!estProfilApporteur()) {
+          if (!estProfilApporteur() && !estProfilCreateur()) {
             chargerCommandesVendeur();
             majQuotaArticlesBadge();
+            chargerInvitesBoutique();
+            chargerBoutiquesPartageesAvecMoi();
+          } else if (estProfilCreateur()) {
             chargerInvitesBoutique();
             chargerBoutiquesPartageesAvecMoi();
           }
@@ -3067,11 +3587,16 @@
       if (appState.user) {
         chargerCommandesUtilisateur();
         chargerCommissionsApporteur();
+        chargerCampagnesAds();
         if (!estProfilAcheteur()) {
-          if (!estProfilApporteur()) {
+          if (!estProfilApporteur() && !estProfilCreateur()) {
             chargerCommandesVendeur();
             chargerInvitesBoutique();
             chargerBoutiquesPartageesAvecMoi();
+          } else if (estProfilCreateur()) {
+            chargerInvitesBoutique();
+            chargerBoutiquesPartageesAvecMoi();
+            renderBoutiquesCreateur();
           }
           renderMesArticles();
         }
@@ -3092,6 +3617,7 @@
       renderBoutiques();
       renderArticlesAccueil();
       majBadgePanier();
+      mettreAJourSimulateurAds();
 
       if (auth) {
         auth.onAuthStateChanged(async user => {
@@ -3148,10 +3674,15 @@
             }
             rafraichirApercuLogoProfil();
             adapterInterfaceSelonRole(true);
+            if (estProfilApporteur()) {
+              chargerCommissionsApporteur();
+              renderMesArticles();
+            }
           }
           renderBoutiques();
           renderArticlesAccueil();
           renderAdminComptes();
+          renderBoutiquesCreateur();
           if (appState.boutiqueActiveNom) ouvrirPageBoutique(appState.boutiqueActiveNom);
         });
 
@@ -3166,6 +3697,7 @@
           renderArticlesAccueil();
           majQuotaArticlesBadge();
           renderMesArticles();
+          renderBoutiquesCreateur();
           if (appState.boutiqueActiveNom) ouvrirPageBoutique(appState.boutiqueActiveNom);
         });
 
@@ -3173,9 +3705,15 @@
           if (appState.user) {
             chargerCommandesUtilisateur();
             chargerCommissionsApporteur();
-            if (!estProfilAcheteur() && !estProfilApporteur()) {
+            if (!estProfilAcheteur() && !estProfilApporteur() && !estProfilCreateur()) {
               chargerCommandesVendeur();
             }
+          }
+        });
+
+        db.collection("commissions_apporteurs").onSnapshot(() => {
+          if (appState.user && estProfilApporteur()) {
+            chargerCommissionsApporteur();
           }
         });
       }
