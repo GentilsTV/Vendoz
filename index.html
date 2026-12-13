@@ -2,1418 +2,1519 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#4f46e5" />
-  <meta name="msapplication-TileColor" content="#4f46e5" />
-  <meta name="description" content="Vitrine, liens de paiement et reçus vérifiables pour vendeurs." />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Vandooz" />
-  <meta property="og:title" content="Vandooz — Vendez, encaissez, prouvez" />
-  <meta property="og:description" content="Vitrine, liens de paiement et reçus vérifiables pour vendeurs." />
-  <meta property="og:url" content="https://www.vandooz.online/" />
-  <meta property="og:image" content="https://www.vandooz.online/icon-512.png" />
-  <link rel="canonical" href="https://www.vandooz.online/" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="https://www.vandooz.online/icon-192.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="https://www.vandooz.online/icon-512.png" />
-  <link rel="apple-touch-icon" sizes="192x192" href="https://www.vandooz.online/icon-192.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Vandooz — Vendez, encaissez, prouvez</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#6d28d9" />
+  <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
-      --bg:#f6f7fb;--card:#ffffff;--text:#111827;--muted:#6b7280;--primary:#5b4cf0;--primary-dark:#4638d4;--primary-soft:#efedff;
-      --accent:#ff7a1a;--accent-dark:#e8650a;--success:#059669;--success-soft:#ecfdf5;--verified-bg:#eff6ff;--verified-text:#1d4ed8;
-      --whatsapp:#16a34a;--warning:#b45309;--danger:#dc2626;--pro-bg:#fef3c7;--pro-text:#92400e;--border:#e8eaf2;
-      --radius:18px;--shadow:0 1px 2px rgba(17,24,39,.04),0 6px 20px rgba(91,76,240,.06);--shadow-lg:0 18px 40px rgba(91,76,240,.28);
-      --grad:linear-gradient(135deg,#5b4cf0 0%,#8b5cf6 55%,#c026d3 100%);
+      --primary: #6d28d9;
+      --primary-light: #ede9fe;
+      --accent: #f97316;
+      --bg: #f4f5f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --success: #10b981;
+      --danger: #ef4444;
     }
-    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-    html{scroll-behavior:smooth}
-    body{
-      font-family:"Plus Jakarta Sans","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-      background:radial-gradient(900px 400px at 100% -10%,rgba(139,92,246,.10),transparent 60%),radial-gradient(700px 360px at -10% 20%,rgba(255,122,26,.07),transparent 60%),var(--bg);
-      color:var(--text);line-height:1.45;padding-bottom:98px;-webkit-font-smoothing:antialiased;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
+    .container { max-width: 600px; margin: 0 auto; padding: 12px; }
+
+    /* Header */
+    header {
+      background: #fff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--border);
     }
-    @keyframes spin{to{transform:rotate(360deg)}} .spinning{animation:spin .7s linear infinite}
-    @keyframes vzPop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-    @keyframes vzSlideUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-
-    .topbar{background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid rgba(232,234,242,.8);box-shadow:0 4px 24px rgba(17,24,39,.04);padding:10px 14px;position:sticky;top:0;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:58px}
-    .topbar-left,.topbar-actions{display:flex;align-items:center;gap:8px}
-    .topbar-left{min-width:0;flex:1}.topbar-title-wrap{min-width:0;flex:1}.topbar-actions{gap:6px;flex-shrink:0}
-    .icon-btn{position:relative;width:36px;height:36px;border-radius:12px;border:1px solid var(--border);background:#fff;color:var(--text);display:inline-flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;cursor:pointer;flex-shrink:0;text-decoration:none;transition:all .18s}
-    .icon-btn:hover{background:var(--primary-soft);border-color:var(--primary);transform:translateY(-1px)}
-    .icon-btn-danger{color:var(--danger);border-color:#fecaca}
-    .notif-badge{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--danger);color:#fff;font-size:.62rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
-
-    .brand-row{display:flex;align-items:center;gap:5px;margin-bottom:1px;flex-wrap:wrap}
-    .brand-badge{background:var(--grad);color:#fff;font-weight:800;font-size:.6rem;letter-spacing:.12em;padding:2px 7px;border-radius:999px;box-shadow:0 2px 8px rgba(91,76,240,.35)}
-    .verified-pill,.pending-pill,.expired-pill{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-size:.62rem;padding:2px 6px;border-radius:999px;white-space:nowrap}
-    .verified-pill{background:linear-gradient(135deg,#e0ecff,#eef4ff);border:1px solid #c7dbff;color:var(--verified-text)}
-    .pending-pill{background:#fef3c7;color:#92400e}
-    .expired-pill{background:#fee2e2;color:#b91c1c}
-    .topbar h1{font-size:.96rem;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .topbar small{color:var(--muted);display:block;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-    .container{max-width:1240px;margin:0 auto;padding:14px}
-    .hero{position:relative;overflow:hidden;border-radius:26px;padding:26px 20px;margin-bottom:14px;color:#fff;background:var(--grad);box-shadow:var(--shadow-lg)}
-    .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.14)}
-    .hero::before{width:240px;height:240px;right:-70px;top:-90px}.hero::after{width:150px;height:150px;left:-40px;bottom:-70px;background:rgba(255,122,26,.30)}
-    .hero>*{position:relative;z-index:1}
-    .hero h2{font-size:1.45rem;font-weight:800;letter-spacing:-.03em;line-height:1.2;margin-bottom:6px}
-    .hero p{font-size:.88rem;opacity:.95;margin-bottom:14px;max-width:560px}
-    .hero-cta-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-    @media(min-width:600px){.hero-cta-row{grid-template-columns:repeat(4,1fr)}}
-    .hero .btn{border-radius:14px;padding:11px 10px;font-size:.82rem;box-shadow:0 6px 16px rgba(17,24,39,.18)}
-    .btn-acheter{background:linear-gradient(135deg,#ff7a1a,#ff9f43);color:#fff;width:100%}
-    .btn-vendez{background:#fff;color:var(--primary-dark);width:100%}
-    .btn-createur,.btn-livreur{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);color:#fff;width:100%}
-
-    .boutiques-strip,.categories-strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
-    .categories-strip{gap:6px;margin-bottom:10px}
-    .boutique-pill-card{min-width:205px;max-width:235px;flex-shrink:0;background:#fff;border:1px solid var(--border);border-radius:16px;padding:10px;cursor:pointer;transition:border-color .15s,transform .12s}
-    .boutique-pill-card:hover{border-color:var(--primary);transform:translateY(-1px)}
-    .cat-pill{padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:.76rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .18s}
-    .cat-pill:hover{border-color:var(--primary);color:var(--primary-dark)}
-    .cat-pill.active{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(91,76,240,.3)}
-
-    .search-box{position:relative;margin-bottom:10px}
-    .search-input{width:100%;padding:12px 14px 12px 38px;border-radius:14px;border:1px solid var(--border);background:#fff;font-size:.88rem}
-    .search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.88rem;pointer-events:none}
-
-    .products-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    @media(min-width:600px){.products-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
-    @media(min-width:900px){.products-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}}
-    .shop-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
-    .shop-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(91,76,240,.14)}
-    .shop-img-wrap{position:relative;width:100%;aspect-ratio:1/1;background:#f1f5f9;overflow:hidden}
-    .shop-img{width:100%;height:100%;object-fit:cover;display:block}
-    .shop-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--primary-soft);color:var(--primary-dark);font-weight:800;font-size:1.1rem}
-    .promo-ribbon{position:absolute;top:8px;left:8px;background:linear-gradient(135deg,#dc2626,#f97316);color:#fff;font-size:.66rem;font-weight:800;padding:3px 7px;border-radius:8px;box-shadow:0 4px 10px rgba(220,38,38,.3)}
-    .shop-card-body{padding:9px;display:flex;flex-direction:column;gap:5px;flex:1}
-    .shop-cat-tag{font-size:.6rem;font-weight:700;color:var(--primary-dark);background:var(--primary-soft);padding:2px 6px;border-radius:6px;align-self:flex-start}
-    .shop-title{font-size:.78rem;font-weight:700;color:var(--text);line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-    .shop-seller-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-    .shop-seller{font-size:.66rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-    .shop-logo-mini-placeholder{width:18px;height:18px;border-radius:5px;background:var(--primary-soft);color:var(--primary-dark);font-size:.55rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
-    .shop-footer{margin-top:auto;padding-top:4px;display:flex;flex-direction:column;gap:5px}
-    .shop-price-wrap{display:flex;flex-direction:column;gap:1px}
-    .shop-price{font-size:.88rem;font-weight:800;color:var(--accent-dark)}
-    .shop-old-price{font-size:.7rem;color:var(--muted);text-decoration:line-through;font-weight:600}
-    .shop-link-btn{width:100%;padding:7px 8px;border-radius:10px;border:none;background:var(--primary-soft);color:var(--primary-dark);font-size:.72rem;font-weight:700;text-align:center;cursor:pointer}
-
-    .card,.site-footer{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:15px;margin-bottom:12px;box-shadow:var(--shadow)}
-    .card.highlight-auth{border-color:var(--primary);box-shadow:0 0 0 3px rgba(91,76,240,.14),var(--shadow)}
-    .card h2{font-size:1.08rem;font-weight:800;margin-bottom:12px;letter-spacing:-.02em}
-    .card h3{font-size:.95rem;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;letter-spacing:-.02em}
-    .section-header-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-    .section-header-row h3{margin-bottom:0}
-
-    .profile-head-row{display:flex;align-items:center;gap:10px}
-    .auth-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;background:#eef0f8;padding:4px;border-radius:14px;margin-bottom:14px}
-    .auth-tab-btn{padding:8px 6px;border:none;border-radius:11px;background:transparent;font-weight:600;font-size:.8rem;color:var(--muted);cursor:pointer;transition:all .18s}
-    .auth-tab-btn.active{background:#fff;color:var(--primary-dark);box-shadow:0 1px 2px rgba(15,23,42,.08)}
-
-    .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
-    @media(min-width:720px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
-    .stat-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
-    .stat-box .label{font-size:.74rem;color:var(--muted);font-weight:500}
-    .stat-box .value{font-size:1.3rem;font-weight:800;margin-top:3px;letter-spacing:-.02em}
-    .stat-box:nth-child(1) .value{color:var(--success)}
-
-    .form-group{margin-bottom:12px}
-    .form-grid-2{display:grid;grid-template-columns:1fr;gap:8px}
-    @media(min-width:600px){.form-grid-2{grid-template-columns:1fr 1fr}}
-    label{display:block;font-size:.78rem;font-weight:600;margin-bottom:5px;color:#334155}
-    input,textarea{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:12px;font-size:.88rem;font-family:inherit;color:var(--text);background:#fafbff;outline:none}
-    textarea{min-height:70px;resize:vertical}
-    input:focus,textarea:focus,.search-input:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(91,76,240,.12)}
-
-    /* Bouton déclencheur du menu déroulant pro */
-    .pro-select-trigger{
-      width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:#fafbff;
-      color:var(--text);font-size:.88rem;font-weight:600;font-family:inherit;cursor:pointer;
-      display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;transition:all .18s;
+    .brand-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      display: inline-block;
+      margin-bottom: 2px;
     }
-    .pro-select-trigger:hover,.pro-select-trigger:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(91,76,240,.12);outline:none}
-    .pro-select-trigger .sel-left{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .pro-select-trigger .sel-chevron{width:24px;height:24px;border-radius:8px;background:var(--primary-soft);color:var(--primary-dark);display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0}
-
-    /* Zone d'upload photo produit */
-    .upload-dropzone{
-      border:1.5px dashed #c7d2fe;border-radius:14px;background:#f8faff;padding:12px;
-      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer;transition:all .18s;
+    .brand-title { font-size: 20px; font-weight: 800; color: var(--text); line-height: 1.1; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .header-actions { display: flex; gap: 7px; }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 12px; border: 1px solid var(--border);
+      background: #f9fafb; display: flex; align-items: center; justify-content: center;
+      font-size: 15px; cursor: pointer; position: relative;
     }
-    .upload-dropzone:hover{border-color:var(--primary);background:var(--primary-soft)}
-    .upload-preview-box{position:relative;width:100%;max-width:220px;aspect-ratio:1/1;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#fff;margin:0 auto}
-    .upload-preview-box img{width:100%;height:100%;object-fit:cover;display:block}
-    .upload-remove-btn{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:999px;border:none;background:rgba(17,24,39,.78);color:#fff;font-weight:800;cursor:pointer}
-
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:11px 14px;border:none;border-radius:12px;font-size:.86rem;font-weight:700;font-family:inherit;cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .18s,filter .18s}
-    .btn:hover{filter:brightness(1.05)}.btn:active{transform:scale(.98)}
-    .btn-primary{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(91,76,240,.28)}
-    .btn-success{background:linear-gradient(135deg,#059669,#10b981);color:#fff;box-shadow:0 6px 16px rgba(5,150,105,.25)}
-    .btn-danger-outline{background:transparent;border:1px solid #fecaca;color:var(--danger)}
-    .btn-outline{background:#fff;border:1px solid var(--border);color:var(--text)}
-    .btn-outline:hover{border-color:var(--primary);color:var(--primary-dark)}
-    .btn-sm{padding:8px 12px;font-size:.8rem;width:auto;border-radius:10px}
-    .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-
-    .list-item{border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
-    .list-item-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
-    .info-banner{padding:10px 12px;border-radius:10px;font-size:.8rem;margin-bottom:12px;background:var(--primary-soft);border:1px solid #c7d2fe;color:var(--primary-dark)}
-
-    .badge{font-size:.68rem;padding:3px 8px;border-radius:999px;font-weight:600;white-space:nowrap}
-    .badge-paye{background:var(--success-soft);color:#047857}
-    .badge-nouvelle{background:var(--primary-soft);color:var(--primary-dark)}
-
-    .modal-backdrop{position:fixed;inset:0;background:rgba(17,24,39,.55);backdrop-filter:blur(4px);z-index:55;display:flex;align-items:center;justify-content:center;padding:14px}
-    .modal-box{width:100%;max-width:500px;max-height:88vh;overflow-y:auto;background:#fff;border-radius:22px;padding:16px;box-shadow:0 20px 45px rgba(15,23,42,.25);animation:vzPop .22s ease both}
-
-    /* Bottom sheet pro pour les menus déroulants */
-    .sheet-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);z-index:75;display:flex;align-items:flex-end;justify-content:center}
-    @media(min-width:600px){.sheet-backdrop{align-items:center;padding:16px}}
-    .sheet-box{
-      width:100%;max-width:480px;max-height:82vh;background:#fff;border-radius:24px 24px 0 0;padding:16px;
-      display:flex;flex-direction:column;gap:10px;box-shadow:0 -10px 40px rgba(15,23,42,.28);animation:vzSlideUp .22s ease both;
+    .badge-count {
+      position: absolute; top: -4px; right: -4px; background: var(--accent); color: #fff;
+      font-size: 10px; font-weight: 700; min-width: 17px; height: 17px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center; padding: 0 4px;
     }
-    @media(min-width:600px){.sheet-box{border-radius:22px}}
-    .sheet-handle{width:40px;height:4px;border-radius:999px;background:#cbd5e1;margin:0 auto 2px}
-    .sheet-options-list{overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:2px}
-    .sheet-option-item{
-      width:100%;padding:12px 13px;border-radius:14px;border:1px solid var(--border);background:#fff;color:var(--text);
-      display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;cursor:pointer;font-family:inherit;transition:all .15s;
+    .badge-notif {
+      position: absolute; top: -4px; right: -4px; background: var(--danger); color: #fff;
+      font-size: 10px; font-weight: 700; min-width: 17px; height: 17px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center; padding: 0 4px;
     }
-    .sheet-option-item:hover{border-color:var(--primary);background:#f8f9ff}
-    .sheet-option-item.selected{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-dark)}
-    .sheet-opt-main{display:flex;align-items:center;gap:10px;min-width:0}
-    .sheet-opt-icon{width:32px;height:32px;border-radius:10px;background:#f1f5f9;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
-    .sheet-option-item.selected .sheet-opt-icon{background:#fff}
-    .sheet-opt-title{font-size:.88rem;font-weight:700;display:block}
-    .sheet-opt-sub{font-size:.73rem;color:var(--muted);display:block}
-    .sheet-check{width:22px;height:22px;border-radius:999px;border:2px solid #cbd5e1;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0}
-    .sheet-option-item.selected .sheet-check{background:var(--primary);border-color:var(--primary);color:#fff}
 
-    .site-footer{margin-top:16px;margin-bottom:10px;display:flex;flex-direction:column;gap:10px}
-    .footer-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-    .footer-pill-btn{background:#f8fafc;border:1px solid var(--border);color:var(--text);padding:7px 12px;border-radius:999px;font-size:.76rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:all .18s}
-    .footer-pill-btn:hover,.footer-pill-btn.active{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark)}
-    .footer-copy{font-size:.74rem;color:var(--muted)}
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #5b21b6 0%, #9333ea 65%, #c084fc 100%);
+      border-radius: 22px; padding: 20px; color: #fff; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 22px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
+    .hero p { font-size: 13px; opacity: 0.92; line-height: 1.45; margin-bottom: 16px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hero-btn {
+      border: none; border-radius: 999px; padding: 11px 12px; font-size: 13px;
+      font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .btn-orange { background: var(--accent); color: #fff; }
+    .btn-white { background: #fff; color: var(--primary); }
+    .btn-glass { background: rgba(255,255,255,0.2); color: #fff; backdrop-filter: blur(4px); }
 
-    .bottom-nav{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);width:calc(100% - 16px);max-width:620px;background:rgba(255,255,255,.94);border:1px solid rgba(232,234,242,.9);border-radius:22px;box-shadow:0 14px 36px rgba(17,24,39,.18);display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:5px;z-index:20}
-    .nav-btn{padding:8px 2px;border:none;background:transparent;border-radius:16px;font-size:.69rem;font-weight:600;font-family:inherit;color:var(--muted);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all .2s}
-    .nav-btn.active{color:#fff;background:var(--grad);box-shadow:0 6px 14px rgba(91,76,240,.35)}
-    .hidden{display:none!important}
+    /* Cards & Sections */
+    .section-card {
+      background: var(--card); border-radius: 20px; padding: 16px; margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.04);
+    }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .section-title { font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .pill-count {
+      background: var(--primary-light); color: var(--primary); font-size: 12px;
+      font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    }
 
-    .toast{position:fixed;top:66px;left:50%;transform:translateX(-50%);background:rgba(17,24,39,.92);color:#fff;padding:9px 16px;border-radius:14px;font-size:.82rem;font-weight:500;z-index:95;max-width:90%;box-shadow:0 8px 24px rgba(15,23,42,.25)}
+    /* Avatars / Logos */
+    .shop-avatar {
+      width: 40px; height: 40px; border-radius: 12px; background: var(--primary-light);
+      color: var(--primary); font-weight: 800; font-size: 13px; display: flex;
+      align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
+    }
+    .shop-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .shop-avatar-sm { width: 22px; height: 22px; border-radius: 6px; font-size: 9px; }
+
+    /* Featured Shops */
+    .featured-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+    .featured-item {
+      min-width: 220px; border: 1px solid var(--border); border-radius: 16px; padding: 12px;
+      display: flex; align-items: center; gap: 12px; cursor: pointer; background: #fff;
+      transition: transform 0.15s;
+    }
+    .featured-item:active { transform: scale(0.98); }
+
+    /* Categories & Search */
+    .cat-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; }
+    .cat-pill {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer;
+    }
+    .cat-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .search-box { position: relative; margin-bottom: 14px; }
+    .search-box input {
+      width: 100%; padding: 12px 14px 12px 38px; border-radius: 14px;
+      border: 1.5px solid #c4b5fd; font-size: 14px; outline: none; background: #fff;
+    }
+    .search-box span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 15px; }
+
+    /* Multi-role search results */
+    .actors-results { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .actor-card {
+      display: flex; align-items: center; justify-content: space-between; padding: 10px 12px;
+      border: 1px solid var(--border); border-radius: 14px; background: #faf9ff; cursor: pointer;
+    }
+    .role-tag {
+      font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: var(--primary-light); color: var(--primary); text-transform: uppercase;
+    }
+
+    /* Product Grid */
+    .products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .prod-card {
+      border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      background: #fff; display: flex; flex-direction: column;
+    }
+    .prod-img { width: 100%; height: 150px; object-fit: cover; background: #f3f4f6; cursor: pointer; }
+    .prod-body { padding: 10px; flex: 1; display: flex; flex-direction: column; }
+    .prod-cat {
+      background: var(--primary-light); color: var(--primary); font-size: 10px;
+      font-weight: 700; padding: 3px 8px; border-radius: 999px; align-self: flex-start; margin-bottom: 6px;
+    }
+    .prod-title { font-size: 14px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; cursor: pointer; }
+    .btn-see-shop {
+      display: inline-flex; align-items: center; gap: 6px; background: #f3f4f6;
+      border: 1px solid var(--border); border-radius: 10px; padding: 5px 8px;
+      font-size: 11px; font-weight: 700; color: var(--primary); cursor: pointer;
+      margin-bottom: 8px; text-align: left; width: 100%;
+    }
+    .btn-see-shop:hover { background: var(--primary-light); }
+    .prod-price { font-size: 15px; font-weight: 800; color: var(--accent); margin-top: auto; margin-bottom: 8px; }
+    .old-price { font-size: 11px; color: var(--muted); text-decoration: line-through; margin-left: 4px; font-weight: 500; }
+    .btn-add-cart {
+      width: 100%; padding: 8px; border: none; border-radius: 10px;
+      background: var(--primary-light); color: var(--primary); font-weight: 700;
+      font-size: 12px; cursor: pointer;
+    }
+
+    /* Forms & Member Space */
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; background: #f3f4f6; padding: 4px; border-radius: 12px; margin-bottom: 12px; }
+    .tab-btn {
+      border: none; padding: 9px; border-radius: 9px; font-weight: 700; font-size: 13px;
+      background: transparent; color: var(--muted); cursor: pointer;
+    }
+    .tab-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #374151; }
+    .form-control {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+      font-size: 14px; outline: none; background: #fff;
+    }
+    .btn-primary {
+      width: 100%; padding: 12px; border: none; border-radius: 12px;
+      background: var(--primary); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .btn-outline {
+      padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px;
+      background: #fff; color: var(--text); font-weight: 700; font-size: 12px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; text-decoration: none;
+    }
+    .btn-danger { background: #fee2e2; color: var(--danger); border: none; padding: 6px 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .btn-edit { background: #e0e7ff; color: #3730a3; border: none; padding: 6px 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
+
+    /* 3 Boutons Contact Vendeur / Créateur / Livreur */
+    .contact-3-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px;
+    }
+    .btn-call-actor {
+      background: #f3f4f6; color: #111827; border: 1px solid var(--border); border-radius: 11px;
+      padding: 9px 6px; font-size: 11px; font-weight: 800; cursor: pointer; text-align: center;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .btn-appmsg-actor {
+      background: var(--primary-light); color: var(--primary); border: 1px solid #ddd6fe; border-radius: 11px;
+      padding: 9px 6px; font-size: 11px; font-weight: 800; cursor: pointer; text-align: center;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .btn-wa-actor {
+      background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; border-radius: 11px;
+      padding: 9px 6px; font-size: 11px; font-weight: 800; cursor: pointer; text-align: center;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    }
+
+    /* Dashboard sub-tabs */
+    .dash-nav { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px; }
+    .dash-pill {
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: #f9fafb; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .dash-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .my-art-item {
+      display: flex; align-items: center; gap: 10px; padding: 10px;
+      border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px;
+    }
+    .my-art-item img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; }
+
+    /* Chat & Rubrique Messages / Service Client */
+    .chat-box {
+      border: 1px solid var(--border); border-radius: 16px; background: #f9fafb;
+      padding: 12px; max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .msg-bubble {
+      max-width: 82%; padding: 9px 12px; border-radius: 14px; font-size: 13px; line-height: 1.35;
+    }
+    .msg-mine {
+      align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px;
+    }
+    .msg-other {
+      align-self: flex-start; background: #fff; color: var(--text); border: 1px solid var(--border); border-bottom-left-radius: 4px;
+    }
+    .msg-meta { font-size: 10px; opacity: 0.75; margin-top: 3px; }
+    .chat-input-row { display: flex; gap: 8px; }
+    .chat-input-row input {
+      flex: 1; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); font-size: 13px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(17,24,39,0.6); backdrop-filter: blur(3px);
+      display: none; align-items: center; justify-content: center; z-index: 100; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 24px; width: 100%; max-width: 450px;
+      max-height: 90vh; overflow-y: auto; padding: 18px; position: relative;
+    }
+    .modal-close {
+      width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border);
+      background: #f9fafb; font-weight: 800; cursor: pointer;
+    }
+    .shop-card-box {
+      border: 1px solid var(--border); border-radius: 16px; padding: 12px; margin: 12px 0;
+    }
+    .modal-footer-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .btn-green {
+      background: #16a34a; color: #fff; border: none; border-radius: 12px;
+      padding: 12px; font-weight: 700; font-size: 13px; cursor: pointer; text-align: center; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-support {
+      background: linear-gradient(135deg, #6d28d9, #9333ea); color: #fff; border: none;
+      border-radius: 14px; padding: 12px 16px; font-weight: 800; font-size: 13px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+      margin-bottom: 12px;
+    }
+
+    /* Footer & APK Download */
+    footer {
+      background: #fff; border-top: 1px solid var(--border); padding: 20px 16px 30px;
+      text-align: center; margin-top: 20px;
+    }
+    .apk-download-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, #111827, #374151); color: #fff;
+      padding: 13px 22px; border-radius: 14px; font-weight: 800; font-size: 14px;
+      text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.12); margin-bottom: 12px;
+    }
+    .apk-download-btn:active { transform: scale(0.98); }
+    .hidden { display: none !important; }
   </style>
-
-  <!-- SDK Firebase (Compat) -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="topbar-left">
-      <div class="topbar-title-wrap">
-        <div class="brand-row">
-          <span class="brand-badge">VANDOOZ</span>
-          <span id="badge-role-session" class="badge badge-nouvelle hidden"></span>
-        </div>
-        <h1 id="titre-boutique">Vandooz</h1>
-        <small id="sous-titre-boutique">Vendez, encaissez, prouvez</small>
-      </div>
+  <!-- HEADER AVEC CLOCHE DE NOTIFICATIONS + CHAT -->
+  <header>
+    <div>
+      <span class="brand-badge">VANDOOZ</span>
+      <div class="brand-title">Vandooz</div>
+      <div class="brand-sub">Vendez, encaissez, prouvez</div>
     </div>
-    <div class="topbar-actions">
-      <button type="button" class="icon-btn" id="btn-notif-cloche" title="Alertes & Messages" onclick="ouvrirModale('modal-notifications')">🔔<span class="notif-badge hidden" id="badge-notif-count">0</span></button>
-      <button type="button" class="icon-btn" id="btn-panier-top" title="Mon panier" onclick="ouvrirModalePanier()">🛒<span class="notif-badge hidden" id="badge-panier-count">0</span></button>
-      <button type="button" class="icon-btn" id="btn-refresh" title="Actualiser" onclick="actualiserDonnees()">↻</button>
-      <button type="button" class="icon-btn icon-btn-danger hidden" id="btn-deconnexion" title="Déconnexion" onclick="deconnexionFirebase()">⎋</button>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="openNotificationsModal()" title="Notifications">
+        🔔<span class="badge-notif" id="notif-count">0</span>
+      </button>
+      <button class="icon-btn" onclick="openMessagesHubModal()" title="Messages & Service Client">
+        💬<span class="badge-count" id="msg-count">0</span>
+      </button>
+      <button class="icon-btn" onclick="openCartModal()" title="Panier">
+        🛒<span class="badge-count" id="cart-count">0</span>
+      </button>
+      <button class="icon-btn" onclick="location.reload()" title="Actualiser">↻</button>
     </div>
   </header>
 
-  <div id="toast" class="toast hidden"></div>
+  <div class="container">
 
-  <!-- Sélecteur déroulant professionnel (Bottom Sheet) -->
-  <div id="sheet-selecteur-pro" class="sheet-backdrop hidden" onclick="if(event.target===this) fermerSelecteurPro()">
-    <div class="sheet-box">
-      <div class="sheet-handle"></div>
-      <div class="list-item-header" style="margin-bottom:2px;">
-        <h3 id="sheet-selecteur-titre" style="margin:0;">Sélectionner une option</h3>
-        <button type="button" class="btn btn-outline btn-sm" onclick="fermerSelecteurPro()">Fermer</button>
+    <!-- HERO BANNER -->
+    <div class="hero">
+      <h1>Vendez, encaissez, faites-vous livrer.</h1>
+      <p>Achète sur Vandooz, ouvre ta boutique, engage un créateur ou trouve un livreur vérifié dans ta zone.</p>
+      <div class="hero-grid">
+        <button class="hero-btn btn-orange" onclick="document.getElementById('vitrine-sec').scrollIntoView({behavior:'smooth'})">Acheter</button>
+        <button class="hero-btn btn-white" onclick="document.getElementById('member-sec').scrollIntoView({behavior:'smooth'})">Vendre / Connexion</button>
+        <button class="hero-btn btn-glass" onclick="filterByActorRole('createur')">Créateurs boutiques</button>
+        <button class="hero-btn btn-glass" onclick="filterByActorRole('livreur')">Trouver un livreur</button>
       </div>
-      <div id="sheet-search-wrap" class="search-box hidden" style="margin-bottom:2px;">
-        <span class="search-icon">🔍</span>
-        <input type="search" id="sheet-search-input" class="search-input" placeholder="Filtrer rapidement..." oninput="filtrerOptionsSelecteurPro()" />
-      </div>
-      <div id="sheet-options-container" class="sheet-options-list"></div>
     </div>
-  </div>
 
-  <div id="modal-panier" class="modal-backdrop hidden" onclick="if(event.target===this) fermerModale('modal-panier')">
-    <div class="modal-box">
-      <div class="list-item-header" style="margin-bottom:10px;">
-        <h3>🛒 Mon Panier</h3>
-        <button type="button" class="btn btn-outline btn-sm" onclick="fermerModale('modal-panier')">×</button>
+    <!-- BOUTIQUES EN VEDETTE (Sélection Admin uniquement) -->
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-title">🏪 Boutiques en vedette</div>
+        <span class="pill-count" id="featured-count">0 boutique</span>
       </div>
-      <div id="contenu-panier-liste"></div>
-      <div id="pied-panier-total" style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px;"></div>
+      <div class="featured-scroll" id="featured-shops-list">
+        <div style="font-size:13px;color:var(--muted);">Chargement des boutiques sélectionnées...</div>
+      </div>
     </div>
-  </div>
 
-  <div id="modal-notifications" class="modal-backdrop hidden" onclick="if(event.target===this) fermerModale('modal-notifications')">
-    <div class="modal-box">
-      <div class="list-item-header" style="margin-bottom:10px;">
-        <h3>🔔 Notifications Vandooz</h3>
-        <button type="button" class="btn btn-outline btn-sm" onclick="fermerModale('modal-notifications')">×</button>
+    <!-- VITRINE VANDOOZ -->
+    <div class="section-card" id="vitrine-sec">
+      <div class="section-head">
+        <div class="section-title" id="vitrine-heading">Vitrine Vandooz</div>
+        <span class="pill-count" id="articles-count">0 article</span>
       </div>
-      <p style="color:var(--muted);font-size:.84rem;">Vos alertes de commandes, paiements et livraisons apparaîtront ici.</p>
+
+      <div id="active-shop-filter" class="hidden" style="background:var(--primary-light);padding:8px 12px;border-radius:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:12px;font-weight:700;color:var(--primary);" id="active-shop-filter-name">Boutique : ...</span>
+        <button class="btn-outline" style="padding:4px 8px;font-size:11px;" onclick="resetShopFilter()">Tout afficher ✕</button>
+      </div>
+
+      <div class="cat-scroll" id="categories-bar">
+        <button class="cat-pill active" onclick="selectCategory('Toutes', this)">Toutes</button>
+        <button class="cat-pill" onclick="selectCategory('Mode & Vêtements', this)">Mode & Vêtements</button>
+        <button class="cat-pill" onclick="selectCategory('Services & Divers', this)">Services & Divers</button>
+        <button class="cat-pill" onclick="selectCategory('Maison', this)">Maison</button>
+        <button class="cat-pill" onclick="selectCategory('Voiture', this)">Voiture</button>
+        <button class="cat-pill" onclick="selectCategory('Électronique', this)">Électronique</button>
+      </div>
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="global-search" placeholder="Rechercher produit, boutique, créateur, livreur, apporteur..." oninput="handleGlobalSearch()" />
+      </div>
+
+      <div id="actors-search-results" class="actors-results hidden"></div>
+
+      <div class="products-grid" id="products-grid">
+        <div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--muted);font-size:13px;">Chargement du catalogue...</div>
+      </div>
     </div>
-  </div>
 
-  <div id="modal-aide-ios" class="modal-backdrop hidden" onclick="if(event.target===this) fermerModale('modal-aide-ios')">
-    <div class="modal-box">
-      <div class="list-item-header" style="margin-bottom:10px;">
-        <h3>📲 Installer Vandooz sur iPhone / Safari</h3>
-        <button type="button" class="btn btn-outline btn-sm" onclick="fermerModale('modal-aide-ios')">×</button>
-      </div>
-      <p style="font-size:.84rem;color:var(--muted);margin-bottom:10px;">
-        Sur iOS Safari, l'installation se fait manuellement depuis le menu du navigateur :
-      </p>
-      <ol style="font-size:.84rem;padding-left:18px;display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
-        <li>Ouvrez la page dans <strong>Safari</strong>.</li>
-        <li>Touchez l'icône <strong>Partager</strong> (le carré avec une flèche vers le haut).</li>
-        <li>Faites défiler et touchez <strong>Sur l'écran d'accueil</strong>, puis <strong>Ajouter</strong>.</li>
-      </ol>
-      <button type="button" class="btn btn-primary" onclick="fermerModale('modal-aide-ios')">Compris</button>
-    </div>
-  </div>
+    <!-- ESPACE MEMBRE -->
+    <div class="section-card" id="member-sec">
+      <div id="auth-view">
+        <div class="section-title" style="margin-bottom:6px;">Espace Membre — Connexion & Inscription</div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Connectez-vous ou créez votre compte acheteur, vendeur, livreur, créateur ou apporteur.</p>
 
-  <main class="container">
-    <section id="section-accueil-public">
-      <div class="hero">
-        <h2>Vendez, encaissez, faites-vous livrer.</h2>
-        <p>Achète sur Vandooz, ouvre ta boutique, engage un créateur ou trouve un livreur vérifié dans ta zone.</p>
-        <div class="hero-cta-row">
-          <button type="button" class="btn btn-acheter" onclick="allerSection('vitrine-marche-section')">Acheter</button>
-          <button type="button" class="btn btn-vendez" onclick="allerVersAuth('inscription','vendeur')">Vendre / Connexion</button>
-          <button type="button" class="btn btn-createur" onclick="allerVersAuth('inscription','createur')">Créateurs boutiques</button>
-          <button type="button" class="btn btn-livreur" onclick="allerVersAuth('inscription','livreur')">Trouver un livreur</button>
-        </div>
-      </div>
-
-      <div id="boutiques-marche-section" class="card">
-        <div class="section-header-row">
-          <h3>🏪 Boutiques en vedette</h3>
-          <span class="badge badge-nouvelle" id="compteur-public-boutiques">0 boutique</span>
-        </div>
-        <div id="liste-public-boutiques" class="boutiques-strip"></div>
-      </div>
-
-      <div id="vitrine-marche-section" class="card">
-        <div class="section-header-row">
-          <h3 id="titre-vitrine-marche">Vitrine Vandooz</h3>
-          <span class="badge badge-nouvelle" id="compteur-vitrine-marche">0 article</span>
-        </div>
-        <div class="categories-strip" id="barre-categories-public"></div>
-        <div class="search-box">
-          <span class="search-icon">🔍</span>
-          <input type="search" id="inp-recherche-marche" class="search-input" placeholder="Rechercher un produit, une description, une boutique..." oninput="renderArticlesAccueil()" />
-        </div>
-        <div id="liste-articles-accueil"></div>
-      </div>
-
-      <div id="portail-vendeur" class="card">
-        <h2>Espace Membre — Connexion &amp; Inscription</h2>
-        <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px;">Connectez-vous ou créez votre compte acheteur, vendeur, livreur, créateur ou apporteur.</p>
-        <div class="auth-tabs">
-          <button type="button" class="auth-tab-btn active" id="tab-auth-connexion" onclick="basculerOngletAuth('connexion')">Connexion</button>
-          <button type="button" class="auth-tab-btn" id="tab-auth-inscription" onclick="basculerOngletAuth('inscription')">Inscription</button>
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-login" onclick="switchAuthTab('login')">Connexion</button>
+          <button class="tab-btn" id="tab-register" onclick="switchAuthTab('register')">Inscription</button>
         </div>
 
-        <form id="form-connexion" onsubmit="handleConnexionFirebase(event)">
+        <form id="login-form" onsubmit="handleLogin(event)">
           <div class="form-group">
-            <label for="login-email">Adresse e-mail</label>
-            <input type="email" id="login-email" placeholder="vous@domaine.com" required />
+            <label>Email</label>
+            <input type="email" id="login-email" class="form-control" required placeholder="exemple@email.com" />
           </div>
           <div class="form-group">
-            <label for="login-password">Mot de passe</label>
-            <input type="password" id="login-password" placeholder="••••••••" required />
+            <label>Mot de passe</label>
+            <input type="password" id="login-pass" class="form-control" required placeholder="••••••••" />
           </div>
-          <button type="submit" class="btn btn-primary" id="btn-connexion">Se connecter</button>
+          <button type="submit" class="btn-primary">Se connecter</button>
         </form>
 
-        <form id="form-inscription" class="hidden" onsubmit="handleInscriptionFirebase(event)">
-          <div class="form-grid-2">
-            <div class="form-group">
-              <label for="reg-nom">Nom complet ou Boutique *</label>
-              <input type="text" id="reg-nom" placeholder="Ex. Koné Aya / Gentils Services" required />
-            </div>
-            <div class="form-group">
-              <label for="reg-tel">Téléphone (Wave / Orange Money) *</label>
-              <input type="tel" id="reg-tel" placeholder="+225 07 00 00 00 00" required />
-            </div>
+        <form id="register-form" class="hidden" onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label>Nom complet</label>
+            <input type="text" id="reg-name" class="form-control" required placeholder="Ex: Kouassi Jean" />
           </div>
           <div class="form-group">
-            <label>Profil sur Vandooz *</label>
-            <input type="hidden" id="reg-profil" value="acheteur" />
-            <button type="button" class="pro-select-trigger" id="trigger-reg-profil" onclick="ouvrirSelecteurPro('profil')">
-              <span class="sel-left"><span id="label-reg-profil">🛍️ Acheteur / Visiteur</span></span>
-              <span class="sel-chevron">▾</span>
-            </button>
+            <label>Rôle principal</label>
+            <select id="reg-role" class="form-control">
+              <option value="vendeur">Vendeur / Boutique</option>
+              <option value="acheteur">Acheteur</option>
+              <option value="createur">Créateur de boutique</option>
+              <option value="livreur">Livreur</option>
+              <option value="apporteur">Apporteur d'affaires</option>
+            </select>
           </div>
-          <div class="form-grid-2">
-            <div class="form-group">
-              <label for="reg-email">Adresse e-mail *</label>
-              <input type="email" id="reg-email" placeholder="vous@domaine.com" required />
-            </div>
-            <div class="form-group">
-              <label for="reg-password">Mot de passe (6 caractères min.) *</label>
-              <input type="password" id="reg-password" minlength="6" placeholder="••••••••" required />
-            </div>
+          <div class="form-group">
+            <label>Nom de la boutique (si vendeur)</label>
+            <input type="text" id="reg-shop" class="form-control" placeholder="Ex: Gentils Services" />
           </div>
-          <button type="submit" class="btn btn-primary" id="btn-inscription">Créer mon compte Vandooz</button>
+          <div class="form-group">
+            <label>Commune / Quartier</label>
+            <input type="text" id="reg-city" class="form-control" required placeholder="Ex: Port-Bouët Gonzagueville" />
+          </div>
+          <div class="form-group">
+            <label>Téléphone / WhatsApp</label>
+            <input type="tel" id="reg-phone" class="form-control" required placeholder="Ex: 0700000000" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="reg-email" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>Mot de passe (6 caractères min.)</label>
+            <input type="password" id="reg-pass" class="form-control" required minlength="6" />
+          </div>
+          <button type="submit" class="btn-primary">Créer mon compte</button>
         </form>
       </div>
-    </section>
 
-    <section id="espace-membre-connecte" class="hidden">
-      <div class="stats-grid">
-        <div class="stat-box"><div class="label">Total encaissé</div><div class="value" id="stat-encaisse">0 FCFA</div></div>
-        <div class="stat-box"><div class="label">En attente</div><div class="value" id="stat-attente">0</div></div>
-        <div class="stat-box"><div class="label">Commandes</div><div class="value" id="stat-commandes">0</div></div>
-        <div class="stat-box"><div class="label">Livrées</div><div class="value" id="stat-livraisons">0</div></div>
-      </div>
-
-      <div id="tab-membre-accueil" class="membre-tab">
-        <div class="card">
-          <div class="section-header-row">
-            <h3>Tableau de bord — <span id="dash-nom-profil">Mon espace</span></h3>
-            <span class="badge badge-paye" id="dash-badge-role">Vendeur</span>
+      <!-- Connecté : Tableau de bord -->
+      <div id="dashboard-view" class="hidden">
+        <div class="section-head">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="shop-avatar" id="dash-avatar">VZ</div>
+            <div>
+              <div style="font-weight:800;font-size:15px;" id="dash-shop-title">Ma Boutique</div>
+              <div style="font-size:12px;color:var(--muted);" id="dash-user-sub">Membre Vandooz</div>
+            </div>
           </div>
-          <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px;" id="dash-email-tel"></p>
-          <div class="btn-row">
-            <button type="button" class="btn btn-primary btn-sm" onclick="basculerTabMembre('tab-membre-catalogue')">+ Publier un article</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="basculerTabMembre('tab-membre-invites')">👥 Gérer les invités</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="basculerTabMembre('tab-membre-vitrine')">🛍️ Voir le marché</button>
-          </div>
+          <button class="btn-outline" onclick="handleLogout()">Déconnexion</button>
         </div>
 
-        <div class="card">
-          <h3>Dernières commandes &amp; paiements</h3>
-          <div id="liste-commandes-membre"><p style="color:var(--muted);font-size:.84rem;">Aucune commande enregistrée pour le moment.</p></div>
+        <div class="dash-nav">
+          <button class="dash-pill active" onclick="switchDashTab('catalogue', this)">📦 Catalogue</button>
+          <button class="dash-pill" onclick="switchDashTab('messages', this)">💬 Messages (<span id="dash-msg-badge">0</span>)</button>
+          <button class="dash-pill" onclick="switchDashTab('profil', this)">⚙️ Profil & Logo</button>
+          <button class="dash-pill hidden" id="admin-tab-btn" onclick="switchDashTab('admin', this)">🛡️ Admin Vedette</button>
         </div>
-      </div>
 
-      <div id="tab-membre-catalogue" class="membre-tab hidden">
-        <div class="card">
-          <h3>Publier un article sur Vandooz</h3>
-          <form onsubmit="handlePublierArticle(event)">
+        <!-- ONGLET CATALOGUE -->
+        <div id="dash-catalogue">
+          <div style="background:#f9fafb;padding:12px;border-radius:14px;border:1px solid var(--border);margin-bottom:14px;">
+            <div style="font-weight:800;font-size:14px;margin-bottom:10px;" id="article-form-title">➕ Publier un nouvel article</div>
+            <form id="article-form" onsubmit="handleSaveArticle(event)">
+              <input type="hidden" id="edit-article-id" value="" />
+              <div class="form-group">
+                <label>Nom du produit / service</label>
+                <input type="text" id="art-title" class="form-control" required placeholder="Ex: Tee-shirt pro" />
+              </div>
+              <div class="form-group">
+                <label>Catégorie</label>
+                <select id="art-cat" class="form-control">
+                  <option value="Mode & Vêtements">Mode & Vêtements</option>
+                  <option value="Services & Divers">Services & Divers</option>
+                  <option value="Maison">Maison</option>
+                  <option value="Voiture">Voiture</option>
+                  <option value="Électronique">Électronique</option>
+                </select>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div class="form-group">
+                  <label>Prix normal (FCFA)</label>
+                  <input type="number" id="art-price" class="form-control" required placeholder="3000" />
+                </div>
+                <div class="form-group">
+                  <label>Prix promo (optionnel)</label>
+                  <input type="number" id="art-promo" class="form-control" placeholder="2500" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Description</label>
+                <textarea id="art-desc" class="form-control" rows="2" placeholder="Décrivez votre produit..."></textarea>
+              </div>
+              <div class="form-group">
+                <label>Photo du produit</label>
+                <input type="file" id="art-photo" accept="image/*" class="form-control" onchange="previewProductImage(event)" />
+                <img id="art-photo-preview" class="hidden" style="width:80px;height:80px;object-fit:cover;border-radius:10px;margin-top:6px;" />
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button type="submit" class="btn-primary" id="btn-submit-art">Publier maintenant</button>
+                <button type="button" class="btn-outline hidden" id="btn-cancel-edit" onclick="cancelEditArticle()">Annuler</button>
+              </div>
+            </form>
+          </div>
+
+          <div style="font-weight:800;font-size:14px;margin-bottom:8px;">Mes articles publiés</div>
+          <div id="my-articles-list"></div>
+        </div>
+
+        <!-- ONGLET MESSAGES DANS LE TABLEAU DE BORD -->
+        <div id="dash-messages" class="hidden">
+          <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">
+            Échangez directement avec vos clients, livreurs ou le Service Client Vandooz :
+          </div>
+          <div id="dash-conversations-list"></div>
+        </div>
+
+        <!-- ONGLET PROFIL & LOGO -->
+        <div id="dash-profil" class="hidden">
+          <form onsubmit="handleUpdateProfile(event)">
             <div class="form-group">
-              <label>Photo du produit (Galerie / Appareil photo)</label>
-              <input type="file" id="art-photo-file" accept="image/*" class="hidden" onchange="handleSelectionPhotoProduit(event)" />
-              <div id="zone-upload-photo" class="upload-dropzone" onclick="$('art-photo-file').click()">
-                <span style="font-size:1.5rem;">📸</span>
-                <strong style="font-size:.84rem;color:var(--primary-dark);">Ajouter une photo du produit</strong>
-                <span style="font-size:.73rem;color:var(--muted);">JPG, PNG ou WebP • Compression automatique rapide</span>
-              </div>
-              <div id="box-preview-photo" class="upload-preview-box hidden">
-                <img id="img-preview-photo" alt="Aperçu produit" />
-                <button type="button" class="upload-remove-btn" title="Supprimer la photo" onclick="supprimerPhotoProduit()">×</button>
-              </div>
+              <label>Logo de la boutique / Photo de profil</label>
+              <input type="file" id="prof-logo-file" accept="image/*" class="form-control" onchange="previewLogoImage(event)" />
+              <img id="prof-logo-preview" class="hidden" style="width:72px;height:72px;object-fit:cover;border-radius:14px;margin-top:8px;border:1px solid var(--border);" />
             </div>
-
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label>Titre de l'article *</label>
-                <input type="text" id="art-titre" placeholder="Ex. Tee-shirt personnalisé" required />
-              </div>
-              <div class="form-group">
-                <label>Catégorie *</label>
-                <input type="hidden" id="art-categorie" value="Mode & Vêtements" />
-                <button type="button" class="pro-select-trigger" id="trigger-art-categorie" onclick="ouvrirSelecteurPro('categorie')">
-                  <span class="sel-left"><span id="label-art-categorie">👕 Mode &amp; Vêtements</span></span>
-                  <span class="sel-chevron">▾</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label>Prix unitaire normal (FCFA) *</label>
-                <input type="number" id="art-prix" min="0" placeholder="Ex. 5000" required />
-              </div>
-              <div class="form-group">
-                <label>Prix promo (FCFA) — <span style="color:var(--muted);font-weight:500;">facultatif</span></label>
-                <input type="number" id="art-prix-promo" min="0" placeholder="Ex. 3500" />
-              </div>
-            </div>
-
             <div class="form-group">
-              <label>Lieu / Commune</label>
-              <input type="text" id="art-lieu" placeholder="Ex. Abidjan — Yopougon / Port-Bouët" />
+              <label>Nom de la boutique</label>
+              <input type="text" id="prof-shop" class="form-control" required />
             </div>
-
             <div class="form-group">
-              <label>Description</label>
-              <textarea id="art-desc" placeholder="Décrivez votre produit ou service..."></textarea>
+              <label>Nom du responsable</label>
+              <input type="text" id="prof-name" class="form-control" required />
             </div>
-            <button type="submit" class="btn btn-primary" id="btn-publier-article">Publier maintenant</button>
+            <div class="form-group">
+              <label>Rôle</label>
+              <select id="prof-role" class="form-control">
+                <option value="vendeur">Vendeur / Boutique</option>
+                <option value="acheteur">Acheteur</option>
+                <option value="createur">Créateur de boutique</option>
+                <option value="livreur">Livreur</option>
+                <option value="apporteur">Apporteur d'affaires</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Localisation (Commune / Quartier)</label>
+              <input type="text" id="prof-city" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label>Téléphone / WhatsApp</label>
+              <input type="tel" id="prof-phone" class="form-control" required />
+            </div>
+            <button type="submit" class="btn-primary">Enregistrer mon profil</button>
           </form>
         </div>
 
-        <div class="card">
-          <h3>Mes articles publiés</h3>
-          <div id="liste-mes-articles"><p style="color:var(--muted);font-size:.84rem;">Aucun article publié.</p></div>
-        </div>
-      </div>
-
-      <div id="tab-membre-invites" class="membre-tab hidden">
-        <div class="card">
-          <h3>👥 Inviter un membre sur ma boutique</h3>
-          <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px;">
-            Partagez la gestion de votre boutique et définissez ce que l'invité a le droit de faire (catalogue, photos, commandes).
-          </p>
-          <form onsubmit="handleInviterMembreBoutique(event)">
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label>Adresse e-mail de l'invité *</label>
-                <input type="email" id="inv-email" placeholder="collaborateur@domaine.com" required />
-              </div>
-              <div class="form-group">
-                <label>Rôle / Attribution *</label>
-                <input type="hidden" id="inv-role" value="catalogue_photos" />
-                <button type="button" class="pro-select-trigger" id="trigger-inv-role" onclick="ouvrirSelecteurPro('invite_role')">
-                  <span class="sel-left"><span id="label-inv-role">🖼️ Catalogue &amp; Ajout d'images</span></span>
-                  <span class="sel-chevron">▾</span>
-                </button>
-              </div>
-            </div>
-            <div class="btn-row" style="margin-bottom:10px;">
-              <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;">
-                <input type="checkbox" id="inv-perm-catalogue" checked style="width:auto;" />
-                Ajouter / modifier articles &amp; images
-              </label>
-              <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;">
-                <input type="checkbox" id="inv-perm-commandes" style="width:auto;" />
-                Suivre les commandes
-              </label>
-            </div>
-            <button type="submit" class="btn btn-primary btn-sm">+ Envoyer l'invitation</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <h3>Membres invités sur ma boutique</h3>
-          <div id="liste-invites-boutique">
-            <p style="color:var(--muted);font-size:.84rem;">Aucun invité ajouté pour le moment.</p>
+        <!-- ONGLET ADMIN : SÉLECTION BOUTIQUES EN VEDETTE -->
+        <div id="dash-admin" class="hidden">
+          <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">
+            Cochez uniquement les boutiques autorisées à apparaître dans la section <strong>Boutiques en vedette</strong> :
           </div>
-        </div>
-
-        <div class="card">
-          <h3>Boutiques partagées avec moi</h3>
-          <div id="liste-boutiques-partagees">
-            <p style="color:var(--muted);font-size:.84rem;">Aucune boutique partagée avec votre compte.</p>
-          </div>
+          <div id="admin-shops-list"></div>
         </div>
       </div>
+    </div>
 
-      <div id="tab-membre-vitrine" class="membre-tab hidden">
-        <div class="card">
-          <h3>Vitrine Marketplace Vandooz</h3>
-          <div id="liste-articles-membre"></div>
+  </div>
+
+  <!-- PIED DE PAGE AVEC SERVICE CLIENT DIRECT + TÉLÉCHARGEMENT APK -->
+  <footer>
+    <button class="btn-support" onclick="openChatWithSupport()">
+      🎧 Service Client Vandooz — Écrire directement sur l'application
+    </button>
+    <a href="./Vandooz.apk" download="Vandooz.apk" class="apk-download-btn">
+      📲 Télécharger l'application Android (Vandooz.apk)
+    </a>
+    <div style="font-size:12px;color:var(--muted);">
+      © 2026 Vandooz — Marketplace & Livraison en Côte d'Ivoire
+    </div>
+  </footer>
+
+  <!-- MODALE FICHE BOUTIQUE / PRODUIT -->
+  <div class="modal-backdrop" id="detail-modal" onclick="if(event.target===this) closeModal('detail-modal')">
+    <div class="modal-box" id="detail-modal-content"></div>
+  </div>
+
+  <!-- MODALE NOTIFICATIONS (CLOCHE) -->
+  <div class="modal-backdrop" id="notif-modal" onclick="if(event.target===this) closeModal('notif-modal')">
+    <div class="modal-box">
+      <div class="section-head">
+        <div class="section-title">🔔 Notifications</div>
+        <button class="modal-close" onclick="closeModal('notif-modal')">✕</button>
+      </div>
+      <div id="notifications-list"></div>
+      <button class="btn-outline" style="width:100%;margin-top:12px;" onclick="markAllNotifsRead()">Tout marquer comme lu</button>
+    </div>
+  </div>
+
+  <!-- MODALE RUBRIQUE MESSAGES & CHAT DIRECT (VENDEUR / CRÉATEUR / LIVREUR / SERVICE CLIENT) -->
+  <div class="modal-backdrop" id="chat-modal" onclick="if(event.target===this) closeModal('chat-modal')">
+    <div class="modal-box">
+      <div class="section-head">
+        <div>
+          <div class="section-title" id="chat-modal-title">💬 Messages Vandooz</div>
+          <div style="font-size:11px;color:var(--muted);" id="chat-modal-sub">Discussion instantanée</div>
         </div>
+        <button class="modal-close" onclick="closeModal('chat-modal')">✕</button>
       </div>
 
-      <div id="tab-membre-profil" class="membre-tab hidden">
-        <div class="card">
-          <h3>Mon profil &amp; Lien Wave / Mobile Money</h3>
-          <div class="form-group">
-            <label>Lien d'encaissement Wave / Mobile Money</label>
-            <input type="url" id="profil-lien-wave" placeholder="https://pay.wave.com/m/..." />
-          </div>
-          <button type="button" class="btn btn-success btn-sm" onclick="sauvegarderLienPaiementProfil()">💾 Enregistrer le lien</button>
-        </div>
+      <!-- Liste des discussions si aucune conversation sélectionnée -->
+      <div id="chat-threads-view">
+        <button class="btn-support" onclick="openChatThread('SUPPORT_VANDOOZ', 'Service Client Vandooz', 'Support officiel')">
+          🎧 Contacter le Service Client Vandooz
+        </button>
+        <div style="font-size:12px;font-weight:800;margin-bottom:8px;color:var(--muted);">CONVERSATIONS RÉCENTES</div>
+        <div id="chat-threads-list"></div>
       </div>
 
-      <nav class="bottom-nav">
-        <button type="button" class="nav-btn active" data-target="tab-membre-accueil" onclick="basculerTabMembre('tab-membre-accueil',this)">Accueil</button>
-        <button type="button" class="nav-btn" data-target="tab-membre-catalogue" onclick="basculerTabMembre('tab-membre-catalogue',this)">Catalogue</button>
-        <button type="button" class="nav-btn" data-target="tab-membre-invites" onclick="basculerTabMembre('tab-membre-invites',this)">Invités</button>
-        <button type="button" class="nav-btn" data-target="tab-membre-vitrine" onclick="basculerTabMembre('tab-membre-vitrine',this)">Marché</button>
-        <button type="button" class="nav-btn" data-target="tab-membre-profil" onclick="basculerTabMembre('tab-membre-profil',this)">Profil</button>
-      </nav>
-    </section>
-
-    <section id="espace-vandooz-admin" class="hidden">
-      <div class="card">
-        <div class="section-header-row">
-          <h3>🛡️ Vandooz Admin — Console de Supervision</h3>
-          <span class="badge badge-nouvelle">Administrateur</span>
-        </div>
-        <div class="info-banner">Validation des paiements, dossiers livreurs et comptes utilisateurs en temps réel via Firestore.</div>
-        <div class="stats-grid">
-          <div class="stat-box"><div class="label">Comptes utilisateurs</div><div class="value" id="admin-stat-comptes">0</div></div>
-          <div class="stat-box"><div class="label">Paiements soumis</div><div class="value" id="admin-stat-paiements">0</div></div>
-          <div class="stat-box"><div class="label">Dossiers livreurs</div><div class="value" id="admin-stat-livreurs">0</div></div>
-          <div class="stat-box"><div class="label">Articles vitrine</div><div class="value" id="admin-stat-articles">0</div></div>
-        </div>
+      <!-- Fenêtre de conversation active -->
+      <div id="chat-room-view" class="hidden">
+        <button class="btn-outline" style="margin-bottom:10px;padding:6px 10px;font-size:11px;" onclick="backToThreads()">← Toutes les discussions</button>
+        <div class="chat-box" id="chat-messages-box"></div>
+        <form class="chat-input-row" onsubmit="sendChatMessage(event)">
+          <input type="text" id="chat-message-input" placeholder="Écrire votre message..." required />
+          <button type="submit" class="btn-primary" style="width:auto;padding:10px 14px;">Envoyer</button>
+        </form>
       </div>
+    </div>
+  </div>
 
-      <div class="card">
-        <h3>Comptes utilisateurs &amp; Dossiers</h3>
-        <div id="admin-liste-comptes"><p style="color:var(--muted);font-size:.84rem;">Chargement des comptes...</p></div>
+  <!-- MODALE PANIER -->
+  <div class="modal-backdrop" id="cart-modal" onclick="if(event.target===this) closeModal('cart-modal')">
+    <div class="modal-box">
+      <div class="section-head">
+        <div class="section-title">🛒 Mon Panier</div>
+        <button class="modal-close" onclick="closeModal('cart-modal')">✕</button>
       </div>
-    </section>
+      <div id="cart-items-list"></div>
+      <div style="font-weight:800;font-size:16px;margin:12px 0;text-align:right;" id="cart-total">Total : 0 FCFA</div>
+      <button class="btn-green" style="width:100%;" onclick="checkoutWhatsApp()">Commander via WhatsApp</button>
+    </div>
+  </div>
 
-    <footer class="site-footer">
-      <div class="footer-actions">
-        <button type="button" class="footer-pill-btn" id="btn-filtre-verifiees" onclick="toggleFiltreVerifiees()">✔ boutique vérifiée</button>
-        <button type="button" class="footer-pill-btn hidden" id="btn-console-admin-footer" onclick="ouvrirConsoleAdmin()">🛡️ Console Admin</button>
-        <button type="button" class="footer-pill-btn hidden" id="btn-installer-app" onclick="installerApplicationPWA()">📲 Installer l'application</button>
-      </div>
-      <div class="footer-copy">Vandooz (www.vandooz.online) — Vitrine, encaissements, promotions et livreurs vérifiés.</div>
-    </footer>
-  </main>
+  <!-- FIREBASE SDK + FALLBACK LOCAL SI HORS LIGNE / LOCALHOST -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, getDoc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  <script>
     const firebaseConfig = {
-      apiKey: "AIzaSyA07oCQ-NkLzrxP1ISXHI6WyMLw8SxvNVI",
+      apiKey: "AIzaSyAB7oCQ-MkLrzXP1SXHI6MyLW85xNVI",
       authDomain: "vandooz-v8.firebaseapp.com",
       projectId: "vandooz-v8",
       storageBucket: "vandooz-v8.firebasestorage.app",
       messagingSenderId: "860110097705",
-      appId: "1:860110097705:web:82d27121a6eb20b7fdfb38",
-      measurementId: "G-1PJMPGFQKN"
+      appId: "1:860110097705:web:82d27121a6eb20b7fdfb38"
     };
 
-    let auth = null, db = null;
+    const ADMIN_EMAIL = "gentilsservices@gmail.com";
+
+    let auth = null;
+    let db = null;
+    let firebaseReady = false;
+
     try {
-      if (!firebase.apps.length) {
-        firebase.initializeApp(firebaseConfig);
-      }
-      auth = firebase.auth();
-      db = firebase.firestore();
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      firebaseReady = true;
     } catch (e) {
-      console.warn("Erreur initialisation Firebase :", e.message);
+      console.warn("Firebase init warning:", e);
     }
 
-    const CATEGORIES_DATA = [
-      { value: "Maison", label: "Maison", icon: "🏠", sub: "Décoration, linge et équipement" },
-      { value: "Voiture", label: "Voiture", icon: "🚗", sub: "Véhicules, pièces et accessoires" },
-      { value: "Électronique", label: "Électronique", icon: "📱", sub: "Téléphones, PC, TV et audio" },
-      { value: "Ustensile de cuisine", label: "Ustensile de cuisine", icon: "🍳", sub: "Marmites, robots et vaisselle" },
-      { value: "Art", label: "Art", icon: "🎨", sub: "Tableaux, sculptures et créations" },
-      { value: "Voyage", label: "Voyage", icon: "✈️", sub: "Bagages, billets et séjours" },
-      { value: "Meuble", label: "Meuble", icon: "🛋️", sub: "Salons, lits, bureaux et rangements" },
-      { value: "Terrain", label: "Terrain", icon: "🌍", sub: "Parcelles, lots et immobilier" },
-      { value: "Alimentaire", label: "Alimentaire", icon: "🍲", sub: "Produits frais, épices et boissons" },
-      { value: "Mode & Vêtements", label: "Mode & Vêtements", icon: "👕", sub: "Tenues, chaussures et impressions" },
-      { value: "Beauté & Santé", label: "Beauté & Santé", icon: "💄", sub: "Soins, cosmétiques et bien-être" },
-      { value: "Services & Divers", label: "Services & Divers", icon: "🛠️", sub: "Prestations, impression et autres" }
-    ];
+    let currentUser = null;
+    let currentUserProfile = null;
+    let allArticles = [];
+    let allUsers = [];
+    let allMessages = JSON.parse(localStorage.getItem("vandooz_local_msgs") || "[]");
+    let notifications = JSON.parse(localStorage.getItem("vandooz_notifs") || "[]");
+    let selectedCategory = "Toutes";
+    let selectedShopId = null;
+    let activeChatPartner = null;
+    let cart = JSON.parse(localStorage.getItem("vandooz_cart") || "[]");
+    let compressedArtBase64 = "";
+    let compressedLogoBase64 = "";
 
-    const PROFILS_DATA = [
-      { value: "acheteur", label: "Acheteur / Visiteur", icon: "🛍️", sub: "Commander des produits et suivre mes livraisons" },
-      { value: "vendeur", label: "Vendeur / Boutique", icon: "🏪", sub: "Publier mon catalogue, photos et encaisser" },
-      { value: "livreur", label: "Livreur", icon: "🛵", sub: "Effectuer des courses et livraisons vérifiées" },
-      { value: "createur", label: "Créateur de boutiques", icon: "✨", sub: "Concevoir et animer des vitrines marchandes" },
-      { value: "apporteur", label: "Apporteur d'affaires", icon: "🤝", sub: "Recommander des clients et toucher des commissions" }
-    ];
+    updateCartBadge();
+    renderNotifications();
+    updateMessageBadges();
 
-    const INVITE_ROLES_DATA = [
-      { value: "catalogue_photos", label: "Catalogue & Ajout d'images", icon: "🖼️", sub: "Peut ajouter et modifier des articles et photos" },
-      { value: "catalogue_commandes", label: "Catalogue, Images & Commandes", icon: "📦", sub: "Gère le catalogue et suit les commandes clients" },
-      { value: "gerant", label: "Gérant complet", icon: "👑", sub: "Accès complet hors suppression de la boutique" }
-    ];
+    function getSessionActorId() {
+      if (currentUser) return currentUser.uid;
+      let guestId = localStorage.getItem("vandooz_guest_id");
+      if (!guestId) {
+        guestId = "guest_" + Date.now();
+        localStorage.setItem("vandooz_guest_id", guestId);
+      }
+      return guestId;
+    }
 
-    const appState = {
-      user: null,
-      profil: null,
-      categorieActive: "Toutes",
-      filtreVerifiees: false,
-      panier: JSON.parse(localStorage.getItem("vandooz_panier_fb") || "[]"),
-      articles: [],
-      photoProduitBase64: "",
-      selecteurActif: null
+    function addNotification(title, body) {
+      notifications.unshift({
+        id: "n_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        title,
+        body,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        read: false
+      });
+      localStorage.setItem("vandooz_notifs", JSON.stringify(notifications));
+      renderNotifications();
+    }
+
+    function renderNotifications() {
+      const unread = notifications.filter(n => !n.read).length;
+      const badge = document.getElementById("notif-count");
+      badge.textContent = unread;
+      badge.classList.toggle("hidden", unread === 0);
+
+      const list = document.getElementById("notifications-list");
+      if (!list) return;
+      if (notifications.length === 0) {
+        list.innerHTML = `<div style="font-size:13px;color:var(--muted);">Aucune notification pour le moment.</div>`;
+        return;
+      }
+      list.innerHTML = notifications.map(n => `
+        <div style="padding:10px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;background:${n.read ? '#fff' : '#faf5ff'};">
+          <div style="font-weight:800;font-size:13px;">${n.title}</div>
+          <div style="font-size:12px;color:#374151;margin:3px 0;">${n.body}</div>
+          <div style="font-size:10px;color:var(--muted);">${n.time}</div>
+        </div>
+      `).join("");
+    }
+
+    window.openNotificationsModal = () => {
+      document.getElementById("notif-modal").classList.add("open");
     };
 
-    const $ = id => document.getElementById(id);
-    const escapeHtml = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-    const formatFCFA = n => `${Number(n || 0).toLocaleString("fr-FR")} FCFA`;
+    window.markAllNotifsRead = () => {
+      notifications = notifications.map(n => ({ ...n, read: true }));
+      localStorage.setItem("vandooz_notifs", JSON.stringify(notifications));
+      renderNotifications();
+    };
 
-    function showToast(msg) {
-      const t = $("toast");
-      t.textContent = msg;
-      t.classList.remove("hidden");
-      clearTimeout(window.__tTimer);
-      window.__tTimer = setTimeout(() => t.classList.add("hidden"), 3000);
+    function compressImage(file, maxDim = 800, quality = 0.75) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
-    function ouvrirModale(id) { $(id)?.classList.remove("hidden"); }
-    function fermerModale(id) { $(id)?.classList.add("hidden"); }
-    function allerSection(id) { $(id)?.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    function getInitials(name) {
+      return (name || "VZ").split(" ").map(w => w[0]).join("").substring(0, 2).toUpperCase();
+    }
 
-    /* Sélecteur déroulant professionnel (Bottom Sheet) */
-    function ouvrirSelecteurPro(type) {
-      appState.selecteurActif = type;
-      const searchWrap = $("sheet-search-wrap");
-      const searchInp = $("sheet-search-input");
-      searchInp.value = "";
+    if (firebaseReady && db) {
+      onSnapshot(collection(db, "users"), (snap) => {
+        allUsers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderFeaturedShops();
+        renderProducts();
+        if (currentUser && currentUser.email === ADMIN_EMAIL) {
+          renderAdminShopsList();
+        }
+      }, () => {});
 
-      if (type === "categorie") {
-        $("sheet-selecteur-titre").textContent = "Choisir une catégorie";
-        searchWrap.classList.remove("hidden");
-      } else if (type === "profil") {
-        $("sheet-selecteur-titre").textContent = "Choisir votre profil Vandooz";
-        searchWrap.classList.add("hidden");
-      } else if (type === "invite_role") {
-        $("sheet-selecteur-titre").textContent = "Attribution de l'invité";
-        searchWrap.classList.add("hidden");
+      onSnapshot(collection(db, "articles"), (snap) => {
+        allArticles = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderProducts();
+        renderFeaturedShops();
+        if (currentUser) renderMyArticles();
+      }, () => {});
+
+      onSnapshot(collection(db, "messages"), (snap) => {
+        const cloudMsgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const merged = [...cloudMsgs, ...allMessages.filter(m => !cloudMsgs.some(c => c.id === m.id))];
+        allMessages = merged.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        updateMessageBadges();
+        renderThreadsList();
+        renderDashboardMessages();
+        if (activeChatPartner) renderChatRoomMessages();
+      }, () => {});
+    }
+
+    if (firebaseReady && auth) {
+      onAuthStateChanged(auth, async (user) => {
+        currentUser = user;
+        if (user) {
+          document.getElementById("auth-view").classList.add("hidden");
+          document.getElementById("dashboard-view").classList.remove("hidden");
+          try {
+            const uDoc = await getDoc(doc(db, "users", user.uid));
+            currentUserProfile = uDoc.exists() ? uDoc.data() : { name: user.email, shopName: "Ma Boutique", role: "vendeur" };
+          } catch {
+            currentUserProfile = { name: user.email, shopName: "Ma Boutique", role: "vendeur" };
+          }
+          fillDashboardProfile();
+          renderMyArticles();
+          renderDashboardMessages();
+          if (user.email === ADMIN_EMAIL) {
+            document.getElementById("admin-tab-btn").classList.remove("hidden");
+            renderAdminShopsList();
+          }
+        } else {
+          document.getElementById("auth-view").classList.remove("hidden");
+          document.getElementById("dashboard-view").classList.add("hidden");
+        }
+      });
+    }
+
+    function fillDashboardProfile() {
+      const p = currentUserProfile;
+      document.getElementById("dash-shop-title").textContent = p.shopName || p.name || "Ma Boutique";
+      document.getElementById("dash-user-sub").textContent = `${p.role || "Membre"} • ${p.city || "Côte d'Ivoire"}`;
+      const av = document.getElementById("dash-avatar");
+      av.innerHTML = p.logoUrl ? `<img src="${p.logoUrl}" />` : getInitials(p.shopName || p.name);
+
+      document.getElementById("prof-shop").value = p.shopName || "";
+      document.getElementById("prof-name").value = p.name || "";
+      document.getElementById("prof-role").value = p.role || "vendeur";
+      document.getElementById("prof-city").value = p.city || "";
+      document.getElementById("prof-phone").value = p.phone || "";
+      if (p.logoUrl) {
+        const prev = document.getElementById("prof-logo-preview");
+        prev.src = p.logoUrl;
+        prev.classList.remove("hidden");
+      }
+    }
+
+    function renderFeaturedShops() {
+      const container = document.getElementById("featured-shops-list");
+      const featured = allUsers.filter(u => u.en_vedette === true);
+      document.getElementById("featured-count").textContent = `${featured.length} boutique${featured.length > 1 ? "s" : ""}`;
+
+      if (featured.length === 0) {
+        container.innerHTML = `<div style="font-size:13px;color:var(--muted);">Aucune boutique en vedette pour le moment.</div>`;
+        return;
       }
 
-      filtrerOptionsSelecteurPro();
-      $("sheet-selecteur-pro").classList.remove("hidden");
-    }
-
-    function fermerSelecteurPro() {
-      $("sheet-selecteur-pro").classList.add("hidden");
-      appState.selecteurActif = null;
-    }
-
-    function filtrerOptionsSelecteurPro() {
-      const type = appState.selecteurActif;
-      const q = ($("sheet-search-input")?.value || "").trim().toLowerCase();
-      let items = [];
-      let currentVal = "";
-
-      if (type === "categorie") {
-        items = CATEGORIES_DATA;
-        currentVal = $("art-categorie").value;
-      } else if (type === "profil") {
-        items = PROFILS_DATA;
-        currentVal = $("reg-profil").value;
-      } else if (type === "invite_role") {
-        items = INVITE_ROLES_DATA;
-        currentVal = $("inv-role").value;
-      }
-
-      const filtered = items.filter(it => !q || `${it.label} ${it.sub}`.toLowerCase().includes(q));
-      $("sheet-options-container").innerHTML = filtered.map(it => {
-        const selected = it.value === currentVal;
+      container.innerHTML = featured.map(shop => {
+        const count = allArticles.filter(a => a.sellerId === shop.id).length;
+        const avatarHtml = shop.logoUrl ? `<img src="${shop.logoUrl}" />` : getInitials(shop.shopName || shop.name);
         return `
-          <button type="button" class="sheet-option-item ${selected ? "selected" : ""}" onclick="selectionnerOptionPro('${escapeHtml(it.value)}')">
-            <span class="sheet-opt-main">
-              <span class="sheet-opt-icon">${it.icon}</span>
-              <span>
-                <span class="sheet-opt-title">${escapeHtml(it.label)}</span>
-                <span class="sheet-opt-sub">${escapeHtml(it.sub)}</span>
-              </span>
-            </span>
-            <span class="sheet-check">${selected ? "✓" : ""}</span>
-          </button>
+          <div class="featured-item" onclick="openShopModal('${shop.id}')">
+            <div class="shop-avatar">${avatarHtml}</div>
+            <div>
+              <div style="font-weight:800;font-size:14px;">${shop.shopName || shop.name}</div>
+              <div style="font-size:12px;color:var(--muted);">${count} article${count > 1 ? "s" : ""}</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px;">📍 ${shop.city || "Abidjan"}</div>
+            </div>
+          </div>
         `;
       }).join("");
     }
 
-    function selectionnerOptionPro(val) {
-      const type = appState.selecteurActif;
-      if (type === "categorie") {
-        const found = CATEGORIES_DATA.find(x => x.value === val);
-        $("art-categorie").value = val;
-        if (found) $("label-art-categorie").textContent = `${found.icon} ${found.label}`;
-      } else if (type === "profil") {
-        const found = PROFILS_DATA.find(x => x.value === val);
-        $("reg-profil").value = val;
-        if (found) $("label-reg-profil").textContent = `${found.icon} ${found.label}`;
-      } else if (type === "invite_role") {
-        const found = INVITE_ROLES_DATA.find(x => x.value === val);
-        $("inv-role").value = val;
-        if (found) $("label-inv-role").textContent = `${found.icon} ${found.label}`;
-        appliquerPresetInvite(val);
-      }
-      fermerSelecteurPro();
-    }
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const q = document.getElementById("global-search").value.trim().toLowerCase();
 
-    /* Compression & Aperçu photo produit */
-    function handleSelectionPhotoProduit(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      if (!file.type.startsWith("image/")) {
-        showToast("Veuillez sélectionner un fichier image valide.");
+      let filtered = allArticles.filter(art => {
+        const matchCat = selectedCategory === "Toutes" || art.category === selectedCategory;
+        const matchShop = !selectedShopId || art.sellerId === selectedShopId;
+        const matchQuery = !q ||
+          (art.title || "").toLowerCase().includes(q) ||
+          (art.description || "").toLowerCase().includes(q) ||
+          (art.shopName || "").toLowerCase().includes(q);
+        return matchCat && matchShop && matchQuery;
+      });
+
+      document.getElementById("articles-count").textContent = `${filtered.length} article${filtered.length > 1 ? "s" : ""}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--muted);font-size:13px;">Aucun article trouvé.</div>`;
         return;
       }
 
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          const maxDim = 800;
-          let w = img.width, h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-            else { w = Math.round((w * maxDim) / h); h = maxDim; }
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
+      grid.innerHTML = filtered.map(art => {
+        const seller = allUsers.find(u => u.id === art.sellerId) || {};
+        const shopName = seller.shopName || art.shopName || "Boutique Vandooz";
+        const logoHtml = seller.logoUrl ? `<img src="${seller.logoUrl}" />` : getInitials(shopName);
+        const hasPromo = art.prix_promo && Number(art.prix_promo) > 0 && Number(art.prix_promo) < Number(art.price);
+        const displayPrice = hasPromo ? art.prix_promo : art.price;
 
-          const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
-          appState.photoProduitBase64 = compressedDataUrl;
-          $("img-preview-photo").src = compressedDataUrl;
-          $("zone-upload-photo").classList.add("hidden");
-          $("box-preview-photo").classList.remove("hidden");
-          showToast("✅ Photo prête à être publiée !");
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function supprimerPhotoProduit() {
-      appState.photoProduitBase64 = "";
-      if ($("art-photo-file")) $("art-photo-file").value = "";
-      $("box-preview-photo").classList.add("hidden");
-      $("zone-upload-photo").classList.remove("hidden");
+        return `
+          <div class="prod-card">
+            <img class="prod-img" src="${art.image_url || 'https://via.placeholder.com/300x200?text=Vandooz'}" onclick="openProductModal('${art.id}')" />
+            <div class="prod-body">
+              <span class="prod-cat">${art.category || "Divers"}</span>
+              <div class="prod-title" onclick="openProductModal('${art.id}')">${art.title}</div>
+              <button class="btn-see-shop" onclick="openShopModal('${art.sellerId}')">
+                <span class="shop-avatar shop-avatar-sm">${logoHtml}</span>
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Voir boutique</span>
+              </button>
+              <div class="prod-price">
+                ${Number(displayPrice).toLocaleString()} FCFA
+                ${hasPromo ? `<span class="old-price">${Number(art.price).toLocaleString()}</span>` : ""}
+              </div>
+              <button class="btn-add-cart" onclick="addToCart('${art.id}')">🛒 Ajouter</button>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
-    let deferredPromptPWA = null;
-    function estAppDejaInstallee() {
-      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    window.handleGlobalSearch = () => {
+      const q = document.getElementById("global-search").value.trim().toLowerCase();
+      const resBox = document.getElementById("actors-search-results");
+      renderProducts();
+
+      if (!q) {
+        resBox.classList.add("hidden");
+        resBox.innerHTML = "";
+        return;
+      }
+
+      const matchedActors = allUsers.filter(u =>
+        (u.shopName || "").toLowerCase().includes(q) ||
+        (u.name || "").toLowerCase().includes(q) ||
+        (u.role || "").toLowerCase().includes(q) ||
+        (u.city || "").toLowerCase().includes(q)
+      );
+
+      if (matchedActors.length === 0) {
+        resBox.classList.add("hidden");
+        return;
+      }
+
+      resBox.classList.remove("hidden");
+      resBox.innerHTML = matchedActors.map(u => {
+        const avatarHtml = u.logoUrl ? `<img src="${u.logoUrl}" />` : getInitials(u.shopName || u.name);
+        return `
+          <div class="actor-card" onclick="openShopModal('${u.id}')">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="shop-avatar">${avatarHtml}</div>
+              <div>
+                <div style="font-weight:800;font-size:13px;">${u.shopName || u.name}</div>
+                <div style="font-size:11px;color:var(--muted);">📍 ${u.city || "Côte d'Ivoire"}</div>
+              </div>
+            </div>
+            <span class="role-tag">${u.role || "Membre"}</span>
+          </div>
+        `;
+      }).join("");
+    };
+
+    window.filterByActorRole = (role) => {
+      const input = document.getElementById("global-search");
+      input.value = role;
+      handleGlobalSearch();
+      document.getElementById("vitrine-sec").scrollIntoView({ behavior: "smooth" });
+    };
+
+    // Modale Boutique avec les 3 boutons : Appeler / Écrire sur l'app / WhatsApp
+    window.openShopModal = (sellerId) => {
+      const shop = allUsers.find(u => u.id === sellerId) || { id: sellerId, shopName: "Boutique Vandooz", role: "vendeur", city: "Abidjan" };
+      const shopArticles = allArticles.filter(a => a.sellerId === sellerId);
+      const coverImg = shopArticles[0]?.image_url || shop.logoUrl || "https://via.placeholder.com/400x220?text=Boutique+Vandooz";
+      const avatarHtml = shop.logoUrl ? `<img src="${shop.logoUrl}" />` : getInitials(shop.shopName || shop.name);
+      const rawPhone = (shop.phone || "").replace(/\D+/g, "");
+      const waPhone = rawPhone.startsWith("225") ? rawPhone : (rawPhone ? "225" + rawPhone : "");
+      const actorLabel = shop.shopName || shop.name || "Vendeur";
+      const escapedLabel = actorLabel.replace(/'/g, "\\'");
+
+      document.getElementById("detail-modal-content").innerHTML = `
+        <div class="section-head">
+          <span class="prod-cat" style="margin:0;">${(shop.role || "Boutique").toUpperCase()}</span>
+          <button class="modal-close" onclick="closeModal('detail-modal')">✕</button>
+        </div>
+        <img src="${coverImg}" style="width:100%;height:185px;object-fit:cover;border-radius:16px;margin-bottom:12px;" />
+        <div style="font-size:20px;font-weight:800;margin-bottom:4px;">${actorLabel}</div>
+        <div style="font-size:14px;font-weight:800;color:var(--primary);margin-bottom:6px;">${shopArticles.length} article${shopArticles.length > 1 ? "s" : ""} disponible${shopArticles.length > 1 ? "s" : ""}</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">📍 ${shop.city || "Côte d'Ivoire"}</div>
+
+        <div class="contact-3-grid">
+          ${rawPhone ? `<a href="tel:${rawPhone}" class="btn-call-actor">📞 Appeler</a>` : `<button class="btn-call-actor" onclick="alert('Numéro non renseigné')">📞 Appeler</button>`}
+          <button class="btn-appmsg-actor" onclick="closeModal('detail-modal'); openChatThread('${shop.id}', '${escapedLabel}', '${shop.role || "Membre"}')">💬 Écrire (App)</button>
+          ${waPhone ? `<a href="https://wa.me/${waPhone}" target="_blank" class="btn-wa-actor">🟢 WhatsApp</a>` : `<button class="btn-wa-actor" onclick="alert('WhatsApp non renseigné')">🟢 WhatsApp</button>`}
+        </div>
+
+        <div class="modal-footer-btns">
+          <button class="btn-outline" style="padding:12px;" onclick="browseShop('${shop.id}', '${escapedLabel}')">
+            🏪 Parcourir la boutique
+          </button>
+          <button class="btn-primary" style="padding:12px;" onclick="closeModal('detail-modal'); openChatWithSupport()">
+            🎧 Service Client
+          </button>
+        </div>
+      `;
+      document.getElementById("detail-modal").classList.add("open");
+    };
+
+    window.browseShop = (shopId, shopName) => {
+      selectedShopId = shopId;
+      closeModal("detail-modal");
+      const bar = document.getElementById("active-shop-filter");
+      bar.classList.remove("hidden");
+      document.getElementById("active-shop-filter-name").textContent = `Boutique : ${shopName}`;
+      renderProducts();
+      document.getElementById("vitrine-sec").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.resetShopFilter = () => {
+      selectedShopId = null;
+      document.getElementById("active-shop-filter").classList.add("hidden");
+      renderProducts();
+    };
+
+    // Modale Produit avec les 3 boutons : Appeler / Écrire sur l'app / WhatsApp
+    window.openProductModal = (artId) => {
+      const art = allArticles.find(a => a.id === artId);
+      if (!art) return;
+      const shop = allUsers.find(u => u.id === art.sellerId) || {};
+      const avatarHtml = shop.logoUrl ? `<img src="${shop.logoUrl}" />` : getInitials(shop.shopName || art.shopName);
+      const rawPhone = (shop.phone || "").replace(/\D+/g, "");
+      const waPhone = rawPhone.startsWith("225") ? rawPhone : (rawPhone ? "225" + rawPhone : "");
+      const hasPromo = art.prix_promo && Number(art.prix_promo) > 0 && Number(art.prix_promo) < Number(art.price);
+      const displayPrice = hasPromo ? art.prix_promo : art.price;
+      const actorName = (shop.shopName || art.shopName || "Vendeur").replace(/'/g, "\\'");
+
+      document.getElementById("detail-modal-content").innerHTML = `
+        <div class="section-head">
+          <span class="prod-cat" style="margin:0;">${art.category || "Article"}</span>
+          <button class="modal-close" onclick="closeModal('detail-modal')">✕</button>
+        </div>
+        <img src="${art.image_url || 'https://via.placeholder.com/400x240'}" style="width:100%;height:190px;object-fit:cover;border-radius:16px;margin-bottom:12px;" />
+        <div style="font-size:20px;font-weight:800;margin-bottom:4px;">${art.title}</div>
+        <div style="font-size:18px;font-weight:800;color:var(--primary);margin-bottom:8px;">${Number(displayPrice).toLocaleString()} FCFA</div>
+        <p style="font-size:13px;color:#374151;line-height:1.45;">${art.description || ""}</p>
+
+        <div class="shop-card-box">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+            <div class="shop-avatar" style="width:44px;height:44px;">${avatarHtml}</div>
+            <div>
+              <div style="font-weight:800;font-size:14px;">${shop.shopName || art.shopName || "Boutique"}</div>
+              <div style="font-size:12px;color:var(--muted);">📍 ${shop.city || "Abidjan"}</div>
+            </div>
+          </div>
+          <div class="contact-3-grid">
+            ${rawPhone ? `<a href="tel:${rawPhone}" class="btn-call-actor">📞 Appeler</a>` : `<button class="btn-call-actor" onclick="alert('Numéro non renseigné')">📞 Appeler</button>`}
+            <button class="btn-appmsg-actor" onclick="closeModal('detail-modal'); openChatThread('${art.sellerId}', '${actorName}', '${shop.role || "Vendeur"}')">💬 Écrire (App)</button>
+            ${waPhone ? `<a href="https://wa.me/${waPhone}?text=${encodeURIComponent('Bonjour, je suis intéressé par : ' + art.title)}" target="_blank" class="btn-wa-actor">🟢 WhatsApp</a>` : `<button class="btn-wa-actor" onclick="alert('WhatsApp non renseigné')">🟢 WhatsApp</button>`}
+          </div>
+        </div>
+
+        <div class="modal-footer-btns">
+          <button class="btn-outline" style="padding:12px;" onclick="addToCart('${art.id}'); closeModal('detail-modal');">🛒 Ajouter</button>
+          <button class="btn-primary" style="padding:12px;" onclick="openShopModal('${art.sellerId}')">🏪 Voir la boutique</button>
+        </div>
+      `;
+      document.getElementById("detail-modal").classList.add("open");
+    };
+
+    // Rubrique Chat interne (Vendeur / Créateur / Livreur / Service Client)
+    window.openMessagesHubModal = () => {
+      activeChatPartner = null;
+      document.getElementById("chat-threads-view").classList.remove("hidden");
+      document.getElementById("chat-room-view").classList.add("hidden");
+      document.getElementById("chat-modal-title").textContent = "💬 Messages Vandooz";
+      document.getElementById("chat-modal-sub").textContent = "Échangez dans l'application ou contactez le Service Client";
+      renderThreadsList();
+      document.getElementById("chat-modal").classList.add("open");
+    };
+
+    window.openChatWithSupport = () => {
+      openChatThread("SUPPORT_VANDOOZ", "Service Client Vandooz", "Support officiel");
+    };
+
+    window.openChatThread = (partnerId, partnerName, partnerRole = "") => {
+      activeChatPartner = { id: partnerId, name: partnerName, role: partnerRole };
+      document.getElementById("chat-modal").classList.add("open");
+      document.getElementById("chat-threads-view").classList.add("hidden");
+      document.getElementById("chat-room-view").classList.remove("hidden");
+      document.getElementById("chat-modal-title").textContent = `💬 ${partnerName}`;
+      document.getElementById("chat-modal-sub").textContent = partnerRole || "Messagerie Vandooz";
+      renderChatRoomMessages();
+    };
+
+    window.backToThreads = () => {
+      activeChatPartner = null;
+      document.getElementById("chat-threads-view").classList.remove("hidden");
+      document.getElementById("chat-room-view").classList.add("hidden");
+      document.getElementById("chat-modal-title").textContent = "💬 Messages Vandooz";
+      document.getElementById("chat-modal-sub").textContent = "Échangez dans l'application ou contactez le Service Client";
+      renderThreadsList();
+    };
+
+    function renderChatRoomMessages() {
+      const box = document.getElementById("chat-messages-box");
+      if (!activeChatPartner) return;
+      const myId = getSessionActorId();
+      const msgs = allMessages.filter(m =>
+        (m.senderId === myId && m.receiverId === activeChatPartner.id) ||
+        (m.senderId === activeChatPartner.id && m.receiverId === myId) ||
+        (activeChatPartner.id === "SUPPORT_VANDOOZ" && (m.senderId === myId || m.receiverId === myId) && (m.receiverId === "SUPPORT_VANDOOZ" || m.senderId === "SUPPORT_VANDOOZ"))
+      );
+
+      if (msgs.length === 0) {
+        box.innerHTML = `<div style="text-align:center;font-size:12px;color:var(--muted);padding:16px;">Aucun message pour l'instant. Démarrez la discussion ci-dessous !</div>`;
+        return;
+      }
+
+      box.innerHTML = msgs.map(m => {
+        const mine = m.senderId === myId;
+        return `
+          <div class="msg-bubble ${mine ? 'msg-mine' : 'msg-other'}">
+            <div>${m.text}</div>
+            <div class="msg-meta">${m.time || ""}</div>
+          </div>
+        `;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
     }
-    function estIOSafari() {
-      const ua = navigator.userAgent || "";
-      return /iPhone|iPad|iPod/i.test(ua) && /Safari/i.test(ua) && !/CriOS|FxiOS|OPiOS|EdgiOS/i.test(ua);
-    }
-    function rafraichirBoutonInstallPWA() {
-      const btn = $("btn-installer-app");
-      if (!btn) return;
-      if (estAppDejaInstallee()) { btn.classList.add("hidden"); return; }
-      if (deferredPromptPWA || estIOSafari()) btn.classList.remove("hidden");
-    }
-    window.addEventListener("beforeinstallprompt", e => {
+
+    window.sendChatMessage = async (e) => {
       e.preventDefault();
-      deferredPromptPWA = e;
-      rafraichirBoutonInstallPWA();
-    });
-    window.addEventListener("appinstalled", () => {
-      deferredPromptPWA = null;
-      $("btn-installer-app")?.classList.add("hidden");
-      showToast("✅ Vandooz est installé sur votre appareil !");
-    });
-    async function installerApplicationPWA() {
-      if (deferredPromptPWA) {
-        deferredPromptPWA.prompt();
-        const { outcome } = await deferredPromptPWA.userChoice;
-        deferredPromptPWA = null;
-        rafraichirBoutonInstallPWA();
-        if (outcome === "accepted") showToast("✅ Installation de Vandooz lancée !");
+      const input = document.getElementById("chat-message-input");
+      const text = input.value.trim();
+      if (!text || !activeChatPartner) return;
+      input.value = "";
+
+      const myId = getSessionActorId();
+      const msgObj = {
+        id: "msg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        senderId: myId,
+        senderName: currentUserProfile?.shopName || currentUserProfile?.name || "Utilisateur",
+        receiverId: activeChatPartner.id,
+        receiverName: activeChatPartner.name,
+        text,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        createdAt: Date.now()
+      };
+
+      allMessages.push(msgObj);
+      localStorage.setItem("vandooz_local_msgs", JSON.stringify(allMessages));
+      renderChatRoomMessages();
+      updateMessageBadges();
+      renderThreadsList();
+      renderDashboardMessages();
+
+      if (firebaseReady && db) {
+        try {
+          await setDoc(doc(db, "messages", msgObj.id), msgObj);
+        } catch {}
+      }
+
+      if (activeChatPartner.id === "SUPPORT_VANDOOZ") {
+        setTimeout(() => {
+          const reply = {
+            id: "msg_" + Date.now() + "_sup",
+            senderId: "SUPPORT_VANDOOZ",
+            senderName: "Service Client Vandooz",
+            receiverId: myId,
+            receiverName: msgObj.senderName,
+            text: "Merci pour votre message ! Le Service Client Vandooz a bien reçu votre demande et vous répondra rapidement.",
+            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+            createdAt: Date.now()
+          };
+          allMessages.push(reply);
+          localStorage.setItem("vandooz_local_msgs", JSON.stringify(allMessages));
+          addNotification("🎧 Service Client Vandooz", "Nouvelle réponse du support sur votre message.");
+          updateMessageBadges();
+          renderChatRoomMessages();
+          renderThreadsList();
+          renderDashboardMessages();
+        }, 700);
+      } else {
+        addNotification("💬 Message envoyé", `Message envoyé à ${activeChatPartner.name}.`);
+      }
+    };
+
+    function renderThreadsList() {
+      const box = document.getElementById("chat-threads-list");
+      if (!box) return;
+      const myId = getSessionActorId();
+      const partners = new Map();
+
+      allMessages.forEach(m => {
+        if (m.senderId === myId) {
+          partners.set(m.receiverId, { id: m.receiverId, name: m.receiverName || "Membre", lastText: m.text });
+        } else if (m.receiverId === myId) {
+          partners.set(m.senderId, { id: m.senderId, name: m.senderName || "Membre", lastText: m.text });
+        }
+      });
+
+      if (partners.size === 0) {
+        box.innerHTML = `<div style="font-size:12px;color:var(--muted);">Cliquez sur « Écrire (App) » sur une boutique/produit ou sur le Service Client pour démarrer un chat.</div>`;
         return;
       }
-      if (estIOSafari()) { ouvrirModale("modal-aide-ios"); return; }
-      showToast("Utilisez le menu de votre navigateur pour installer Vandooz.");
+
+      box.innerHTML = Array.from(partners.values()).map(p => `
+        <div class="actor-card" onclick="openChatThread('${p.id}', '${(p.name || "Membre").replace(/'/g, "\\'")}')">
+          <div>
+            <div style="font-weight:800;font-size:13px;">${p.name}</div>
+            <div style="font-size:12px;color:var(--muted);">${p.lastText}</div>
+          </div>
+          <span class="role-tag">Ouvrir</span>
+        </div>
+      `).join("");
     }
 
-    function basculerOngletAuth(tab) {
-      const isConn = tab === "connexion";
-      $("tab-auth-connexion").classList.toggle("active", isConn);
-      $("tab-auth-inscription").classList.toggle("active", !isConn);
-      $("form-connexion").classList.toggle("hidden", !isConn);
-      $("form-inscription").classList.toggle("hidden", isConn);
+    function renderDashboardMessages() {
+      const box = document.getElementById("dash-conversations-list");
+      if (!box) return;
+      const myId = currentUser ? currentUser.uid : getSessionActorId();
+      const related = allMessages.filter(m => m.senderId === myId || m.receiverId === myId);
+      if (related.length === 0) {
+        box.innerHTML = `<div style="font-size:12px;color:var(--muted);">Aucun message dans votre boîte.</div>`;
+        return;
+      }
+      box.innerHTML = related.slice().reverse().map(m => {
+        const peerId = m.senderId === myId ? m.receiverId : m.senderId;
+        const peerName = m.senderId === myId ? m.receiverName : m.senderName;
+        return `
+          <div class="actor-card" onclick="openChatThread('${peerId}', '${(peerName || "Contact").replace(/'/g, "\\'")}')">
+            <div>
+              <div style="font-weight:800;font-size:13px;">${peerName || "Contact"}</div>
+              <div style="font-size:12px;color:#374151;">${m.text}</div>
+            </div>
+            <span style="font-size:10px;color:var(--muted);">${m.time || ""}</span>
+          </div>
+        `;
+      }).join("");
     }
 
-    function allerVersAuth(tab, profilDefault) {
-      basculerOngletAuth(tab);
-      if (profilDefault) {
-        const found = PROFILS_DATA.find(x => x.value === profilDefault);
-        if (found) {
-          $("reg-profil").value = found.value;
-          $("label-reg-profil").textContent = `${found.icon} ${found.label}`;
+    function updateMessageBadges() {
+      const myId = getSessionActorId();
+      const count = allMessages.filter(m => m.senderId === myId || m.receiverId === myId).length;
+      const headerBadge = document.getElementById("msg-count");
+      if (headerBadge) headerBadge.textContent = count;
+      const dashBadge = document.getElementById("dash-msg-badge");
+      if (dashBadge) dashBadge.textContent = count;
+    }
+
+    // CRUD Articles
+    window.previewProductImage = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressedArtBase64 = await compressImage(file, 800, 0.75);
+      const prev = document.getElementById("art-photo-preview");
+      prev.src = compressedArtBase64;
+      prev.classList.remove("hidden");
+    };
+
+    window.handleSaveArticle = async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const btn = document.getElementById("btn-submit-art");
+      btn.disabled = true; btn.textContent = "Enregistrement...";
+
+      try {
+        const editId = document.getElementById("edit-article-id").value;
+        const payload = {
+          title: document.getElementById("art-title").value.trim(),
+          category: document.getElementById("art-cat").value,
+          price: Number(document.getElementById("art-price").value),
+          prix_promo: Number(document.getElementById("art-promo").value) || null,
+          description: document.getElementById("art-desc").value.trim(),
+          sellerId: currentUser.uid,
+          shopName: currentUserProfile?.shopName || currentUserProfile?.name || "Boutique",
+          updatedAt: Date.now()
+        };
+        if (compressedArtBase64) payload.image_url = compressedArtBase64;
+
+        if (editId) {
+          await updateDoc(doc(db, "articles", editId), payload);
+          addNotification("✏️ Article modifié", payload.title);
+          alert("Article modifié avec succès !");
+        } else {
+          payload.createdAt = Date.now();
+          await addDoc(collection(db, "articles"), payload);
+          addNotification("📦 Nouvel article publié", payload.title);
+          alert("Article publié avec succès !");
+        }
+        cancelEditArticle();
+      } catch (err) {
+        alert("Erreur : " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = document.getElementById("edit-article-id").value ? "Mettre à jour" : "Publier maintenant";
+      }
+    };
+
+    function renderMyArticles() {
+      const box = document.getElementById("my-articles-list");
+      const mine = allArticles.filter(a => a.sellerId === currentUser.uid);
+      if (mine.length === 0) {
+        box.innerHTML = `<div style="font-size:12px;color:var(--muted);">Vous n'avez pas encore publié d'article.</div>`;
+        return;
+      }
+      box.innerHTML = mine.map(a => `
+        <div class="my-art-item">
+          <img src="${a.image_url || 'https://via.placeholder.com/80'}" />
+          <div style="flex:1;">
+            <div style="font-weight:800;font-size:13px;">${a.title}</div>
+            <div style="font-size:12px;color:var(--accent);font-weight:700;">${Number(a.prix_promo || a.price).toLocaleString()} FCFA</div>
+          </div>
+          <button class="btn-edit" onclick="startEditArticle('${a.id}')">Modifier</button>
+          <button class="btn-danger" onclick="deleteMyArticle('${a.id}')">Supprimer</button>
+        </div>
+      `).join("");
+    }
+
+    window.startEditArticle = (id) => {
+      const a = allArticles.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById("edit-article-id").value = a.id;
+      document.getElementById("art-title").value = a.title || "";
+      document.getElementById("art-cat").value = a.category || "Mode & Vêtements";
+      document.getElementById("art-price").value = a.price || "";
+      document.getElementById("art-promo").value = a.prix_promo || "";
+      document.getElementById("art-desc").value = a.description || "";
+      compressedArtBase64 = "";
+      if (a.image_url) {
+        const prev = document.getElementById("art-photo-preview");
+        prev.src = a.image_url;
+        prev.classList.remove("hidden");
+      }
+      document.getElementById("article-form-title").textContent = "✏️ Modifier l'article";
+      document.getElementById("btn-submit-art").textContent = "Enregistrer les modifications";
+      document.getElementById("btn-cancel-edit").classList.remove("hidden");
+      document.getElementById("dash-catalogue").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.cancelEditArticle = () => {
+      document.getElementById("article-form").reset();
+      document.getElementById("edit-article-id").value = "";
+      compressedArtBase64 = "";
+      document.getElementById("art-photo-preview").classList.add("hidden");
+      document.getElementById("article-form-title").textContent = "➕ Publier un nouvel article";
+      document.getElementById("btn-submit-art").textContent = "Publier maintenant";
+      document.getElementById("btn-cancel-edit").classList.add("hidden");
+    };
+
+    window.deleteMyArticle = async (id) => {
+      if (!confirm("Supprimer définitivement cet article ?")) return;
+      await deleteDoc(doc(db, "articles", id));
+    };
+
+    window.previewLogoImage = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressedLogoBase64 = await compressImage(file, 300, 0.8);
+      const prev = document.getElementById("prof-logo-preview");
+      prev.src = compressedLogoBase64;
+      prev.classList.remove("hidden");
+    };
+
+    window.handleUpdateProfile = async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const updates = {
+        shopName: document.getElementById("prof-shop").value.trim(),
+        name: document.getElementById("prof-name").value.trim(),
+        role: document.getElementById("prof-role").value,
+        city: document.getElementById("prof-city").value.trim(),
+        phone: document.getElementById("prof-phone").value.trim()
+      };
+      if (compressedLogoBase64) updates.logoUrl = compressedLogoBase64;
+
+      await setDoc(doc(db, "users", currentUser.uid), updates, { merge: true });
+      currentUserProfile = { ...currentUserProfile, ...updates };
+      fillDashboardProfile();
+      addNotification("⚙️ Profil mis à jour", "Votre boutique et logo ont été enregistrés.");
+      alert("Profil et logo mis à jour !");
+    };
+
+    function renderAdminShopsList() {
+      const box = document.getElementById("admin-shops-list");
+      box.innerHTML = allUsers.map(u => `
+        <div class="my-art-item" style="justify-content:space-between;">
+          <div>
+            <div style="font-weight:800;font-size:13px;">${u.shopName || u.name}</div>
+            <div style="font-size:11px;color:var(--muted);">${u.role || "vendeur"} • ${u.city || ""}</div>
+          </div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer;">
+            <input type="checkbox" ${u.en_vedette ? "checked" : ""} onchange="toggleFeatured('${u.id}', this.checked)" />
+            En vedette
+          </label>
+        </div>
+      `).join("");
+    }
+
+    window.toggleFeatured = async (uid, state) => {
+      await updateDoc(doc(db, "users", uid), { en_vedette: state });
+    };
+
+    // Auth Actions avec message clair en cas de clé invalide / domaine non autorisé
+    window.handleLogin = async (e) => {
+      e.preventDefault();
+      if (!firebaseReady || !auth) {
+        alert("Firebase n'est pas initialisé sur cette page.");
+        return;
+      }
+      try {
+        await signInWithEmailAndPassword(auth, document.getElementById("login-email").value, document.getElementById("login-pass").value);
+      } catch (err) {
+        if (err.code === "auth/api-key-not-valid.-please-pass-a-valid-api-key." || String(err.message).includes("api-key-not-valid")) {
+          alert("Clé API Firebase rejetée par Google pour cette origine (" + window.location.origin + "). Vérifiez dans Firebase Console > Paramètres du projet > Clés API ou testez sur https://www.vandooz.online.");
+        } else {
+          alert("Erreur de connexion : " + err.message);
         }
       }
-      const p = $("portail-vendeur");
-      p.classList.add("highlight-auth");
-      p.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    window.handleRegister = async (e) => {
+      e.preventDefault();
+      if (!firebaseReady || !auth) {
+        alert("Firebase n'est pas initialisé sur cette page.");
+        return;
+      }
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, document.getElementById("reg-email").value, document.getElementById("reg-pass").value);
+        await setDoc(doc(db, "users", cred.user.uid), {
+          name: document.getElementById("reg-name").value.trim(),
+          role: document.getElementById("reg-role").value,
+          shopName: document.getElementById("reg-shop").value.trim() || document.getElementById("reg-name").value.trim(),
+          city: document.getElementById("reg-city").value.trim(),
+          phone: document.getElementById("reg-phone").value.trim(),
+          email: document.getElementById("reg-email").value.trim(),
+          en_vedette: false,
+          createdAt: Date.now()
+        });
+      } catch (err) {
+        if (String(err.message).includes("api-key-not-valid")) {
+          alert("Clé API Firebase rejetée pour " + window.location.origin + ". Vérifiez la clé API dans Firebase Console.");
+        } else {
+          alert("Erreur inscription : " + err.message);
+        }
+      }
+    };
+
+    window.handleLogout = () => auth && signOut(auth);
+
+    // UI Helpers & Panier
+    window.selectCategory = (cat, el) => {
+      selectedCategory = cat;
+      document.querySelectorAll(".cat-pill").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      renderProducts();
+    };
+
+    window.switchAuthTab = (tab) => {
+      document.getElementById("tab-login").classList.toggle("active", tab === "login");
+      document.getElementById("tab-register").classList.toggle("active", tab === "register");
+      document.getElementById("login-form").classList.toggle("hidden", tab !== "login");
+      document.getElementById("register-form").classList.toggle("hidden", tab !== "register");
+    };
+
+    window.switchDashTab = (tab, el) => {
+      document.querySelectorAll(".dash-pill").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      document.getElementById("dash-catalogue").classList.toggle("hidden", tab !== "catalogue");
+      document.getElementById("dash-messages").classList.toggle("hidden", tab !== "messages");
+      document.getElementById("dash-profil").classList.toggle("hidden", tab !== "profil");
+      document.getElementById("dash-admin").classList.toggle("hidden", tab !== "admin");
+      if (tab === "messages") renderDashboardMessages();
+    };
+
+    window.closeModal = (id) => document.getElementById(id).classList.remove("open");
+
+    window.addToCart = (artId) => {
+      const art = allArticles.find(a => a.id === artId);
+      if (!art) return;
+      cart.push({ id: art.id, title: art.title, price: Number(art.prix_promo || art.price) });
+      localStorage.setItem("vandooz_cart", JSON.stringify(cart));
+      updateCartBadge();
+      addNotification("🛒 Ajouté au panier", art.title);
+    };
+
+    function updateCartBadge() {
+      document.getElementById("cart-count").textContent = cart.length;
     }
 
-    function basculerTabMembre(tabId, btnEl) {
-      document.querySelectorAll(".membre-tab").forEach(el => el.classList.add("hidden"));
-      $(tabId)?.classList.remove("hidden");
-      document.querySelectorAll(".bottom-nav .nav-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      else document.querySelector(`.bottom-nav .nav-btn[data-target="${tabId}"]`)?.classList.add("active");
-      if (tabId === "tab-membre-invites") {
-        chargerInvitesBoutique();
-        chargerBoutiquesPartageesAvecMoi();
-      }
-      if (tabId === "tab-membre-catalogue") {
-        renderMesArticles();
-      }
-    }
-
-    function appliquerPresetInvite(role) {
-      const chkCat = $("inv-perm-catalogue");
-      const chkCmd = $("inv-perm-commandes");
-      if (!chkCat || !chkCmd) return;
-      if (role === "catalogue_photos") {
-        chkCat.checked = true;
-        chkCmd.checked = false;
+    window.openCartModal = () => {
+      const list = document.getElementById("cart-items-list");
+      let total = 0;
+      if (cart.length === 0) {
+        list.innerHTML = `<div style="font-size:13px;color:var(--muted);">Votre panier est vide.</div>`;
       } else {
-        chkCat.checked = true;
-        chkCmd.checked = true;
-      }
-    }
-
-    function renderCategories() {
-      const cats = ["Toutes", ...CATEGORIES_DATA.map(c => c.value)];
-      $("barre-categories-public").innerHTML = cats.map(c =>
-        `<button type="button" class="cat-pill ${appState.categorieActive === c ? "active" : ""}" onclick="choisirCategorie('${escapeHtml(c)}')">${escapeHtml(c)}</button>`
-      ).join("");
-    }
-
-    function choisirCategorie(cat) {
-      appState.categorieActive = cat;
-      renderCategories();
-      renderArticlesAccueil();
-    }
-
-    function toggleFiltreVerifiees() {
-      appState.filtreVerifiees = !appState.filtreVerifiees;
-      $("btn-filtre-verifiees").classList.toggle("active", appState.filtreVerifiees);
-      renderArticlesAccueil();
-    }
-
-    function renderBoutiques() {
-      const map = new Map();
-      appState.articles.forEach(a => {
-        const nom = (a.boutique || "").trim();
-        if (!nom) return;
-        if (!map.has(nom)) map.set(nom, { nom, lieu: a.lieu || "Abidjan", verifie: Boolean(a.verifie), count: 1 });
-        else map.get(nom).count++;
-      });
-      const list = Array.from(map.values());
-      $("compteur-public-boutiques").textContent = `${list.length} boutique${list.length > 1 ? "s" : ""}`;
-      $("liste-public-boutiques").innerHTML = list.length
-        ? list.map(b => `
-            <div class="boutique-pill-card" onclick="allerSection('vitrine-marche-section')">
-              <div class="profile-head-row" style="margin-bottom:6px;">
-                <span class="shop-logo-mini-placeholder" style="width:28px;height:28px;border-radius:7px;">VZ</span>
-                <div style="min-width:0;">
-                  <strong style="display:block;font-size:.82rem;">${escapeHtml(b.nom)}</strong>
-                  <span style="font-size:.7rem;color:var(--muted);">${b.count} article${b.count > 1 ? "s" : ""}</span>
-                </div>
-              </div>
-              ${b.verifie ? `<div style="margin-bottom:4px;"><span class="verified-pill">✔ Vérifiée</span></div>` : ""}
-              <div style="font-size:.7rem;color:#475569;">📍 ${escapeHtml(b.lieu)}</div>
-            </div>
-          `).join("")
-        : `<p style="color:var(--muted);font-size:.82rem;">Aucune boutique enregistrée pour le moment.</p>`;
-    }
-
-    function calculerPrixActif(a) {
-      const prixNormal = Number(a.prix || 0);
-      const prixPromo = Number(a.prix_promo || 0);
-      const aPromo = prixPromo > 0 && prixPromo < prixNormal;
-      const remise = aPromo ? Math.round(((prixNormal - prixPromo) / prixNormal) * 100) : 0;
-      return { prixNormal, prixPromo, aPromo, remise, prixEffectif: aPromo ? prixPromo : prixNormal };
-    }
-
-    function renderArticlesAccueil() {
-      const q = ($("inp-recherche-marche")?.value || "").trim().toLowerCase();
-      const filtered = appState.articles.filter(a => {
-        if (appState.filtreVerifiees && !a.verifie) return false;
-        if (appState.categorieActive !== "Toutes" && a.categorie !== appState.categorieActive) return false;
-        return !q || `${a.titre} ${a.categorie} ${a.boutique || ""} ${a.lieu || ""} ${a.description || ""}`.toLowerCase().includes(q);
-      });
-      $("compteur-vitrine-marche").textContent = `${filtered.length} article${filtered.length > 1 ? "s" : ""}`;
-      const cardsHtml = !filtered.length
-        ? `<p style="color:var(--muted);font-size:.84rem;">Aucun article disponible pour le moment.</p>`
-        : `<div class="products-grid">${filtered.map(a => {
-            const { prixNormal, prixPromo, aPromo, remise } = calculerPrixActif(a);
-            const imgSrc = a.image_url || a.photo || "";
-            return `
-            <div class="shop-card">
-              <div class="shop-img-wrap">
-                ${imgSrc
-                  ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(a.titre)}" class="shop-img" loading="lazy" />`
-                  : `<div class="shop-img-placeholder">VZ</div>`
-                }
-                ${aPromo ? `<span class="promo-ribbon">-${remise}% PROMO</span>` : ""}
-              </div>
-              <div class="shop-card-body">
-                <span class="shop-cat-tag">${escapeHtml(a.categorie)}</span>
-                <div class="shop-title">${escapeHtml(a.titre)}</div>
-                <div class="shop-seller-row">
-                  <span class="shop-logo-mini-placeholder">VZ</span>
-                  <span class="shop-seller">${escapeHtml(a.boutique || "Boutique")}</span>
-                  ${a.verifie ? `<span class="verified-pill">✔</span>` : ""}
-                </div>
-                <div class="shop-footer">
-                  <div class="shop-price-wrap">
-                    ${aPromo
-                      ? `<span class="shop-price">${formatFCFA(prixPromo)}</span><span class="shop-old-price">${formatFCFA(prixNormal)}</span>`
-                      : `<span class="shop-price">${formatFCFA(prixNormal)}</span>`
-                    }
-                  </div>
-                  <button type="button" class="shop-link-btn" onclick="ajouterPanier('${escapeHtml(a.id)}')">🛒 Ajouter</button>
-                </div>
+        list.innerHTML = cart.map((item, idx) => {
+          total += item.price;
+          return `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
+              <span style="font-size:13px;font-weight:700;">${item.title}</span>
+              <div>
+                <span style="font-size:13px;font-weight:800;color:var(--accent);margin-right:8px;">${item.price.toLocaleString()} F</span>
+                <button class="btn-danger" onclick="removeCartItem(${idx})">✕</button>
               </div>
             </div>
           `;
-          }).join("")}</div>`;
-      $("liste-articles-accueil").innerHTML = cardsHtml;
-      if ($("liste-articles-membre")) $("liste-articles-membre").innerHTML = cardsHtml;
-    }
-
-    function renderMesArticles() {
-      const box = $("liste-mes-articles");
-      if (!box || !appState.user) return;
-      const mine = appState.articles.filter(a => a.auteur_uid === appState.user.uid);
-      if (!mine.length) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun article publié pour le moment.</p>`;
-        return;
-      }
-      box.innerHTML = mine.map(a => {
-        const { prixNormal, prixPromo, aPromo, remise } = calculerPrixActif(a);
-        const imgSrc = a.image_url || a.photo || "";
-        return `
-          <div class="list-item" style="display:flex;gap:10px;align-items:center;">
-            ${imgSrc
-              ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(a.titre)}" style="width:58px;height:58px;border-radius:12px;object-fit:cover;flex-shrink:0;" />`
-              : `<div class="shop-img-placeholder" style="width:58px;height:58px;border-radius:12px;flex-shrink:0;font-size:.85rem;">VZ</div>`
-            }
-            <div style="min-width:0;flex:1;">
-              <div class="list-item-header">
-                <strong>${escapeHtml(a.titre)}</strong>
-                ${aPromo ? `<span class="badge badge-paye">Promo -${remise}%</span>` : `<span class="badge badge-nouvelle">${escapeHtml(a.categorie)}</span>`}
-              </div>
-              <div style="font-size:.8rem;color:var(--text);font-weight:700;">
-                ${aPromo ? `${formatFCFA(prixPromo)} <span style="text-decoration:line-through;color:var(--muted);font-weight:500;">${formatFCFA(prixNormal)}</span>` : formatFCFA(prixNormal)}
-              </div>
-              <div style="font-size:.73rem;color:var(--muted);">📍 ${escapeHtml(a.lieu || "Abidjan")}</div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function ajouterPanier(id) {
-      const art = appState.articles.find(x => String(x.id) === String(id));
-      if (!art) return;
-      const { prixEffectif } = calculerPrixActif(art);
-      const ex = appState.panier.find(x => String(x.id) === String(id));
-      if (ex) ex.qty++;
-      else appState.panier.push({ id: art.id, titre: art.titre, prix: prixEffectif, boutique: art.boutique, qty: 1 });
-      localStorage.setItem("vandooz_panier_fb", JSON.stringify(appState.panier));
-      majBadgePanier();
-      showToast(`🛒 "${art.titre}" ajouté au panier`);
-    }
-
-    function majBadgePanier() {
-      const total = appState.panier.reduce((s, x) => s + x.qty, 0);
-      const b = $("badge-panier-count");
-      b.textContent = total;
-      b.classList.toggle("hidden", total <= 0);
-    }
-
-    function ouvrirModalePanier() {
-      const liste = $("contenu-panier-liste"), pied = $("pied-panier-total");
-      if (!appState.panier.length) {
-        liste.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Votre panier est vide.</p>`;
-        pied.innerHTML = "";
-      } else {
-        let total = 0;
-        liste.innerHTML = appState.panier.map((item, idx) => {
-          const st = item.prix * item.qty;
-          total += st;
-          return `<div class="list-item">
-            <div class="list-item-header"><strong>${escapeHtml(item.titre)}</strong><strong>${formatFCFA(st)}</strong></div>
-            <div class="btn-row">
-              <button type="button" class="btn btn-outline btn-sm" onclick="changerQtyPanier(${idx},-1)">-</button>
-              <span style="font-weight:700;">${item.qty}</span>
-              <button type="button" class="btn btn-outline btn-sm" onclick="changerQtyPanier(${idx},1)">+</button>
-            </div>
-          </div>`;
         }).join("");
-        pied.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:10px;"><strong>Total</strong><strong>${formatFCFA(total)}</strong></div>
-          <button type="button" class="btn btn-primary" onclick="validerCommandePanier(${total})">Commander maintenant</button>`;
       }
-      ouvrirModale("modal-panier");
-    }
+      document.getElementById("cart-total").textContent = `Total : ${total.toLocaleString()} FCFA`;
+      document.getElementById("cart-modal").classList.add("open");
+    };
 
-    function changerQtyPanier(idx, delta) {
-      appState.panier[idx].qty += delta;
-      if (appState.panier[idx].qty <= 0) appState.panier.splice(idx, 1);
-      localStorage.setItem("vandooz_panier_fb", JSON.stringify(appState.panier));
-      majBadgePanier();
-      ouvrirModalePanier();
-    }
+    window.removeCartItem = (idx) => {
+      cart.splice(idx, 1);
+      localStorage.setItem("vandooz_cart", JSON.stringify(cart));
+      updateCartBadge();
+      openCartModal();
+    };
 
-    async function validerCommandePanier(total) {
-      if (db && appState.user) {
-        await db.collection("commandes").add({
-          client_uid: appState.user.uid,
-          client_email: appState.user.email,
-          articles: appState.panier,
-          montant_total: total,
-          statut: "en_attente",
-          created_at: new Date().toISOString()
-        });
-      }
-      appState.panier = [];
-      localStorage.setItem("vandooz_panier_fb", "[]");
-      majBadgePanier();
-      fermerModale("modal-panier");
-      showToast("✅ Commande enregistrée !");
-    }
-
-    async function handleInscriptionFirebase(e) {
-      e.preventDefault();
-      const nom = $("reg-nom").value.trim();
-      const tel = $("reg-tel").value.trim();
-      const profil = $("reg-profil").value;
-      const email = $("reg-email").value.trim();
-      const password = $("reg-password").value;
-
-      if (!auth || !db) {
-        showToast("Erreur d'initialisation Firebase.");
-        return;
-      }
-      try {
-        const cred = await auth.createUserWithEmailAndPassword(email, password);
-        const userDoc = {
-          uid: cred.user.uid,
-          nom,
-          telephone: tel,
-          profil,
-          email,
-          verifie: false,
-          created_at: new Date().toISOString()
-        };
-        await db.collection("utilisateurs").doc(cred.user.uid).set(userDoc);
-        showToast("Compte Vandooz créé avec succès !");
-      } catch (err) {
-        showToast("Erreur : " + err.message);
-      }
-    }
-
-    async function handleConnexionFirebase(e) {
-      e.preventDefault();
-      const email = $("login-email").value.trim();
-      const password = $("login-password").value;
-      if (!auth) {
-        showToast("Erreur d'initialisation Firebase.");
-        return;
-      }
-      try {
-        await auth.signInWithEmailAndPassword(email, password);
-        showToast("Connexion réussie !");
-      } catch (err) {
-        showToast("Identifiants incorrects : " + err.message);
-      }
-    }
-
-    async function deconnexionFirebase() {
-      if (auth) await auth.signOut();
-      appState.user = null;
-      appState.profil = null;
-      $("btn-console-admin-footer")?.classList.add("hidden");
-      afficherVueConnectee(false);
-      showToast("Déconnecté");
-    }
-
-    async function handlePublierArticle(e) {
-      e.preventDefault();
-      const prixNormal = Number($("art-prix").value || 0);
-      const prixPromoVal = $("art-prix-promo").value.trim();
-      const prixPromo = prixPromoVal !== "" ? Number(prixPromoVal) : null;
-
-      if (prixPromo !== null && prixPromo >= prixNormal) {
-        showToast("⚠️ Le prix promo doit être inférieur au prix normal.");
-        return;
-      }
-
-      const btn = $("btn-publier-article");
-      btn.disabled = true;
-      btn.textContent = "Publication en cours...";
-
-      const nouv = {
-        id: "art-" + Date.now(),
-        titre: $("art-titre").value.trim(),
-        categorie: $("art-categorie").value,
-        prix: prixNormal,
-        prix_promo: prixPromo,
-        image_url: appState.photoProduitBase64 || "",
-        lieu: $("art-lieu").value.trim() || "Abidjan",
-        description: $("art-desc").value.trim(),
-        boutique: appState.profil?.nom || "Ma Boutique",
-        auteur_uid: appState.user?.uid || "",
-        verifie: Boolean(appState.profil?.verifie),
-        created_at: new Date().toISOString()
-      };
-
-      try {
-        if (db) await db.collection("articles").add(nouv);
-        appState.articles.unshift(nouv);
-        renderBoutiques();
-        renderArticlesAccueil();
-        renderMesArticles();
-        e.target.reset();
-        supprimerPhotoProduit();
-        $("art-categorie").value = "Mode & Vêtements";
-        $("label-art-categorie").textContent = "👕 Mode & Vêtements";
-        showToast("✅ Article publié sur Vandooz !");
-      } catch (err) {
-        showToast("Erreur publication : " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Publier maintenant";
-      }
-    }
-
-    async function handleInviterMembreBoutique(e) {
-      e.preventDefault();
-      if (!appState.user || !db) {
-        showToast("Connectez-vous d'abord à votre compte boutique.");
-        return;
-      }
-      const inviteEmail = ($("inv-email")?.value || "").trim().toLowerCase();
-      const role = $("inv-role")?.value || "catalogue_photos";
-      const canEditCatalogue = Boolean($("inv-perm-catalogue")?.checked);
-      const canManageOrders = Boolean($("inv-perm-commandes")?.checked);
-
-      if (!inviteEmail) return;
-      if (inviteEmail === (appState.user.email || "").toLowerCase()) {
-        showToast("Vous êtes déjà le propriétaire de cette boutique.");
-        return;
-      }
-
-      try {
-        await db.collection("invitations_boutique").add({
-          owner_uid: appState.user.uid,
-          owner_email: (appState.user.email || "").toLowerCase(),
-          boutique: appState.profil?.nom || "Ma Boutique",
-          invite_email: inviteEmail,
-          role,
-          permissions: {
-            canEditCatalogue,
-            canUploadImages: canEditCatalogue,
-            canManageOrders,
-            canEditPayments: role === "gerant"
-          },
-          statut: "actif",
-          created_at: new Date().toISOString()
-        });
-        e.target.reset();
-        $("inv-role").value = "catalogue_photos";
-        $("label-inv-role").textContent = "🖼️ Catalogue & Ajout d'images";
-        appliquerPresetInvite("catalogue_photos");
-        showToast(`✅ ${inviteEmail} invité sur la boutique !`);
-        chargerInvitesBoutique();
-      } catch (err) {
-        showToast("Erreur invitation : " + err.message);
-      }
-    }
-
-    async function chargerInvitesBoutique() {
-      const box = $("liste-invites-boutique");
-      if (!box || !db || !appState.user) return;
-      try {
-        const snap = await db.collection("invitations_boutique")
-          .where("owner_uid", "==", appState.user.uid)
-          .get();
-        const list = [];
-        snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
-        if (!list.length) {
-          box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun invité ajouté pour le moment.</p>`;
-          return;
-        }
-        box.innerHTML = list.map(item => `
-          <div class="list-item">
-            <div class="list-item-header">
-              <strong>${escapeHtml(item.invite_email)}</strong>
-              <span class="badge badge-paye">${escapeHtml(item.role)}</span>
-            </div>
-            <div style="font-size:.78rem;color:var(--muted);">
-              Catalogue &amp; images : ${item.permissions?.canEditCatalogue ? "Oui" : "Non"} • Commandes : ${item.permissions?.canManageOrders ? "Oui" : "Non"}
-            </div>
-            <div class="btn-row">
-              <button type="button" class="btn btn-danger-outline btn-sm" onclick="retirerInviteBoutique('${escapeHtml(item.id)}')">Retirer l'accès</button>
-            </div>
-          </div>
-        `).join("");
-      } catch (err) {
-        console.warn("Erreur chargement invités :", err.message);
-      }
-    }
-
-    async function chargerBoutiquesPartageesAvecMoi() {
-      const box = $("liste-boutiques-partagees");
-      if (!box || !db || !appState.user || !appState.user.email) return;
-      try {
-        const snap = await db.collection("invitations_boutique")
-          .where("invite_email", "==", appState.user.email.toLowerCase())
-          .get();
-        const list = [];
-        snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
-        if (!list.length) {
-          box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucune boutique partagée avec votre compte.</p>`;
-          return;
-        }
-        box.innerHTML = list.map(item => `
-          <div class="list-item">
-            <div class="list-item-header">
-              <strong>🏪 ${escapeHtml(item.boutique || "Boutique")}</strong>
-              <span class="badge badge-nouvelle">${escapeHtml(item.role)}</span>
-            </div>
-            <div style="font-size:.78rem;color:var(--muted);">
-              Propriétaire : ${escapeHtml(item.owner_email || "-")}
-            </div>
-          </div>
-        `).join("");
-      } catch (err) {
-        console.warn("Erreur chargement boutiques partagées :", err.message);
-      }
-    }
-
-    async function retirerInviteBoutique(docId) {
-      if (!db || !docId) return;
-      try {
-        await db.collection("invitations_boutique").doc(docId).delete();
-        showToast("Accès invité retiré.");
-        chargerInvitesBoutique();
-      } catch (err) {
-        showToast("Erreur : " + err.message);
-      }
-    }
-
-    function sauvegarderLienPaiementProfil() {
-      const lien = $("profil-lien-wave").value.trim();
-      if (db && appState.user) {
-        db.collection("utilisateurs").doc(appState.user.uid).set({ lien_wave: lien }, { merge: true });
-      }
-      showToast("Lien d'encaissement enregistré !");
-    }
-
-    function ouvrirConsoleAdmin() {
-      $("section-accueil-public").classList.add("hidden");
-      $("espace-membre-connecte").classList.add("hidden");
-      $("espace-vandooz-admin").classList.remove("hidden");
-      $("btn-deconnexion").classList.remove("hidden");
-      $("titre-boutique").textContent = "Vandooz Admin";
-      $("sous-titre-boutique").textContent = "Console de Supervision";
-      $("admin-stat-articles").textContent = appState.articles.length;
-    }
-
-    function afficherVueConnectee(estConnecte) {
-      $("section-accueil-public").classList.toggle("hidden", estConnecte);
-      $("espace-membre-connecte").classList.toggle("hidden", !estConnecte);
-      $("espace-vandooz-admin").classList.add("hidden");
-      $("btn-deconnexion").classList.toggle("hidden", !estConnecte);
-
-      if (estConnecte && appState.profil) {
-        $("titre-boutique").textContent = appState.profil.nom || "Vandooz";
-        $("sous-titre-boutique").textContent = appState.profil.email || "";
-        const badge = $("badge-role-session");
-        badge.textContent = (appState.profil.profil || "Membre").toUpperCase();
-        badge.classList.remove("hidden");
-        $("dash-nom-profil").textContent = appState.profil.nom || "Mon espace";
-        $("dash-badge-role").textContent = appState.profil.profil || "Membre";
-        $("dash-email-tel").textContent = `${appState.profil.email || ""} • ${appState.profil.telephone || ""}`;
-        renderMesArticles();
-        chargerInvitesBoutique();
-        chargerBoutiquesPartageesAvecMoi();
-      } else {
-        $("titre-boutique").textContent = "Vandooz";
-        $("sous-titre-boutique").textContent = "Vendez, encaissez, prouvez";
-        $("badge-role-session").classList.add("hidden");
-      }
-    }
-
-    function actualiserDonnees() {
-      const btn = $("btn-refresh");
-      btn.classList.add("spinning");
-      renderBoutiques();
-      renderArticlesAccueil();
-      if (appState.user) {
-        renderMesArticles();
-        chargerInvitesBoutique();
-        chargerBoutiquesPartageesAvecMoi();
-      }
-      setTimeout(() => { btn.classList.remove("spinning"); showToast("Actualisé"); }, 400);
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
-      }
-
-      rafraichirBoutonInstallPWA();
-      renderCategories();
-      renderBoutiques();
-      renderArticlesAccueil();
-      majBadgePanier();
-
-      if (auth) {
-        auth.onAuthStateChanged(async user => {
-          appState.user = user;
-          const btnAdminFooter = $("btn-console-admin-footer");
-          if (!user) {
-            btnAdminFooter?.classList.add("hidden");
-            afficherVueConnectee(false);
-            return;
-          }
-
-          let profilData = {
-            nom: user.email,
-            email: user.email,
-            profil: "membre"
-          };
-
-          try {
-            if (db) {
-              const snap = await db.collection("utilisateurs").doc(user.uid).get();
-              if (snap.exists) {
-                profilData = Object.assign(profilData, snap.data());
-              } else {
-                await db.collection("utilisateurs").doc(user.uid).set(profilData, { merge: true });
-              }
-            }
-          } catch (err) {
-            console.warn("Lecture profil Firestore ignorée :", err.message);
-          }
-
-          appState.profil = profilData;
-          const estAdmin = String(profilData.profil || profilData.role || "").toLowerCase() === "admin";
-          btnAdminFooter?.classList.toggle("hidden", !estAdmin);
-
-          if (estAdmin && new URLSearchParams(location.search).get("admin") === "1") {
-            ouvrirConsoleAdmin();
-          } else {
-            afficherVueConnectee(true);
-          }
-        });
-      }
-
-      if (db) {
-        db.collection("articles").orderBy("created_at", "desc").onSnapshot(snap => {
-          const list = [];
-          snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-          appState.articles = list;
-          renderBoutiques();
-          renderArticlesAccueil();
-          renderMesArticles();
-        });
-      }
-    });
+    window.checkoutWhatsApp = () => {
+      if (cart.length === 0) return;
+      const lines = cart.map(i => `- ${i.title} (${i.price.toLocaleString()} FCFA)`).join("\n");
+      const total = cart.reduce((s, i) => s + i.price, 0);
+      const msg = `Bonjour Vandooz, je souhaite commander :\n${lines}\nTotal : ${total.toLocaleString()} FCFA`;
+      window.open(`https://wa.me/2250700000000?text=${encodeURIComponent(msg)}`, "_blank");
+    };
   </script>
 </body>
 </html>
