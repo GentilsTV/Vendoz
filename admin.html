@@ -316,12 +316,12 @@
     .thumb-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
       margin-top: 8px;
     }
     .thumb-strip img {
-      width: 58px;
-      height: 58px;
+      width: 68px;
+      height: 68px;
       object-fit: cover;
       border-radius: 8px;
       border: 1px solid var(--border);
@@ -1352,6 +1352,40 @@
       );
     }
 
+    function extraireImagesKyc(obj, prefix = "") {
+      const images = [];
+      if (!obj || typeof obj !== "object") return images;
+
+      Object.entries(obj).forEach(([k, v]) => {
+        if (k === "_docId") return;
+        const label = prefix ? `${prefix}.${k}` : k;
+        if (typeof v === "string" && (v.startsWith("data:image") || /^https?:\/\//i.test(v))) {
+          images.push({ label, src: v });
+        } else if (v && typeof v === "object") {
+          images.push(...extraireImagesKyc(v, label));
+        }
+      });
+      return images;
+    }
+
+    function formaterChampsKycLisibles(obj, prefix = "") {
+      const parts = [];
+      if (!obj || typeof obj !== "object") return parts;
+
+      Object.entries(obj).forEach(([k, v]) => {
+        if (k === "_docId") return;
+        const label = prefix ? `${prefix}.${k}` : k;
+        if (typeof v === "string" && v.startsWith("data:image")) {
+          parts.push(`<strong>${escapeHtml(label)}</strong> : <em>[Image Base64 jointe]</em>`);
+        } else if (v && typeof v === "object") {
+          parts.push(...formaterChampsKycLisibles(v, label));
+        } else {
+          parts.push(`<strong>${escapeHtml(label)}</strong> : ${escapeHtml(String(v ?? "-"))}`);
+        }
+      });
+      return parts;
+    }
+
     function renderDocsLivreursAdmin() {
       const box = document.getElementById("zone-docs-livreurs-admin");
       if (!box) return;
@@ -1364,24 +1398,26 @@
       box.innerHTML = adminKycDocs.map(item => {
         const u = item.user || {};
         const valide = u.kyc_valide === true || item.docs.some(d => estVrai(d.valide_admin));
+        const aboActif = aAbonnementActifAdmin(u);
 
         const visuels = [];
-        item.docs.forEach(d => {
-          Object.keys(d).forEach(k => {
-            const val = d[k];
-            if (typeof val === "string" && (val.startsWith("data:image") || val.startsWith("http"))) {
-              visuels.push(`<img src="${escapeHtml(val)}" onclick="apercevoirImage(this.src)" title="${escapeHtml(k)}" />`);
-            }
-          });
-        });
+        const detailsDocs = [];
 
-        const detailsDocs = item.docs.map(d => {
-          const lignes = Object.entries(d)
-            .filter(([k, v]) => !["_docId"].includes(k) && !(typeof v === "string" && v.startsWith("data:image")))
-            .map(([k, v]) => `<strong>${escapeHtml(k)}</strong> : ${escapeHtml(typeof v === "object" ? JSON.stringify(v) : v)}`)
-            .join(" • ");
-          return lignes ? `<div style="margin-top:4px;">${lignes}</div>` : "";
-        }).join("");
+        item.docs.forEach(d => {
+          extraireImagesKyc(d).forEach(img => {
+            visuels.push(`
+              <div style="display:inline-flex;flex-direction:column;align-items:center;gap:3px;">
+                <img src="${escapeHtml(img.src)}" onclick="apercevoirImage(this.src)" title="${escapeHtml(img.label)}" />
+                <span style="font-size:.66rem;color:var(--muted);">${escapeHtml(img.label)}</span>
+              </div>
+            `);
+          });
+
+          const lignes = formaterChampsKycLisibles(d);
+          if (lignes.length) {
+            detailsDocs.push(`<div style="margin-top:4px;">${lignes.join(" • ")}</div>`);
+          }
+        });
 
         return `
           <div class="entity-card">
@@ -1390,16 +1426,23 @@
                 <strong>${escapeHtml(u.nom || u.email || item.uid)}</strong>
                 <div style="font-size:.73rem;color:var(--muted);">UID : <code>${escapeHtml(item.uid)}</code> • Véhicule : ${escapeHtml(u.matricule_vehicule || "-")} (${escapeHtml(u.couleur_vehicule || "-")})</div>
               </div>
-              <span class="badge ${valide ? "badge-ok" : "badge-warn"}">${valide ? "✓ KYC Validé" : "En attente validation KYC"}</span>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <span class="badge ${valide ? "badge-ok" : "badge-warn"}">${valide ? "✓ KYC Validé" : "En attente validation KYC"}</span>
+                <span class="badge ${aboActif ? "badge-ok" : "badge-info"}">${aboActif ? "✓ Abo 30j actif" : "Abo inactif"}</span>
+              </div>
             </div>
             <div class="entity-meta">
               Tél : <strong>${escapeHtml(u.telephone || "-")}</strong> • kyc_soumis : <code>${String(Boolean(u.kyc_soumis))}</code> • Pièce(s) : <strong>${item.docs.length}</strong>
-              ${detailsDocs}
+              ${detailsDocs.join("")}
             </div>
-            ${visuels.length ? `<div class="thumb-strip">${visuels.join("")}</div>` : ""}
+            ${visuels.length
+              ? `<div class="thumb-strip">${visuels.join("")}</div>`
+              : `<p style="font-size:.75rem;color:var(--warning);margin-top:6px;">⚠️ Aucune image détectée dans ce dossier.</p>`
+            }
             <div class="btn-row">
-              <button class="btn btn-success btn-sm" onclick="validerDossierLivreurComplet('${escapeHtml(item.uid)}')">✅ Valider KYC + Activer Abo 30j</button>
-              <button class="btn btn-danger btn-sm" onclick="rejeterDossierLivreur('${escapeHtml(item.uid)}')">⛔ Rejeter KYC</button>
+              <button type="button" class="btn btn-success btn-sm" onclick="validerDossierLivreurComplet('${escapeHtml(item.uid)}')">✅ Valider KYC</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="adminActiverAbonnement('${escapeHtml(item.uid)}', true, 30)">💳 Activer Abo 30j</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="rejeterDossierLivreur('${escapeHtml(item.uid)}')">⛔ Rejeter KYC</button>
             </div>
           </div>
         `;
@@ -1412,9 +1455,7 @@
         await db.collection("utilisateurs").doc(uid).set({
           kyc_valide: true,
           kyc_statut: "valide",
-          verifie: true,
-          abonnement_actif: true,
-          abonnement_expire_at: new Date(Date.now() + 30 * 86400000).toISOString()
+          verifie: true
         }, { merge: true });
 
         const snap = await db.collection("utilisateurs").doc(uid).collection("kyc_documents").get();
@@ -1422,7 +1463,7 @@
           await doc.ref.set({ valide_admin: true, validated_at: new Date().toISOString() }, { merge: true });
         }
 
-        showAdminToast("✅ KYC livreur validé et abonnement 30j activé !");
+        showAdminToast("✅ KYC livreur validé !");
       } catch (e) {
         showAdminToast("Erreur validation KYC : " + e.message);
       }
