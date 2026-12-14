@@ -29,7 +29,7 @@
       --bg:#f6f7fb;--card:#ffffff;--text:#111827;--muted:#6b7280;--primary:#5b4cf0;--primary-dark:#4638d4;--primary-soft:#efedff;
       --accent:#ff7a1a;--accent-dark:#e8650a;--success:#059669;--success-soft:#ecfdf5;--verified-bg:#eff6ff;--verified-text:#1d4ed8;
       --whatsapp:#16a34a;--warning:#b45309;--danger:#dc2626;--pro-bg:#fef3c7;--pro-text:#92400e;--border:#e8eaf2;
-      --radius:18px;--shadow:0 1px 2px rgba(17,24,39,.04),0 6px 20px rgba(91,76,240,.06);--shadow-lg:0 18px 40px rgba(91,76,240,.28);
+      --radius:18px;--shadow:0 1 2px rgba(17,24,39,.04),0 6px 20px rgba(91,76,240,.06);--shadow-lg:0 18px 40px rgba(91,76,240,.28);
       --grad:linear-gradient(135deg,#5b4cf0 0%,#8b5cf6 55%,#c026d3 100%);
     }
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -596,63 +596,75 @@
             </button>
           </div>
 
-          <!-- DOSSIER KYC OBLIGATOIRE LIVREUR (9 DOCUMENTS : RECTO/VERSO + PHOTOS) -->
+          <!-- DOSSIER KYC OBLIGATOIRE LIVREUR -->
           <div id="bloc-kyc-livreur-inscription" class="kyc-box hidden">
-            <h3 style="margin-bottom:6px;">🛡️ Dossier KYC Livreur Obligatoire (9 photos/documents)</h3>
+            <h3 style="margin-bottom:6px;">🛡️ Dossier KYC Livreur Obligatoire (Recto / Verso &amp; Véhicule)</h3>
             <p style="font-size:.76rem;color:#4b5563;margin-bottom:10px;">
-              Le <strong>recto et le verso</strong> de chaque pièce (identité, permis, carte grise) ainsi que les photos du livreur et du véhicule sont obligatoires. <strong>Seule l'administration</strong> peut consulter et valider votre dossier.
+              Tous les documents et informations du véhicule sont obligatoires. <strong>Seule l'administration</strong> peut consulter et valider votre dossier avant activation de l'accès.
             </p>
+
+            <div class="form-grid-2" style="margin-bottom:10px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="kyc-matricule">Matricule du véhicule ou de la moto *</label>
+                <input type="text" id="kyc-matricule" placeholder="Ex. 1234AB01 ou AB-123-CD" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="kyc-couleur">Couleur du véhicule ou de la moto *</label>
+                <input type="text" id="kyc-couleur" placeholder="Ex. Noir / Rouge / Gris" />
+              </div>
+            </div>
+
             <div class="kyc-grid">
               <div class="kyc-slot" id="kyc-slot-piece_identite_recto">
-                <label style="margin-bottom:4px;">1. Pièce d'identité (Recto) *</label>
+                <label style="margin-bottom:4px;">1a. Pièce d'identité — Recto *</label>
                 <input type="file" id="kyc-file-piece_identite_recto" accept="image/*" onchange="handleSelectionDocKyc('piece_identite_recto', event)" />
                 <img id="kyc-prev-piece_identite_recto" class="kyc-thumb hidden" alt="Pièce d'identité recto" />
               </div>
 
               <div class="kyc-slot" id="kyc-slot-piece_identite_verso">
-                <label style="margin-bottom:4px;">2. Pièce d'identité (Verso) *</label>
+                <label style="margin-bottom:4px;">1b. Pièce d'identité — Verso *</label>
                 <input type="file" id="kyc-file-piece_identite_verso" accept="image/*" onchange="handleSelectionDocKyc('piece_identite_verso', event)" />
                 <img id="kyc-prev-piece_identite_verso" class="kyc-thumb hidden" alt="Pièce d'identité verso" />
               </div>
 
               <div class="kyc-slot" id="kyc-slot-permis_conduire_recto">
-                <label style="margin-bottom:4px;">3. Permis de conduire (Recto) *</label>
+                <label style="margin-bottom:4px;">2a. Permis de conduire — Recto *</label>
                 <input type="file" id="kyc-file-permis_conduire_recto" accept="image/*" onchange="handleSelectionDocKyc('permis_conduire_recto', event)" />
                 <img id="kyc-prev-permis_conduire_recto" class="kyc-thumb hidden" alt="Permis de conduire recto" />
               </div>
 
               <div class="kyc-slot" id="kyc-slot-permis_conduire_verso">
-                <label style="margin-bottom:4px;">4. Permis de conduire (Verso) *</label>
+                <label style="margin-bottom:4px;">2b. Permis de conduire — Verso *</label>
                 <input type="file" id="kyc-file-permis_conduire_verso" accept="image/*" onchange="handleSelectionDocKyc('permis_conduire_verso', event)" />
                 <img id="kyc-prev-permis_conduire_verso" class="kyc-thumb hidden" alt="Permis de conduire verso" />
               </div>
 
               <div class="kyc-slot" id="kyc-slot-carte_grise_recto">
-                <label style="margin-bottom:4px;">5. Carte grise (Recto) *</label>
+                <label style="margin-bottom:4px;">3a. Carte grise — Recto *</label>
                 <input type="file" id="kyc-file-carte_grise_recto" accept="image/*" onchange="handleSelectionDocKyc('carte_grise_recto', event)" />
                 <img id="kyc-prev-carte_grise_recto" class="kyc-thumb hidden" alt="Carte grise recto" />
               </div>
 
               <div class="kyc-slot" id="kyc-slot-carte_grise_verso">
-                <label style="margin-bottom:4px;">6. Carte grise (Verso) *</label>
+                <label style="margin-bottom:4px;">3b. Carte grise — Verso *</label>
                 <input type="file" id="kyc-file-carte_grise_verso" accept="image/*" onchange="handleSelectionDocKyc('carte_grise_verso', event)" />
                 <img id="kyc-prev-carte_grise_verso" class="kyc-thumb hidden" alt="Carte grise verso" />
               </div>
 
               <div class="kyc-slot" id="kyc-slot-photo_livreur_complet">
-                <label style="margin-bottom:4px;">7. Photo complète du livreur *</label>
+                <label style="margin-bottom:4px;">4. Photo complète du livreur *</label>
                 <input type="file" id="kyc-file-photo_livreur_complet" accept="image/*" onchange="handleSelectionDocKyc('photo_livreur_complet', event)" />
                 <img id="kyc-prev-photo_livreur_complet" class="kyc-thumb hidden" alt="Photo complète livreur" />
               </div>
 
               <div class="kyc-slot" id="kyc-slot-vehicule_devant">
-                <label style="margin-bottom:4px;">8. Photo moto / voiture (Devant) *</label>
+                <label style="margin-bottom:4px;">5. Photo moto / voiture (Devant) *</label>
                 <input type="file" id="kyc-file-vehicule_devant" accept="image/*" onchange="handleSelectionDocKyc('vehicule_devant', event)" />
                 <img id="kyc-prev-vehicule_devant" class="kyc-thumb hidden" alt="Véhicule devant" />
               </div>
 
               <div class="kyc-slot" id="kyc-slot-vehicule_derriere">
-                <label style="margin-bottom:4px;">9. Photo moto / voiture (Derrière) *</label>
+                <label style="margin-bottom:4px;">6. Photo moto / voiture (Derrière) *</label>
                 <input type="file" id="kyc-file-vehicule_derriere" accept="image/*" onchange="handleSelectionDocKyc('vehicule_derriere', event)" />
                 <img id="kyc-prev-vehicule_derriere" class="kyc-thumb hidden" alt="Véhicule derrière" />
               </div>
@@ -1118,12 +1130,12 @@
     };
 
     const KYC_DOCS_CONFIG = [
-      { key: "piece_identite_recto", label: "Pièce d'identité (Recto)" },
-      { key: "piece_identite_verso", label: "Pièce d'identité (Verso)" },
-      { key: "permis_conduire_recto", label: "Permis de conduire (Recto)" },
-      { key: "permis_conduire_verso", label: "Permis de conduire (Verso)" },
-      { key: "carte_grise_recto", label: "Carte grise (Recto)" },
-      { key: "carte_grise_verso", label: "Carte grise (Verso)" },
+      { key: "piece_identite_recto", label: "Pièce d'identité — Recto" },
+      { key: "piece_identite_verso", label: "Pièce d'identité — Verso" },
+      { key: "permis_conduire_recto", label: "Permis de conduire — Recto" },
+      { key: "permis_conduire_verso", label: "Permis de conduire — Verso" },
+      { key: "carte_grise_recto", label: "Carte grise — Recto" },
+      { key: "carte_grise_verso", label: "Carte grise — Verso" },
       { key: "photo_livreur_complet", label: "Photo complète du livreur" },
       { key: "vehicule_devant", label: "Photo moto / voiture (Devant)" },
       { key: "vehicule_derriere", label: "Photo moto / voiture (Derrière)" }
@@ -1209,7 +1221,7 @@
     const PROFILS_DATA = [
       { value: "acheteur", label: "Acheteur / Visiteur", icon: "🛍️", sub: "Commander des produits et contacter les vendeurs" },
       { value: "vendeur", label: "Vendeur / Boutique", icon: "🏪", sub: "Publier mon catalogue, photos et encaisser" },
-      { value: "livreur", label: "Livreur", icon: "🛵", sub: "Dossier KYC (recto/verso + photos) + validation admin" },
+      { value: "livreur", label: "Livreur", icon: "🛵", sub: "Dossier KYC obligatoire + validation admin + abonnement" },
       { value: "createur", label: "Créateur de boutiques", icon: "✨", sub: "Concevoir et animer des vitrines marchandes" },
       { value: "apporteur", label: "Apporteur d'affaires", icon: "🤝", sub: "Recommander des produits (0,50%)" }
     ];
@@ -1293,6 +1305,7 @@
       return R * c;
     }
 
+    // Calcule automatiquement la valeur de la course selon la distance entre point de récupération et lieu de livraison
     function calculerTarifCourseParDistance(pointRecuperation, lieuLivraison) {
       const recup = String(pointRecuperation || "Point de récupération").trim() || "Point de récupération";
       const livr = String(lieuLivraison || "Lieu de livraison").trim() || "Lieu de livraison";
@@ -1901,8 +1914,7 @@
         e.target.value = "";
         return;
       }
-      // Compression légère pour stocker confortablement les 9 pièces (recto/verso + photos)
-      compresserImageVersDataUrl(file, 620, 0.65, dataUrl => {
+      compresserImageVersDataUrl(file, 720, 0.72, dataUrl => {
         appState.kycDocsBase64[docKey] = dataUrl;
         const img = $(`kyc-prev-${docKey}`);
         const slot = $(`kyc-slot-${docKey}`);
@@ -1911,8 +1923,7 @@
           img.classList.remove("hidden");
         }
         slot?.classList.add("done");
-        const count = KYC_DOCS_CONFIG.filter(d => Boolean(appState.kycDocsBase64[d.key])).length;
-        showToast(`✅ Document KYC ajouté (${count}/${KYC_DOCS_CONFIG.length})`);
+        showToast("✅ Document KYC ajouté");
       });
     }
 
@@ -2060,7 +2071,7 @@
       const file = e.target.files?.[0];
       if (!file) return;
       if (!file.type.startsWith("image/")) {
-        showToast("Veuillez sélectionner une fichier image valide.");
+        showToast("Veuillez sélectionner un fichier image valide.");
         return;
       }
       compresserImageVersDataUrl(file, 800, 0.78, compressedDataUrl => {
@@ -3402,7 +3413,7 @@
         if (verrouBox) {
           verrouBox.classList.remove("hidden");
           const motifs = [];
-          if (!kycOk) motifs.push("votre dossier KYC (recto/verso + photos) est en attente de validation par l'Administration");
+          if (!kycOk) motifs.push("votre dossier KYC (recto/verso, photos & véhicule) est en attente de validation par l'Administration");
           if (!aboOk) motifs.push("votre abonnement Livreur mensuel (3 000 FCFA / mois) n'est pas encore actif");
           verrouBox.innerHTML = `🔒 <strong>Accès aux courses bloqué :</strong> ${motifs.join(" et ")}.<br/><span style="font-size:.76rem;">Rendez-vous dans votre onglet <strong>Profil</strong> pour l'abonnement ou contactez l'Administration.</span>`;
         }
@@ -3941,48 +3952,42 @@
       const btn = $("btn-publier-article");
       btn.disabled = true;
       btn.textContent = "Publication...";
+      const boutiqueNom = appState.profil?.nom || appState.user.email;
+      const lieuBoutique = ($("art-lieu").value || "").trim() || appState.profil?.lieu || "Abidjan";
+      const logoBoutique = appState.profil?.logo || appState.logoProfilBase64 || "";
 
-      const nomBoutique = appState.profil?.nom || appState.user.email.split("@")[0];
-      const logoBoutique = appState.logoProfilBase64 || appState.profil?.logo || "";
-
-      const artData = {
+      const newArt = {
+        id: "art_" + Date.now(),
         titre: $("art-titre").value.trim(),
         categorie: $("art-categorie").value,
         prix: prixNormal,
         prix_promo: prixPromo,
         image_url: appState.photoProduitBase64 || "",
         photo: appState.photoProduitBase64 || "",
-        lieu: $("art-lieu").value.trim() || appState.profil?.lieu || "Abidjan",
-        description: $("art-desc").value.trim(),
-        boutique: nomBoutique,
         logo_boutique: logoBoutique,
+        lieu: lieuBoutique,
         telephone: appState.profil?.telephone || "",
-        verifie: aBadgeCertifie(appState.profil),
+        description: $("art-desc").value.trim(),
+        boutique: boutiqueNom,
         auteur_uid: appState.user.uid,
+        verifie: aBadgeCertifie(appState.profil),
         created_at: new Date().toISOString()
       };
 
       try {
-        let newId = "art-" + Date.now();
-        let docId = "";
         if (db) {
-          const docRef = await db.collection("articles").add(artData);
-          docId = docRef.id;
-          newId = docRef.id;
+          const docRef = await db.collection("articles").add(newArt);
+          newArt._docId = docRef.id;
         }
-        appState.articles.unshift({ id: newId, _docId: docId, ...artData });
+        appState.articles.unshift(newArt);
         renderBoutiques();
         renderArticlesAccueil();
         majQuotaArticlesBadge();
         renderMesArticles();
-
-        $("art-titre").value = "";
-        $("art-prix").value = "";
-        $("art-prix-promo").value = "";
-        $("art-lieu").value = "";
-        $("art-desc").value = "";
+        e.target.reset();
+        $("art-categorie").value = "Mode & Vêtements";
+        $("label-art-categorie").textContent = "👕 Mode & Vêtements";
         supprimerPhotoProduit();
-
         showToast("✅ Article publié sur Vandooz !");
       } catch (err) {
         showToast("Erreur publication : " + err.message);
@@ -3992,13 +3997,58 @@
       }
     }
 
+    async function sauvegarderLienPaiementProfil() {
+      if (!appState.user || !db) return;
+      const btn = $("btn-sauvegarder-profil");
+      btn.disabled = true;
+      btn.textContent = "Enregistrement...";
+      const nomSaisi = ($("profil-nom-boutique").value || "").trim() || appState.profil?.nom || appState.user.email;
+      const dialSaisi = $("profil-dial")?.value || "+225";
+      const telSaisi = ($("profil-tel-boutique").value || "").trim();
+      const telCompose = composerNumeroInternational(dialSaisi, telSaisi);
+      const lieuSaisi = ($("profil-lieu-boutique").value || "").trim() || "Abidjan";
+      const lienWaveSaisi = ($("profil-lien-wave")?.value || "").trim();
+
+      if (telSaisi && telCompose.error) {
+        showToast("⚠️ " + telCompose.error);
+        btn.disabled = false;
+        btn.textContent = "💾 Enregistrer mes informations";
+        return;
+      }
+
+      const data = {
+        nom: nomSaisi,
+        dial_code: telCompose.dial || dialSaisi,
+        telephone: telCompose.full || "",
+        lieu: lieuSaisi,
+        lien_wave: lienWaveSaisi,
+        logo: appState.logoProfilBase64 || ""
+      };
+      try {
+        await db.collection("utilisateurs").doc(appState.user.uid).set(data, { merge: true });
+        appState.profil = Object.assign(appState.profil || {}, data);
+        appState.utilisateursMap[appState.user.uid] = Object.assign(appState.utilisateursMap[appState.user.uid] || { uid: appState.user.uid }, data);
+        rafraichirApercuLogoProfil();
+        renderBoutiques();
+        renderArticlesAccueil();
+        afficherVueConnectee(false);
+        showToast("✅ Informations enregistrées !");
+      } catch (err) {
+        showToast("Erreur sauvegarde : " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 Enregistrer mes informations";
+      }
+    }
+
     async function handleConnexionFirebase(e) {
       e.preventDefault();
-      if (!auth) return showToast("Firebase non initialisé.");
+      if (!auth) return showToast("Firebase Auth indisponible.");
+      const email = $("login-email").value.trim(), mdp = $("login-password").value;
       const btn = $("btn-connexion");
       btn.disabled = true; btn.textContent = "Connexion...";
       try {
-        await auth.signInWithEmailAndPassword($("login-email").value.trim(), $("login-password").value);
+        await auth.signInWithEmailAndPassword(email, mdp);
         showToast("✅ Connexion réussie !");
       } catch (err) {
         showToast("Erreur connexion : " + err.message);
@@ -4009,76 +4059,88 @@
 
     async function handleInscriptionFirebase(e) {
       e.preventDefault();
-      if (!auth) return showToast("Firebase non initialisé.");
-      const dialVal = $("reg-dial").value || "+225";
-      const telRes = composerNumeroInternational(dialVal, $("reg-tel").value);
-      if (telRes.error) {
-        showToast(telRes.error);
-        $("reg-tel").focus();
+      if (!auth || !db) return showToast("Firebase indisponible.");
+      const nom = $("reg-nom").value.trim();
+      const dialRaw = $("reg-dial")?.value || "+225";
+      const telRaw = $("reg-tel").value.trim();
+      const telCompose = composerNumeroInternational(dialRaw, telRaw);
+      if (telCompose.error) {
+        showToast("⚠️ " + telCompose.error);
         return;
       }
 
-      const profilChoisi = $("reg-profil").value;
-      const nomSaisi = $("reg-nom").value.trim();
+      const profil = $("reg-profil").value;
+      let matriculeVehicule = "";
+      let couleurVehicule = "";
 
-      if (profilChoisi === "livreur") {
-        const manquants = KYC_DOCS_CONFIG.filter(d => !appState.kycDocsBase64[d.key]);
-        if (manquants.length > 0) {
-          showToast(`⚠️ Dossier KYC incomplet : veuillez joindre "${manquants[0].label}" (${KYC_DOCS_CONFIG.length - manquants.length}/${KYC_DOCS_CONFIG.length} fournis).`);
+      if (profil === "livreur") {
+        matriculeVehicule = ($("kyc-matricule")?.value || "").trim().toUpperCase();
+        couleurVehicule = ($("kyc-couleur")?.value || "").trim();
+
+        if (!matriculeVehicule) {
+          showToast("⚠️ Veuillez renseigner le matricule du véhicule ou de la moto.");
+          $("kyc-matricule")?.focus();
+          return;
+        }
+        if (!couleurVehicule) {
+          showToast("⚠️ Veuillez renseigner la couleur du véhicule ou de la moto.");
+          $("kyc-couleur")?.focus();
+          return;
+        }
+
+        const docsManquants = KYC_DOCS_CONFIG.filter(d => !appState.kycDocsBase64[d.key]);
+        if (docsManquants.length > 0) {
+          showToast(`⚠️ Documents KYC obligatoires manquants (${docsManquants.map(x => x.label).join(", ")}).`);
           return;
         }
       }
 
+      const email = $("reg-email").value.trim(), mdp = $("reg-password").value;
       const btn = $("btn-inscription");
       btn.disabled = true; btn.textContent = "Création...";
       try {
-        const cred = await auth.createUserWithEmailAndPassword($("reg-email").value.trim(), $("reg-password").value);
+        const cred = await auth.createUserWithEmailAndPassword(email, mdp);
+        const uid = cred.user.uid;
         const profilData = {
-          uid: cred.user.uid,
-          nom: nomSaisi,
-          telephone: telRes.full,
-          indicatif: telRes.dial,
-          profil: profilChoisi,
-          email: cred.user.email,
-          verifie: false,
-          certifie: false,
-          abonnement_actif: false,
-          kyc_valide: false,
-          kyc_statut: profilChoisi === "livreur" ? "en_attente_validation_admin" : "non_requis",
-          kyc_documents_count: profilChoisi === "livreur" ? KYC_DOCS_CONFIG.length : 0,
+          uid,
+          nom,
+          dial_code: telCompose.dial,
+          telephone: telCompose.full,
+          lieu: "Abidjan",
+          profil,
+          email,
+          lien_wave: "",
           logo: "",
+          matricule_vehicule: profil === "livreur" ? matriculeVehicule : "",
+          couleur_vehicule: profil === "livreur" ? couleurVehicule : "",
+          kyc_soumis: profil === "livreur",
+          kyc_valide: false,
+          abonnement_actif: false,
           created_at: new Date().toISOString()
         };
 
-        if (db) {
-          await db.collection("utilisateurs").doc(cred.user.uid).set(profilData, { merge: true });
+        await db.collection("utilisateurs").doc(uid).set(profilData);
 
-          // Enregistrement sécurisé des 9 pièces KYC (recto/verso + photos) dans la sous-collection privée (lecture Admin uniquement)
-          if (profilChoisi === "livreur") {
-            await db.collection("utilisateurs").doc(cred.user.uid).collection("kyc_documents").doc("dossier_principal").set({
-              livreur_uid: cred.user.uid,
-              livreur_nom: nomSaisi,
-              livreur_email: cred.user.email,
-              livreur_tel: telRes.full,
-              documents: Object.assign({}, appState.kycDocsBase64),
-              statut: "en_attente_validation_admin",
-              submitted_at: new Date().toISOString()
-            });
-          }
-
-          if (profilChoisi === "createur" && nomSaisi) {
-            const key = nomSaisi.toLowerCase();
-            appState.boutiquesMeta[key] = { nom: nomSaisi, createur_uid: cred.user.uid, protected: false };
-            localStorage.setItem("vandooz_boutiques_meta", JSON.stringify(appState.boutiquesMeta));
-          }
+        if (profil === "livreur") {
+          await db.collection("utilisateurs").doc(uid).collection("kyc_documents").doc("dossier").set({
+            uid,
+            nom,
+            email,
+            telephone: telCompose.full,
+            matricule_vehicule: matriculeVehicule,
+            couleur_vehicule: couleurVehicule,
+            documents: { ...appState.kycDocsBase64 },
+            statut_kyc: "en_attente_validation_admin",
+            submitted_at: new Date().toISOString()
+          });
+          appState.kycDocsBase64 = {};
+          if ($("kyc-matricule")) $("kyc-matricule").value = "";
+          if ($("kyc-couleur")) $("kyc-couleur").value = "";
         }
 
-        appState.profil = profilData;
-        appState.utilisateursMap[cred.user.uid] = profilData;
-        appState.kycDocsBase64 = {};
-        showToast(profilChoisi === "livreur"
-          ? "✅ Compte Livreur créé ! Vos 9 pièces KYC (recto/verso & photos) ont été transmises à l'Administration."
-          : "✅ Compte Vandooz créé avec succès !");
+        showToast(profil === "livreur"
+          ? "✅ Compte livreur créé ! Votre dossier KYC (recto/verso & véhicule) est transmis à l'administration."
+          : "✅ Compte Vandooz créé !");
       } catch (err) {
         showToast("Erreur inscription : " + err.message);
       } finally {
@@ -4086,572 +4148,518 @@
       }
     }
 
-    async function sauvegarderLienPaiementProfil() {
-      if (!appState.user || !db) return;
-      const dialVal = $("profil-dial").value || "+225";
-      const telRes = composerNumeroInternational(dialVal, $("profil-tel-boutique").value);
-      if (telRes.error) {
-        showToast(telRes.error);
-        $("profil-tel-boutique").focus();
-        return;
-      }
-
-      const nomSaisi = $("profil-nom-boutique").value.trim() || appState.profil?.nom || "";
-      const lieuSaisi = $("profil-lieu-boutique").value.trim();
-      const logoSaisi = appState.logoProfilBase64 || "";
-
-      const updates = {
-        nom: nomSaisi,
-        telephone: telRes.full,
-        indicatif: telRes.dial,
-        lieu: lieuSaisi,
-        lien_wave: $("profil-lien-wave").value.trim(),
-        logo: logoSaisi
-      };
-
-      const btn = $("btn-sauvegarder-profil");
-      if (btn) { btn.disabled = true; btn.textContent = "Enregistrement..."; }
-
-      try {
-        await db.collection("utilisateurs").doc(appState.user.uid).set(updates, { merge: true });
-        appState.profil = Object.assign(appState.profil || {}, updates);
-        appState.utilisateursMap[appState.user.uid] = Object.assign(appState.utilisateursMap[appState.user.uid] || {}, updates);
-
-        const mesArts = appState.articles.filter(a => a.auteur_uid === appState.user.uid);
-        for (const a of mesArts) {
-          a.boutique = nomSaisi || a.boutique;
-          a.logo_boutique = logoSaisi;
-          if (lieuSaisi) a.lieu = lieuSaisi;
-          if (a._docId) {
-            await db.collection("articles").doc(a._docId).set({
-              boutique: a.boutique,
-              logo_boutique: logoSaisi,
-              lieu: a.lieu
-            }, { merge: true });
-          }
-        }
-
-        renderBoutiques();
-        renderArticlesAccueil();
-        afficherVueConnectee(true);
-        showToast("✅ Profil enregistré !");
-      } catch (err) {
-        showToast("Erreur sauvegarde : " + err.message);
-      } finally {
-        if (btn) { btn.disabled = false; btn.textContent = "💾 Enregistrer mes informations"; }
-      }
-    }
-
     async function deconnexionFirebase() {
-      if (!auth) return;
-      await auth.signOut();
-      showToast("Déconnecté.");
+      if (auth) await auth.signOut();
+      appState.user = null;
+      appState.profil = null;
+      appState.boutiqueActiveNom = null;
+      appState.actionApresConnexion = null;
+      $("banniere-compte-requis")?.classList.add("hidden");
+      $("badge-role-session").classList.add("hidden");
+      $("btn-deconnexion").classList.add("hidden");
+      $("btn-console-admin-footer")?.classList.add("hidden");
+      $("espace-membre-connecte").classList.add("hidden");
+      $("espace-vandooz-admin").classList.add("hidden");
+      $("section-page-boutique").classList.add("hidden");
+      $("section-accueil-public").classList.remove("hidden");
+      $("titre-boutique").textContent = "Vandooz";
+      $("sous-titre-boutique").textContent = "Vendez, encaissez, prouvez";
+      majTopbarAvatar();
+      mettreAJourVoyantConnexion();
+      rafraichirNotificationsBoutique();
+      showToast("Déconnecté");
     }
 
-    function estCompteAdministrateur(user, profil) {
-      const email = String(user?.email || profil?.email || "").trim().toLowerCase();
-      const role = String(profil?.profil || "").trim().toLowerCase();
+    function estCompteAdministrateur(user = appState.user, profil = appState.profil) {
+      if (!user) return false;
+      const email = String(user.email || profil?.email || "").toLowerCase();
+      const role = String(profil?.profil || "").toLowerCase();
       return email === "vandoozlivraison@gmail.com" || role === "admin" || role === "administrateur";
     }
 
     function ouvrirConsoleAdmin() {
-      if (!estCompteAdministrateur(appState.user, appState.profil)) {
-        showToast("Accès réservé à l'administrateur Vandooz.");
-        return;
-      }
+      if (!estCompteAdministrateur()) return showToast("Accès réservé à l'administration.");
       appState.boutiqueActiveNom = null;
       $("section-page-boutique").classList.add("hidden");
       $("section-accueil-public").classList.add("hidden");
       $("espace-membre-connecte").classList.add("hidden");
       $("espace-vandooz-admin").classList.remove("hidden");
-      $("btn-console-admin-footer")?.classList.add("active");
-      chargerDonneesConsoleAdmin();
+      chargerDonneesAdmin();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    async function consulterDossierKycAdmin(uid, nomLivreur) {
-      if (!estCompteAdministrateur(appState.user, appState.profil) || !db) return;
-      $("contenu-kyc-admin").innerHTML = `<p style="font-size:.84rem;">Chargement du dossier KYC de <strong>${escapeHtml(nomLivreur)}</strong>...</p>`;
-      ouvrirModale("modal-kyc-admin");
-
+    async function chargerDonneesAdmin() {
+      if (!db || !estCompteAdministrateur()) return;
       try {
-        const doc = await db.collection("utilisateurs").doc(uid).collection("kyc_documents").doc("dossier_principal").get();
-        if (!doc.exists) {
-          $("contenu-kyc-admin").innerHTML = `
-            <div class="list-item-header">
-              <h3>🛡️ Dossier KYC — ${escapeHtml(nomLivreur)}</h3>
-              <button type="button" class="btn btn-outline btn-sm" onclick="fermerModale('modal-kyc-admin')">×</button>
-            </div>
-            <p style="color:var(--muted);font-size:.84rem;">Aucun document KYC n'a encore été soumis par ce livreur.</p>
-          `;
-          return;
-        }
+        const usersSnap = await db.collection("utilisateurs").get();
+        const comptes = [];
+        usersSnap.forEach(doc => comptes.push({ uid: doc.id, ...doc.data() }));
 
-        const data = doc.data() || {};
-        const docs = data.documents || {};
-        const u = appState.utilisateursMap[uid] || {};
+        const actifs = comptes.filter(c => aAbonnementActif(c)).length;
+        const livreursValides = comptes.filter(c => String(c.profil || "").toLowerCase() === "livreur" && aKycValide(c)).length;
+
+        $("admin-stat-comptes").textContent = comptes.length;
+        $("admin-stat-paiements").textContent = actifs;
+        $("admin-stat-livreurs").textContent = livreursValides;
+        $("admin-stat-articles").textContent = appState.articles.length;
+
+        $("admin-liste-comptes").innerHTML = comptes.length
+          ? comptes.map(c => {
+              const estAbo = aAbonnementActif(c);
+              const estCert = aBadgeCertifie(c);
+              const estKycOk = aKycValide(c);
+              const estLivreur = String(c.profil || "").toLowerCase() === "livreur";
+              return `
+                <div class="list-item">
+                  <div class="list-item-header">
+                    <strong>${escapeHtml(c.nom || c.email || c.uid)}</strong>
+                    <span class="badge badge-nouvelle">${escapeHtml(c.profil || "membre")}</span>
+                  </div>
+                  <div style="font-size:.76rem;color:var(--muted);margin-bottom:6px;">
+                    ${escapeHtml(c.email || "")} ${c.telephone ? `• ${escapeHtml(c.telephone)}` : ""}
+                    ${estLivreur ? `• Matricule : <strong>${escapeHtml(c.matricule_vehicule || "-")}</strong> • Couleur : <strong>${escapeHtml(c.couleur_vehicule || "-")}</strong>` : ""}
+                    • Abonnement : <strong>${estAbo ? "Actif" : "Inactif"}</strong>
+                    ${estLivreur ? `• KYC : <strong>${estKycOk ? "Validé" : "En attente"}</strong>` : ""}
+                    • Badge : <strong>${estCert ? "Certifié" : "Standard"}</strong>
+                  </div>
+                  <div class="btn-row">
+                    <button type="button" class="btn btn-success btn-sm" onclick="adminBasculerAbonnement('${escapeHtml(c.uid)}', ${!estAbo})">
+                      ${estAbo ? "Désactiver abonnement" : "Activer abonnement"}
+                    </button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="adminBasculerCertification('${escapeHtml(c.uid)}', ${!estCert})">
+                      ${estCert ? "Retirer badge certifié" : "✔ Certifier profil"}
+                    </button>
+                    ${estLivreur ? `
+                      <button type="button" class="btn btn-primary btn-sm" onclick="inspecterDossierKycAdmin('${escapeHtml(c.uid)}')">🛡️ Voir dossier KYC</button>
+                      <button type="button" class="btn btn-success btn-sm" onclick="adminValiderKycLivreur('${escapeHtml(c.uid)}', ${!estKycOk})">
+                        ${estKycOk ? "Révoquer KYC" : "✓ Valider KYC"}
+                      </button>
+                    ` : ""}
+                  </div>
+                </div>
+              `;
+            }).join("")
+          : `<p style="color:var(--muted);font-size:.84rem;">Aucun compte trouvé.</p>`;
+      } catch (err) {
+        showToast("Erreur chargement admin : " + err.message);
+      }
+    }
+
+    async function inspecterDossierKycAdmin(uid) {
+      if (!db || !estCompteAdministrateur()) return;
+      try {
+        const compte = appState.utilisateursMap[uid] || {};
+        const kycDoc = await db.collection("utilisateurs").doc(uid).collection("kyc_documents").doc("dossier").get();
+        const kycData = kycDoc.exists ? kycDoc.data() : null;
+        const docs = kycData?.documents || {};
+        const matriculeAffiche = kycData?.matricule_vehicule || compte.matricule_vehicule || "-";
+        const couleurAffichee = kycData?.couleur_vehicule || compte.couleur_vehicule || "-";
+
+        const gridHtml = KYC_DOCS_CONFIG.map(cfg => {
+          const imgUrl = docs[cfg.key] || "";
+          return `
+            <div class="kyc-doc-card">
+              <strong>${escapeHtml(cfg.label)}</strong>
+              ${imgUrl
+                ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(cfg.label)}" />`
+                : `<div style="padding:20px 6px;text-align:center;color:var(--muted);">Non fourni</div>`
+              }
+            </div>
+          `;
+        }).join("");
 
         $("contenu-kyc-admin").innerHTML = `
           <div class="list-item-header" style="margin-bottom:8px;">
-            <h3>🛡️ Inspection KYC — ${escapeHtml(nomLivreur)}</h3>
+            <h3>🛡️ Dossier KYC — ${escapeHtml(compte.nom || kycData?.nom || uid)}</h3>
             <button type="button" class="btn btn-outline btn-sm" onclick="fermerModale('modal-kyc-admin')">×</button>
           </div>
-          <div style="font-size:.78rem;color:var(--muted);margin-bottom:8px;">
-            E-mail : ${escapeHtml(data.livreur_email || u.email || "")} • Tél : ${escapeHtml(data.livreur_tel || u.telephone || "")}<br/>
-            Statut KYC actuel : <strong>${u.kyc_valide ? "✅ Validé par Admin" : "⏳ En attente de validation"}</strong>
+          <div style="font-size:.8rem;color:var(--muted);margin-bottom:10px;">
+            Email : <strong>${escapeHtml(compte.email || kycData?.email || "-")}</strong> • Tél : <strong>${escapeHtml(compte.telephone || kycData?.telephone || "-")}</strong><br/>
+            Matricule : <strong>${escapeHtml(matriculeAffiche)}</strong> • Couleur : <strong>${escapeHtml(couleurAffichee)}</strong><br/>
+            Statut KYC : <strong>${aKycValide(compte) ? "✔ Validé" : "En attente"}</strong> • Abonnement : <strong>${aAbonnementActif(compte) ? "Actif" : "Inactif"}</strong>
           </div>
-          <div class="kyc-doc-grid">
-            ${KYC_DOCS_CONFIG.map(cfg => {
-              const src = docs[cfg.key] || "";
-              return `
-                <div class="kyc-doc-card">
-                  <strong>${escapeHtml(cfg.label)}</strong>
-                  ${src
-                    ? `<a href="${escapeHtml(src)}" target="_blank" rel="noopener"><img src="${escapeHtml(src)}" alt="${escapeHtml(cfg.label)}" /></a>`
-                    : `<div style="color:var(--danger);margin-top:6px;">Manquant</div>`
-                  }
-                </div>
-              `;
-            }).join("")}
-          </div>
+          <div class="kyc-doc-grid">${gridHtml}</div>
           <div class="btn-row" style="margin-top:12px;">
-            <button type="button" class="btn btn-success btn-sm" onclick="adminValiderKycLivreur('${escapeHtml(uid)}', true)">✅ Valider le KYC du livreur</button>
-            <button type="button" class="btn btn-danger-outline btn-sm" onclick="adminValiderKycLivreur('${escapeHtml(uid)}', false)">⛔ Rejeter / Suspendre KYC</button>
+            <button type="button" class="btn btn-success btn-sm" onclick="adminValiderKycLivreur('${escapeHtml(uid)}', true); fermerModale('modal-kyc-admin');">✓ Valider ce dossier KYC</button>
+            <button type="button" class="btn btn-danger-outline btn-sm" onclick="adminValiderKycLivreur('${escapeHtml(uid)}', false); fermerModale('modal-kyc-admin');">✕ Rejeter / Révoquer</button>
           </div>
         `;
+        ouvrirModale("modal-kyc-admin");
       } catch (err) {
-        $("contenu-kyc-admin").innerHTML = `<p style="color:var(--danger);font-size:.84rem;">Erreur accès KYC : ${escapeHtml(err.message)}</p>`;
+        showToast("Erreur lecture dossier KYC : " + err.message);
       }
     }
 
     async function adminValiderKycLivreur(uid, valider) {
-      if (!estCompteAdministrateur(appState.user, appState.profil) || !db) return;
+      if (!db || !estCompteAdministrateur()) return;
       try {
         await db.collection("utilisateurs").doc(uid).set({
-          kyc_valide: valider,
-          kyc_statut: valider ? "valide" : "rejete",
-          kyc_valide_at: valider ? new Date().toISOString() : ""
+          kyc_valide: Boolean(valider),
+          kyc_valide_at: valider ? new Date().toISOString() : null
         }, { merge: true });
-
-        await db.collection("utilisateurs").doc(uid).collection("kyc_documents").doc("dossier_principal").set({
-          statut: valider ? "valide" : "rejete",
-          reviewed_at: new Date().toISOString()
-        }, { merge: true });
+        try {
+          await db.collection("utilisateurs").doc(uid).collection("kyc_documents").doc("dossier").set({
+            statut_kyc: valider ? "valide_admin" : "rejete_admin",
+            reviewed_at: new Date().toISOString()
+          }, { merge: true });
+        } catch (_) {}
 
         if (appState.utilisateursMap[uid]) {
-          appState.utilisateursMap[uid].kyc_valide = valider;
+          appState.utilisateursMap[uid].kyc_valide = Boolean(valider);
         }
-        fermerModale("modal-kyc-admin");
-        showToast(valider ? "✅ Dossier KYC du livreur validé !" : "⛔ Dossier KYC rejeté / suspendu.");
-        chargerDonneesConsoleAdmin();
+        if (appState.user?.uid === uid && appState.profil) {
+          appState.profil.kyc_valide = Boolean(valider);
+        }
+        showToast(valider ? "✅ Dossier KYC livreur validé !" : "⚠️ Validation KYC retirée.");
+        chargerDonneesAdmin();
       } catch (err) {
         showToast("Erreur validation KYC : " + err.message);
       }
     }
 
-    async function adminBasculerAbonnement(uid, actif) {
-      if (!db || !uid) return;
-      const expireAt = actif ? new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString() : "";
+    async function adminBasculerAbonnement(uid, activer) {
+      if (!db || !estCompteAdministrateur()) return;
       try {
+        const u = appState.utilisateursMap[uid] || {};
+        const duree = getProfilCourant(u) === "apporteur" ? 90 : 30;
+        const expireAt = activer ? new Date(Date.now() + duree * 86400000).toISOString() : null;
         await db.collection("utilisateurs").doc(uid).set({
-          abonnement_actif: actif,
+          abonnement_actif: activer,
           abonnement_expire_at: expireAt
         }, { merge: true });
         if (appState.utilisateursMap[uid]) {
-          appState.utilisateursMap[uid].abonnement_actif = actif;
+          appState.utilisateursMap[uid].abonnement_actif = activer;
           appState.utilisateursMap[uid].abonnement_expire_at = expireAt;
         }
-        showToast(actif ? "✅ Abonnement activé pour cet utilisateur" : "⛔ Abonnement désactivé");
-        chargerDonneesConsoleAdmin();
-        renderBoutiques();
+        showToast(activer ? "✅ Abonnement activé" : "Abonnement désactivé");
+        chargerDonneesAdmin();
       } catch (err) {
-        showToast("Erreur mise à jour abonnement : " + err.message);
+        showToast("Erreur abonnement : " + err.message);
       }
     }
 
-    async function adminBasculerCertification(uid, certifie) {
-      if (!db || !uid) return;
+    async function adminBasculerCertification(uid, certifier) {
+      if (!db || !estCompteAdministrateur()) return;
       try {
         await db.collection("utilisateurs").doc(uid).set({
-          verifie: certifie,
-          certifie: certifie,
-          badge_certifie: certifie
+          verifie: certifier,
+          certifie: certifier,
+          badge_certifie: certifier
         }, { merge: true });
         if (appState.utilisateursMap[uid]) {
-          appState.utilisateursMap[uid].verifie = certifie;
-          appState.utilisateursMap[uid].certifie = certifie;
+          appState.utilisateursMap[uid].verifie = certifier;
+          appState.utilisateursMap[uid].certifie = certifier;
+          appState.utilisateursMap[uid].badge_certifie = certifier;
         }
-        showToast(certifie ? "✔ Badge certifié attribué" : "Badge certifié retiré");
-        chargerDonneesConsoleAdmin();
+        appState.articles = appState.articles.map(a => a.auteur_uid === uid ? Object.assign({}, a, { verifie: certifier }) : a);
         renderBoutiques();
         renderArticlesAccueil();
+        showToast(certifier ? "✔ Badge certifié attribué" : "Badge certifié retiré");
+        chargerDonneesAdmin();
       } catch (err) {
         showToast("Erreur certification : " + err.message);
       }
     }
 
-    async function chargerDonneesConsoleAdmin() {
-      if (!db) return;
-      try {
-        const usersSnap = await db.collection("utilisateurs").get();
-        const users = [];
-        usersSnap.forEach(d => {
-          const data = { id: d.id, ...d.data() };
-          users.push(data);
-          appState.utilisateursMap[d.id] = data;
-        });
-
-        const livreursValides = users.filter(u => String(u.profil || "").toLowerCase() === "livreur" && aKycValide(u) && aAbonnementActif(u)).length;
-        const abonnesActifs = users.filter(u => aAbonnementActif(u)).length;
-
-        $("admin-stat-comptes").textContent = String(users.length);
-        $("admin-stat-paiements").textContent = String(abonnesActifs);
-        $("admin-stat-livreurs").textContent = String(livreursValides);
-        $("admin-stat-articles").textContent = String(appState.articles.length);
-
-        $("admin-liste-comptes").innerHTML = users.length
-          ? users.map(u => {
-              const estLivreur = String(u.profil || "").toLowerCase() === "livreur";
-              const kycOk = aKycValide(u);
-              const aboOk = aAbonnementActif(u);
-              const certOk = aBadgeCertifie(u);
-              return `
-                <div class="list-item">
-                  <div class="list-item-header">
-                    <strong>${escapeHtml(u.nom || u.email || u.id)} ${certOk ? `<span class="verified-pill">✔ Certifié</span>` : ""}</strong>
-                    <span class="badge badge-nouvelle">${escapeHtml(u.profil || "membre")}</span>
-                  </div>
-                  <div style="font-size:.76rem;color:var(--muted);">
-                    ${escapeHtml(u.email || "")} • ${escapeHtml(u.telephone || "")}
-                  </div>
-                  <div style="font-size:.75rem;margin-top:4px;">
-                    Abonnement : <strong>${aboOk ? "✅ Actif" : "❌ Inactif"}</strong>
-                    ${estLivreur ? ` • KYC Livreur : <strong>${kycOk ? "✅ Validé" : "⏳ En attente"}</strong>` : ""}
-                  </div>
-                  <div class="btn-row">
-                    ${estLivreur
-                      ? `<button type="button" class="btn btn-primary btn-sm" onclick="consulterDossierKycAdmin('${escapeHtml(u.id)}','${escapeHtml(u.nom || u.email || "Livreur")}')">🛡️ Voir KYC (9 pièces)</button>`
-                      : ""
-                    }
-                    <button type="button" class="btn btn-outline btn-sm" onclick="adminBasculerAbonnement('${escapeHtml(u.id)}', ${!aboOk})">
-                      ${aboOk ? "⛔ Désactiver Abo" : "✅ Activer Abo"}
-                    </button>
-                    <button type="button" class="btn btn-outline btn-sm" onclick="adminBasculerCertification('${escapeHtml(u.id)}', ${!certOk})">
-                      ${certOk ? "Retirer Certif." : "✔ Certifier"}
-                    </button>
-                  </div>
-                </div>
-              `;
-            }).join("")
-          : `<p style="color:var(--muted);font-size:.84rem;">Aucun utilisateur enregistré.</p>`;
-      } catch (err) {
-        console.warn("Erreur console admin :", err.message);
-      }
-    }
-
-    function adapterNavigationEtInterfaceSelonRole() {
-      const role = getProfilCourant();
-      const estAcheteur = role === "acheteur";
-      const estLivreur = role === "livreur";
-      const estCreateur = role === "createur";
-      const estApporteur = role === "apporteur";
-
+    function configurerNavigationSelonProfil(profilObj) {
       const nav = $("nav-membre-bottom");
-      const btnCat = $("nav-btn-catalogue");
-      const btnInv = $("nav-btn-invites");
+      const btnAccueil = $("nav-btn-accueil");
+      const btnCatalogue = $("nav-btn-catalogue");
+      const btnInvites = $("nav-btn-invites");
       const btnVitrine = $("nav-btn-vitrine");
+      const btnProfil = $("nav-btn-profil");
 
-      $("bloc-dashboard-acheteur")?.classList.toggle("hidden", !estAcheteur);
-      $("bloc-dashboard-livreur")?.classList.toggle("hidden", !estLivreur);
-      $("bloc-dashboard-createur")?.classList.toggle("hidden", !estCreateur);
-      $("bloc-dashboard-vendeur")?.classList.toggle("hidden", estAcheteur || estLivreur || estCreateur);
-      $("bloc-commissions-apporteur")?.classList.toggle("hidden", !estApporteur);
+      const blocAcheteur = $("bloc-dashboard-acheteur");
+      const blocLivreur = $("bloc-dashboard-livreur");
+      const blocCreateur = $("bloc-dashboard-createur");
+      const blocVendeur = $("bloc-dashboard-vendeur");
+      const blocComm = $("bloc-commissions-apporteur");
+      const blocFormPub = $("bloc-form-publication");
+      const titreListeCat = $("titre-liste-catalogue-membre");
 
-      const badgeRole = $("badge-role-session");
-      if (badgeRole && appState.user) {
-        const labelsRoles = {
-          acheteur: "🛍️ Acheteur",
-          vendeur: "🏪 Vendeur",
-          livreur: "🛵 Livreur",
-          createur: "✨ Créateur",
-          apporteur: "🤝 Apporteur"
-        };
-        badgeRole.textContent = labelsRoles[role] || "👤 Membre";
-        badgeRole.classList.remove("hidden");
-      } else {
-        badgeRole?.classList.add("hidden");
-      }
+      const role = getProfilCourant(profilObj);
+      const isBuyer = role === "acheteur";
+      const isCourier = role === "livreur";
+      const isCreator = role === "createur";
+      const isSponsor = role === "apporteur";
 
-      if (estAcheteur || estLivreur) {
-        nav?.classList.add(estLivreur ? "courier-nav" : "buyer-nav");
-        nav?.classList.remove(estLivreur ? "buyer-nav" : "courier-nav");
-        btnCat?.classList.add("hidden");
-        btnInv?.classList.add("hidden");
-        if (btnVitrine) btnVitrine.textContent = "Marché";
-      } else if (estApporteur) {
-        nav?.classList.remove("buyer-nav", "courier-nav");
-        btnCat?.classList.remove("hidden");
-        btnInv?.classList.add("hidden");
-        if (btnCat) btnCat.textContent = "Produits";
-        if (btnVitrine) btnVitrine.textContent = "Marché";
-      } else {
-        nav?.classList.remove("buyer-nav", "courier-nav");
-        btnCat?.classList.remove("hidden");
-        btnInv?.classList.remove("hidden");
-        if (btnCat) btnCat.textContent = estCreateur ? "Boutiques" : "Catalogue";
-        if (btnVitrine) btnVitrine.textContent = "Marché";
-      }
+      nav.classList.remove("buyer-nav", "courier-nav");
+      blocAcheteur?.classList.add("hidden");
+      blocLivreur?.classList.add("hidden");
+      blocCreateur?.classList.add("hidden");
+      blocVendeur?.classList.add("hidden");
+      blocComm?.classList.add("hidden");
+      blocFormPub?.classList.remove("hidden");
+      if (titreListeCat) titreListeCat.textContent = "Mes articles publiés";
 
-      if (estAcheteur) {
-        $("stat-label-1").textContent = "Total achats";
+      if (isBuyer) {
+        nav.classList.add("buyer-nav");
+        btnCatalogue?.classList.add("hidden");
+        btnInvites?.classList.add("hidden");
+        btnAccueil.textContent = "Mon Espace";
+        btnVitrine.textContent = "Marché";
+        btnProfil.textContent = "Profil";
+        blocAcheteur?.classList.remove("hidden");
+        $("buyer-dash-nom").textContent = profilObj?.nom || appState.user?.email || "Acheteur";
+        $("buyer-dash-infos").textContent = `${appState.user?.email || ""} ${profilObj?.telephone ? "• " + profilObj.telephone : ""}`;
+        $("stat-label-1").textContent = "Total commandé";
+        $("stat-label-2").textContent = "En attente";
+        $("stat-label-3").textContent = "Commandes";
+        $("stat-label-4").textContent = "Livrées";
+      } else if (isCourier) {
+        nav.classList.add("courier-nav");
+        btnCatalogue?.classList.add("hidden");
+        btnInvites?.classList.add("hidden");
+        btnAccueil.textContent = "Courses";
+        btnVitrine.textContent = "Marché";
+        btnProfil.textContent = "Profil";
+        blocLivreur?.classList.remove("hidden");
+        $("courier-dash-nom").textContent = profilObj?.nom || appState.user?.email || "Livreur";
+        const kycStatut = aKycValide(profilObj) ? "KYC Validé" : "KYC en attente";
+        const aboStatut = aAbonnementActif(profilObj) ? "Abonnement Actif" : "Abonnement requis";
+        const vehiculeInfos = (profilObj?.matricule_vehicule || profilObj?.couleur_vehicule)
+          ? ` • Véhicule : ${profilObj?.matricule_vehicule || "-"} (${profilObj?.couleur_vehicule || "-"})`
+          : "";
+        $("courier-dash-infos").textContent = `${profilObj?.telephone || appState.user?.email || ""} • ${kycStatut} • ${aboStatut}${vehiculeInfos}`;
+        $("courier-cert-badge")?.classList.toggle("hidden", !aBadgeCertifie(profilObj));
+        $("stat-label-1").textContent = "Valeur courses";
         $("stat-label-2").textContent = "En cours";
-        $("stat-label-3").textContent = "Mes commandes";
+        $("stat-label-3").textContent = "Courses";
         $("stat-label-4").textContent = "Livrées";
-      } else if (estLivreur) {
-        $("stat-label-1").textContent = "Courses estimées";
-        $("stat-label-2").textContent = "Disponibles / En cours";
-        $("stat-label-3").textContent = "Courses visibles";
-        $("stat-label-4").textContent = "Livrées";
-      } else if (estApporteur) {
+      } else if (isCreator) {
+        btnCatalogue?.classList.remove("hidden");
+        btnInvites?.classList.remove("hidden");
+        btnAccueil.textContent = "Studio";
+        btnVitrine.textContent = "Marché";
+        btnProfil.textContent = "Profil";
+        blocCreateur?.classList.remove("hidden");
+        $("creator-dash-nom").textContent = profilObj?.nom || appState.user?.email || "Créateur";
+        $("creator-dash-infos").textContent = `${appState.user?.email || ""} ${profilObj?.telephone ? "• " + profilObj.telephone : ""} • ${aAbonnementActif(profilObj) ? "Abonnement actif" : "Abonnement créateur : 2 500 FCFA / mois"}`;
+        renderBoutiquesCreateur();
+      } else if (isSponsor) {
+        btnCatalogue?.classList.remove("hidden");
+        btnInvites?.classList.add("hidden");
+        btnAccueil.textContent = "Commissions";
+        btnVitrine.textContent = "Marché";
+        btnProfil.textContent = "Profil";
+        blocVendeur?.classList.remove("hidden");
+        blocComm?.classList.remove("hidden");
+        blocFormPub?.classList.add("hidden");
+        $("btn-dash-publier")?.classList.add("hidden");
+        $("btn-dash-invites")?.classList.add("hidden");
+        if (titreListeCat) titreListeCat.textContent = "Produits éligibles à la recommandation (0,50%)";
         $("stat-label-1").textContent = "Commissions (0,50%)";
         $("stat-label-2").textContent = "En attente";
         $("stat-label-3").textContent = "Recommandations";
         $("stat-label-4").textContent = "Validées";
       } else {
+        btnCatalogue?.classList.remove("hidden");
+        btnInvites?.classList.remove("hidden");
+        btnAccueil.textContent = "Accueil";
+        btnVitrine.textContent = "Marché";
+        btnProfil.textContent = "Profil";
+        blocVendeur?.classList.remove("hidden");
+        $("btn-dash-publier")?.classList.remove("hidden");
+        $("btn-dash-invites")?.classList.remove("hidden");
         $("stat-label-1").textContent = "Total encaissé";
         $("stat-label-2").textContent = "En attente";
         $("stat-label-3").textContent = "Commandes";
         $("stat-label-4").textContent = "Livrées";
       }
-
-      if (estApporteur) {
-        $("bloc-form-publication")?.classList.add("hidden");
-        if ($("titre-liste-catalogue-membre")) {
-          $("titre-liste-catalogue-membre").textContent = "Produits recommandables (Commission 0,50% • Max 1 vente/profil, 5 ventes/produit)";
-        }
-      } else {
-        $("bloc-form-publication")?.classList.remove("hidden");
-        if ($("titre-liste-catalogue-membre")) {
-          $("titre-liste-catalogue-membre").textContent = estCreateur ? "Boutiques & Articles créés" : "Mes articles publiés";
-        }
-      }
-
-      $("bloc-lien-wave-profil")?.classList.toggle("hidden", estAcheteur);
-      if ($("titre-profil-membre")) {
-        $("titre-profil-membre").textContent = estAcheteur ? "Mon profil Acheteur" : "Mon profil & Lien Wave / Mobile Money";
-      }
-      if ($("label-profil-nom")) {
-        $("label-profil-nom").textContent = estAcheteur ? "Nom complet" : (estLivreur ? "Nom complet du livreur" : "Nom complet ou Nom de la boutique");
-      }
-
-      renderOffresAbonnement();
-      mettreAJourSimulateurAds();
-      if (estCreateur) renderBoutiquesCreateur();
     }
 
-    function afficherVueConnectee(isLoggedIn) {
+    function afficherVueConnectee(resetTab = true) {
+      if (!appState.user) return;
+      const p = appState.profil || { nom: appState.user.email, profil: "acheteur" };
+      const isAdmin = estCompteAdministrateur(appState.user, p);
+
+      $("banniere-compte-requis")?.classList.add("hidden");
+      $("section-accueil-public").classList.add("hidden");
       $("section-page-boutique").classList.add("hidden");
-      $("section-accueil-public").classList.toggle("hidden", isLoggedIn);
-      $("espace-membre-connecte").classList.toggle("hidden", !isLoggedIn);
-      $("espace-vandooz-admin").classList.add("hidden");
-      $("btn-deconnexion").classList.toggle("hidden", !isLoggedIn);
-      $("btn-console-admin-footer")?.classList.remove("active");
+      $("espace-membre-connecte").classList.remove("hidden");
+      $("btn-deconnexion").classList.remove("hidden");
+      $("btn-console-admin-footer")?.classList.toggle("hidden", !isAdmin);
+
+      $("badge-role-session").textContent = p.profil || "membre";
+      $("badge-role-session").classList.remove("hidden");
+      $("titre-boutique").textContent = p.nom || appState.user.email;
+      $("sous-titre-boutique").textContent = `${p.profil || "membre"} • ${p.lieu || "Abidjan"}`;
+
+      appState.logoProfilBase64 = p.logo || "";
+      majTopbarAvatar();
       mettreAJourVoyantConnexion();
 
-      const estAdmin = isLoggedIn && estCompteAdministrateur(appState.user, appState.profil);
-      $("btn-console-admin-footer")?.classList.toggle("hidden", !estAdmin);
+      $("dash-nom-profil").textContent = p.nom || appState.user.email;
+      $("dash-badge-role").textContent = p.profil || "membre";
+      $("dash-email-tel").textContent = `${appState.user.email || ""} ${p.telephone ? "• " + p.telephone : ""}`;
+      $("dash-cert-badge")?.classList.toggle("hidden", !aBadgeCertifie(p));
 
-      if (isLoggedIn && appState.user) {
-        const nom = appState.profil?.nom || appState.user.email;
-        const role = getProfilCourant() || "vendeur";
-        const tel = appState.profil?.telephone || "";
-        const certOk = aBadgeCertifie(appState.profil);
+      $("profil-nom-boutique").value = p.nom || "";
+      const telParsed = parserTelephoneAvecIndicatif(p.telephone || "", p.dial_code || "+225");
+      mettreAJourAffichageIndicatif("dial_profil", telParsed.dial);
+      $("profil-tel-boutique").value = telParsed.localNumber || "";
+      $("profil-lieu-boutique").value = p.lieu || "Abidjan";
+      if ($("profil-lien-wave")) $("profil-lien-wave").value = p.lien_wave || "";
 
-        $("titre-boutique").textContent = nom;
-        $("sous-titre-boutique").textContent = `${role.toUpperCase()} • ${appState.user.email}`;
-        $("dash-nom-profil").textContent = nom;
-        $("dash-badge-role").textContent = role;
-        $("dash-email-tel").textContent = `${appState.user.email} ${tel ? "• " + tel : ""}`;
+      if (estProfilAcheteur(p) || estProfilLivreur(p)) {
+        $("bloc-logo-boutique-profil")?.classList.remove("hidden");
+        $("bloc-lien-wave-profil")?.classList.add("hidden");
+        $("titre-profil-membre").textContent = "Mon profil";
+        $("label-profil-nom").textContent = "Nom complet";
+      } else {
+        $("bloc-logo-boutique-profil")?.classList.remove("hidden");
+        $("bloc-lien-wave-profil")?.classList.remove("hidden");
+        $("titre-profil-membre").textContent = "Mon profil & Lien Wave / Mobile Money";
+        $("label-profil-nom").textContent = "Nom complet ou Nom de la boutique";
+      }
 
-        $("dash-cert-badge")?.classList.toggle("hidden", !certOk);
-        $("courier-cert-badge")?.classList.toggle("hidden", !certOk);
+      rafraichirApercuLogoProfil();
+      configurerNavigationSelonProfil(p);
+      renderOffresAbonnement();
+      mettreAJourSimulateurAds();
+      chargerCampagnesAds();
 
-        if ($("buyer-dash-nom")) $("buyer-dash-nom").textContent = nom;
-        if ($("buyer-dash-infos")) $("buyer-dash-infos").textContent = `${appState.user.email} ${tel ? "• " + tel : ""}`;
+      if (resetTab) {
+        basculerTabMembre("tab-membre-accueil", $("nav-btn-accueil"));
+      }
+      renderMesArticles();
+      chargerCommandesUtilisateur();
+      chargerCommandesVendeur();
+      chargerCommissionsApporteur();
+      chargerCoursesLivreur();
+      rafraichirNotificationsBoutique();
+    }
 
-        if ($("courier-dash-nom")) $("courier-dash-nom").textContent = nom;
-        if ($("courier-dash-infos")) {
-          const statutKycTxt = aKycValide(appState.profil) ? "KYC Validé ✔" : "KYC en attente de validation Admin";
-          const statutAboTxt = aAbonnementActif(appState.profil) ? "Abonnement actif ✔" : "Abonnement requis";
-          $("courier-dash-infos").textContent = `${appState.user.email} ${tel ? "• " + tel : ""} • ${statutKycTxt} • ${statutAboTxt}`;
+    async function chargerDonneesPubliques() {
+      if (!db) return;
+      try {
+        const usersSnap = await db.collection("utilisateurs").get();
+        const uMap = {};
+        usersSnap.forEach(doc => {
+          const d = doc.data();
+          uMap[doc.id] = { uid: doc.id, ...d };
+        });
+        appState.utilisateursMap = uMap;
+        if (appState.user && uMap[appState.user.uid]) {
+          appState.profil = Object.assign(appState.profil || {}, uMap[appState.user.uid]);
         }
 
-        if ($("creator-dash-nom")) $("creator-dash-nom").textContent = nom;
-        if ($("creator-dash-infos")) $("creator-dash-infos").textContent = `${appState.user.email} ${tel ? "• " + tel : ""}`;
+        const snap = await db.collection("articles").get();
+        const list = [];
+        snap.forEach(doc => {
+          const d = doc.data();
+          list.push({ _docId: doc.id, id: d.id || doc.id, ...d });
+        });
+        list.sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
+        appState.articles = list;
 
-        $("profil-nom-boutique").value = appState.profil?.nom || "";
-        const parsedTel = parserTelephoneAvecIndicatif(tel, appState.profil?.indicatif || "+225");
-        mettreAJourAffichageIndicatif("dial_profil", parsedTel.dial);
-        $("profil-tel-boutique").value = parsedTel.localNumber;
+        const commSnap = await db.collection("commissions_apporteurs").get();
+        const comms = [];
+        commSnap.forEach(doc => comms.push({ id: doc.id, ...doc.data() }));
+        appState.commissions = comms;
 
-        $("profil-lieu-boutique").value = appState.profil?.lieu || "";
-        $("profil-lien-wave").value = appState.profil?.lien_wave || "";
+        renderBoutiques();
+        renderArticlesAccueil();
+        if (appState.user) {
+          majQuotaArticlesBadge();
+          renderMesArticles();
+          renderBoutiquesCreateur();
+          chargerCoursesLivreur();
+        }
+        if (appState.boutiqueActiveNom) {
+          ouvrirPageBoutique(appState.boutiqueActiveNom);
+        }
+        if (appState.refArticle && !window.__refArticleOpened) {
+          window.__refArticleOpened = true;
+          const cibleArt = appState.articles.find(x => String(x.id) === String(appState.refArticle) || String(x._docId) === String(appState.refArticle));
+          if (cibleArt) ouvrirDetailProduit(cibleArt.id);
+        }
+      } catch (err) {
+        console.warn("Erreur chargement articles :", err.message);
+      }
+    }
 
-        appState.logoProfilBase64 = appState.profil?.logo || "";
-        rafraichirApercuLogoProfil();
-        adapterNavigationEtInterfaceSelonRole();
+    function ecouterNotificationsTempsReel() {
+      if (!db || !appState.user) return;
+      if (window.__unsubNotifs) {
+        try { window.__unsubNotifs(); } catch (_) {}
+      }
+      window.__unsubNotifs = db.collection("notifications_boutiques").onSnapshot(snap => {
+        const items = [];
+        snap.forEach(doc => items.push({ id: doc.id, ...doc.data() }));
+        appState.notificationsBoutique = items;
+        rafraichirNotificationsBoutique();
+        chargerCommandesVendeur();
+      }, err => {
+        console.warn("Écoute notifications :", err.message);
+      });
+    }
 
+    async function actualiserDonnees() {
+      const icon = $("btn-refresh");
+      icon.classList.add("spinning");
+      await chargerDonneesPubliques();
+      if (appState.user) {
         chargerCommandesUtilisateur();
         chargerCommandesVendeur();
         chargerCommissionsApporteur();
         chargerCoursesLivreur();
-        chargerCampagnesAds();
         rafraichirNotificationsBoutique();
-        majQuotaArticlesBadge();
-        renderMesArticles();
-
-        if (typeof appState.actionApresConnexion === "function") {
-          const pendingAction = appState.actionApresConnexion;
-          appState.actionApresConnexion = null;
-          setTimeout(() => pendingAction(), 150);
-        }
-      } else {
-        $("titre-boutique").textContent = "Vandooz";
-        $("sous-titre-boutique").textContent = "Vendez, encaissez, prouvez";
-        $("badge-role-session")?.classList.add("hidden");
-        appState.logoProfilBase64 = "";
-        majTopbarAvatar();
       }
+      setTimeout(() => icon.classList.remove("spinning"), 450);
+      showToast("Données actualisées");
     }
 
-    async function chargerArticlesFirestore() {
-      if (!db) return;
-      try {
-        const usersSnap = await db.collection("utilisateurs").get();
-        usersSnap.forEach(uDoc => {
-          appState.utilisateursMap[uDoc.id] = { uid: uDoc.id, ...uDoc.data() };
-        });
-
-        const snap = await db.collection("articles").get();
-        const remote = [];
-        snap.forEach(doc => remote.push({ id: doc.id, _docId: doc.id, ...doc.data() }));
-        if (remote.length) {
-          remote.sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
-          appState.articles = remote;
-        }
-      } catch (e) {
-        console.warn("Lecture articles Firestore :", e.message);
-      }
-      renderBoutiques();
-      renderArticlesAccueil();
-      majQuotaArticlesBadge();
-      renderMesArticles();
-    }
-
-    function actualiserDonnees() {
-      const btn = $("btn-refresh");
-      btn.classList.add("spinning");
-      chargerArticlesFirestore().finally(() => {
-        if (appState.user) {
-          chargerCommandesUtilisateur();
-          chargerCommandesVendeur();
-          chargerCommissionsApporteur();
-          chargerCoursesLivreur();
-        }
-        setTimeout(() => btn.classList.remove("spinning"), 600);
-        showToast("Données actualisées");
-      });
-    }
-
-    function initialiserEcouteursTempsReel() {
-      if (!db) return;
-      try {
-        db.collection("utilisateurs").onSnapshot(snap => {
-          snap.forEach(d => {
-            appState.utilisateursMap[d.id] = { uid: d.id, ...d.data() };
-          });
-          if (appState.user && appState.utilisateursMap[appState.user.uid]) {
-            appState.profil = Object.assign(appState.profil || {}, appState.utilisateursMap[appState.user.uid]);
-            adapterNavigationEtInterfaceSelonRole();
-          }
-          renderBoutiques();
-          renderArticlesAccueil();
-        }, err => console.warn("Flux utilisateurs :", err.message));
-
-        db.collection("articles").onSnapshot(snap => {
-          const remote = [];
-          snap.forEach(doc => remote.push({ id: doc.id, _docId: doc.id, ...doc.data() }));
-          remote.sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
-          appState.articles = remote;
-          renderBoutiques();
-          renderArticlesAccueil();
-          majQuotaArticlesBadge();
-          renderMesArticles();
-        }, err => console.warn("Flux articles :", err.message));
-
-        db.collection("commandes").onSnapshot(() => {
-          if (appState.user) {
-            chargerCommandesUtilisateur();
-            chargerCommandesVendeur();
-            chargerCoursesLivreur();
-          }
-        }, err => console.warn("Flux commandes :", err.message));
-
-        db.collection("notifications_boutiques").onSnapshot(snap => {
-          const list = [];
-          snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-          appState.notificationsBoutique = list;
-          rafraichirNotificationsBoutique();
-        }, err => console.warn("Flux notifications :", err.message));
-
-        db.collection("commissions_apporteurs").onSnapshot(snap => {
-          const list = [];
-          snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-          appState.commissions = list;
-          if (appState.user && estProfilApporteur()) {
-            chargerCommissionsApporteur();
-          }
-        }, err => console.warn("Flux commissions :", err.message));
-      } catch (e) {
-        console.warn("Temps réel non disponible :", e.message);
-      }
-    }
-
-    if (auth) {
+    function initAuthListener() {
+      if (!auth) return;
       auth.onAuthStateChanged(async user => {
-        appState.user = user;
+        appState.user = user || null;
         mettreAJourVoyantConnexion();
-        if (user) {
-          $("banniere-compte-requis")?.classList.add("hidden");
-          if (db) {
-            try {
-              const doc = await db.collection("utilisateurs").doc(user.uid).get();
-              appState.profil = doc.exists ? doc.data() : { nom: user.email.split("@")[0], profil: "acheteur" };
-              appState.utilisateursMap[user.uid] = Object.assign({ uid: user.uid, email: user.email }, appState.profil);
-            } catch (e) {
-              appState.profil = { nom: user.email.split("@")[0], profil: "acheteur" };
-            }
+        if (!user) {
+          if (window.__unsubNotifs) {
+            try { window.__unsubNotifs(); } catch (_) {}
+            window.__unsubNotifs = null;
           }
-          afficherVueConnectee(true);
-        } else {
-          appState.profil = null;
-          afficherVueConnectee(false);
+          appState.notificationsBoutique = [];
+          majTopbarAvatar();
+          rafraichirNotificationsBoutique();
+          return;
+        }
+        try {
+          if (db) {
+            const doc = await db.collection("utilisateurs").doc(user.uid).get();
+            appState.profil = doc.exists ? { uid: user.uid, ...doc.data() } : { uid: user.uid, nom: user.email, email: user.email, profil: "acheteur" };
+          } else {
+            appState.profil = { uid: user.uid, nom: user.email, email: user.email, profil: "acheteur" };
+          }
+        } catch (_) {
+          appState.profil = { uid: user.uid, nom: user.email, email: user.email, profil: "acheteur" };
+        }
+
+        const reprise = appState.actionApresConnexion;
+        appState.actionApresConnexion = null;
+
+        afficherVueConnectee(true);
+        ecouterNotificationsTempsReel();
+        if (typeof reprise === "function") {
+          reprise();
         }
       });
     }
 
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-    }
-
-    mettreAJourVoyantConnexion();
-    rafraichirBoutonInstallPWA();
-    renderCategories();
-    renderBoutiques();
-    renderArticlesAccueil();
-    majBadgePanier();
-    chargerArticlesFirestore();
-    initialiserEcouteursTempsReel();
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCategories();
+      majBadgePanier();
+      mettreAJourVoyantConnexion();
+      rafraichirBoutonInstallPWA();
+      mettreAJourSimulateurAds();
+      synchroniserFormulaireKycInscription();
+      initAuthListener();
+      chargerDonneesPubliques();
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    });
   </script>
 </body>
 </html>
