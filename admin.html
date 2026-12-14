@@ -668,7 +668,7 @@
       </section>
 
       <section class="card">
-        <div class="section-header"><h2>📄 Documents Justificatifs Livreurs (documents_livreurs)</h2></div>
+        <div class="section-header"><h2>📄 Documents Justificatifs Livreurs (kyc_documents)</h2></div>
         <div id="zone-docs-livreurs-admin"><p style="color:var(--muted);font-size:.84rem;">Chargement...</p></div>
       </section>
 
@@ -843,7 +843,6 @@
       console.warn("Erreur initialisation Firebase :", e.message);
     }
 
-    // Collections strictement autorisées par vos règles Firestore (rules_version = '2')
     const FIRESTORE_COLLECTIONS = [
       "utilisateurs",
       "users",
@@ -901,6 +900,8 @@
       annonceImage: ""
     };
 
+    let kycSubUnsubs = [];
+    let adminKycDocs = [];
     let vandoozMap = null, vandoozMarkersLayer = null;
     let deferredAdminPromptPWA = null;
 
@@ -980,7 +981,6 @@
       return Boolean(u && (u.certifie === true || u.badge_certifie === true || u.verifie === true));
     }
 
-    // Vérification exacte de isAdmin() telle que définie dans vos règles Firestore
     async function verifierDroitsAdminFirestore(user) {
       if (!db || !user) return null;
       try {
@@ -999,7 +999,7 @@
         const snapUser = await db.collection("users").doc(user.uid).get();
         if (snapUser.exists) {
           const d = snapUser.data() || {};
-          if (String(d.role || "").toLowerCase() === "admin") {
+          if (String(d.role || "").toLowerCase() === "admin" || String(d.profil || "").toLowerCase() === "admin") {
             return Object.assign({ uid: user.uid, email: user.email, _col: "users" }, d);
           }
         }
@@ -1048,6 +1048,9 @@
       if (auth) await auth.signOut();
       adminState.unsubscribers.forEach(unsub => typeof unsub === "function" && unsub());
       adminState.unsubscribers = [];
+      kycSubUnsubs.forEach(u => typeof u === "function" && u());
+      kycSubUnsubs = [];
+      adminKycDocs = [];
       adminState.sessionAdmin = null;
       adminState.sheets = {};
       adminState.messages = [];
@@ -1084,10 +1087,13 @@
     }
 
     function synchroniserToutAdmin(playAlertIfNew = true) {
+      ecouterSousCollectionsKycAdmin();
       rafraichirVuesDepuisEtat(playAlertIfNew);
     }
 
     function rafraichirVuesDepuisEtat(playAlertIfNew = true) {
+      ecouterSousCollectionsKycAdmin();
+
       const rawMsgs = getSheetRows("messages");
       const uniqueMap = new Map();
       rawMsgs.forEach((m, idx) => {
@@ -1143,6 +1149,51 @@
       }
     }
 
+    function ecouterSousCollectionsKycAdmin() {
+      if (!db) return;
+      kycSubUnsubs.forEach(u => typeof u === "function" && u());
+      kycSubUnsubs = [];
+
+      const users = getSheetRows("utilisateurs");
+      const cibles = users.filter(u =>
+        u.kyc_soumis === true ||
+        String(u.profil || "").toLowerCase() === "livreur"
+      );
+
+      const mapParUser = new Map();
+
+      cibles.forEach(u => {
+        const uid = u._docId || u.uid;
+        if (!uid) return;
+
+        const unsub = db
+          .collection("utilisateurs")
+          .doc(uid)
+          .collection("kyc_documents")
+          .onSnapshot(snap => {
+            const docs = [];
+            snap.forEach(d => docs.push(Object.assign({ _docId: d.id }, d.data() || {})));
+
+            if (docs.length > 0 || u.kyc_soumis === true) {
+              mapParUser.set(uid, {
+                uid,
+                user: u,
+                docs
+              });
+            } else {
+              mapParUser.delete(uid);
+            }
+
+            adminKycDocs = Array.from(mapParUser.values());
+            renderDocsLivreursAdmin();
+          }, err => {
+            console.warn("KYC sous-collection", uid, ":", err.message);
+          });
+
+        kycSubUnsubs.push(unsub);
+      });
+    }
+
     async function majEnregistrementSheet(colName, docIdOrIdValue, updates, msgSucces = "Mise à jour effectuée") {
       if (!db) return;
       try {
@@ -1172,7 +1223,6 @@
       }
     }
 
-    // Carte GPS basée sur commandes.gps_position (structure exacte de index.html)
     function initCarteGPSAdmin() {
       const mapEl = document.getElementById("vandooz-gps-map");
       if (!mapEl || typeof L === "undefined") return;
@@ -1304,27 +1354,52 @@
 
     function renderDocsLivreursAdmin() {
       const box = document.getElementById("zone-docs-livreurs-admin");
-      const docs = getSheetRows("documents_livreurs");
-      if (!docs.length) {
+      if (!box) return;
+
+      if (!adminKycDocs.length) {
         box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun dossier justificatif livreur déposé pour le moment.</p>`;
         return;
       }
-      box.innerHTML = docs.map(d => {
-        const imgs = Object.keys(d)
-          .filter(k => typeof d[k] === "string" && d[k].startsWith("data:image"))
-          .map(k => `<img src="${escapeHtml(d[k])}" onclick="apercevoirImage(this.src)" title="${escapeHtml(k)}" />`)
-          .join("");
-        const valide = estVrai(d.valide_admin);
+
+      box.innerHTML = adminKycDocs.map(item => {
+        const u = item.user || {};
+        const valide = u.kyc_valide === true || item.docs.some(d => estVrai(d.valide_admin));
+
+        const visuels = [];
+        item.docs.forEach(d => {
+          Object.keys(d).forEach(k => {
+            const val = d[k];
+            if (typeof val === "string" && (val.startsWith("data:image") || val.startsWith("http"))) {
+              visuels.push(`<img src="${escapeHtml(val)}" onclick="apercevoirImage(this.src)" title="${escapeHtml(k)}" />`);
+            }
+          });
+        });
+
+        const detailsDocs = item.docs.map(d => {
+          const lignes = Object.entries(d)
+            .filter(([k, v]) => !["_docId"].includes(k) && !(typeof v === "string" && v.startsWith("data:image")))
+            .map(([k, v]) => `<strong>${escapeHtml(k)}</strong> : ${escapeHtml(typeof v === "object" ? JSON.stringify(v) : v)}`)
+            .join(" • ");
+          return lignes ? `<div style="margin-top:4px;">${lignes}</div>` : "";
+        }).join("");
+
         return `
           <div class="entity-card">
             <div class="entity-head">
-              <strong>Dossier Livreur UID : ${escapeHtml(d._docId)}</strong>
-              <span class="badge ${valide ? "badge-ok" : "badge-warn"}">${valide ? "✓ Dossier Validé" : "En attente de validation"}</span>
+              <div>
+                <strong>${escapeHtml(u.nom || u.email || item.uid)}</strong>
+                <div style="font-size:.73rem;color:var(--muted);">UID : <code>${escapeHtml(item.uid)}</code> • Véhicule : ${escapeHtml(u.matricule_vehicule || "-")} (${escapeHtml(u.couleur_vehicule || "-")})</div>
+              </div>
+              <span class="badge ${valide ? "badge-ok" : "badge-warn"}">${valide ? "✓ KYC Validé" : "En attente validation KYC"}</span>
             </div>
-            ${imgs ? `<div class="thumb-strip">${imgs}</div>` : ""}
+            <div class="entity-meta">
+              Tél : <strong>${escapeHtml(u.telephone || "-")}</strong> • kyc_soumis : <code>${String(Boolean(u.kyc_soumis))}</code> • Pièce(s) : <strong>${item.docs.length}</strong>
+              ${detailsDocs}
+            </div>
+            ${visuels.length ? `<div class="thumb-strip">${visuels.join("")}</div>` : ""}
             <div class="btn-row">
-              <button class="btn btn-success btn-sm" onclick="validerDossierLivreurComplet('${escapeHtml(d._docId)}')">✅ Valider dossier + Activer Abo 30j</button>
-              <button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('documents_livreurs','${escapeHtml(d._docId)}')">🗑️ Supprimer dossier</button>
+              <button class="btn btn-success btn-sm" onclick="validerDossierLivreurComplet('${escapeHtml(item.uid)}')">✅ Valider KYC + Activer Abo 30j</button>
+              <button class="btn btn-danger btn-sm" onclick="rejeterDossierLivreur('${escapeHtml(item.uid)}')">⛔ Rejeter KYC</button>
             </div>
           </div>
         `;
@@ -1332,8 +1407,38 @@
     }
 
     async function validerDossierLivreurComplet(uid) {
-      await majEnregistrementSheet("documents_livreurs", uid, { valide_admin: true, validated_at: new Date().toISOString() }, "Dossier livreur validé !");
-      await adminActiverAbonnement(uid, true, 30);
+      if (!db) return;
+      try {
+        await db.collection("utilisateurs").doc(uid).set({
+          kyc_valide: true,
+          kyc_statut: "valide",
+          verifie: true,
+          abonnement_actif: true,
+          abonnement_expire_at: new Date(Date.now() + 30 * 86400000).toISOString()
+        }, { merge: true });
+
+        const snap = await db.collection("utilisateurs").doc(uid).collection("kyc_documents").get();
+        for (const doc of snap.docs) {
+          await doc.ref.set({ valide_admin: true, validated_at: new Date().toISOString() }, { merge: true });
+        }
+
+        showAdminToast("✅ KYC livreur validé et abonnement 30j activé !");
+      } catch (e) {
+        showAdminToast("Erreur validation KYC : " + e.message);
+      }
+    }
+
+    async function rejeterDossierLivreur(uid) {
+      if (!db) return;
+      try {
+        await db.collection("utilisateurs").doc(uid).set({
+          kyc_valide: false,
+          kyc_statut: "rejete"
+        }, { merge: true });
+        showAdminToast("⛔ Dossier KYC marqué comme rejeté.");
+      } catch (e) {
+        showAdminToast("Erreur : " + e.message);
+      }
     }
 
     function renderCatalogueAdmin() {
@@ -1467,7 +1572,6 @@
       }).join("");
     }
 
-    // Valide le paiement Wave et active automatiquement l'abonnement ou le badge certifié de l'utilisateur
     async function validerPaiementEtActiverUtilisateur(paiementDocId) {
       const p = getSheetRows("paiements").find(x => String(x._docId) === String(paiementDocId));
       if (!p) return;
