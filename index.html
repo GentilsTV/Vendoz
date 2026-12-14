@@ -56,6 +56,13 @@
 
     .brand-row{display:flex;align-items:center;gap:5px;margin-bottom:1px;flex-wrap:wrap}
     .brand-badge{background:var(--grad);color:#fff;font-weight:800;font-size:.6rem;letter-spacing:.12em;padding:2px 7px;border-radius:999px;box-shadow:0 2px 8px rgba(91,76,240,.35)}
+    .conn-voyant{display:inline-flex;align-items:center;gap:5px;font-size:.66rem;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+    .conn-voyant.online{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+    .conn-voyant.offline{background:#f3f4f6;color:#4b5563;border-color:#e5e7eb}
+    .conn-dot{width:7px;height:7px;border-radius:999px;display:inline-block}
+    .conn-voyant.online .conn-dot{background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.22)}
+    .conn-voyant.offline .conn-dot{background:#9ca3af}
+
     .verified-pill,.pending-pill,.expired-pill{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-size:.66rem;padding:3px 8px;border-radius:999px;white-space:nowrap}
     .verified-pill{background:linear-gradient(135deg,#e0ecff,#eef4ff);border:1px solid #93c5fd;color:var(--verified-text)}
     .pending-pill{background:#fef3c7;color:#92400e}
@@ -167,6 +174,7 @@
     .stat-box:nth-child(1) .value{color:var(--success)}
 
     .buyer-banner{border:1px solid #c7d2fe;background:linear-gradient(135deg,#f5f3ff 0%,#eff6ff 100%);border-radius:16px;padding:14px;margin-bottom:12px}
+    .courier-banner{border:1px solid #a7f3d0;background:linear-gradient(135deg,#ecfdf5 0%,#eff6ff 100%);border-radius:18px;padding:16px;margin-bottom:12px}
     .creator-banner{border:1px solid #ddd6fe;background:linear-gradient(135deg,#faf5ff 0%,#eef2ff 100%);border-radius:18px;padding:16px;margin-bottom:12px}
     .creator-actions-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
     @media(min-width:640px){.creator-actions-grid{grid-template-columns:repeat(4,1fr)}}
@@ -252,7 +260,7 @@
     .footer-copy{font-size:.74rem;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 
     .bottom-nav{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);width:calc(100% - 16px);max-width:620px;background:rgba(255,255,255,.94);border:1px solid rgba(232,234,242,.9);border-radius:22px;box-shadow:0 14px 36px rgba(17,24,39,.18);display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:5px;z-index:20}
-    .bottom-nav.buyer-nav{grid-template-columns:repeat(3,1fr);max-width:440px}
+    .bottom-nav.buyer-nav,.bottom-nav.courier-nav{grid-template-columns:repeat(3,1fr);max-width:440px}
     .nav-btn{padding:8px 2px;border:none;background:transparent;border-radius:16px;font-size:.69rem;font-weight:600;font-family:inherit;color:var(--muted);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all .2s}
     .nav-btn.active{color:#fff;background:var(--grad);box-shadow:0 6px 14px rgba(91,76,240,.35)}
     .hidden{display:none!important}
@@ -275,6 +283,7 @@
       <div class="topbar-title-wrap" style="cursor:pointer;" onclick="fermerPageBoutique()">
         <div class="brand-row">
           <span class="brand-badge">VANDOOZ</span>
+          <span id="voyant-statut-connexion" class="conn-voyant offline"><span class="conn-dot"></span><span id="texte-voyant-connexion">Déconnecté</span></span>
           <span id="badge-role-session" class="badge badge-nouvelle hidden"></span>
         </div>
         <h1>
@@ -587,6 +596,35 @@
       </div>
 
       <div id="tab-membre-accueil" class="membre-tab">
+        <!-- TABLEAU DE BORD DÉDIÉ LIVREUR -->
+        <div id="bloc-dashboard-livreur" class="hidden">
+          <div class="courier-banner">
+            <div class="section-header-row" style="margin-bottom:6px;">
+              <h3 style="margin:0;">🛵 Espace Livreur — <span id="courier-dash-nom">Livreur</span> <span id="courier-cert-badge" class="verified-pill hidden">✔ Certifié</span></h3>
+              <span id="courier-voyant-connexion" class="conn-voyant online"><span class="conn-dot"></span>Connecté</span>
+            </div>
+            <p style="font-size:.82rem;color:#334155;margin-bottom:10px;" id="courier-dash-infos"></p>
+            <div class="btn-row" style="margin-top:0;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="chargerCoursesLivreur()">🔄 Actualiser mes courses</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="basculerTabMembre('tab-membre-vitrine')">🛍️ Voir le marché</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="basculerTabMembre('tab-membre-profil')">👤 Mon profil livreur</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-header-row">
+              <h3 style="margin:0;">📦 Mes courses &amp; Validation de livraison</h3>
+              <span class="badge badge-paye" id="badge-courses-livreur-count">0 course</span>
+            </div>
+            <p style="font-size:.78rem;color:var(--muted);margin-bottom:10px;">
+              Mettez à jour votre position GPS puis cliquez sur <strong>Livraison validée</strong> une fois le colis remis au client.
+            </p>
+            <div id="liste-courses-livreur">
+              <p style="color:var(--muted);font-size:.84rem;">Aucune course assignée pour le moment.</p>
+            </div>
+          </div>
+        </div>
+
         <!-- TABLEAU DE BORD DÉDIÉ CRÉATEUR DE BOUTIQUES -->
         <div id="bloc-dashboard-createur" class="hidden">
           <div class="creator-banner">
@@ -647,7 +685,7 @@
           </div>
         </div>
 
-        <!-- Bloc spécifique VENDEUR / LIVREUR / APPORTEUR -->
+        <!-- Bloc spécifique VENDEUR / APPORTEUR -->
         <div id="bloc-dashboard-vendeur">
           <div class="card">
             <div class="section-header-row">
@@ -1089,12 +1127,36 @@
       return words.length >= 2 ? (words[0][0] + words[1][0]).toUpperCase() : (words[0] || "VZ").slice(0, 2).toUpperCase();
     };
 
+    function mettreAJourVoyantConnexion() {
+      const estConnecte = Boolean(appState.user);
+      const voyantTop = $("voyant-statut-connexion");
+      const texteTop = $("texte-voyant-connexion");
+      const voyantCourier = $("courier-voyant-connexion");
+
+      if (voyantTop) {
+        voyantTop.classList.toggle("online", estConnecte);
+        voyantTop.classList.toggle("offline", !estConnecte);
+      }
+      if (texteTop) {
+        texteTop.textContent = estConnecte ? "Connecté" : "Déconnecté";
+      }
+      if (voyantCourier) {
+        voyantCourier.classList.toggle("online", estConnecte);
+        voyantCourier.classList.toggle("offline", !estConnecte);
+        voyantCourier.innerHTML = `<span class="conn-dot"></span>${estConnecte ? "Connecté" : "Déconnecté"}`;
+      }
+    }
+
     function getProfilCourant(profilObj = appState.profil) {
       return String(profilObj?.profil || "").toLowerCase();
     }
 
     function estProfilAcheteur(profilObj = appState.profil) {
       return getProfilCourant(profilObj) === "acheteur";
+    }
+
+    function estProfilLivreur(profilObj = appState.profil) {
+      return getProfilCourant(profilObj) === "livreur";
     }
 
     function estProfilApporteur(profilObj = appState.profil) {
@@ -1905,7 +1967,7 @@
     }
 
     function basculerTabMembre(tabId, btnEl) {
-      if (estProfilAcheteur() && (tabId === "tab-membre-catalogue" || tabId === "tab-membre-invites")) {
+      if ((estProfilAcheteur() || estProfilLivreur()) && (tabId === "tab-membre-catalogue" || tabId === "tab-membre-invites")) {
         tabId = "tab-membre-accueil";
       }
       if (estProfilApporteur() && tabId === "tab-membre-invites") {
@@ -2817,6 +2879,7 @@
       chargerCommandesUtilisateur();
       chargerCommandesVendeur();
       chargerCommissionsApporteur();
+      chargerCoursesLivreur();
     }
 
     async function validerCommandePanier(total) {
@@ -2945,8 +3008,111 @@
         }, { merge: true });
         showToast(`🛵 Commande assignée à ${livreurInfo?.nom || "le livreur"} !`);
         chargerCommandesVendeur();
+        chargerCoursesLivreur();
       } catch (err) {
         showToast("Erreur assignation livreur : " + err.message);
+      }
+    }
+
+    async function prendreCourseLivreur(cmdId) {
+      if (!db || !cmdId || !appState.user) return;
+      try {
+        await db.collection("commandes").doc(cmdId).set({
+          livreur_uid: appState.user.uid,
+          livreur_nom: appState.profil?.nom || appState.user.email || "Livreur Vandooz",
+          etape_livraison: "assigne_recuperation_colis",
+          livreur_assigne_at: new Date().toISOString()
+        }, { merge: true });
+        showToast("🛵 Course prise en charge !");
+        chargerCoursesLivreur();
+      } catch (err) {
+        showToast("Erreur prise en charge : " + err.message);
+      }
+    }
+
+    async function validerLivraisonCommande(cmdId) {
+      if (!db || !cmdId) return;
+      try {
+        await db.collection("commandes").doc(cmdId).set({
+          statut: "livree",
+          etape_livraison: "colis_livre",
+          livreur_uid: appState.user?.uid || "",
+          livreur_nom: appState.profil?.nom || appState.user?.email || "Livreur Vandooz",
+          livraison_validee_at: new Date().toISOString()
+        }, { merge: true });
+        showToast("✅ Livraison validée avec succès !");
+        chargerCoursesLivreur();
+        chargerCommandesVendeur();
+        chargerCommandesUtilisateur();
+      } catch (err) {
+        showToast("Erreur validation livraison : " + err.message);
+      }
+    }
+
+    async function chargerCoursesLivreur() {
+      const box = $("liste-courses-livreur");
+      if (!box || !db || !appState.user || !estProfilLivreur()) return;
+      try {
+        const snap = await db.collection("commandes").get();
+        const toutes = [];
+        snap.forEach(d => toutes.push({ id: d.id, ...d.data() }));
+
+        const myUid = String(appState.user.uid || "").trim();
+        const mesCourses = toutes
+          .filter(c => {
+            const estAssigneMoi = c.livreur_uid && String(c.livreur_uid).trim() === myUid;
+            const estDisponibleNonAssigne = !c.livreur_uid && c.statut !== "livree";
+            return estAssigneMoi || estDisponibleNonAssigne;
+          })
+          .sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
+
+        const enCours = mesCourses.filter(c => c.statut !== "livree" && c.etape_livraison !== "colis_livre");
+        const livrees = mesCourses.filter(c => c.statut === "livree" || c.etape_livraison === "colis_livre");
+        const totalCourses = mesCourses.reduce((s, c) => s + Number(c.montant_total || 0), 0);
+
+        if ($("stat-encaisse")) $("stat-encaisse").textContent = formatFCFA(totalCourses);
+        if ($("stat-attente")) $("stat-attente").textContent = String(enCours.length);
+        if ($("stat-commandes")) $("stat-commandes").textContent = String(mesCourses.length);
+        if ($("stat-livraisons")) $("stat-livraisons").textContent = String(livrees.length);
+        if ($("badge-courses-livreur-count")) {
+          $("badge-courses-livreur-count").textContent = `${mesCourses.length} course${mesCourses.length > 1 ? "s" : ""}`;
+        }
+
+        if (!mesCourses.length) {
+          box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucune course assignée ou disponible pour le moment.</p>`;
+          return;
+        }
+
+        box.innerHTML = mesCourses.map(c => {
+          const resume = (c.articles || []).map(x => `${escapeHtml(x.titre)} ×${x.qty}`).join(", ");
+          const estValidee = c.statut === "livree" || c.etape_livraison === "colis_livre";
+          const estAssigneMoi = c.livreur_uid && String(c.livreur_uid).trim() === myUid;
+          return `
+            <div class="list-item">
+              <div class="list-item-header">
+                <strong>Commande #${escapeHtml(String(c.id).slice(0, 8))} • ${formatFCFA(c.montant_total)}</strong>
+                <span class="badge ${estValidee ? "badge-paye" : "badge-nouvelle"}">${estValidee ? "Livraison validée" : escapeHtml(c.etape_livraison || "en_cours")}</span>
+              </div>
+              <div style="font-size:.8rem;color:#111827;font-weight:600;margin-bottom:2px;">${resume || "Colis Vandooz"}</div>
+              <div style="font-size:.75rem;color:var(--muted);">
+                Boutique : <strong>${escapeHtml((c.boutiques || []).join(", ") || "Boutique")}</strong> • Client : ${escapeHtml(c.client_nom || c.client_email || "Acheteur")} ${c.client_tel ? `• ${escapeHtml(c.client_tel)}` : ""}
+              </div>
+              <div class="btn-row">
+                ${!estAssigneMoi && !estValidee
+                  ? `<button type="button" class="btn btn-outline btn-sm" onclick="prendreCourseLivreur('${escapeHtml(c.id)}')">🛵 Prendre la course</button>`
+                  : ""
+                }
+                ${!estValidee
+                  ? `<button type="button" class="btn btn-success btn-sm" onclick="validerLivraisonCommande('${escapeHtml(c.id)}')">✅ Livraison validée</button>`
+                  : `<span class="badge badge-paye">✓ Colis livré</span>`
+                }
+              </div>
+              ${renderBlocGPSHtml(c)}
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        console.warn("Erreur lecture courses livreur :", err.message);
       }
     }
 
@@ -2963,6 +3129,7 @@
         showToast(`📍 Position GPS mise à jour (${etape})`);
         chargerCommandesVendeur();
         chargerCommandesUtilisateur();
+        chargerCoursesLivreur();
       };
 
       if (navigator.geolocation) {
@@ -2973,23 +3140,6 @@
         );
       } else {
         await executerGPS({ lat: 5.2600, lng: -3.9600, note: "Position estimée Abidjan" });
-      }
-    }
-
-    async function validerCommissionApporteur(cmdId, montantCommission) {
-      if (!db || !cmdId) return;
-      try {
-        await db.collection("commandes").doc(cmdId).set({
-          commission_validee: true,
-          commission_validee_at: new Date().toISOString()
-        }, { merge: true });
-        const snap = await db.collection("commissions_apporteurs").where("commande_id", "==", cmdId).get();
-        snap.forEach(d => d.ref.set({ statut: "validee", validated_at: new Date().toISOString() }, { merge: true }));
-        showToast(`✅ Commission apporteur de ${formatFCFA(montantCommission)} validée !`);
-        chargerCommandesVendeur();
-        chargerCommissionsApporteur();
-      } catch (err) {
-        showToast("Erreur validation commission : " + err.message);
       }
     }
 
@@ -3020,6 +3170,7 @@
         showToast(`✅ Commande marquée : ${nouveauStatut}`);
         chargerCommandesVendeur();
         chargerCommandesUtilisateur();
+        chargerCoursesLivreur();
       } catch (err) {
         showToast("Erreur mise à jour commande : " + err.message);
       }
@@ -3052,7 +3203,6 @@
       const myEmail = String(appState.user.email || appState.profil?.email || "").trim().toLowerCase();
       const myNom = String(appState.profil?.nom || "").trim().toLowerCase();
 
-      if (myUid && cmd.livreur_uid === myUid) return true;
       if (myUid && Array.isArray(cmd.vendeurs_uids) && cmd.vendeurs_uids.includes(myUid)) return true;
       if (myUid && cmd.vendeur_uid && String(cmd.vendeur_uid).trim() === myUid) return true;
       if (myEmail && cmd.vendeur_email && String(cmd.vendeur_email).trim().toLowerCase() === myEmail) return true;
@@ -3077,7 +3227,7 @@
     async function chargerCommandesVendeur() {
       if (!db || !appState.user) return;
       const role = getProfilCourant();
-      if (role === "acheteur" || role === "createur" || role === "apporteur") return;
+      if (role === "acheteur" || role === "createur" || role === "apporteur" || role === "livreur") return;
 
       try {
         const snap = await db.collection("commandes").get();
@@ -3324,6 +3474,7 @@
       appState.profil = null;
       appState.logoProfilBase64 = "";
       appState.actionApresConnexion = null;
+      mettreAJourVoyantConnexion();
       $("btn-console-admin-footer")?.classList.add("hidden");
       afficherVueConnectee(false);
       showToast("Déconnecté");
@@ -3331,7 +3482,7 @@
 
     async function handlePublierArticle(e) {
       e.preventDefault();
-      if (estProfilAcheteur() || estProfilApporteur()) {
+      if (estProfilAcheteur() || estProfilApporteur() || estProfilLivreur()) {
         showToast("Seuls les comptes vendeur / boutique peuvent publier un article.");
         return;
       }
@@ -3547,6 +3698,8 @@
         $("dash-email-tel").textContent = `${appState.profil.email || ""} • ${tel || ""}`;
         if ($("buyer-dash-nom")) $("buyer-dash-nom").textContent = nom || "Acheteur";
         if ($("buyer-dash-infos")) $("buyer-dash-infos").textContent = `${appState.profil.email || ""} • ${tel || ""}`;
+        if ($("courier-dash-nom")) $("courier-dash-nom").textContent = nom || "Livreur";
+        if ($("courier-dash-infos")) $("courier-dash-infos").textContent = `${appState.profil.email || ""} • ${tel || ""}`;
         if ($("creator-dash-nom")) $("creator-dash-nom").textContent = nom || "Créateur";
         if ($("creator-dash-infos")) $("creator-dash-infos").textContent = `${appState.profil.email || ""} • ${tel || ""}`;
         rafraichirApercuLogoProfil();
@@ -3619,33 +3772,40 @@
     }
 
     function adapterInterfaceSelonRole(estConnecte) {
+      mettreAJourVoyantConnexion();
       const p = getProfilCourant();
       const acheteur = estConnecte && p === "acheteur";
+      const livreur = estConnecte && p === "livreur";
       const apporteur = estConnecte && p === "apporteur";
       const createur = estConnecte && p === "createur";
       const vendeur = estConnecte && p === "vendeur";
 
       $("grille-stats-membre")?.classList.toggle("hidden", createur);
+      $("bloc-dashboard-livreur")?.classList.toggle("hidden", !livreur);
       $("bloc-dashboard-createur")?.classList.toggle("hidden", !createur);
       $("bloc-dashboard-acheteur")?.classList.toggle("hidden", !acheteur);
-      $("bloc-dashboard-vendeur")?.classList.toggle("hidden", acheteur || createur);
+      $("bloc-dashboard-vendeur")?.classList.toggle("hidden", acheteur || createur || livreur);
 
-      $("bloc-form-publication")?.classList.toggle("hidden", acheteur || apporteur || createur);
-      $("bloc-commandes-vendeur-card")?.classList.toggle("hidden", acheteur || apporteur || createur);
+      $("bloc-form-publication")?.classList.toggle("hidden", acheteur || apporteur || createur || livreur);
+      $("bloc-commandes-vendeur-card")?.classList.toggle("hidden", acheteur || apporteur || createur || livreur);
       $("bloc-commissions-apporteur")?.classList.toggle("hidden", !apporteur);
       $("bloc-vandooz-ads")?.classList.toggle("hidden", !vendeur);
 
-      $("btn-dash-publier")?.classList.toggle("hidden", acheteur || apporteur || createur);
-      $("btn-dash-voir-boutique")?.classList.toggle("hidden", acheteur || apporteur || createur);
-      $("btn-dash-invites")?.classList.toggle("hidden", acheteur || apporteur);
+      $("btn-dash-publier")?.classList.toggle("hidden", acheteur || apporteur || createur || livreur);
+      $("btn-dash-voir-boutique")?.classList.toggle("hidden", acheteur || apporteur || createur || livreur);
+      $("btn-dash-invites")?.classList.toggle("hidden", acheteur || apporteur || livreur);
 
-      $("nav-btn-catalogue")?.classList.toggle("hidden", acheteur);
-      $("nav-btn-invites")?.classList.toggle("hidden", acheteur || apporteur);
+      $("nav-btn-catalogue")?.classList.toggle("hidden", acheteur || livreur);
+      $("nav-btn-invites")?.classList.toggle("hidden", acheteur || apporteur || livreur);
       $("nav-membre-bottom")?.classList.toggle("buyer-nav", acheteur);
-      $("bloc-lien-wave-profil")?.classList.toggle("hidden", acheteur || apporteur);
+      $("nav-membre-bottom")?.classList.toggle("courier-nav", livreur);
+      $("bloc-lien-wave-profil")?.classList.toggle("hidden", acheteur || apporteur || livreur);
 
       if ($("dash-cert-badge")) {
         $("dash-cert-badge").classList.toggle("hidden", !(estConnecte && aBadgeCertifie(appState.profil)));
+      }
+      if ($("courier-cert-badge")) {
+        $("courier-cert-badge").classList.toggle("hidden", !(estConnecte && aBadgeCertifie(appState.profil)));
       }
 
       if ($("nav-btn-catalogue")) {
@@ -3666,6 +3826,13 @@
         $("stat-label-4").textContent = "Livrées";
         $("titre-profil-membre").textContent = "Mon profil acheteur & Numéro WhatsApp";
         $("label-profil-nom").textContent = "Nom complet";
+      } else if (livreur) {
+        $("stat-label-1").textContent = "Valeur courses";
+        $("stat-label-2").textContent = "En cours";
+        $("stat-label-3").textContent = "Courses";
+        $("stat-label-4").textContent = "Livrées";
+        $("titre-profil-membre").textContent = "Mon profil Livreur & Zone de livraison";
+        $("label-profil-nom").textContent = "Nom complet ou Équipe livreur";
       } else if (apporteur) {
         $("stat-label-1").textContent = "Commissions (0,50%)";
         $("stat-label-2").textContent = "En attente";
@@ -3689,6 +3856,7 @@
     }
 
     function afficherVueConnectee(estConnecte) {
+      mettreAJourVoyantConnexion();
       $("section-accueil-public").classList.toggle("hidden", estConnecte);
       $("section-page-boutique").classList.add("hidden");
       $("espace-membre-connecte").classList.toggle("hidden", !estConnecte);
@@ -3711,6 +3879,8 @@
 
         if ($("buyer-dash-nom")) $("buyer-dash-nom").textContent = appState.profil.nom || "Acheteur";
         if ($("buyer-dash-infos")) $("buyer-dash-infos").textContent = `${appState.profil.email || ""} • ${appState.profil.telephone || ""}`;
+        if ($("courier-dash-nom")) $("courier-dash-nom").textContent = appState.profil.nom || "Livreur";
+        if ($("courier-dash-infos")) $("courier-dash-infos").textContent = `${appState.profil.email || ""} • ${appState.profil.telephone || ""}`;
         if ($("creator-dash-nom")) $("creator-dash-nom").textContent = appState.profil.nom || "Créateur";
         if ($("creator-dash-infos")) $("creator-dash-infos").textContent = `${appState.profil.email || ""} • ${appState.profil.telephone || ""}`;
 
@@ -3733,8 +3903,11 @@
         chargerCommandesUtilisateur();
         chargerCommissionsApporteur();
         chargerCampagnesAds();
+        if (estProfilLivreur()) {
+          chargerCoursesLivreur();
+        }
 
-        if (!estProfilAcheteur()) {
+        if (!estProfilAcheteur() && !estProfilLivreur()) {
           if (!estProfilApporteur() && !estProfilCreateur()) {
             chargerCommandesVendeur();
             majQuotaArticlesBadge();
@@ -3763,6 +3936,7 @@
     function actualiserDonnees() {
       const btn = $("btn-refresh");
       btn.classList.add("spinning");
+      mettreAJourVoyantConnexion();
       renderBoutiques();
       renderArticlesAccueil();
       rafraichirNotificationsBoutique();
@@ -3771,7 +3945,10 @@
         chargerCommandesUtilisateur();
         chargerCommissionsApporteur();
         chargerCampagnesAds();
-        if (!estProfilAcheteur()) {
+        if (estProfilLivreur()) {
+          chargerCoursesLivreur();
+        }
+        if (!estProfilAcheteur() && !estProfilLivreur()) {
           if (!estProfilApporteur() && !estProfilCreateur()) {
             chargerCommandesVendeur();
             chargerInvitesBoutique();
@@ -3792,6 +3969,7 @@
         navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
       }
 
+      mettreAJourVoyantConnexion();
       mettreAJourAffichageIndicatif("dial_reg", "+225");
       mettreAJourAffichageIndicatif("dial_profil", "+225");
 
@@ -3805,6 +3983,7 @@
       if (auth) {
         auth.onAuthStateChanged(async user => {
           appState.user = user;
+          mettreAJourVoyantConnexion();
           const btnAdminFooter = $("btn-console-admin-footer");
           if (!user) {
             btnAdminFooter?.classList.add("hidden");
@@ -3857,7 +4036,9 @@
             }
             rafraichirApercuLogoProfil();
             adapterInterfaceSelonRole(true);
-            if (!estProfilAcheteur() && !estProfilApporteur() && !estProfilCreateur()) {
+            if (estProfilLivreur()) {
+              chargerCoursesLivreur();
+            } else if (!estProfilAcheteur() && !estProfilApporteur() && !estProfilCreateur()) {
               chargerCommandesVendeur();
             }
             if (estProfilApporteur()) {
@@ -3891,7 +4072,9 @@
           if (appState.user) {
             chargerCommandesUtilisateur();
             chargerCommissionsApporteur();
-            if (!estProfilAcheteur() && !estProfilApporteur() && !estProfilCreateur()) {
+            if (estProfilLivreur()) {
+              chargerCoursesLivreur();
+            } else if (!estProfilAcheteur() && !estProfilApporteur() && !estProfilCreateur()) {
               chargerCommandesVendeur();
             }
           }
@@ -3905,13 +4088,12 @@
           const apresNonLus = list.filter(n => notificationConcerneBoutiqueCourante(n) && !n.lu).length;
           rafraichirNotificationsBoutique();
           if (appState.user && apresNonLus > avantNonLus) {
-            showToast("🔔 Nouvelle commande reçue sur votre boutique !");
-          }
-        });
-
-        db.collection("commissions_apporteurs").onSnapshot(() => {
-          if (appState.user && estProfilApporteur()) {
-            chargerCommissionsApporteur();
+            const derniere = list
+              .filter(n => notificationConcerneBoutiqueCourante(n) && !n.lu)
+              .sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")))[0];
+            if (derniere) {
+              showToast(`🔔 Nouvelle commande de ${derniere.client_nom || "Client"} (${formatFCFA(derniere.montant_total)}) !`);
+            }
           }
         });
       }
