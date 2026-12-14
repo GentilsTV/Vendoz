@@ -310,7 +310,7 @@
     </div>
   </div>
 
-  <!-- Modale Mot de passe Boutique (Créateur / Propriétaire) -->
+  <!-- Modale Mot de passe Boutique -->
   <div id="modal-mdp-boutique" class="modal-backdrop hidden" onclick="if(event.target===this) fermerModale('modal-mdp-boutique')">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:10px;">
@@ -852,7 +852,6 @@
           <button type="button" class="btn btn-success btn-sm" id="btn-sauvegarder-profil" onclick="sauvegarderLienPaiementProfil()">💾 Enregistrer mes informations</button>
         </div>
 
-        <!-- RUBRIQUE VANDOÖZ ADS (VENDEURS) -->
         <div class="card hidden" id="bloc-vandooz-ads">
           <div class="ads-box">
             <div class="section-header-row" style="margin-bottom:6px;">
@@ -2389,6 +2388,7 @@
         u => (u.nom || "").trim().toLowerCase() === boutiqueNom.trim().toLowerCase()
       );
       const vendeurUid = art.auteur_uid || ownerFromMap?.uid || "";
+      const vendeurEmail = ownerFromMap?.email || "";
 
       const executerCommandeDirecte = async () => {
         fermerModale("modal-detail-produit");
@@ -2398,6 +2398,7 @@
           prix: prixEffectif,
           boutique: boutiqueNom,
           vendeur_uid: vendeurUid,
+          vendeur_email: vendeurEmail,
           apporteur_uid: appState.refApporteur || "",
           qty: 1
         }];
@@ -2645,11 +2646,13 @@
         u => (u.nom || "").trim().toLowerCase() === boutiqueNom.trim().toLowerCase()
       );
       const vendeurUid = art.auteur_uid || ownerFromMap?.uid || "";
+      const vendeurEmail = ownerFromMap?.email || "";
 
       const ex = appState.panier.find(x => String(x.id) === String(id));
       if (ex) {
         ex.qty++;
         if (!ex.vendeur_uid && vendeurUid) ex.vendeur_uid = vendeurUid;
+        if (!ex.vendeur_email && vendeurEmail) ex.vendeur_email = vendeurEmail;
         if (!ex.boutique && boutiqueNom) ex.boutique = boutiqueNom;
       } else {
         appState.panier.push({
@@ -2658,6 +2661,7 @@
           prix: prixEffectif,
           boutique: boutiqueNom,
           vendeur_uid: vendeurUid,
+          vendeur_email: vendeurEmail,
           apporteur_uid: appState.refApporteur || "",
           qty: 1
         });
@@ -2718,7 +2722,7 @@
           u => (u.nom || "").trim().toLowerCase() === bNom.toLowerCase()
         );
         const vUid = item.vendeur_uid || owner?.uid || "";
-        const vEmail = (owner?.email || "").toLowerCase();
+        const vEmail = (item.vendeur_email || owner?.email || "").toLowerCase();
         const cle = `${bNom.toLowerCase()}__${vUid}`;
         if (!groupes.has(cle)) {
           groupes.set(cle, {
@@ -2754,6 +2758,7 @@
 
     async function soumettreCommandeVersFirestore(articlesEnrichis, total) {
       const vendeursUids = [...new Set(articlesEnrichis.map(x => x.vendeur_uid).filter(Boolean))];
+      const vendeursEmails = [...new Set(articlesEnrichis.map(x => (x.vendeur_email || "").trim().toLowerCase()).filter(Boolean))];
       const boutiquesNoms = [...new Set(articlesEnrichis.map(x => (x.boutique || "").trim()).filter(Boolean))];
       const apporteurUid = articlesEnrichis.map(x => x.apporteur_uid).find(Boolean) || appState.refApporteur || "";
       const premierArticleId = articlesEnrichis[0]?.id || appState.refArticle || "";
@@ -2771,6 +2776,7 @@
         client_tel: clientTel,
         articles: articlesEnrichis,
         vendeur_uid: vendeursUids[0] || "",
+        vendeur_email: vendeursEmails[0] || "",
         vendeurs_uids: vendeursUids,
         boutiques: boutiquesNoms,
         boutiques_lower: boutiquesNoms.map(n => n.toLowerCase()),
@@ -2829,6 +2835,7 @@
             ...item,
             boutique: bNom,
             vendeur_uid: item.vendeur_uid || artRef?.auteur_uid || ownerFromMap?.uid || "",
+            vendeur_email: item.vendeur_email || ownerFromMap?.email || "",
             apporteur_uid: item.apporteur_uid || appState.refApporteur || ""
           };
         });
@@ -2845,12 +2852,12 @@
     }
 
     function notificationConcerneBoutiqueCourante(notif) {
-      if (!appState.user || !appState.profil) return false;
-      const myUid = appState.user.uid;
-      const myEmail = (appState.user.email || "").trim().toLowerCase();
-      const myNom = (appState.profil.nom || "").trim().toLowerCase();
-      if (notif.vendeur_uid && notif.vendeur_uid === myUid) return true;
-      if (notif.vendeur_email && myEmail && notif.vendeur_email.toLowerCase() === myEmail) return true;
+      if (!appState.user) return false;
+      const myUid = String(appState.user.uid || "").trim();
+      const myEmail = String(appState.user.email || appState.profil?.email || "").trim().toLowerCase();
+      const myNom = String(appState.profil?.nom || "").trim().toLowerCase();
+      if (myUid && notif.vendeur_uid && String(notif.vendeur_uid).trim() === myUid) return true;
+      if (myEmail && notif.vendeur_email && String(notif.vendeur_email).trim().toLowerCase() === myEmail) return true;
       if (myNom && (notif.boutique_nom || "").trim().toLowerCase() === myNom) return true;
       return false;
     }
@@ -2986,33 +2993,6 @@
       }
     }
 
-    function commandeConcerneVendeurCourant(cmd) {
-      if (!appState.user || !appState.profil) return false;
-      const myUid = appState.user.uid;
-      const myEmail = (appState.user.email || "").trim().toLowerCase();
-      const myNom = (appState.profil.nom || "").trim().toLowerCase();
-
-      if (cmd.livreur_uid === myUid) return true;
-      if (Array.isArray(cmd.vendeurs_uids) && cmd.vendeurs_uids.includes(myUid)) return true;
-      if (cmd.vendeur_uid && cmd.vendeur_uid === myUid) return true;
-
-      if (Array.isArray(cmd.articles) && cmd.articles.some(a => {
-        const bItem = (a.boutique || "").trim().toLowerCase();
-        const ownerItem = a.vendeur_uid ? appState.utilisateursMap[a.vendeur_uid] : null;
-        const ownerEmail = (ownerItem?.email || "").trim().toLowerCase();
-        return (
-          (a.vendeur_uid && a.vendeur_uid === myUid) ||
-          (myEmail && ownerEmail && ownerEmail === myEmail) ||
-          (myNom && bItem && bItem === myNom)
-        );
-      })) return true;
-
-      if (myNom && Array.isArray(cmd.boutiques) && cmd.boutiques.some(b => String(b || "").trim().toLowerCase() === myNom)) return true;
-      if (myNom && Array.isArray(cmd.boutiques_lower) && cmd.boutiques_lower.includes(myNom)) return true;
-
-      return false;
-    }
-
     function calculerMontantVendeurDansCommande(cmd) {
       if (!appState.profil) return Number(cmd.montant_total || 0);
       const myUid = appState.user?.uid || "";
@@ -3066,8 +3046,39 @@
       `;
     }
 
+    function commandeConcerneVendeurCourant(cmd) {
+      if (!appState.user) return false;
+      const myUid = String(appState.user.uid || "").trim();
+      const myEmail = String(appState.user.email || appState.profil?.email || "").trim().toLowerCase();
+      const myNom = String(appState.profil?.nom || "").trim().toLowerCase();
+
+      if (myUid && cmd.livreur_uid === myUid) return true;
+      if (myUid && Array.isArray(cmd.vendeurs_uids) && cmd.vendeurs_uids.includes(myUid)) return true;
+      if (myUid && cmd.vendeur_uid && String(cmd.vendeur_uid).trim() === myUid) return true;
+      if (myEmail && cmd.vendeur_email && String(cmd.vendeur_email).trim().toLowerCase() === myEmail) return true;
+
+      if (Array.isArray(cmd.articles) && cmd.articles.some(a => {
+        const bItem = String(a.boutique || "").trim().toLowerCase();
+        const vUid = String(a.vendeur_uid || a.auteur_uid || "").trim();
+        const vEmail = String(a.vendeur_email || "").trim().toLowerCase();
+        return (
+          (myUid && vUid && vUid === myUid) ||
+          (myEmail && vEmail && vEmail === myEmail) ||
+          (myNom && bItem && bItem === myNom)
+        );
+      })) return true;
+
+      if (myNom && Array.isArray(cmd.boutiques) && cmd.boutiques.some(b => String(b || "").trim().toLowerCase() === myNom)) return true;
+      if (myNom && Array.isArray(cmd.boutiques_lower) && cmd.boutiques_lower.includes(myNom)) return true;
+
+      return false;
+    }
+
     async function chargerCommandesVendeur() {
-      if (!db || !appState.user || estProfilAcheteur() || estProfilCreateur() || estProfilApporteur()) return;
+      if (!db || !appState.user) return;
+      const role = getProfilCourant();
+      if (role === "acheteur" || role === "createur" || role === "apporteur") return;
+
       try {
         const snap = await db.collection("commandes").get();
         const toutes = [];
@@ -3083,10 +3094,13 @@
         const enAttente = mesCommandes.filter(c => !c.statut || c.statut === "en_attente").length;
         const livrees = mesCommandes.filter(c => c.statut === "livree").length;
 
-        $("stat-encaisse").textContent = formatFCFA(totalEncaisse);
-        $("stat-attente").textContent = String(enAttente);
-        $("stat-commandes").textContent = String(mesCommandes.length);
-        $("stat-livraisons").textContent = String(livrees);
+        if ($("stat-encaisse")) $("stat-encaisse").textContent = formatFCFA(totalEncaisse);
+        if ($("stat-attente")) $("stat-attente").textContent = String(enAttente);
+        if ($("stat-commandes")) $("stat-commandes").textContent = String(mesCommandes.length);
+        if ($("stat-livraisons")) $("stat-livraisons").textContent = String(livrees);
+
+        const boxVendeur = $("liste-commandes-membre");
+        if (!boxVendeur) return;
 
         const livreursActifs = getLivreursDisponiblesActifs();
         const optionsLivreursHtml = livreursActifs.length
@@ -3095,59 +3109,42 @@
             ).join("")
           : `<option value="">Aucun livreur avec abonnement actif</option>`;
 
-        const boxVendeur = $("liste-commandes-membre");
-        if (boxVendeur) {
-          boxVendeur.innerHTML = mesCommandes.length
-            ? mesCommandes.map(c => {
-                const montantV = calculerMontantVendeurDansCommande(c);
-                const resume = (c.articles || []).map(x => `${escapeHtml(x.titre)} ×${x.qty}`).join(", ");
-                const statutActuel = c.statut || "en_attente";
-                const commMontant = Number(c.commission_montant || 0);
-                const aApporteur = Boolean(c.apporteur_uid);
-
-                return `
-                  <div class="list-item">
-                    <div class="list-item-header">
-                      <strong>${formatFCFA(montantV)}</strong>
-                      <span class="badge ${statutActuel === "paye" || statutActuel === "livree" ? "badge-paye" : "badge-nouvelle"}">${escapeHtml(statutActuel)}</span>
-                    </div>
-                    <div style="font-size:.8rem;color:#111827;font-weight:600;margin-bottom:2px;">${resume || "Commande Vandooz"}</div>
-                    <div style="font-size:.75rem;color:var(--muted);">
-                      Client : ${escapeHtml(c.client_nom || c.client_email || "Acheteur")} ${c.client_tel ? `• ${escapeHtml(c.client_tel)}` : ""}
-                    </div>
-                    ${aApporteur && commMontant > 0 ? `
-                      <div style="font-size:.75rem;margin-top:4px;color:var(--primary-dark);">
-                        🤝 Apporteur : <code>${escapeHtml(c.apporteur_uid)}</code> • Commission 0,50% : <strong>${formatFCFA(commMontant)}</strong>
-                        ${c.commission_validee
-                          ? `<span class="badge badge-paye">Commission validée</span>`
-                          : `<button type="button" class="btn btn-outline btn-sm" style="margin-left:6px;padding:3px 8px;font-size:.7rem;" onclick="validerCommissionApporteur('${escapeHtml(c.id)}',${commMontant})">Valider commission 0,50%</button>`
-                        }
-                      </div>
-                    ` : ""}
-
-                    <div class="btn-row" style="align-items:center;">
-                      <select id="select-livreur-${escapeHtml(c.id)}" style="max-width:250px;padding:7px 10px;font-size:.78rem;">
-                        ${optionsLivreursHtml}
-                      </select>
-                      <button type="button" class="btn btn-outline btn-sm" onclick="assignerLivreurCommande('${escapeHtml(c.id)}')">🛵 Assigner livreur</button>
-                      ${statutActuel === "en_attente"
-                        ? `<button type="button" class="btn btn-success btn-sm" onclick="mettreAJourStatutCommande('${escapeHtml(c.id)}','paye')">✓ Confirmer paiement</button>`
-                        : ""
-                      }
-                      ${statutActuel !== "livree"
-                        ? `<button type="button" class="btn btn-outline btn-sm" onclick="mettreAJourStatutCommande('${escapeHtml(c.id)}','livree')">📦 Marquer livrée</button>`
-                        : ""
-                      }
-                    </div>
-
-                    ${renderBlocGPSHtml(c)}
+        boxVendeur.innerHTML = mesCommandes.length
+          ? mesCommandes.map(c => {
+              const montantV = calculerMontantVendeurDansCommande(c);
+              const resume = (c.articles || []).map(x => `${escapeHtml(x.titre)} ×${x.qty}`).join(", ");
+              const statutActuel = c.statut || "en_attente";
+              return `
+                <div class="list-item">
+                  <div class="list-item-header">
+                    <strong>${formatFCFA(montantV)}</strong>
+                    <span class="badge ${statutActuel === "paye" || statutActuel === "livree" ? "badge-paye" : "badge-nouvelle"}">${escapeHtml(statutActuel)}</span>
                   </div>
-                `;
-              }).join("")
-            : `<p style="color:var(--muted);font-size:.84rem;">Aucune commande enregistrée pour le moment.</p>`;
-        }
+                  <div style="font-size:.8rem;color:#111827;font-weight:600;margin-bottom:2px;">${resume || "Commande Vandooz"}</div>
+                  <div style="font-size:.75rem;color:var(--muted);">
+                    Client : ${escapeHtml(c.client_nom || c.client_email || "Acheteur")} ${c.client_tel ? `• ${escapeHtml(c.client_tel)}` : ""}
+                  </div>
+                  <div class="btn-row" style="align-items:center;">
+                    <select id="select-livreur-${escapeHtml(c.id)}" style="max-width:250px;padding:7px 10px;font-size:.78rem;">
+                      ${optionsLivreursHtml}
+                    </select>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="assignerLivreurCommande('${escapeHtml(c.id)}')">🛵 Assigner livreur</button>
+                    ${statutActuel === "en_attente"
+                      ? `<button type="button" class="btn btn-success btn-sm" onclick="mettreAJourStatutCommande('${escapeHtml(c.id)}','paye')">✓ Confirmer paiement</button>`
+                      : ""
+                    }
+                    ${statutActuel !== "livree"
+                      ? `<button type="button" class="btn btn-outline btn-sm" onclick="mettreAJourStatutCommande('${escapeHtml(c.id)}','livree')">📦 Marquer livrée</button>`
+                      : ""
+                    }
+                  </div>
+                  ${renderBlocGPSHtml(c)}
+                </div>
+              `;
+            }).join("")
+          : `<p style="color:var(--muted);font-size:.84rem;">Aucune commande enregistrée pour le moment.</p>`;
       } catch (err) {
-        console.warn("Lecture commandes vendeur ignorée :", err.message);
+        console.warn("Erreur lecture commandes vendeur :", err.message);
       }
     }
 
@@ -3921,4 +3918,4 @@
     });
   </script>
 </body>
-      </html>
+</html>
