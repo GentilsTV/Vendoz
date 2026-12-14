@@ -57,7 +57,7 @@
     .brand-row{display:flex;align-items:center;gap:5px;margin-bottom:1px;flex-wrap:wrap}
     .brand-badge{background:var(--grad);color:#fff;font-weight:800;font-size:.6rem;letter-spacing:.12em;padding:2px 7px;border-radius:999px;box-shadow:0 2px 8px rgba(91,76,240,.35)}
     .verified-pill,.pending-pill,.expired-pill{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-size:.66rem;padding:3px 8px;border-radius:999px;white-space:nowrap}
-    .verified-pill{background:linear-gradient(135deg,#e0ecff,#eef4ff);border:1px solid #c7dbff;color:var(--verified-text)}
+    .verified-pill{background:linear-gradient(135deg,#e0ecff,#eef4ff);border:1px solid #93c5fd;color:var(--verified-text)}
     .pending-pill{background:#fef3c7;color:#92400e}
     .expired-pill{background:#fee2e2;color:#b91c1c}
     .topbar h1{font-size:.96rem;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -144,7 +144,8 @@
     .product-seller-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
     .product-seller-avatar{width:46px;height:46px;border-radius:999px;background:var(--primary-soft);color:var(--primary-dark);font-weight:800;font-size:.88rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;border:1px solid var(--border)}
     .product-seller-avatar img{width:100%;height:100%;object-fit:cover;display:block}
-    .product-modal-bottom-actions{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+    .product-modal-bottom-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    @media(max-width:460px){.product-modal-bottom-actions{grid-template-columns:1fr}}
 
     .card,.site-footer{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:15px;margin-bottom:12px;box-shadow:var(--shadow)}
     .card.highlight-auth{border-color:var(--primary);box-shadow:0 0 0 3px rgba(91,76,240,.14),var(--shadow)}
@@ -165,41 +166,12 @@
     .stat-box .value{font-size:1.3rem;font-weight:800;margin-top:3px;letter-spacing:-.02em}
     .stat-box:nth-child(1) .value{color:var(--success)}
 
-    .buyer-banner{
-      border:1px solid #c7d2fe;
-      background:linear-gradient(135deg,#f5f3ff 0%,#eff6ff 100%);
-      border-radius:16px;
-      padding:14px;
-      margin-bottom:12px;
-    }
-    .creator-banner{
-      border:1px solid #ddd6fe;
-      background:linear-gradient(135deg,#faf5ff 0%,#eef2ff 100%);
-      border-radius:18px;
-      padding:16px;
-      margin-bottom:12px;
-    }
-    .creator-actions-grid{
-      display:grid;
-      grid-template-columns:repeat(2,1fr);
-      gap:8px;
-      margin-top:10px;
-    }
+    .buyer-banner{border:1px solid #c7d2fe;background:linear-gradient(135deg,#f5f3ff 0%,#eff6ff 100%);border-radius:16px;padding:14px;margin-bottom:12px}
+    .creator-banner{border:1px solid #ddd6fe;background:linear-gradient(135deg,#faf5ff 0%,#eef2ff 100%);border-radius:18px;padding:16px;margin-bottom:12px}
+    .creator-actions-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
     @media(min-width:640px){.creator-actions-grid{grid-template-columns:repeat(4,1fr)}}
-    .buyer-upgrade-box{
-      border:1px dashed #c7d2fe;
-      background:#fafbff;
-      border-radius:14px;
-      padding:12px;
-      margin-top:12px;
-    }
-    .ads-box{
-      border:1px solid #fed7aa;
-      background:linear-gradient(135deg,#fff7ed 0%,#faf5ff 100%);
-      border-radius:16px;
-      padding:14px;
-      margin-bottom:12px;
-    }
+    .buyer-upgrade-box{border:1px dashed #c7d2fe;background:#fafbff;border-radius:14px;padding:12px;margin-top:12px}
+    .ads-box{border:1px solid #fed7aa;background:linear-gradient(135deg,#fff7ed 0%,#faf5ff 100%);border-radius:16px;padding:14px;margin-bottom:12px}
 
     .form-group{margin-bottom:12px}
     .form-grid-2{display:grid;grid-template-columns:1fr;gap:8px}
@@ -210,26 +182,15 @@
     input:focus,textarea:focus,select:focus,.search-input:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(91,76,240,.12)}
 
     .phone-combo{display:grid;grid-template-columns:126px 1fr;gap:8px;align-items:stretch}
-    .phone-dial-trigger{
-      padding:10px 10px;border:1px solid var(--border);border-radius:12px;background:#fff;
-      color:var(--text);font-size:.84rem;font-weight:700;font-family:inherit;cursor:pointer;
-      display:flex;align-items:center;justify-content:space-between;gap:4px;white-space:nowrap;
-    }
+    .phone-dial-trigger{padding:10px 10px;border:1px solid var(--border);border-radius:12px;background:#fff;color:var(--text);font-size:.84rem;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:4px;white-space:nowrap}
     .phone-dial-trigger:hover,.phone-dial-trigger:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(91,76,240,.12);outline:none}
 
-    .pro-select-trigger{
-      width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:#fafbff;
-      color:var(--text);font-size:.88rem;font-weight:600;font-family:inherit;cursor:pointer;
-      display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;transition:all .18s;
-    }
+    .pro-select-trigger{width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:#fafbff;color:var(--text);font-size:.88rem;font-weight:600;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;transition:all .18s}
     .pro-select-trigger:hover,.pro-select-trigger:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(91,76,240,.12);outline:none}
     .pro-select-trigger .sel-left{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .pro-select-trigger .sel-chevron{width:24px;height:24px;border-radius:8px;background:var(--primary-soft);color:var(--primary-dark);display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0}
 
-    .upload-dropzone{
-      border:1.5px dashed #c7d2fe;border-radius:14px;background:#f8faff;padding:12px;
-      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer;transition:all .18s;
-    }
+    .upload-dropzone{border:1.5px dashed #c7d2fe;border-radius:14px;background:#f8faff;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer;transition:all .18s}
     .upload-dropzone:hover{border-color:var(--primary);background:var(--primary-soft)}
     .upload-preview-box{position:relative;width:100%;max-width:220px;aspect-ratio:1/1;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#fff;margin:0 auto}
     .upload-preview-box img{width:100%;height:100%;object-fit:cover;display:block}
@@ -267,17 +228,11 @@
 
     .sheet-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);z-index:75;display:flex;align-items:flex-end;justify-content:center}
     @media(min-width:600px){.sheet-backdrop{align-items:center;padding:16px}}
-    .sheet-box{
-      width:100%;max-width:480px;max-height:82vh;background:#fff;border-radius:24px 24px 0 0;padding:16px;
-      display:flex;flex-direction:column;gap:10px;box-shadow:0 -10px 40px rgba(15,23,42,.28);animation:vzSlideUp .22s ease both;
-    }
+    .sheet-box{width:100%;max-width:480px;max-height:82vh;background:#fff;border-radius:24px 24px 0 0;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 -10px 40px rgba(15,23,42,.28);animation:vzSlideUp .22s ease both}
     @media(min-width:600px){.sheet-box{border-radius:22px}}
     .sheet-handle{width:40px;height:4px;border-radius:999px;background:#cbd5e1;margin:0 auto 2px}
     .sheet-options-list{overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:2px}
-    .sheet-option-item{
-      width:100%;padding:12px 13px;border-radius:14px;border:1px solid var(--border);background:#fff;color:var(--text);
-      display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;cursor:pointer;font-family:inherit;transition:all .15s;
-    }
+    .sheet-option-item{width:100%;padding:12px 13px;border-radius:14px;border:1px solid var(--border);background:#fff;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;cursor:pointer;font-family:inherit;transition:all .15s}
     .sheet-option-item:hover{border-color:var(--primary);background:#f8f9ff}
     .sheet-option-item.selected{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-dark)}
     .sheet-opt-main{display:flex;align-items:center;gap:10px;min-width:0}
@@ -330,7 +285,7 @@
       </div>
     </div>
     <div class="topbar-actions">
-      <button type="button" class="icon-btn" id="btn-notif-cloche" title="Alertes & Messages" onclick="ouvrirModale('modal-notifications')">🔔<span class="notif-badge hidden" id="badge-notif-count">0</span></button>
+      <button type="button" class="icon-btn" id="btn-notif-cloche" title="Alertes & Messages" onclick="ouvrirModaleNotifications()">🔔<span class="notif-badge hidden" id="badge-notif-count">0</span></button>
       <button type="button" class="icon-btn" id="btn-panier-top" title="Mon panier" onclick="ouvrirModalePanier()">🛒<span class="notif-badge hidden" id="badge-panier-count">0</span></button>
       <button type="button" class="icon-btn" id="btn-refresh" title="Actualiser" onclick="actualiserDonnees()">↻</button>
       <button type="button" class="icon-btn icon-btn-danger hidden" id="btn-deconnexion" title="Déconnexion" onclick="deconnexionFirebase()">⎋</button>
@@ -492,10 +447,11 @@
   <div id="modal-notifications" class="modal-backdrop hidden" onclick="if(event.target===this) fermerModale('modal-notifications')">
     <div class="modal-box">
       <div class="list-item-header" style="margin-bottom:10px;">
-        <h3>🔔 Notifications &amp; Support Admin</h3>
+        <h3>🔔 Notifications &amp; Commandes Boutique</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="fermerModale('modal-notifications')">×</button>
       </div>
-      <p style="color:var(--muted);font-size:.84rem;margin-bottom:10px;">Après un paiement Wave, si votre compte ou abonnement n'est pas mis à jour dans un délai d'<strong>1 heure</strong>, contactez l'administration sur WhatsApp.</p>
+      <div id="liste-notifications-boutique" style="margin-bottom:12px;"></div>
+      <p style="color:var(--muted);font-size:.82rem;margin-bottom:10px;">Après un paiement Wave, si votre compte ou abonnement n'est pas mis à jour dans un délai d'<strong>1 heure</strong>, contactez l'administration sur WhatsApp.</p>
       <a class="btn-whatsapp-solid" href="https://wa.me/2250768485172?text=Bonjour%20Administration%20Vandooz%2C%20j%27ai%20effectu%C3%A9%20un%20paiement%20et%20je%20souhaite%20une%20validation." target="_blank" rel="noopener">💬 Contacter l'Administration</a>
     </div>
   </div>
@@ -695,7 +651,7 @@
         <div id="bloc-dashboard-vendeur">
           <div class="card">
             <div class="section-header-row">
-              <h3>Tableau de bord — <span id="dash-nom-profil">Mon espace</span></h3>
+              <h3 style="margin:0;">Tableau de bord — <span id="dash-nom-profil">Mon espace</span> <span id="dash-cert-badge" class="verified-pill hidden">✔ Certifiée</span></h3>
               <span class="badge badge-paye" id="dash-badge-role">Vendeur</span>
             </div>
             <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px;" id="dash-email-tel"></p>
@@ -708,7 +664,11 @@
           </div>
 
           <div class="card" id="bloc-commandes-vendeur-card">
-            <h3>Dernières commandes, Livraisons &amp; GPS</h3>
+            <div class="section-header-row">
+              <h3 style="margin:0;">Dernières commandes, Livraisons &amp; GPS</h3>
+              <span class="badge badge-nouvelle hidden" id="badge-nouvelles-commandes-dash">0 nouvelle</span>
+            </div>
+            <div id="alerte-commandes-boutique" class="info-banner hidden"></div>
             <div id="liste-commandes-membre"><p style="color:var(--muted);font-size:.84rem;">Aucune commande enregistrée pour le moment.</p></div>
           </div>
 
@@ -993,9 +953,9 @@
   <script>
     const WAVE_BASE_LINK = "https://pay.wave.com/m/M_ci_KIWffeqwJqFG/c/ci/";
     const ADMIN_WHATSAPP_NUMBER = "2250768485172";
-    const COMMISSION_APPORTEUR_TAUX = 0.005; // 0,50 %
-    const MAX_VENTE_PAR_PROFIL_PRODUIT = 1; // 1 vente par profil sur un produit
-    const MAX_VENTES_DIFFERENTES_PRODUIT = 5; // 5 ventes différentes max sur un produit
+    const COMMISSION_APPORTEUR_TAUX = 0.005;
+    const MAX_VENTE_PAR_PROFIL_PRODUIT = 1;
+    const MAX_VENTES_DIFFERENTES_PRODUIT = 5;
     const QUOTA_ARTICLES_SANS_ABO = 5;
     const TARIF_ADS_MIN_JOUR = 500;
 
@@ -1111,6 +1071,7 @@
       utilisateursMap: {},
       commissions: [],
       campagnesAds: [],
+      notificationsBoutique: [],
       boutiquesMeta: JSON.parse(localStorage.getItem("vandooz_boutiques_meta") || "{}"),
       votesBoutiques: JSON.parse(localStorage.getItem("vandooz_votes_boutiques") || "{}"),
       boutiqueActiveNom: null,
@@ -1163,7 +1124,8 @@
     }
 
     function aBadgeCertifie(u) {
-      return Boolean(u && (u.certifie === true || u.badge_certifie === true));
+      if (!u) return false;
+      return Boolean(u.verifie === true || u.certifie === true || u.badge_certifie === true || aAbonnementActif(u));
     }
 
     function estProfilVisibleEtContactable(u) {
@@ -2026,7 +1988,7 @@
             uid: u.uid || "",
             lieu: u.lieu || "Abidjan",
             telephone: u.telephone || "",
-            verifie: Boolean(u.verifie || aBadgeCertifie(u)),
+            verifie: aBadgeCertifie(u),
             abonnementActif: aboActif,
             logo: u.logo || "",
             articles: []
@@ -2043,13 +2005,14 @@
         if (uniquementAbonnes && !aboActif) return;
 
         const logoResolve = ownerInfo?.logo || a.logo_boutique || "";
+        const estCert = Boolean(a.verifie || aBadgeCertifie(ownerInfo));
         if (!map.has(key)) {
           map.set(key, {
             nom,
             uid: a.auteur_uid || ownerInfo?.uid || "",
             lieu: a.lieu || ownerInfo?.lieu || "Abidjan",
             telephone: a.telephone || ownerInfo?.telephone || "",
-            verifie: Boolean(a.verifie || ownerInfo?.verifie || aBadgeCertifie(ownerInfo)),
+            verifie: estCert,
             abonnementActif: aboActif,
             logo: logoResolve,
             articles: [a]
@@ -2058,7 +2021,7 @@
           const entry = map.get(key);
           entry.articles.push(a);
           if (a.lieu && entry.lieu === "Abidjan") entry.lieu = a.lieu;
-          if (a.verifie || aBadgeCertifie(ownerInfo)) entry.verifie = true;
+          if (estCert) entry.verifie = true;
           if (a.telephone && !entry.telephone) entry.telephone = a.telephone;
           if (logoResolve && !entry.logo) entry.logo = logoResolve;
         }
@@ -2185,6 +2148,7 @@
       const votes = getVotesBoutique(boutique.nom);
       const initiales = getInitials(boutique.nom);
       const articles = boutique.articles || [];
+      const estCert = Boolean(boutique.verifie || aBadgeCertifie(owner));
 
       $("section-accueil-public").classList.add("hidden");
       $("espace-membre-connecte").classList.add("hidden");
@@ -2217,7 +2181,7 @@
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
             <span class="shop-logo-mini" style="width:32px;height:32px;border-radius:9px;font-size:.72rem;">${renderAvatarHtml(boutique.logo, boutique.nom)}</span>
             <h2 style="margin:0;font-size:1.3rem;">${escapeHtml(boutique.nom)}</h2>
-            ${boutique.verifie ? `<span class="verified-pill">✔ Profil certifié</span>` : `<span class="badge badge-nouvelle">Boutique Vandooz</span>`}
+            ${estCert ? `<span class="verified-pill">✔ Boutique Certifiée</span>` : `<span class="badge badge-nouvelle">Boutique Vandooz</span>`}
           </div>
 
           <div style="font-size:.84rem;color:#475569;">📍 ${escapeHtml(boutique.lieu || "Abidjan")}</div>
@@ -2285,7 +2249,9 @@
       const { prixNormal, prixPromo, aPromo, remise } = calculerPrixActif(a);
       const imgSrc = a.image_url || a.photo || "";
       const boutiqueNom = a.boutique || "Boutique";
-      const ownerInfo = a.auteur_uid ? appState.utilisateursMap[a.auteur_uid] : null;
+      const ownerInfo = a.auteur_uid
+        ? appState.utilisateursMap[a.auteur_uid]
+        : Object.values(appState.utilisateursMap).find(u => (u.nom || "").trim().toLowerCase() === boutiqueNom.trim().toLowerCase());
       const estCertifie = Boolean(a.verifie || aBadgeCertifie(ownerInfo));
       const logoBoutique = getLogoBoutique(boutiqueNom, a.auteur_uid, a.logo_boutique);
       return `
@@ -2303,7 +2269,7 @@
             <div class="shop-seller-row">
               <span class="shop-logo-mini">${renderAvatarHtml(logoBoutique, boutiqueNom)}</span>
               <span class="shop-seller">${escapeHtml(boutiqueNom)}</span>
-              ${estCertifie ? `<span class="verified-pill">✔</span>` : ""}
+              ${estCertifie ? `<span class="verified-pill" title="Boutique certifiée">✔ Certifiée</span>` : ""}
             </div>
             <div class="shop-footer">
               <div class="shop-price-wrap">
@@ -2340,7 +2306,10 @@
       const { prixNormal, prixPromo, aPromo, prixEffectif } = calculerPrixActif(art);
       const imgSrc = art.image_url || art.photo || "";
       const boutiqueNom = art.boutique || "Boutique Vandooz";
-      const ownerInfo = art.auteur_uid ? appState.utilisateursMap[art.auteur_uid] : null;
+      const ownerInfo = art.auteur_uid
+        ? appState.utilisateursMap[art.auteur_uid]
+        : Object.values(appState.utilisateursMap).find(u => (u.nom || "").trim().toLowerCase() === boutiqueNom.trim().toLowerCase());
+      const estCertifie = Boolean(art.verifie || aBadgeCertifie(ownerInfo));
       const boutiqueTel = art.telephone || ownerInfo?.telephone || "";
       const boutiqueLieu = art.lieu || ownerInfo?.lieu || "Abidjan";
       const logoBoutique = getLogoBoutique(boutiqueNom, art.auteur_uid, art.logo_boutique);
@@ -2377,7 +2346,10 @@
             <div class="product-seller-avatar">${renderAvatarHtml(logoBoutique, boutiqueNom)}</div>
             <div style="min-width:0;flex:1;">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
-                <strong style="font-size:.94rem;">${escapeHtml(boutiqueNom)}</strong>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <strong style="font-size:.94rem;">${escapeHtml(boutiqueNom)}</strong>
+                  ${estCertifie ? `<span class="verified-pill">✔ Boutique Certifiée</span>` : ""}
+                </div>
                 <button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px;font-size:.72rem;" onclick="fermerModale('modal-detail-produit'); ouvrirPageBoutique('${escapeHtml(boutiqueNom)}')">Voir la boutique</button>
               </div>
               <div style="font-size:.78rem;color:#475569;margin-top:2px;">📍 ${escapeHtml(boutiqueLieu)}</div>
@@ -2393,6 +2365,9 @@
         </div>
 
         <div class="product-modal-bottom-actions">
+          <button type="button" class="btn btn-primary" onclick="commanderArticleDirectement('${escapeHtml(art.id)}')">
+            ⚡ Commander cet article
+          </button>
           <button type="button" class="btn btn-outline" onclick="ajouterPanier('${escapeHtml(art.id)}')">
             🛒 Ajouter
           </button>
@@ -2403,6 +2378,34 @@
       `;
 
       ouvrirModale("modal-detail-produit");
+    }
+
+    async function commanderArticleDirectement(articleId) {
+      const art = appState.articles.find(x => String(x.id) === String(articleId) || String(x._docId) === String(articleId));
+      if (!art) return;
+      const { prixEffectif } = calculerPrixActif(art);
+      const boutiqueNom = art.boutique || "Boutique";
+      const ownerFromMap = Object.values(appState.utilisateursMap).find(
+        u => (u.nom || "").trim().toLowerCase() === boutiqueNom.trim().toLowerCase()
+      );
+      const vendeurUid = art.auteur_uid || ownerFromMap?.uid || "";
+
+      const executerCommandeDirecte = async () => {
+        fermerModale("modal-detail-produit");
+        const articlesEnrichis = [{
+          id: art.id,
+          titre: art.titre,
+          prix: prixEffectif,
+          boutique: boutiqueNom,
+          vendeur_uid: vendeurUid,
+          apporteur_uid: appState.refApporteur || "",
+          qty: 1
+        }];
+        await soumettreCommandeVersFirestore(articlesEnrichis, prixEffectif);
+      };
+
+      if (!exigerCompteConnecte("commander cet article", executerCommandeDirecte)) return;
+      await executerCommandeDirecte();
     }
 
     function copierLienApporteurProduit(articleId, titre) {
@@ -2706,6 +2709,110 @@
       ouvrirModalePanier();
     }
 
+    async function envoyerNotificationsAuxBoutiques(commandeId, articlesEnrichis, clientNom, clientEmail, clientTel) {
+      if (!db) return;
+      const groupes = new Map();
+      articlesEnrichis.forEach(item => {
+        const bNom = (item.boutique || "Boutique").trim();
+        const owner = Object.values(appState.utilisateursMap).find(
+          u => (u.nom || "").trim().toLowerCase() === bNom.toLowerCase()
+        );
+        const vUid = item.vendeur_uid || owner?.uid || "";
+        const vEmail = (owner?.email || "").toLowerCase();
+        const cle = `${bNom.toLowerCase()}__${vUid}`;
+        if (!groupes.has(cle)) {
+          groupes.set(cle, {
+            boutique_nom: bNom,
+            vendeur_uid: vUid,
+            vendeur_email: vEmail,
+            articles: [],
+            sous_total: 0
+          });
+        }
+        const g = groupes.get(cle);
+        g.articles.push(`${item.titre} ×${item.qty}`);
+        g.sous_total += Number(item.prix || 0) * Number(item.qty || 1);
+      });
+
+      for (const g of groupes.values()) {
+        await db.collection("notifications_boutiques").add({
+          commande_id: commandeId,
+          boutique_nom: g.boutique_nom,
+          boutique_nom_lower: g.boutique_nom.toLowerCase(),
+          vendeur_uid: g.vendeur_uid,
+          vendeur_email: g.vendeur_email,
+          client_nom: clientNom,
+          client_email: clientEmail,
+          client_tel: clientTel,
+          articles_resume: g.articles.join(", "),
+          montant_total: g.sous_total,
+          lu: false,
+          created_at: new Date().toISOString()
+        });
+      }
+    }
+
+    async function soumettreCommandeVersFirestore(articlesEnrichis, total) {
+      const vendeursUids = [...new Set(articlesEnrichis.map(x => x.vendeur_uid).filter(Boolean))];
+      const boutiquesNoms = [...new Set(articlesEnrichis.map(x => (x.boutique || "").trim()).filter(Boolean))];
+      const apporteurUid = articlesEnrichis.map(x => x.apporteur_uid).find(Boolean) || appState.refApporteur || "";
+      const premierArticleId = articlesEnrichis[0]?.id || appState.refArticle || "";
+      const eligibleCommission = profilApporteurEligibleCommission(apporteurUid, premierArticleId);
+      const montantCommission = eligibleCommission ? Math.round(Number(total || 0) * COMMISSION_APPORTEUR_TAUX) : 0;
+
+      const clientNom = appState.profil?.nom || appState.user.email;
+      const clientEmail = appState.user.email || "";
+      const clientTel = appState.profil?.telephone || "";
+
+      const commandeData = {
+        client_uid: appState.user.uid,
+        client_email: clientEmail,
+        client_nom: clientNom,
+        client_tel: clientTel,
+        articles: articlesEnrichis,
+        vendeur_uid: vendeursUids[0] || "",
+        vendeurs_uids: vendeursUids,
+        boutiques: boutiquesNoms,
+        boutiques_lower: boutiquesNoms.map(n => n.toLowerCase()),
+        apporteur_uid: apporteurUid,
+        article_id: premierArticleId,
+        commission_taux: COMMISSION_APPORTEUR_TAUX,
+        commission_montant: montantCommission,
+        commission_validee: false,
+        livreur_uid: "",
+        livreur_nom: "",
+        etape_livraison: "en_attente_preparation",
+        gps_position: null,
+        montant_total: total,
+        statut: "en_attente",
+        created_at: new Date().toISOString()
+      };
+
+      if (db && appState.user) {
+        const docRef = await db.collection("commandes").add(commandeData);
+        await envoyerNotificationsAuxBoutiques(docRef.id, articlesEnrichis, clientNom, clientEmail, clientTel);
+        if (eligibleCommission) {
+          await db.collection("commissions_apporteurs").add({
+            commande_id: docRef.id,
+            apporteur_uid: apporteurUid,
+            article_id: premierArticleId,
+            vendeur_uid: vendeursUids[0] || "",
+            client_uid: appState.user.uid,
+            montant_commande: total,
+            taux: COMMISSION_APPORTEUR_TAUX,
+            montant_commission: montantCommission,
+            statut: "en_attente_validation",
+            created_at: new Date().toISOString()
+          });
+        }
+      }
+
+      showToast("✅ Commande envoyée et notifiée à la boutique !");
+      chargerCommandesUtilisateur();
+      chargerCommandesVendeur();
+      chargerCommissionsApporteur();
+    }
+
     async function validerCommandePanier(total) {
       const executerCommande = async () => {
         if (!appState.panier.length) {
@@ -2726,65 +2833,85 @@
           };
         });
 
-        const vendeursUids = [...new Set(articlesEnrichis.map(x => x.vendeur_uid).filter(Boolean))];
-        const boutiquesNoms = [...new Set(articlesEnrichis.map(x => (x.boutique || "").trim()).filter(Boolean))];
-        const apporteurUid = articlesEnrichis.map(x => x.apporteur_uid).find(Boolean) || appState.refApporteur || "";
-        const premierArticleId = articlesEnrichis[0]?.id || appState.refArticle || "";
-        const eligibleCommission = profilApporteurEligibleCommission(apporteurUid, premierArticleId);
-        const montantCommission = eligibleCommission ? Math.round(Number(total || 0) * COMMISSION_APPORTEUR_TAUX) : 0;
-
-        const commandeData = {
-          client_uid: appState.user.uid,
-          client_email: appState.user.email,
-          client_nom: appState.profil?.nom || appState.user.email,
-          client_tel: appState.profil?.telephone || "",
-          articles: articlesEnrichis,
-          vendeur_uid: vendeursUids[0] || "",
-          vendeurs_uids: vendeursUids,
-          boutiques: boutiquesNoms,
-          apporteur_uid: apporteurUid,
-          article_id: premierArticleId,
-          commission_taux: COMMISSION_APPORTEUR_TAUX,
-          commission_montant: montantCommission,
-          commission_validee: false,
-          livreur_uid: "",
-          livreur_nom: "",
-          etape_livraison: "en_attente_preparation",
-          gps_position: null,
-          montant_total: total,
-          statut: "en_attente",
-          created_at: new Date().toISOString()
-        };
-
-        if (db && appState.user) {
-          const docRef = await db.collection("commandes").add(commandeData);
-          if (eligibleCommission) {
-            await db.collection("commissions_apporteurs").add({
-              commande_id: docRef.id,
-              apporteur_uid: apporteurUid,
-              article_id: premierArticleId,
-              vendeur_uid: vendeursUids[0] || "",
-              client_uid: appState.user.uid,
-              montant_commande: total,
-              taux: COMMISSION_APPORTEUR_TAUX,
-              montant_commission: montantCommission,
-              statut: "en_attente_validation",
-              created_at: new Date().toISOString()
-            });
-          }
-        }
+        await soumettreCommandeVersFirestore(articlesEnrichis, total);
         appState.panier = [];
         localStorage.setItem("vandooz_panier_fb", "[]");
         majBadgePanier();
         fermerModale("modal-panier");
-        showToast("✅ Commande transmise à la boutique !");
-        chargerCommandesUtilisateur();
-        chargerCommandesVendeur();
-        chargerCommissionsApporteur();
       };
 
       if (!exigerCompteConnecte("passer une commande", executerCommande)) return;
       await executerCommande();
+    }
+
+    function notificationConcerneBoutiqueCourante(notif) {
+      if (!appState.user || !appState.profil) return false;
+      const myUid = appState.user.uid;
+      const myEmail = (appState.user.email || "").trim().toLowerCase();
+      const myNom = (appState.profil.nom || "").trim().toLowerCase();
+      if (notif.vendeur_uid && notif.vendeur_uid === myUid) return true;
+      if (notif.vendeur_email && myEmail && notif.vendeur_email.toLowerCase() === myEmail) return true;
+      if (myNom && (notif.boutique_nom || "").trim().toLowerCase() === myNom) return true;
+      return false;
+    }
+
+    function rafraichirNotificationsBoutique() {
+      const badge = $("badge-notif-count");
+      const dashBadge = $("badge-nouvelles-commandes-dash");
+      const alerteBox = $("alerte-commandes-boutique");
+      const modalList = $("liste-notifications-boutique");
+
+      const mesNotifs = appState.notificationsBoutique
+        .filter(n => notificationConcerneBoutiqueCourante(n))
+        .sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
+
+      const nonLues = mesNotifs.filter(n => !n.lu);
+
+      if (badge) {
+        badge.textContent = String(nonLues.length);
+        badge.classList.toggle("hidden", nonLues.length <= 0);
+      }
+      if (dashBadge) {
+        dashBadge.textContent = `${nonLues.length} nouvelle${nonLues.length > 1 ? "s" : ""}`;
+        dashBadge.classList.toggle("hidden", nonLues.length <= 0);
+      }
+      if (alerteBox) {
+        if (nonLues.length > 0) {
+          const derniere = nonLues[0];
+          alerteBox.classList.remove("hidden");
+          alerteBox.innerHTML = `🔔 <strong>${nonLues.length} nouvelle(s) commande(s) reçue(s) !</strong> Dernière : <strong>${escapeHtml(derniere.client_nom || "Acheteur")}</strong> — ${escapeHtml(derniere.articles_resume || "")} (${formatFCFA(derniere.montant_total)}).`;
+        } else {
+          alerteBox.classList.add("hidden");
+          alerteBox.innerHTML = "";
+        }
+      }
+      if (modalList) {
+        modalList.innerHTML = mesNotifs.length
+          ? mesNotifs.map(n => `
+              <div class="list-item" style="margin-bottom:8px;padding:10px;">
+                <div class="list-item-header">
+                  <strong>🛍️ Commande de ${escapeHtml(n.client_nom || "Acheteur")}</strong>
+                  <span class="badge ${n.lu ? "badge-paye" : "badge-nouvelle"}">${n.lu ? "Lu" : "Nouveau"}</span>
+                </div>
+                <div style="font-size:.8rem;font-weight:600;">${escapeHtml(n.articles_resume || "Article")} • ${formatFCFA(n.montant_total)}</div>
+                <div style="font-size:.73rem;color:var(--muted);">${escapeHtml(n.client_email || "")} ${n.client_tel ? `• ${escapeHtml(n.client_tel)}` : ""}</div>
+              </div>
+            `).join("")
+          : `<p style="color:var(--muted);font-size:.82rem;">Aucune notification de commande récente.</p>`;
+      }
+    }
+
+    async function ouvrirModaleNotifications() {
+      ouvrirModale("modal-notifications");
+      if (!db || !appState.user) return;
+      const nonLues = appState.notificationsBoutique.filter(n => notificationConcerneBoutiqueCourante(n) && !n.lu);
+      for (const n of nonLues) {
+        try {
+          await db.collection("notifications_boutiques").doc(n.id).set({ lu: true }, { merge: true });
+        } catch (err) {
+          console.warn("Maj notification :", err.message);
+        }
+      }
     }
 
     function getLivreursDisponiblesActifs() {
@@ -2862,14 +2989,27 @@
     function commandeConcerneVendeurCourant(cmd) {
       if (!appState.user || !appState.profil) return false;
       const myUid = appState.user.uid;
+      const myEmail = (appState.user.email || "").trim().toLowerCase();
       const myNom = (appState.profil.nom || "").trim().toLowerCase();
+
       if (cmd.livreur_uid === myUid) return true;
       if (Array.isArray(cmd.vendeurs_uids) && cmd.vendeurs_uids.includes(myUid)) return true;
-      if (Array.isArray(cmd.articles) && cmd.articles.some(a =>
-        (a.vendeur_uid && a.vendeur_uid === myUid) ||
-        (myNom && (a.boutique || "").trim().toLowerCase() === myNom)
-      )) return true;
+      if (cmd.vendeur_uid && cmd.vendeur_uid === myUid) return true;
+
+      if (Array.isArray(cmd.articles) && cmd.articles.some(a => {
+        const bItem = (a.boutique || "").trim().toLowerCase();
+        const ownerItem = a.vendeur_uid ? appState.utilisateursMap[a.vendeur_uid] : null;
+        const ownerEmail = (ownerItem?.email || "").trim().toLowerCase();
+        return (
+          (a.vendeur_uid && a.vendeur_uid === myUid) ||
+          (myEmail && ownerEmail && ownerEmail === myEmail) ||
+          (myNom && bItem && bItem === myNom)
+        );
+      })) return true;
+
       if (myNom && Array.isArray(cmd.boutiques) && cmd.boutiques.some(b => String(b || "").trim().toLowerCase() === myNom)) return true;
+      if (myNom && Array.isArray(cmd.boutiques_lower) && cmd.boutiques_lower.includes(myNom)) return true;
+
       return false;
     }
 
@@ -3235,7 +3375,7 @@
         telephone: appState.profil?.telephone || "",
         logo_boutique: appState.logoProfilBase64 || appState.profil?.logo || "",
         auteur_uid: appState.user?.uid || "",
-        verifie: Boolean(appState.profil?.verifie || aBadgeCertifie(appState.profil)),
+        verifie: aBadgeCertifie(appState.profil),
         created_at: new Date().toISOString()
       };
 
@@ -3507,6 +3647,10 @@
       $("nav-membre-bottom")?.classList.toggle("buyer-nav", acheteur);
       $("bloc-lien-wave-profil")?.classList.toggle("hidden", acheteur || apporteur);
 
+      if ($("dash-cert-badge")) {
+        $("dash-cert-badge").classList.toggle("hidden", !(estConnecte && aBadgeCertifie(appState.profil)));
+      }
+
       if ($("nav-btn-catalogue")) {
         if (apporteur) $("nav-btn-catalogue").textContent = "Liens 0,5%";
         else if (createur) $("nav-btn-catalogue").textContent = "Boutiques";
@@ -3544,6 +3688,7 @@
       renderOffresAbonnement();
       mettreAJourSimulateurAds();
       renderBoutiquesCreateur();
+      rafraichirNotificationsBoutique();
     }
 
     function afficherVueConnectee(estConnecte) {
@@ -3576,6 +3721,7 @@
         renderOffresAbonnement();
         mettreAJourSimulateurAds();
         renderBoutiquesCreateur();
+        rafraichirNotificationsBoutique();
 
         appState.logoProfilBase64 = appState.profil.logo || "";
         if ($("profil-nom-boutique")) $("profil-nom-boutique").value = appState.profil.nom || "";
@@ -3622,6 +3768,7 @@
       btn.classList.add("spinning");
       renderBoutiques();
       renderArticlesAccueil();
+      rafraichirNotificationsBoutique();
       if (appState.boutiqueActiveNom) ouvrirPageBoutique(appState.boutiqueActiveNom);
       if (appState.user) {
         chargerCommandesUtilisateur();
@@ -3713,6 +3860,9 @@
             }
             rafraichirApercuLogoProfil();
             adapterInterfaceSelonRole(true);
+            if (!estProfilAcheteur() && !estProfilApporteur() && !estProfilCreateur()) {
+              chargerCommandesVendeur();
+            }
             if (estProfilApporteur()) {
               chargerCommissionsApporteur();
               renderMesArticles();
@@ -3750,6 +3900,18 @@
           }
         });
 
+        db.collection("notifications_boutiques").onSnapshot(snap => {
+          const list = [];
+          snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+          const avantNonLus = appState.notificationsBoutique.filter(n => notificationConcerneBoutiqueCourante(n) && !n.lu).length;
+          appState.notificationsBoutique = list;
+          const apresNonLus = list.filter(n => notificationConcerneBoutiqueCourante(n) && !n.lu).length;
+          rafraichirNotificationsBoutique();
+          if (appState.user && apresNonLus > avantNonLus) {
+            showToast("🔔 Nouvelle commande reçue sur votre boutique !");
+          }
+        });
+
         db.collection("commissions_apporteurs").onSnapshot(() => {
           if (appState.user && estProfilApporteur()) {
             chargerCommissionsApporteur();
@@ -3759,4 +3921,4 @@
     });
   </script>
 </body>
-</html>
+      </html>
