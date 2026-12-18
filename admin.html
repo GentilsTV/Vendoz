@@ -563,6 +563,21 @@
     </div>
   </div>
 
+  <div id="modal-admin-chat-direct" class="modal-backdrop hidden" onclick="if(event.target.id==='modal-admin-chat-direct')fermerModaleChatDirect()">
+    <div class="modal-box">
+      <div class="section-header">
+        <h3 id="admin-chat-direct-titre">Conversation Vandooz Chat</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleChatDirect()">×</button>
+      </div>
+      <div id="admin-chat-direct-box" class="chat-box"></div>
+      <div class="form-group">
+        <label>Votre réponse Vandooz Chat</label>
+        <textarea id="admin-chat-direct-input" placeholder="Répondre à l'utilisateur..."></textarea>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="envoyerReponseChatDirect()">Envoyer</button>
+    </div>
+  </div>
+
   <div id="modal-attribuer-livreur" class="modal-backdrop hidden" onclick="if(event.target.id==='modal-attribuer-livreur')fermerModaleAttribution()">
     <div class="modal-box">
       <div class="section-header">
@@ -646,7 +661,7 @@
       <div class="stat-box"><div class="label">Articles &amp; Produits</div><div class="value" id="kpi-messages">0</div></div>
     </div>
 
-    <!-- ONGLET 1 : VALIDATIONS, ABONNEMENTS & BADGES -->
+    <!-- ONGLET 1 -->
     <div id="tab-validations" class="tab-panel">
       <section class="card">
         <div class="section-header">
@@ -678,7 +693,7 @@
       </section>
     </div>
 
-    <!-- ONGLET 2 : COMMANDES & SUIVI GPS -->
+    <!-- ONGLET 2 -->
     <div id="tab-attributions" class="tab-panel hidden">
       <section class="card">
         <div class="section-header">
@@ -700,7 +715,7 @@
       </section>
     </div>
 
-    <!-- ONGLET 3 : FINANCES, PAIEMENTS WAVE, LIENS & COMMISSIONS -->
+    <!-- ONGLET 3 -->
     <div id="tab-finances" class="tab-panel hidden">
       <section class="card">
         <div class="section-header"><h2>💰 Paiements Wave, Abonnements &amp; Campagnes Ads (paiements)</h2></div>
@@ -718,7 +733,7 @@
       </section>
     </div>
 
-    <!-- ONGLET 4 : MESSAGES, CHATS & APPELS -->
+    <!-- ONGLET 4 -->
     <div id="tab-messages" class="tab-panel hidden">
       <section class="card">
         <div class="section-header">
@@ -735,7 +750,7 @@
       </section>
 
       <section class="card">
-        <div class="section-header"><h2>🗨️ Conversations Chats (chats)</h2></div>
+        <div class="section-header"><h2>🗨️ Conversations Vandooz Chat (chats)</h2></div>
         <div id="zone-chats-admin"></div>
       </section>
 
@@ -745,7 +760,7 @@
       </section>
     </div>
 
-    <!-- ONGLET 5 : ANNONCES, RÈGLEMENT & ÉQUIPE -->
+    <!-- ONGLET 5 -->
     <div id="tab-contenu" class="tab-panel hidden">
       <section class="card">
         <div class="section-header"><h2>📢 Publier une Annonce (annonces)</h2></div>
@@ -796,7 +811,7 @@
       </section>
     </div>
 
-    <!-- ONGLET 6 : ACCÈS DIRECT AUX COLLECTIONS FIRESTORE AUTORISÉES -->
+    <!-- ONGLET 6 -->
     <div id="tab-sheets" class="tab-panel hidden">
       <section class="card">
         <div class="section-header">
@@ -833,9 +848,7 @@
 
     let auth = null, db = null;
     try {
-      if (!firebase.apps.length) {
-        firebase.initializeApp(firebaseConfig);
-      }
+      if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
       auth = firebase.auth();
       db = firebase.firestore();
       window.db = db;
@@ -844,45 +857,16 @@
     }
 
     const FIRESTORE_COLLECTIONS = [
-      "utilisateurs",
-      "users",
-      "boutiques",
-      "articles",
-      "produits",
-      "commandes",
-      "paiements",
-      "commissions_apporteurs",
-      "createurs",
-      "livreurs",
-      "documents_livreurs",
-      "chats",
-      "calls",
-      "comptes",
-      "messages",
-      "annonces",
-      "reglement",
-      "personnel_vandooz"
+      "utilisateurs","users","boutiques","articles","produits","commandes",
+      "paiements","commissions_apporteurs","createurs","livreurs","documents_livreurs",
+      "chats","calls","comptes","messages","annonces","reglement","personnel_vandooz"
     ];
 
     const ID_COL_BY_SHEET = {
-      utilisateurs: "uid",
-      users: "uid",
-      boutiques: "id",
-      articles: "id",
-      produits: "id",
-      commandes: "id",
-      paiements: "id",
-      commissions_apporteurs: "commande_id",
-      createurs: "id",
-      livreurs: "id",
-      documents_livreurs: "uid",
-      chats: "id",
-      calls: "id",
-      comptes: "id",
-      messages: "id_message",
-      annonces: "id_annonce",
-      reglement: "id_article",
-      personnel_vandooz: "id_personnel"
+      utilisateurs: "uid", users: "uid", boutiques: "id", articles: "id", produits: "id",
+      commandes: "id", paiements: "id", commissions_apporteurs: "commande_id", createurs: "id",
+      livreurs: "id", documents_livreurs: "uid", chats: "id", calls: "id", comptes: "id",
+      messages: "id_message", annonces: "id_annonce", reglement: "id_article", personnel_vandooz: "id_personnel"
     };
 
     let adminState = {
@@ -895,15 +879,36 @@
       openGroups: new Set(),
       initializedGroups: false,
       activeThread: null,
+      activeChatId: null,
       activeCommandeAttr: null,
       editorContext: null,
       annonceImage: ""
     };
 
+    let unsubChatDirect = null;
     let kycSubUnsubs = [];
     let adminKycDocs = [];
     let vandoozMap = null, vandoozMarkersLayer = null;
     let deferredAdminPromptPWA = null;
+
+    function demanderPermissionNotifications() {
+      try {
+        if ("Notification" in window && Notification.permission === "default") {
+          Notification.requestPermission().catch(() => {});
+        }
+      } catch (_) {}
+    }
+
+    function notifierSystemeAdmin(titre, corps) {
+      try {
+        if ("setAppBadge" in navigator && adminState.unreadCount > 0) {
+          navigator.setAppBadge(adminState.unreadCount).catch(() => {});
+        }
+        if ("Notification" in window && Notification.permission === "granted") {
+          new Notification(titre, { body: corps, icon: "https://www.vandooz.online/icon-192.png" });
+        }
+      } catch (_) {}
+    }
 
     function estAdminDejaInstalle() {
       return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
@@ -917,13 +922,8 @@
     function rafraichirBoutonInstallAdminPWA() {
       const btn = document.getElementById("btn-installer-admin-app");
       if (!btn) return;
-      if (estAdminDejaInstalle()) {
-        btn.classList.add("hidden");
-        return;
-      }
-      if (deferredAdminPromptPWA || estAdminIOSafari()) {
-        btn.classList.remove("hidden");
-      }
+      if (estAdminDejaInstalle()) { btn.classList.add("hidden"); return; }
+      if (deferredAdminPromptPWA || estAdminIOSafari()) btn.classList.remove("hidden");
     }
 
     window.addEventListener("beforeinstallprompt", e => {
@@ -944,9 +944,7 @@
         const { outcome } = await deferredAdminPromptPWA.userChoice;
         deferredAdminPromptPWA = null;
         rafraichirBoutonInstallAdminPWA();
-        if (outcome === "accepted") {
-          showAdminToast("✅ Installation de Vandooz Admin lancée !");
-        }
+        if (outcome === "accepted") showAdminToast("✅ Installation de Vandooz Admin lancée !");
         return;
       }
       if (estAdminIOSafari()) {
@@ -957,17 +955,14 @@
     }
 
     const formatFCFA = n => `${Number(n || 0).toLocaleString("fr-FR")} FCFA`;
-
     function getSheetRows(logicalName) {
       const col = adminState.sheets[logicalName];
       return (col && Array.isArray(col.rows)) ? col.rows : [];
     }
-
     function estVrai(val) {
       const s = String(val ?? "").trim().toLowerCase();
       return s === "true" || s === "1" || s === "oui" || s === "valide" || s === "validé" || s === "actif" || s === "paye";
     }
-
     function aAbonnementActifAdmin(u) {
       if (!u) return false;
       if (u.abonnement_actif === true) {
@@ -976,7 +971,6 @@
       }
       return false;
     }
-
     function aBadgeCertifieAdmin(u) {
       return Boolean(u && (u.certifie === true || u.badge_certifie === true || u.verifie === true));
     }
@@ -991,9 +985,7 @@
             return Object.assign({ uid: user.uid, email: user.email, _col: "utilisateurs" }, d);
           }
         }
-      } catch (e) {
-        console.warn("Vérification utilisateurs :", e.message);
-      }
+      } catch (e) { console.warn("Vérification utilisateurs :", e.message); }
 
       try {
         const snapUser = await db.collection("users").doc(user.uid).get();
@@ -1003,9 +995,7 @@
             return Object.assign({ uid: user.uid, email: user.email, _col: "users" }, d);
           }
         }
-      } catch (e) {
-        console.warn("Vérification users :", e.message);
-      }
+      } catch (e) { console.warn("Vérification users :", e.message); }
       return null;
     }
 
@@ -1015,9 +1005,7 @@
       const btn = document.getElementById("btn-login-admin");
       if (!email || !password) return showAdminToast("Renseigne l'adresse e-mail et le mot de passe Admin.");
       if (!auth || !db) return showAdminToast("Erreur d'initialisation Firebase.");
-
-      btn.disabled = true;
-      btn.textContent = "Vérification...";
+      btn.disabled = true; btn.textContent = "Vérification...";
       try {
         const cred = await auth.signInWithEmailAndPassword(email, password);
         const adminObj = await verifierDroitsAdminFirestore(cred.user);
@@ -1027,12 +1015,8 @@
         }
         adminState.sessionAdmin = adminObj;
         activerSessionAdminUI(adminObj);
-      } catch (e) {
-        showAdminToast("⛔ " + e.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "🔐 Ouvrir le Tableau de Bord DG";
-      }
+      } catch (e) { showAdminToast("⛔ " + e.message); }
+      finally { btn.disabled = false; btn.textContent = "🔐 Ouvrir le Tableau de Bord DG"; }
     }
 
     function activerSessionAdminUI(compte) {
@@ -1041,6 +1025,7 @@
         `Vandooz Admin — ${compte.nom || compte.nom_activite || "Direction Générale"}`;
       document.getElementById("topbar-admin-sub").textContent =
         `Connecté : ${compte.email || ""} • Règles Firestore Admin actives`;
+      demanderPermissionNotifications();
       demarrerEcouteFirestoreTempsReel();
     }
 
@@ -1050,6 +1035,7 @@
       adminState.unsubscribers = [];
       kycSubUnsubs.forEach(u => typeof u === "function" && u());
       kycSubUnsubs = [];
+      if (unsubChatDirect) { unsubChatDirect(); unsubChatDirect = null; }
       adminKycDocs = [];
       adminState.sessionAdmin = null;
       adminState.sheets = {};
@@ -1066,7 +1052,6 @@
       if (!db) return;
       adminState.unsubscribers.forEach(u => typeof u === "function" && u());
       adminState.unsubscribers = [];
-
       FIRESTORE_COLLECTIONS.forEach(colName => {
         const unsub = db.collection(colName).onSnapshot(
           snapshot => {
@@ -1078,7 +1063,7 @@
               rows.push(Object.assign({ _docId: doc.id }, data));
             });
             adminState.sheets[colName] = { headers: Array.from(headerSet), rows };
-            rafraichirVuesDepuisEtat(colName === "messages");
+            rafraichirVuesDepuisEtat(colName === "messages" || colName === "chats");
           },
           err => console.warn(`Collection ${colName} :`, err.message)
         );
@@ -1093,7 +1078,6 @@
 
     function rafraichirVuesDepuisEtat(playAlertIfNew = true) {
       ecouterSousCollectionsKycAdmin();
-
       const rawMsgs = getSheetRows("messages");
       const uniqueMap = new Map();
       rawMsgs.forEach((m, idx) => {
@@ -1146,6 +1130,7 @@
       }
       if (hasNew && playAlertIfNew && Object.keys(adminState.seenIds).length > entrants.length) {
         sonnerClocheAdmin(false);
+        notifierSystemeAdmin("Vandooz Admin — Nouveau message", "Un message entrant vous attend dans le tableau de bord.");
       }
     }
 
@@ -1153,43 +1138,20 @@
       if (!db) return;
       kycSubUnsubs.forEach(u => typeof u === "function" && u());
       kycSubUnsubs = [];
-
       const users = getSheetRows("utilisateurs");
-      const cibles = users.filter(u =>
-        u.kyc_soumis === true ||
-        String(u.profil || "").toLowerCase() === "livreur"
-      );
-
+      const cibles = users.filter(u => u.kyc_soumis === true || String(u.profil || "").toLowerCase() === "livreur");
       const mapParUser = new Map();
-
       cibles.forEach(u => {
         const uid = u._docId || u.uid;
         if (!uid) return;
-
-        const unsub = db
-          .collection("utilisateurs")
-          .doc(uid)
-          .collection("kyc_documents")
-          .onSnapshot(snap => {
-            const docs = [];
-            snap.forEach(d => docs.push(Object.assign({ _docId: d.id }, d.data() || {})));
-
-            if (docs.length > 0 || u.kyc_soumis === true) {
-              mapParUser.set(uid, {
-                uid,
-                user: u,
-                docs
-              });
-            } else {
-              mapParUser.delete(uid);
-            }
-
-            adminKycDocs = Array.from(mapParUser.values());
-            renderDocsLivreursAdmin();
-          }, err => {
-            console.warn("KYC sous-collection", uid, ":", err.message);
-          });
-
+        const unsub = db.collection("utilisateurs").doc(uid).collection("kyc_documents").onSnapshot(snap => {
+          const docs = [];
+          snap.forEach(d => docs.push(Object.assign({ _docId: d.id }, d.data() || {})));
+          if (docs.length > 0 || u.kyc_soumis === true) mapParUser.set(uid, { uid, user: u, docs });
+          else mapParUser.delete(uid);
+          adminKycDocs = Array.from(mapParUser.values());
+          renderDocsLivreursAdmin();
+        }, err => console.warn("KYC sous-collection", uid, ":", err.message));
         kycSubUnsubs.push(unsub);
       });
     }
@@ -1203,9 +1165,7 @@
         const targetDocId = found ? found._docId : String(docIdOrIdValue);
         await db.collection(colName).doc(targetDocId).set(updates, { merge: true });
         showAdminToast(msgSucces);
-      } catch (e) {
-        showAdminToast("Erreur Firestore : " + e.message);
-      }
+      } catch (e) { showAdminToast("Erreur Firestore : " + e.message); }
     }
 
     async function supprimerEnregistrementSheet(colName, docIdOrIdValue) {
@@ -1218,9 +1178,7 @@
         const targetDocId = found ? found._docId : String(docIdOrIdValue);
         await db.collection(colName).doc(targetDocId).delete();
         showAdminToast("Document supprimé.");
-      } catch (e) {
-        showAdminToast("Erreur Firestore : " + e.message);
-      }
+      } catch (e) { showAdminToast("Erreur Firestore : " + e.message); }
     }
 
     function initCarteGPSAdmin() {
@@ -1228,9 +1186,7 @@
       if (!mapEl || typeof L === "undefined") return;
       if (!vandoozMap) {
         vandoozMap = L.map("vandooz-gps-map").setView([5.3167, -4.0167], 12);
-        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          maxZoom: 19, attribution: "&copy; OpenStreetMap"
-        }).addTo(vandoozMap);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" }).addTo(vandoozMap);
         vandoozMarkersLayer = L.layerGroup().addTo(vandoozMap);
       }
       setTimeout(() => vandoozMap.invalidateSize(), 200);
@@ -1239,10 +1195,8 @@
     function rafraichirCarteGPSAdmin() {
       initCarteGPSAdmin();
       if (!vandoozMap || !vandoozMarkersLayer) return;
-
       const commandes = getSheetRows("commandes");
       const cmdsAvecGps = commandes.filter(c => c.gps_position && Number.isFinite(Number(c.gps_position.lat)) && Number.isFinite(Number(c.gps_position.lng)));
-
       const selCmd = document.getElementById("gps-filtre-commande");
       if (selCmd) {
         const valCourante = selCmd.value;
@@ -1250,34 +1204,22 @@
           cmdsAvecGps.map(c => `<option value="${escapeHtml(c._docId)}">Commande ${escapeHtml(c._docId)} — ${escapeHtml(c.client_nom || c.client_email || "")}</option>`).join("");
         if (valCourante) selCmd.value = valCourante;
       }
-
       const filtreCmd = selCmd ? selCmd.value : "";
       const liste = cmdsAvecGps.filter(c => !filtreCmd || String(c._docId) === String(filtreCmd));
-
       vandoozMarkersLayer.clearLayers();
       const infoEl = document.getElementById("gps-status-info");
       if (!liste.length) {
         if (infoEl) infoEl.textContent = "Aucune position GPS active reçue sur les commandes pour le moment.";
         return;
       }
-
       const bounds = [];
       liste.forEach(c => {
-        const lat = Number(c.gps_position.lat);
-        const lng = Number(c.gps_position.lng);
+        const lat = Number(c.gps_position.lat), lng = Number(c.gps_position.lng);
         bounds.push([lat, lng]);
-        L.marker([lat, lng]).addTo(vandoozMarkersLayer).bindPopup(`
-          <strong>🛵 ${escapeHtml(c.livreur_nom || c.livreur_uid || "Livreur Vandooz")}</strong><br/>
-          Commande : ${escapeHtml(c._docId)}<br/>
-          Client : ${escapeHtml(c.client_nom || c.client_email || "-")}<br/>
-          Étape : ${escapeHtml(c.etape_livraison || c.statut || "en_cours")}<br/>
-          MAJ : ${escapeHtml(c.gps_position.updated_at || "")}
-        `);
+        L.marker([lat, lng]).addTo(vandoozMarkersLayer).bindPopup(`<strong>🛵 ${escapeHtml(c.livreur_nom || c.livreur_uid || "Livreur Vandooz")}</strong><br/>Commande : ${escapeHtml(c._docId)}<br/>Client : ${escapeHtml(c.client_nom || c.client_email || "-")}<br/>Étape : ${escapeHtml(c.etape_livraison || c.statut || "en_cours")}<br/>MAJ : ${escapeHtml(c.gps_position.updated_at || "")}`);
       });
-
       if (bounds.length === 1) vandoozMap.setView(bounds[0], 15);
       else vandoozMap.fitBounds(bounds, { padding: [30, 30] });
-
       if (infoEl) infoEl.textContent = `${liste.length} position(s) GPS affichée(s) en temps réel`;
     }
 
@@ -1285,31 +1227,20 @@
       const box = document.getElementById("zone-boutiques-admin");
       const q = (document.getElementById("filtre-boutiques")?.value || "").trim().toLowerCase();
       const filtreProfil = (document.getElementById("filtre-profil-users")?.value || "").trim().toLowerCase();
-
       const rows = getSheetRows("utilisateurs")
         .filter(u => !filtreProfil || String(u.profil || u.role || "").toLowerCase() === filtreProfil)
         .filter(u => !q || [u._docId, u.uid, u.nom, u.email, u.telephone, u.lieu, u.profil].join(" ").toLowerCase().includes(q));
-
-      if (!rows.length) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun utilisateur trouvé.</p>`;
-        return;
-      }
-
+      if (!rows.length) { box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun utilisateur trouvé.</p>`; return; }
       box.innerHTML = rows.map(u => {
         const profilStr = String(u.profil || u.role || "acheteur").toLowerCase();
-        const aboActif = aAbonnementActifAdmin(u);
-        const certifie = aBadgeCertifieAdmin(u);
+        const aboActif = aAbonnementActifAdmin(u), certifie = aBadgeCertifieAdmin(u);
         const bloque = String(u.mode_actif || "").toLowerCase() === "bloque";
         const dureeJours = profilStr === "apporteur" ? 90 : 30;
         const expireStr = u.abonnement_expire_at ? new Date(u.abonnement_expire_at).toLocaleDateString("fr-FR") : "";
-
         return `
           <div class="entity-card ${bloque ? "blocked" : ""}">
             <div class="entity-head">
-              <div>
-                <strong>${escapeHtml(u.nom || u.email || u._docId)}</strong>
-                <span style="font-size:.73rem;color:var(--muted);">(${escapeHtml(u._docId)})</span>
-              </div>
+              <div><strong>${escapeHtml(u.nom || u.email || u._docId)}</strong> <span style="font-size:.73rem;color:var(--muted);">(${escapeHtml(u._docId)})</span></div>
               <div style="display:flex;gap:5px;flex-wrap:wrap;">
                 <span class="badge badge-info">${escapeHtml(profilStr.toUpperCase())}</span>
                 <span class="badge ${aboActif ? "badge-ok" : "badge-warn"}">${aboActif ? `✓ Abonné${expireStr ? " (exp. " + expireStr + ")" : ""}` : "Sans abonnement"}</span>
@@ -1324,46 +1255,34 @@
             <div class="btn-row">
               ${!aboActif
                 ? `<button class="btn btn-success btn-sm" onclick="adminActiverAbonnement('${escapeHtml(u._docId)}', true, ${dureeJours})">✅ Activer Abo (${dureeJours}j)</button>`
-                : `<button class="btn btn-warning btn-sm" onclick="adminActiverAbonnement('${escapeHtml(u._docId)}', false, ${dureeJours})">⏸️ Désactiver Abo</button>`
-              }
+                : `<button class="btn btn-warning btn-sm" onclick="adminActiverAbonnement('${escapeHtml(u._docId)}', false, ${dureeJours})">⏸️ Désactiver Abo</button>`}
               ${!certifie
                 ? `<button class="btn btn-primary btn-sm" onclick="majEnregistrementSheet('utilisateurs','${escapeHtml(u._docId)}',{certifie:true,badge_certifie:true,verifie:true},'✔ Badge certifié activé')">✔ Certifier Profil</button>`
-                : `<button class="btn btn-outline btn-sm" onclick="majEnregistrementSheet('utilisateurs','${escapeHtml(u._docId)}',{certifie:false,badge_certifie:false,verifie:false},'Badge certifié retiré')">Retirer Badge</button>`
-              }
+                : `<button class="btn btn-outline btn-sm" onclick="majEnregistrementSheet('utilisateurs','${escapeHtml(u._docId)}',{certifie:false,badge_certifie:false,verifie:false},'Badge certifié retiré')">Retirer Badge</button>`}
               ${!bloque
                 ? `<button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('utilisateurs','${escapeHtml(u._docId)}',{mode_actif:'bloque',abonnement_actif:false},'Compte bloqué')">⛔ Bloquer</button>`
-                : `<button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('utilisateurs','${escapeHtml(u._docId)}',{mode_actif:'actif'},'Compte débloqué')">🔓 Débloquer</button>`
-              }
+                : `<button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('utilisateurs','${escapeHtml(u._docId)}',{mode_actif:'actif'},'Compte débloqué')">🔓 Débloquer</button>`}
               <button class="btn btn-outline btn-sm" onclick="ouvrirEditeurLigne('utilisateurs','${escapeHtml(u._docId)}')">✏️ Éditer</button>
               <button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('utilisateurs','${escapeHtml(u._docId)}')">🗑️</button>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join("");
     }
 
     async function adminActiverAbonnement(uid, actif, dureeJours = 30) {
       const expireAt = actif ? new Date(Date.now() + Number(dureeJours || 30) * 86400000).toISOString() : null;
-      await majEnregistrementSheet(
-        "utilisateurs",
-        uid,
-        { abonnement_actif: actif, abonnement_expire_at: expireAt },
-        actif ? `✅ Abonnement activé pour ${dureeJours} jours !` : "Abonnement désactivé."
-      );
+      await majEnregistrementSheet("utilisateurs", uid, { abonnement_actif: actif, abonnement_expire_at: expireAt },
+        actif ? `✅ Abonnement activé pour ${dureeJours} jours !` : "Abonnement désactivé.");
     }
 
     function extraireImagesKyc(obj, prefix = "") {
       const images = [];
       if (!obj || typeof obj !== "object") return images;
-
       Object.entries(obj).forEach(([k, v]) => {
         if (k === "_docId") return;
         const label = prefix ? `${prefix}.${k}` : k;
-        if (typeof v === "string" && (v.startsWith("data:image") || /^https?:\/\//i.test(v))) {
-          images.push({ label, src: v });
-        } else if (v && typeof v === "object") {
-          images.push(...extraireImagesKyc(v, label));
-        }
+        if (typeof v === "string" && (v.startsWith("data:image") || /^https?:\/\//i.test(v))) images.push({ label, src: v });
+        else if (v && typeof v === "object") images.push(...extraireImagesKyc(v, label));
       });
       return images;
     }
@@ -1371,17 +1290,12 @@
     function formaterChampsKycLisibles(obj, prefix = "") {
       const parts = [];
       if (!obj || typeof obj !== "object") return parts;
-
       Object.entries(obj).forEach(([k, v]) => {
         if (k === "_docId") return;
         const label = prefix ? `${prefix}.${k}` : k;
-        if (typeof v === "string" && v.startsWith("data:image")) {
-          parts.push(`<strong>${escapeHtml(label)}</strong> : <em>[Image Base64 jointe]</em>`);
-        } else if (v && typeof v === "object") {
-          parts.push(...formaterChampsKycLisibles(v, label));
-        } else {
-          parts.push(`<strong>${escapeHtml(label)}</strong> : ${escapeHtml(String(v ?? "-"))}`);
-        }
+        if (typeof v === "string" && v.startsWith("data:image")) parts.push(`<strong>${escapeHtml(label)}</strong> : <em>[Image Base64 jointe]</em>`);
+        else if (v && typeof v === "object") parts.push(...formaterChampsKycLisibles(v, label));
+        else parts.push(`<strong>${escapeHtml(label)}</strong> : ${escapeHtml(String(v ?? "-"))}`);
       });
       return parts;
     }
@@ -1389,126 +1303,80 @@
     function renderDocsLivreursAdmin() {
       const box = document.getElementById("zone-docs-livreurs-admin");
       if (!box) return;
-
       if (!adminKycDocs.length) {
         box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun dossier justificatif livreur déposé pour le moment.</p>`;
         return;
       }
-
       box.innerHTML = adminKycDocs.map(item => {
         const u = item.user || {};
         const valide = u.kyc_valide === true || item.docs.some(d => estVrai(d.valide_admin));
         const aboActif = aAbonnementActifAdmin(u);
-
-        const visuels = [];
-        const detailsDocs = [];
-
+        const visuels = [], detailsDocs = [];
         item.docs.forEach(d => {
           extraireImagesKyc(d).forEach(img => {
-            visuels.push(`
-              <div style="display:inline-flex;flex-direction:column;align-items:center;gap:3px;">
-                <img src="${escapeHtml(img.src)}" onclick="apercevoirImage(this.src)" title="${escapeHtml(img.label)}" />
-                <span style="font-size:.66rem;color:var(--muted);">${escapeHtml(img.label)}</span>
-              </div>
-            `);
+            visuels.push(`<div style="display:inline-flex;flex-direction:column;align-items:center;gap:3px;"><img src="${escapeHtml(img.src)}" onclick="apercevoirImage(this.src)" title="${escapeHtml(img.label)}" /><span style="font-size:.66rem;color:var(--muted);">${escapeHtml(img.label)}</span></div>`);
           });
-
           const lignes = formaterChampsKycLisibles(d);
-          if (lignes.length) {
-            detailsDocs.push(`<div style="margin-top:4px;">${lignes.join(" • ")}</div>`);
-          }
+          if (lignes.length) detailsDocs.push(`<div style="margin-top:4px;">${lignes.join(" • ")}</div>`);
         });
-
         return `
           <div class="entity-card">
             <div class="entity-head">
-              <div>
-                <strong>${escapeHtml(u.nom || u.email || item.uid)}</strong>
-                <div style="font-size:.73rem;color:var(--muted);">UID : <code>${escapeHtml(item.uid)}</code> • Véhicule : ${escapeHtml(u.matricule_vehicule || "-")} (${escapeHtml(u.couleur_vehicule || "-")})</div>
-              </div>
+              <div><strong>${escapeHtml(u.nom || u.email || item.uid)}</strong><div style="font-size:.73rem;color:var(--muted);">UID : <code>${escapeHtml(item.uid)}</code> • Véhicule : ${escapeHtml(u.matricule_vehicule || "-")} (${escapeHtml(u.couleur_vehicule || "-")})</div></div>
               <div style="display:flex;gap:5px;flex-wrap:wrap;">
                 <span class="badge ${valide ? "badge-ok" : "badge-warn"}">${valide ? "✓ KYC Validé" : "En attente validation KYC"}</span>
                 <span class="badge ${aboActif ? "badge-ok" : "badge-info"}">${aboActif ? "✓ Abo 30j actif" : "Abo inactif"}</span>
               </div>
             </div>
-            <div class="entity-meta">
-              Tél : <strong>${escapeHtml(u.telephone || "-")}</strong> • kyc_soumis : <code>${String(Boolean(u.kyc_soumis))}</code> • Pièce(s) : <strong>${item.docs.length}</strong>
-              ${detailsDocs.join("")}
-            </div>
-            ${visuels.length
-              ? `<div class="thumb-strip">${visuels.join("")}</div>`
-              : `<p style="font-size:.75rem;color:var(--warning);margin-top:6px;">⚠️ Aucune image détectée dans ce dossier.</p>`
-            }
+            <div class="entity-meta">Tél : <strong>${escapeHtml(u.telephone || "-")}</strong> • kyc_soumis : <code>${String(Boolean(u.kyc_soumis))}</code> • Pièce(s) : <strong>${item.docs.length}</strong>${detailsDocs.join("")}</div>
+            ${visuels.length ? `<div class="thumb-strip">${visuels.join("")}</div>` : `<p style="font-size:.75rem;color:var(--warning);margin-top:6px;">⚠️ Aucune image détectée dans ce dossier.</p>`}
             <div class="btn-row">
               <button type="button" class="btn btn-success btn-sm" onclick="validerDossierLivreurComplet('${escapeHtml(item.uid)}')">✅ Valider KYC</button>
               <button type="button" class="btn btn-primary btn-sm" onclick="adminActiverAbonnement('${escapeHtml(item.uid)}', true, 30)">💳 Activer Abo 30j</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="rejeterDossierLivreur('${escapeHtml(item.uid)}')">⛔ Rejeter KYC</button>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join("");
     }
 
     async function validerDossierLivreurComplet(uid) {
       if (!db) return;
       try {
-        await db.collection("utilisateurs").doc(uid).set({
-          kyc_valide: true,
-          kyc_statut: "valide",
-          verifie: true
-        }, { merge: true });
-
+        await db.collection("utilisateurs").doc(uid).set({ kyc_valide: true, kyc_statut: "valide", verifie: true }, { merge: true });
         const snap = await db.collection("utilisateurs").doc(uid).collection("kyc_documents").get();
-        for (const doc of snap.docs) {
-          await doc.ref.set({ valide_admin: true, validated_at: new Date().toISOString() }, { merge: true });
-        }
-
+        for (const doc of snap.docs) await doc.ref.set({ valide_admin: true, validated_at: new Date().toISOString() }, { merge: true });
         showAdminToast("✅ KYC livreur validé !");
-      } catch (e) {
-        showAdminToast("Erreur validation KYC : " + e.message);
-      }
+      } catch (e) { showAdminToast("Erreur validation KYC : " + e.message); }
     }
 
     async function rejeterDossierLivreur(uid) {
       if (!db) return;
       try {
-        await db.collection("utilisateurs").doc(uid).set({
-          kyc_valide: false,
-          kyc_statut: "rejete"
-        }, { merge: true });
+        await db.collection("utilisateurs").doc(uid).set({ kyc_valide: false, kyc_statut: "rejete" }, { merge: true });
         showAdminToast("⛔ Dossier KYC marqué comme rejeté.");
-      } catch (e) {
-        showAdminToast("Erreur : " + e.message);
-      }
+      } catch (e) { showAdminToast("Erreur : " + e.message); }
     }
 
     function renderCatalogueAdmin() {
       const boxC = document.getElementById("zone-catalogue-admin");
       const items = getSheetRows("articles").map(a => Object.assign({ _col: "articles" }, a))
         .concat(getSheetRows("produits").map(p => Object.assign({ _col: "produits" }, p)));
-
       boxC.innerHTML = items.length
         ? items.map(it => {
             const img = it.image_url || it.photo || "";
             return `
               <div class="entity-card">
                 <div class="entity-head">
-                  <div>
-                    <strong>${escapeHtml(it.titre || "Article")}</strong> — <span style="color:var(--primary);font-weight:800;">${formatFCFA(it.prix)}</span>
-                    ${it.prix_promo ? `<span class="badge badge-ok">Promo : ${formatFCFA(it.prix_promo)}</span>` : ""}
-                  </div>
+                  <div><strong>${escapeHtml(it.titre || "Article")}</strong> — <span style="color:var(--primary);font-weight:800;">${formatFCFA(it.prix)}</span> ${it.prix_promo ? `<span class="badge badge-ok">Promo : ${formatFCFA(it.prix_promo)}</span>` : ""}</div>
                   <span class="badge badge-info">${escapeHtml(it.categorie || "Article")}</span>
                 </div>
-                <div class="entity-meta">
-                  Boutique : <strong>${escapeHtml(it.boutique || "-")}</strong> • Lieu : ${escapeHtml(it.lieu || "-")} • Auteur UID : <code>${escapeHtml(it.auteur_uid || "-")}</code>
-                </div>
+                <div class="entity-meta">Boutique : <strong>${escapeHtml(it.boutique || "-")}</strong> • Lieu : ${escapeHtml(it.lieu || "-")} • Auteur UID : <code>${escapeHtml(it.auteur_uid || "-")}</code></div>
                 ${img ? `<div class="thumb-strip"><img src="${escapeHtml(img)}" onclick="apercevoirImage(this.src)" /></div>` : ""}
                 <div class="btn-row">
                   <button class="btn btn-outline btn-sm" onclick="ouvrirEditeurLigne('${it._col}','${escapeHtml(it._docId)}')">✏️ Modifier</button>
                   <button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('${it._col}','${escapeHtml(it._docId)}')">🗑️ Supprimer</button>
                 </div>
-              </div>
-            `;
+              </div>`;
           }).join("")
         : `<p style="color:var(--muted);font-size:.82rem;">Aucun article publié dans la vitrine.</p>`;
     }
@@ -1516,33 +1384,21 @@
     function renderCommandesAdmin() {
       const box = document.getElementById("zone-commandes-admin");
       const commandes = getSheetRows("commandes").slice().sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
-      if (!commandes.length) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucune commande enregistrée.</p>`;
-        return;
-      }
+      if (!commandes.length) { box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucune commande enregistrée.</p>`; return; }
       box.innerHTML = commandes.map(cmd => {
         const statut = cmd.statut || "en_attente";
         const resume = Array.isArray(cmd.articles) ? cmd.articles.map(a => `${escapeHtml(a.titre)} ×${a.qty}`).join(", ") : "Commande Vandooz";
         return `
           <div class="entity-card">
-            <div class="entity-head">
-              <div><strong>Commande #${escapeHtml(cmd._docId)}</strong> — <strong>${formatFCFA(cmd.montant_total)}</strong></div>
-              <span class="badge ${statut === "paye" || statut === "livree" ? "badge-ok" : "badge-warn"}">${escapeHtml(statut)}</span>
-            </div>
-            <div class="entity-meta">
-              Articles : <strong>${resume}</strong><br/>
-              Client : <strong>${escapeHtml(cmd.client_nom || cmd.client_email || "-")}</strong> (${escapeHtml(cmd.client_tel || "-")})<br/>
-              Boutique(s) : ${escapeHtml(Array.isArray(cmd.boutiques) ? cmd.boutiques.join(", ") : "-")}<br/>
-              Livreur : <strong>${escapeHtml(cmd.livreur_nom || "Non assigné")}</strong> • Étape : <code>${escapeHtml(cmd.etape_livraison || "en_attente_preparation")}</code>
-            </div>
+            <div class="entity-head"><div><strong>Commande #${escapeHtml(cmd._docId)}</strong> — <strong>${formatFCFA(cmd.montant_total)}</strong></div><span class="badge ${statut === "paye" || statut === "livree" ? "badge-ok" : "badge-warn"}">${escapeHtml(statut)}</span></div>
+            <div class="entity-meta">Articles : <strong>${resume}</strong><br/>Client : <strong>${escapeHtml(cmd.client_nom || cmd.client_email || "-")}</strong> (${escapeHtml(cmd.client_tel || "-")})<br/>Boutique(s) : ${escapeHtml(Array.isArray(cmd.boutiques) ? cmd.boutiques.join(", ") : "-")}<br/>Livreur : <strong>${escapeHtml(cmd.livreur_nom || "Non assigné")}</strong> • Étape : <code>${escapeHtml(cmd.etape_livraison || "en_attente_preparation")}</code></div>
             <div class="btn-row">
               <button class="btn btn-primary btn-sm" onclick="ouvrirModaleAttribution('${escapeHtml(cmd._docId)}')">🛵 Attribuer / Changer livreur</button>
               <button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('commandes','${escapeHtml(cmd._docId)}',{statut:'paye'},'Commande marquée Payée')">💳 Confirmer Paiement</button>
               <button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('commandes','${escapeHtml(cmd._docId)}',{statut:'livree',etape_livraison:'colis_livre'},'Commande marquée Livrée')">📦 Marquer Livrée</button>
               <button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('commandes','${escapeHtml(cmd._docId)}')">🗑️</button>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join("");
     }
 
@@ -1551,13 +1407,11 @@
       if (!cmd) return;
       adminState.activeCommandeAttr = cmd;
       document.getElementById("attr-cmd-info").textContent = `Commande ${cmd._docId} — Client : ${cmd.client_nom || cmd.client_email || "-"} (${formatFCFA(cmd.montant_total)})`;
-
       const livreurs = getSheetRows("utilisateurs").filter(u => String(u.profil || "").toLowerCase() === "livreur");
       const sel = document.getElementById("attr-livreur-select");
       sel.innerHTML = livreurs.length
         ? livreurs.map(l => `<option value="${escapeHtml(l._docId)}">${escapeHtml(l.nom || l.email)} (${escapeHtml(l.telephone || "-")}) ${aAbonnementActifAdmin(l) ? "• Abo Actif" : "• Sans Abo"}</option>`).join("")
         : `<option value="">Aucun livreur inscrit</option>`;
-
       document.getElementById("attr-etape-livraison").value = cmd.etape_livraison || "assigne_recuperation_colis";
       document.getElementById("attr-statut-commande").value = cmd.statut || "en_attente";
       document.getElementById("modal-attribuer-livreur").classList.remove("hidden");
@@ -1569,14 +1423,11 @@
       if (!adminState.activeCommandeAttr) return;
       const livreurUid = document.getElementById("attr-livreur-select").value;
       const liv = getSheetRows("utilisateurs").find(l => String(l._docId) === String(livreurUid)) || {};
-      const etape = document.getElementById("attr-etape-livraison").value;
-      const statut = document.getElementById("attr-statut-commande").value;
-
       await majEnregistrementSheet("commandes", adminState.activeCommandeAttr._docId, {
         livreur_uid: livreurUid,
         livreur_nom: liv.nom || liv.email || "Livreur Vandooz",
-        etape_livraison: etape,
-        statut
+        etape_livraison: document.getElementById("attr-etape-livraison").value,
+        statut: document.getElementById("attr-statut-commande").value
       }, "🛵 Livreur attribué avec succès !");
       fermerModaleAttribution();
     }
@@ -1584,111 +1435,65 @@
     function renderPaiementsAdmin() {
       const box = document.getElementById("zone-paiements-admin");
       const paiements = getSheetRows("paiements").slice().sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
-      if (!paiements.length) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:.82rem;">Aucune demande de paiement Wave enregistrée.</p>`;
-        return;
-      }
+      if (!paiements.length) { box.innerHTML = `<p style="color:var(--muted);font-size:.82rem;">Aucune demande de paiement Wave enregistrée.</p>`; return; }
       box.innerHTML = paiements.map(p => {
-        const statut = p.statut || "en_attente_validation_admin";
-        const valide = statut === "paye" || statut === "valide";
+        const statut = p.statut || "en_attente_validation_admin", valide = statut === "paye" || statut === "valide";
         return `
           <div class="entity-card">
-            <div class="entity-head">
-              <div>
-                <strong>${escapeHtml(p.libelle_offre || p.type_offre || "Paiement Wave")}</strong> — <strong>${formatFCFA(p.montant)}</strong>
-              </div>
-              <span class="badge ${valide ? "badge-ok" : "badge-warn"}">${escapeHtml(statut)}</span>
-            </div>
-            <div class="entity-meta">
-              Utilisateur : <strong>${escapeHtml(p.user_nom || p.user_email || p.user_uid || "-")}</strong> (UID : <code>${escapeHtml(p.user_uid || "-")}</code>)<br/>
-              Durée : ${escapeHtml(p.duree_jours || 30)} jours • Date : ${escapeHtml(p.created_at || "-")}
-            </div>
+            <div class="entity-head"><div><strong>${escapeHtml(p.libelle_offre || p.type_offre || "Paiement Wave")}</strong> — <strong>${formatFCFA(p.montant)}</strong></div><span class="badge ${valide ? "badge-ok" : "badge-warn"}">${escapeHtml(statut)}</span></div>
+            <div class="entity-meta">Utilisateur : <strong>${escapeHtml(p.user_nom || p.user_email || p.user_uid || "-")}</strong> (UID : <code>${escapeHtml(p.user_uid || "-")}</code>)<br/>Durée : ${escapeHtml(p.duree_jours || 30)} jours • Date : ${escapeHtml(p.created_at || "-")}</div>
             <div class="btn-row">
               ${!valide ? `<button class="btn btn-success btn-sm" onclick="validerPaiementEtActiverUtilisateur('${escapeHtml(p._docId)}')">✅ Valider Paiement &amp; Activer Compte</button>` : ""}
               <button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('paiements','${escapeHtml(p._docId)}',{statut:'rejete'},'Paiement rejeté')">⛔ Rejeter</button>
               <button class="btn btn-outline btn-sm" onclick="supprimerEnregistrementSheet('paiements','${escapeHtml(p._docId)}')">🗑️</button>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join("");
     }
 
     async function validerPaiementEtActiverUtilisateur(paiementDocId) {
       const p = getSheetRows("paiements").find(x => String(x._docId) === String(paiementDocId));
       if (!p) return;
-
-      await majEnregistrementSheet("paiements", paiementDocId, {
-        statut: "paye",
-        validated_at: new Date().toISOString()
-      }, "✅ Paiement Wave validé !");
-
+      await majEnregistrementSheet("paiements", paiementDocId, { statut: "paye", validated_at: new Date().toISOString() }, "✅ Paiement Wave validé !");
       if (p.user_uid) {
-        if (p.type_offre === "badge_certifie") {
-          await majEnregistrementSheet("utilisateurs", p.user_uid, {
-            certifie: true,
-            badge_certifie: true,
-            verifie: true
-          }, "✔ Badge certifié activé pour l'utilisateur !");
-        } else if (p.type_offre !== "vandooz_ads") {
-          const jours = Number(p.duree_jours || 30);
-          await adminActiverAbonnement(p.user_uid, true, jours);
-        }
+        if (p.type_offre === "badge_certifie") await majEnregistrementSheet("utilisateurs", p.user_uid, { certifie: true, badge_certifie: true, verifie: true }, "✔ Badge certifié activé pour l'utilisateur !");
+        else if (p.type_offre !== "vandooz_ads") await adminActiverAbonnement(p.user_uid, true, Number(p.duree_jours || 30));
       }
     }
 
     function renderCommissionsAdmin() {
       const box = document.getElementById("zone-commissions-admin");
       const list = getSheetRows("commissions_apporteurs");
-      if (!list.length) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:.82rem;">Aucune commission apporteur enregistrée.</p>`;
-        return;
-      }
+      if (!list.length) { box.innerHTML = `<p style="color:var(--muted);font-size:.82rem;">Aucune commission apporteur enregistrée.</p>`; return; }
       box.innerHTML = list.map(c => {
         const validee = c.statut === "validee";
         return `
           <div class="entity-card">
-            <div class="entity-head">
-              <strong>Commission 0,50% : ${formatFCFA(c.montant_commission)}</strong>
-              <span class="badge ${validee ? "badge-ok" : "badge-warn"}">${escapeHtml(c.statut || "en_attente_validation")}</span>
-            </div>
-            <div class="entity-meta">
-              Apporteur UID : <code>${escapeHtml(c.apporteur_uid || "-")}</code> • Produit : <code>${escapeHtml(c.article_id || "-")}</code> • Commande : ${formatFCFA(c.montant_commande)}
-            </div>
+            <div class="entity-head"><strong>Commission 0,50% : ${formatFCFA(c.montant_commission)}</strong><span class="badge ${validee ? "badge-ok" : "badge-warn"}">${escapeHtml(c.statut || "en_attente_validation")}</span></div>
+            <div class="entity-meta">Apporteur UID : <code>${escapeHtml(c.apporteur_uid || "-")}</code> • Produit : <code>${escapeHtml(c.article_id || "-")}</code> • Commande : ${formatFCFA(c.montant_commande)}</div>
             <div class="btn-row">
               ${!validee ? `<button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('commissions_apporteurs','${escapeHtml(c._docId)}',{statut:'validee',validated_at:new Date().toISOString()},'✅ Commission validée')">✅ Valider la commission</button>` : ""}
               <button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('commissions_apporteurs','${escapeHtml(c._docId)}')">🗑️</button>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join("");
     }
 
     function renderLiensPaiementAdmin() {
       const box = document.getElementById("zone-liens-paiement-admin");
       const usersAvecLien = getSheetRows("utilisateurs").filter(u => u.lien_wave);
-      if (!usersAvecLien.length) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucune boutique n'a encore renseigné son lien Wave dans son profil.</p>`;
-        return;
-      }
+      if (!usersAvecLien.length) { box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucune boutique n'a encore renseigné son lien Wave dans son profil.</p>`; return; }
       box.innerHTML = usersAvecLien.map(u => `
         <div class="entity-card">
-          <div class="entity-head">
-            <strong>🏪 ${escapeHtml(u.nom || u.email)}</strong>
-            <span class="badge badge-info">Tél : ${escapeHtml(u.telephone || "-")}</span>
-          </div>
+          <div class="entity-head"><strong>🏪 ${escapeHtml(u.nom || u.email)}</strong><span class="badge badge-info">Tél : ${escapeHtml(u.telephone || "-")}</span></div>
           <div class="entity-meta">Lien Wave : <a href="${escapeHtml(u.lien_wave)}" target="_blank" rel="noopener"><strong>${escapeHtml(u.lien_wave)}</strong></a></div>
-          <div class="btn-row">
-            <button class="btn btn-outline btn-sm" onclick="ouvrirEditeurLigne('utilisateurs','${escapeHtml(u._docId)}')">✏️ Modifier le lien</button>
-          </div>
-        </div>
-      `).join("");
+          <div class="btn-row"><button class="btn btn-outline btn-sm" onclick="ouvrirEditeurLigne('utilisateurs','${escapeHtml(u._docId)}')">✏️ Modifier le lien</button></div>
+        </div>`).join("");
     }
 
     function grouperMessagesAdmin(liste) {
       const filtre = (document.getElementById("admin-filtre-messages")?.value || "").trim().toLowerCase();
-      const filtres = (Array.isArray(liste) ? liste : []).filter(m =>
-        !filtre || [m.expediteur_nom, m.expediteur_role, m.destinataire_nom, m.thread_key, m.texte].join(" ").toLowerCase().includes(filtre)
-      );
+      const filtres = (Array.isArray(liste) ? liste : []).filter(m => !filtre || [m.expediteur_nom, m.expediteur_role, m.destinataire_nom, m.thread_key, m.texte].join(" ").toLowerCase().includes(filtre));
       const groupesMap = new Map();
       filtres.forEach((m, idx) => {
         const cle = String(m.thread_key || m.expediteur_nom || `fil_${idx}`).trim();
@@ -1707,16 +1512,14 @@
       if (!el) return;
       const vaOuvrir = !el.classList.contains("open");
       el.classList.toggle("open", vaOuvrir);
-      if (vaOuvrir) adminState.openGroups.add(cleGroupe);
-      else adminState.openGroups.delete(cleGroupe);
+      if (vaOuvrir) adminState.openGroups.add(cleGroupe); else adminState.openGroups.delete(cleGroupe);
     }
 
     function toutPlierDeplierAdmin(ouvrir) {
       document.querySelectorAll("#liste-messages-admin .msg-accordion").forEach(carte => {
         carte.classList.toggle("open", ouvrir);
         const cle = carte.dataset.groupKey;
-        if (ouvrir && cle) adminState.openGroups.add(cle);
-        else adminState.openGroups.delete(cle);
+        if (ouvrir && cle) adminState.openGroups.add(cle); else adminState.openGroups.delete(cle);
       });
     }
 
@@ -1724,35 +1527,12 @@
       const box = document.getElementById("liste-messages-admin");
       if (!box) return;
       const groupes = grouperMessagesAdmin(adminState.messages);
-      if (!groupes.length) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun message entrant dans la collection <code>messages</code>.</p>`;
-        return;
-      }
+      if (!groupes.length) { box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun message entrant dans la collection <code>messages</code>.</p>`; return; }
       if (!adminState.initializedGroups) { adminState.openGroups.add(groupes[0].cle); adminState.initializedGroups = true; }
       box.innerHTML = groupes.map((g, idx) => {
         const domId = `acc-page-${idx}`, isOpen = adminState.openGroups.has(g.cle);
-        const entriesHtml = g.itemsChrono.map(m => `
-          <div class="msg-entry">
-            <div class="msg-entry-meta"><strong>${escapeHtml(m.expediteur_nom || "Utilisateur")}</strong><span>${escapeHtml(m.date_creation || "")}</span></div>
-            <div class="msg-entry-text">${escapeHtml(m.texte || "")}</div>
-          </div>
-        `).join("");
-        return `
-          <div class="msg-accordion ${isOpen ? "open" : ""}" id="${domId}" data-group-key="${escapeHtml(g.cle)}">
-            <button type="button" class="msg-accordion-btn" onclick="basculerAccordeonAdmin('${domId}', '${escapeHtml(g.cle)}')">
-              <span class="msg-accordion-left">
-                <span class="msg-arrow">▸</span>
-                <span class="msg-accordion-title">${escapeHtml(g.expediteurNom)}</span>
-                <span class="msg-accordion-preview">— ${escapeHtml(g.apercu)}</span>
-              </span>
-              <span class="badge badge-info">${g.items.length} msg</span>
-            </button>
-            <div class="msg-accordion-body">
-              ${entriesHtml}
-              <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirFenetreReponseParCle('${escapeHtml(g.cle)}')">↩ Répondre</button>
-            </div>
-          </div>
-        `;
+        const entriesHtml = g.itemsChrono.map(m => `<div class="msg-entry"><div class="msg-entry-meta"><strong>${escapeHtml(m.expediteur_nom || "Utilisateur")}</strong><span>${escapeHtml(m.date_creation || "")}</span></div><div class="msg-entry-text">${escapeHtml(m.texte || "")}</div></div>`).join("");
+        return `<div class="msg-accordion ${isOpen ? "open" : ""}" id="${domId}" data-group-key="${escapeHtml(g.cle)}"><button type="button" class="msg-accordion-btn" onclick="basculerAccordeonAdmin('${domId}', '${escapeHtml(g.cle)}')"><span class="msg-accordion-left"><span class="msg-arrow">▸</span><span class="msg-accordion-title">${escapeHtml(g.expediteurNom)}</span><span class="msg-accordion-preview">— ${escapeHtml(g.apercu)}</span></span><span class="badge badge-info">${g.items.length} msg</span></button><div class="msg-accordion-body">${entriesHtml}<button type="button" class="btn btn-primary btn-sm" onclick="ouvrirFenetreReponseParCle('${escapeHtml(g.cle)}')">↩ Répondre</button></div></div>`;
       }).join("");
     }
 
@@ -1761,33 +1541,19 @@
       if (!box) return;
       const groupes = grouperMessagesAdmin(adminState.messages);
       box.innerHTML = groupes.length
-        ? groupes.map(g => `
-            <div class="entity-card">
-              <div class="entity-head"><strong>${escapeHtml(g.expediteurNom)}</strong><span class="badge badge-info">${g.items.length} msg</span></div>
-              <div class="entity-meta">${escapeHtml(g.apercu)}</div>
-              <div class="btn-row"><button type="button" class="btn btn-primary btn-sm" onclick="fermerModaleAdminMsg(); ouvrirFenetreReponseParCle('${escapeHtml(g.cle)}')">↩ Répondre</button></div>
-            </div>
-          `).join("")
+        ? groupes.map(g => `<div class="entity-card"><div class="entity-head"><strong>${escapeHtml(g.expediteurNom)}</strong><span class="badge badge-info">${g.items.length} msg</span></div><div class="entity-meta">${escapeHtml(g.apercu)}</div><div class="btn-row"><button type="button" class="btn btn-primary btn-sm" onclick="fermerModaleAdminMsg(); ouvrirFenetreReponseParCle('${escapeHtml(g.cle)}')">↩ Répondre</button></div></div>`).join("")
         : `<p style="color:var(--muted);font-size:.84rem;">Aucun message reçu.</p>`;
     }
 
     function ouvrirFenetreReponseParCle(cleGroupe) {
       const msg = adminState.messages.find(m => String(m.thread_key || m.expediteur_nom || "").trim() === String(cleGroupe).trim());
       if (!msg) return;
-      adminState.activeThread = {
-        thread_key: msg.thread_key || "support_vandooz",
-        destinataire_type: "utilisateur",
-        destinataire_id: msg.expediteur_nom || "Client",
-        destinataire_nom: msg.expediteur_nom || "Client"
-      };
+      adminState.activeThread = { thread_key: msg.thread_key || "support_vandooz", destinataire_type: "utilisateur", destinataire_id: msg.expediteur_nom || "Client", destinataire_nom: msg.expediteur_nom || "Client" };
       document.getElementById("admin-reponse-titre").textContent = `Répondre à ${msg.expediteur_nom || "Client"}`;
       document.getElementById("admin-reponse-texte").value = "";
       document.getElementById("modal-admin-repondre").classList.remove("hidden");
       const hist = adminState.messages.filter(h => String(h.thread_key || "") === String(adminState.activeThread.thread_key)).reverse();
-      document.getElementById("admin-reponse-historique").innerHTML = hist.map(h => {
-        const isAdmin = h.expediteur_role === "admin_vandooz";
-        return `<div class="chat-msg ${isAdmin ? "chat-msg-admin" : "chat-msg-user"}"><div class="chat-meta">${escapeHtml(h.expediteur_nom || "")}</div><div style="white-space:pre-line;">${escapeHtml(h.texte || "")}</div></div>`;
-      }).join("");
+      document.getElementById("admin-reponse-historique").innerHTML = hist.map(h => `<div class="chat-msg ${h.expediteur_role === "admin_vandooz" ? "chat-msg-admin" : "chat-msg-user"}"><div class="chat-meta">${escapeHtml(h.expediteur_nom || "")}</div><div style="white-space:pre-line;">${escapeHtml(h.texte || "")}</div></div>`).join("");
     }
 
     function fermerModaleReponse() { document.getElementById("modal-admin-repondre").classList.add("hidden"); }
@@ -1814,32 +1580,86 @@
 
     function renderChatsEtAppelsAdmin() {
       const boxChats = document.getElementById("zone-chats-admin");
-      const chats = getSheetRows("chats");
+      const chats = getSheetRows("chats").slice().sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
       boxChats.innerHTML = chats.length
-        ? chats.map(c => `
-            <div class="entity-card">
-              <div class="entity-head"><strong>Chat ID : ${escapeHtml(c._docId)}</strong><span class="badge badge-info">Actif</span></div>
-              <div class="btn-row"><button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('chats','${escapeHtml(c._docId)}')">🗑️ Supprimer</button></div>
-            </div>
-          `).join("")
+        ? chats.map(c => {
+            const titre = c.boutiqueNom || c._docId;
+            const dernier = (c.lastMessage && c.lastMessage.text) ? c.lastMessage.text : "Aucun message";
+            return `
+              <div class="entity-card">
+                <div class="entity-head">
+                  <div><strong>${escapeHtml(titre)}</strong><div style="font-size:.72rem;color:var(--muted);">ID : ${escapeHtml(c._docId)}</div></div>
+                  <span class="badge badge-info">${escapeHtml(c.status || "open")}</span>
+                </div>
+                <div class="entity-meta">Dernier message : ${escapeHtml(dernier)}</div>
+                <div class="btn-row">
+                  <button class="btn btn-primary btn-sm" onclick="ouvrirChatDirectAdmin('${escapeHtml(c._docId)}','${escapeHtml(titre)}')">💬 Ouvrir &amp; Répondre</button>
+                  <button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('chats','${escapeHtml(c._docId)}')">🗑️ Supprimer</button>
+                </div>
+              </div>`;
+          }).join("")
         : `<p style="color:var(--muted);font-size:.82rem;">Aucune conversation dans <code>chats</code>.</p>`;
 
       const boxAppels = document.getElementById("zone-appels-admin");
       const appels = getSheetRows("calls");
       boxAppels.innerHTML = appels.length
-        ? appels.map(a => `
-            <div class="entity-card">
-              <div class="entity-head">
-                <strong>Appel ${escapeHtml(a.caller_uid || "-")} → ${escapeHtml(a.callee_uid || "-")}</strong>
-                <span class="badge badge-info">${escapeHtml(a.statut || a.status || "-")}</span>
-              </div>
-              <div class="btn-row">
-                <button class="btn btn-outline btn-sm" onclick="majEnregistrementSheet('calls','${escapeHtml(a._docId)}',{statut:'termine'},'Appel clôturé')">Clôturer</button>
-                <button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('calls','${escapeHtml(a._docId)}')">🗑️</button>
-              </div>
-            </div>
-          `).join("")
+        ? appels.map(a => `<div class="entity-card"><div class="entity-head"><strong>Appel ${escapeHtml(a.caller_uid || "-")} → ${escapeHtml(a.callee_uid || "-")}</strong><span class="badge badge-info">${escapeHtml(a.statut || a.status || "-")}</span></div><div class="btn-row"><button class="btn btn-outline btn-sm" onclick="majEnregistrementSheet('calls','${escapeHtml(a._docId)}',{statut:'termine'},'Appel clôturé')">Clôturer</button><button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('calls','${escapeHtml(a._docId)}')">🗑️</button></div></div>`).join("")
         : `<p style="color:var(--muted);font-size:.82rem;">Aucun appel enregistré dans <code>calls</code>.</p>`;
+    }
+
+    function ouvrirChatDirectAdmin(chatId, titre) {
+      if (!db) return;
+      adminState.activeChatId = chatId;
+      document.getElementById("admin-chat-direct-titre").textContent = `Vandooz Chat — ${titre}`;
+      document.getElementById("admin-chat-direct-input").value = "";
+      document.getElementById("modal-admin-chat-direct").classList.remove("hidden");
+      const box = document.getElementById("admin-chat-direct-box");
+      box.innerHTML = "<p style='font-size:.8rem;color:var(--muted);'>Chargement des messages...</p>";
+      if (unsubChatDirect) unsubChatDirect();
+      unsubChatDirect = db.collection("chats").doc(chatId).collection("messages").orderBy("createdAt", "asc").limit(100).onSnapshot(snap => {
+        const msgs = [];
+        snap.forEach(d => msgs.push({ id: d.id, ...d.data() }));
+        if (!msgs.length) {
+          box.innerHTML = "<p style='font-size:.8rem;color:var(--muted);'>Aucun message dans ce fil.</p>";
+          return;
+        }
+        const adminUid = adminState.sessionAdmin ? adminState.sessionAdmin.uid : "";
+        box.innerHTML = msgs.map(m => {
+          const isAdmin = m.senderId === adminUid || m.senderRole === "admin_vandooz";
+          const heure = m.createdAt ? new Date(m.createdAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "";
+          return `<div class="chat-msg ${isAdmin ? "chat-msg-admin" : "chat-msg-user"}"><div class="chat-meta">${isAdmin ? "Administration Vandooz" : "Utilisateur"} • ${escapeHtml(heure)}</div><div style="white-space:pre-line;">${escapeHtml(m.text || "")}</div></div>`;
+        }).join("");
+        box.scrollTop = box.scrollHeight;
+      }, err => {
+        box.innerHTML = `<p style="color:var(--danger);font-size:.82rem;">Erreur : ${escapeHtml(err.message)}</p>`;
+      });
+    }
+
+    function fermerModaleChatDirect() {
+      if (unsubChatDirect) { unsubChatDirect(); unsubChatDirect = null; }
+      document.getElementById("modal-admin-chat-direct").classList.add("hidden");
+    }
+
+    async function envoyerReponseChatDirect() {
+      if (!db || !adminState.activeChatId) return;
+      const text = document.getElementById("admin-chat-direct-input").value.trim();
+      if (!text) return showAdminToast("Écris un message.");
+      const adminUid = adminState.sessionAdmin ? adminState.sessionAdmin.uid : "admin";
+      const now = new Date().toISOString();
+      try {
+        const ref = db.collection("chats").doc(adminState.activeChatId);
+        await ref.collection("messages").add({
+          senderId: adminUid,
+          senderRole: "admin_vandooz",
+          type: "text",
+          text,
+          status: "sent",
+          createdAt: now
+        });
+        await ref.set({ lastMessage: { text, senderId: adminUid, createdAt: now }, updatedAt: now }, { merge: true });
+        document.getElementById("admin-chat-direct-input").value = "";
+        showAdminToast("Réponse envoyée dans Vandooz Chat !");
+      } catch (e) { showAdminToast("Erreur : " + e.message); }
     }
 
     function handleAdminAnnonceImage(e) {
@@ -1849,12 +1669,9 @@
       reader.onload = ev => {
         const img = new Image();
         img.onload = () => {
-          const max = 380;
-          let w = img.width, h = img.height;
-          if (w > h && w > max) { h = Math.round((h * max) / w); w = max; }
-          else if (h > max) { w = Math.round((w * max) / h); h = max; }
-          const c = document.createElement("canvas");
-          c.width = w; c.height = h;
+          const max = 380; let w = img.width, h = img.height;
+          if (w > h && w > max) { h = Math.round((h * max) / w); w = max; } else if (h > max) { w = Math.round((w * max) / h); h = max; }
+          const c = document.createElement("canvas"); c.width = w; c.height = h;
           c.getContext("2d").drawImage(img, 0, 0, w, h);
           adminState.annonceImage = c.toDataURL("image/jpeg", 0.65);
         };
@@ -1868,14 +1685,8 @@
       const texte = document.getElementById("admin-annonce-texte").value.trim();
       if (!texte && !adminState.annonceImage) return showAdminToast("Ajoute un texte ou une image.");
       try {
-        await db.collection("annonces").add({
-          id_annonce: "ANN-" + Date.now().toString(36).toUpperCase(),
-          texte,
-          image: adminState.annonceImage || "",
-          created_at: new Date().toISOString()
-        });
-        document.getElementById("admin-annonce-texte").value = "";
-        adminState.annonceImage = "";
+        await db.collection("annonces").add({ id_annonce: "ANN-" + Date.now().toString(36).toUpperCase(), texte, image: adminState.annonceImage || "", created_at: new Date().toISOString() });
+        document.getElementById("admin-annonce-texte").value = ""; adminState.annonceImage = "";
         showAdminToast("Annonce publiée !");
       } catch (e) { showAdminToast("Erreur : " + e.message); }
     }
@@ -1887,14 +1698,8 @@
       const contenu = document.getElementById("reg-contenu").value.trim();
       if (!titre || !contenu) return showAdminToast("Renseigne le titre et le contenu.");
       try {
-        await db.collection("reglement").add({
-          id_article: "REG-" + Date.now().toString(36).toUpperCase(),
-          titre,
-          contenu,
-          ordre
-        });
-        document.getElementById("reg-titre").value = "";
-        document.getElementById("reg-contenu").value = "";
+        await db.collection("reglement").add({ id_article: "REG-" + Date.now().toString(36).toUpperCase(), titre, contenu, ordre });
+        document.getElementById("reg-titre").value = ""; document.getElementById("reg-contenu").value = "";
         showAdminToast("Article ajouté au règlement !");
       } catch (e) { showAdminToast("Erreur : " + e.message); }
     }
@@ -1908,48 +1713,16 @@
       const agence = document.getElementById("pers-agence").value.trim();
       if (!nom_complet || !telephone) return showAdminToast("Nom et téléphone obligatoires.");
       try {
-        await db.collection("personnel_vandooz").add({
-          id_personnel: "PRS-" + Date.now().toString(36).toUpperCase(),
-          nom_complet,
-          telephone,
-          email,
-          titre_role,
-          agence,
-          actif: true
-        });
-        document.getElementById("pers-nom").value = "";
-        document.getElementById("pers-tel").value = "";
-        document.getElementById("pers-email").value = "";
+        await db.collection("personnel_vandooz").add({ id_personnel: "PRS-" + Date.now().toString(36).toUpperCase(), nom_complet, telephone, email, titre_role, agence, actif: true });
+        document.getElementById("pers-nom").value = ""; document.getElementById("pers-tel").value = ""; document.getElementById("pers-email").value = "";
         showAdminToast("Agent ajouté à l'équipe Vandooz !");
       } catch (e) { showAdminToast("Erreur : " + e.message); }
     }
 
     function renderContenuEtPersonnelAdmin() {
-      document.getElementById("zone-annonces-liste").innerHTML = getSheetRows("annonces").map(a => `
-        <div class="entity-card">
-          <div class="entity-head"><strong>${escapeHtml(a.texte || "(Image seule)")}</strong><span class="badge badge-ok">Publiée</span></div>
-          <div class="btn-row"><button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('annonces','${escapeHtml(a._docId)}')">🗑️ Supprimer</button></div>
-        </div>
-      `).join("");
-
-      document.getElementById("zone-reglement-liste").innerHTML = getSheetRows("reglement").map(r => `
-        <div class="entity-card">
-          <div class="entity-head"><strong>#${escapeHtml(r.ordre || 1)} — ${escapeHtml(r.titre)}</strong></div>
-          <div class="entity-meta">${escapeHtml(r.contenu)}</div>
-          <div class="btn-row"><button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('reglement','${escapeHtml(r._docId)}')">🗑️ Supprimer</button></div>
-        </div>
-      `).join("");
-
-      document.getElementById("zone-personnel-liste").innerHTML = getSheetRows("personnel_vandooz").map(p => `
-        <div class="entity-card">
-          <div class="entity-head"><strong>${escapeHtml(p.nom_complet)} (${escapeHtml(p.titre_role)})</strong><span class="badge ${estVrai(p.actif) ? "badge-ok" : "badge-danger"}">${estVrai(p.actif) ? "Actif" : "Bloqué"}</span></div>
-          <div class="entity-meta">Tél : <strong>${escapeHtml(p.telephone || "-")}</strong> • E-mail : ${escapeHtml(p.email || "-")} • Agence : ${escapeHtml(p.agence || "-")}</div>
-          <div class="btn-row">
-            <button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('personnel_vandooz','${escapeHtml(p._docId)}',{actif:false},'Accès agent bloqué')">⛔ Bloquer accès</button>
-            <button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('personnel_vandooz','${escapeHtml(p._docId)}',{actif:true},'Accès agent activé')">🔓 Réactiver</button>
-          </div>
-        </div>
-      `).join("");
+      document.getElementById("zone-annonces-liste").innerHTML = getSheetRows("annonces").map(a => `<div class="entity-card"><div class="entity-head"><strong>${escapeHtml(a.texte || "(Image seule)")}</strong><span class="badge badge-ok">Publiée</span></div><div class="btn-row"><button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('annonces','${escapeHtml(a._docId)}')">🗑️ Supprimer</button></div></div>`).join("");
+      document.getElementById("zone-reglement-liste").innerHTML = getSheetRows("reglement").map(r => `<div class="entity-card"><div class="entity-head"><strong>#${escapeHtml(r.ordre || 1)} — ${escapeHtml(r.titre)}</strong></div><div class="entity-meta">${escapeHtml(r.contenu)}</div><div class="btn-row"><button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('reglement','${escapeHtml(r._docId)}')">🗑️ Supprimer</button></div></div>`).join("");
+      document.getElementById("zone-personnel-liste").innerHTML = getSheetRows("personnel_vandooz").map(p => `<div class="entity-card"><div class="entity-head"><strong>${escapeHtml(p.nom_complet)} (${escapeHtml(p.titre_role)})</strong><span class="badge ${estVrai(p.actif) ? "badge-ok" : "badge-danger"}">${estVrai(p.actif) ? "Actif" : "Bloqué"}</span></div><div class="entity-meta">Tél : <strong>${escapeHtml(p.telephone || "-")}</strong> • E-mail : ${escapeHtml(p.email || "-")} • Agence : ${escapeHtml(p.agence || "-")}</div><div class="btn-row"><button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('personnel_vandooz','${escapeHtml(p._docId)}',{actif:false},'Accès agent bloqué')">⛔ Bloquer accès</button><button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('personnel_vandooz','${escapeHtml(p._docId)}',{actif:true},'Accès agent activé')">🔓 Réactiver</button></div></div>`).join("");
     }
 
     function initSelectGoogleSheets() {
@@ -1967,16 +1740,10 @@
       const colObj = adminState.sheets[colName];
       const thead = document.querySelector("#universal-sheet-table thead");
       const tbody = document.querySelector("#universal-sheet-table tbody");
-      if (!colObj) {
-        thead.innerHTML = "";
-        tbody.innerHTML = `<tr><td>Sélectionne une collection Firestore.</td></tr>`;
-        return;
-      }
-
+      if (!colObj) { thead.innerHTML = ""; tbody.innerHTML = `<tr><td>Sélectionne une collection Firestore.</td></tr>`; return; }
       const q = (document.getElementById("search-google-sheet").value || "").trim().toLowerCase();
       const headers = colObj.headers || [];
       const rows = (colObj.rows || []).filter(r => !q || headers.some(h => String(r[h] ?? "").toLowerCase().includes(q)));
-
       thead.innerHTML = `<tr><th>Actions</th>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr>`;
       tbody.innerHTML = rows.length
         ? rows.map(r => {
@@ -1992,10 +1759,8 @@
     }
 
     function ouvrirEditeurLigne(colName, docId) {
-      const colObj = adminState.sheets[colName];
-      if (!colObj) return;
-      const row = (colObj.rows || []).find(r => String(r._docId) === String(docId));
-      if (!row) return;
+      const colObj = adminState.sheets[colName]; if (!colObj) return;
+      const row = (colObj.rows || []).find(r => String(r._docId) === String(docId)); if (!row) return;
       const editableHeaders = colObj.headers.filter(h => h !== "_docId");
       adminState.editorContext = { mode: "edit", colName, docId, headers: editableHeaders };
       document.getElementById("sheet-editor-title").textContent = `Modifier ${colName} (${docId})`;
@@ -2019,31 +1784,20 @@
     function fermerModaleSheetEditor() { document.getElementById("modal-sheet-editor").classList.add("hidden"); }
 
     async function sauvegarderEditionSheet() {
-      const ctx = adminState.editorContext;
-      if (!ctx || !db) return;
+      const ctx = adminState.editorContext; if (!ctx || !db) return;
       const payloadData = {};
       document.querySelectorAll("#sheet-editor-fields input[data-col]").forEach(inp => {
-        let val = inp.value;
-        if (val === "true") val = true;
-        else if (val === "false") val = false;
+        let val = inp.value; if (val === "true") val = true; else if (val === "false") val = false;
         payloadData[inp.dataset.col] = val;
       });
       try {
-        if (ctx.mode === "edit") {
-          await db.collection(ctx.colName).doc(ctx.docId).set(payloadData, { merge: true });
-          showAdminToast("✅ Document mis à jour dans Firestore !");
-        } else {
-          await db.collection(ctx.colName).add(payloadData);
-          showAdminToast("✅ Nouveau document ajouté dans Firestore !");
-        }
+        if (ctx.mode === "edit") { await db.collection(ctx.colName).doc(ctx.docId).set(payloadData, { merge: true }); showAdminToast("✅ Document mis à jour dans Firestore !"); }
+        else { await db.collection(ctx.colName).add(payloadData); showAdminToast("✅ Nouveau document ajouté dans Firestore !"); }
         fermerModaleSheetEditor();
       } catch (e) { showAdminToast("Erreur : " + e.message); }
     }
 
-    function apercevoirImage(src) {
-      document.getElementById("preview-img-tag").src = src;
-      document.getElementById("modal-image-preview").classList.remove("hidden");
-    }
+    function apercevoirImage(src) { document.getElementById("preview-img-tag").src = src; document.getElementById("modal-image-preview").classList.remove("hidden"); }
 
     function sonnerClocheAdmin(afficherToast = false) {
       try {
@@ -2067,44 +1821,28 @@
       if (adminState.unreadCount > 0) {
         badge.textContent = String(adminState.unreadCount);
         badge.classList.remove("hidden");
+        if ("setAppBadge" in navigator) navigator.setAppBadge(adminState.unreadCount).catch(() => {});
       } else {
         badge.classList.add("hidden");
+        if ("clearAppBadge" in navigator) navigator.clearAppBadge().catch(() => {});
       }
     }
 
-    function ouvrirModaleAdminMsg() {
-      adminState.unreadCount = 0;
-      mettreAJourBadgeClocheAdmin();
-      renderModaleMessagesAdmin();
-      document.getElementById("modal-admin-messages").classList.remove("hidden");
-    }
+    function ouvrirModaleAdminMsg() { adminState.unreadCount = 0; mettreAJourBadgeClocheAdmin(); renderModaleMessagesAdmin(); document.getElementById("modal-admin-messages").classList.remove("hidden"); }
     function fermerModaleAdminMsg() { document.getElementById("modal-admin-messages").classList.add("hidden"); }
 
     function escapeHtml(s) {
-      return String(s ?? "")
-        .replace(/\\/g, "\\\\")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+      return String(s ?? "").replace(/\\/g, "\\\\").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
     function showAdminToast(msg) {
-      const el = document.getElementById("admin-toast");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(window.__at);
-      window.__at = setTimeout(() => el.classList.add("hidden"), 3200);
+      const el = document.getElementById("admin-toast"); el.textContent = msg; el.classList.remove("hidden");
+      clearTimeout(window.__at); window.__at = setTimeout(() => el.classList.add("hidden"), 3200);
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
-      }
-
+      if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
       rafraichirBoutonInstallAdminPWA();
-
       document.querySelectorAll("#admin-nav-tabs .tab-pill").forEach(btn => {
         btn.addEventListener("click", () => {
           document.querySelectorAll("#admin-nav-tabs .tab-pill").forEach(b => b.classList.remove("active"));
@@ -2114,24 +1852,17 @@
           if (btn.dataset.tab === "tab-attributions") rafraichirCarteGPSAdmin();
         });
       });
-
       document.getElementById("btn-admin-cloche").addEventListener("click", ouvrirModaleAdminMsg);
       document.getElementById("btn-admin-refresh").addEventListener("click", () => {
-        const btn = document.getElementById("btn-admin-refresh");
-        btn.classList.add("spinning");
-        demarrerEcouteFirestoreTempsReel();
-        setTimeout(() => btn.classList.remove("spinning"), 350);
+        const btn = document.getElementById("btn-admin-refresh"); btn.classList.add("spinning");
+        demarrerEcouteFirestoreTempsReel(); setTimeout(() => btn.classList.remove("spinning"), 350);
         showAdminToast("✅ Collections Firestore synchronisées");
       });
-
       if (auth) {
         auth.onAuthStateChanged(async user => {
           if (!user) return;
           const adminObj = await verifierDroitsAdminFirestore(user);
-          if (adminObj) {
-            adminState.sessionAdmin = adminObj;
-            activerSessionAdminUI(adminObj);
-          }
+          if (adminObj) { adminState.sessionAdmin = adminObj; activerSessionAdminUI(adminObj); }
         });
       }
     });
