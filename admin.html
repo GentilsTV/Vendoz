@@ -750,7 +750,7 @@
       </section>
 
       <section class="card">
-        <div class="section-header"><h2>🗨️ Conversations Vandooz Chat (chats)</h2></div>
+        <div class="section-header"><h2>🗨️ Conversations Vandooz Chat (conversations &amp; chats)</h2></div>
         <div id="zone-chats-admin"></div>
       </section>
 
@@ -858,14 +858,18 @@
 
     const FIRESTORE_COLLECTIONS = [
       "utilisateurs","users","boutiques","articles","produits","commandes",
-      "paiements","commissions_apporteurs","createurs","livreurs","documents_livreurs",
-      "chats","calls","comptes","messages","annonces","reglement","personnel_vandooz"
+      "paiements","commissions_apporteurs","commissions","notifications_boutiques","notifications",
+      "invitations_boutique","invitations","createurs","livreurs","documents_livreurs",
+      "dossiers_kyc_prives","chats","conversations","calls","comptes","messages",
+      "annonces","reglement","personnel_vandooz"
     ];
 
     const ID_COL_BY_SHEET = {
       utilisateurs: "uid", users: "uid", boutiques: "id", articles: "id", produits: "id",
-      commandes: "id", paiements: "id", commissions_apporteurs: "commande_id", createurs: "id",
-      livreurs: "id", documents_livreurs: "uid", chats: "id", calls: "id", comptes: "id",
+      commandes: "id", paiements: "id", commissions_apporteurs: "commande_id", commissions: "id",
+      notifications_boutiques: "id", notifications: "id", invitations_boutique: "id", invitations: "id",
+      createurs: "id", livreurs: "id", documents_livreurs: "uid", dossiers_kyc_prives: "uid",
+      chats: "id", conversations: "id", calls: "id", comptes: "id",
       messages: "id_message", annonces: "id_annonce", reglement: "id_article", personnel_vandooz: "id_personnel"
     };
 
@@ -880,6 +884,7 @@
       initializedGroups: false,
       activeThread: null,
       activeChatId: null,
+      activeChatCol: "conversations",
       activeCommandeAttr: null,
       editorContext: null,
       annonceImage: ""
@@ -1063,7 +1068,7 @@
               rows.push(Object.assign({ _docId: doc.id }, data));
             });
             adminState.sheets[colName] = { headers: Array.from(headerSet), rows };
-            rafraichirVuesDepuisEtat(colName === "messages" || colName === "chats");
+            rafraichirVuesDepuisEtat(colName === "messages" || colName === "chats" || colName === "conversations");
           },
           err => console.warn(`Collection ${colName} :`, err.message)
         );
@@ -1102,7 +1107,7 @@
       const utilisateurs = getSheetRows("utilisateurs");
       const commandes = getSheetRows("commandes");
       const paiements = getSheetRows("paiements");
-      const commissions = getSheetRows("commissions_apporteurs");
+      const commissions = getSheetRows("commissions_apporteurs").concat(getSheetRows("commissions"));
       const articles = getSheetRows("articles").concat(getSheetRows("produits"));
 
       document.getElementById("kpi-boutiques").textContent = String(utilisateurs.length);
@@ -1580,25 +1585,33 @@
 
     function renderChatsEtAppelsAdmin() {
       const boxChats = document.getElementById("zone-chats-admin");
-      const chats = getSheetRows("chats").slice().sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
-      boxChats.innerHTML = chats.length
-        ? chats.map(c => {
-            const titre = c.boutiqueNom || c._docId;
-            const dernier = (c.lastMessage && c.lastMessage.text) ? c.lastMessage.text : "Aucun message";
+      const convs = getSheetRows("conversations").map(c => Object.assign({ _col: "conversations" }, c));
+      const oldChats = getSheetRows("chats").map(c => Object.assign({ _col: "chats" }, c));
+      const tousLesFils = convs.concat(oldChats).sort((a, b) =>
+        String(b.updated_at || b.updatedAt || "").localeCompare(String(a.updated_at || a.updatedAt || ""))
+      );
+
+      boxChats.innerHTML = tousLesFils.length
+        ? tousLesFils.map(c => {
+            const titre = c.boutiqueNom || (c.names ? Object.values(c.names).join(" ↔ ") : "") || c._docId;
+            const dernier = c.last_message || (c.lastMessage && c.lastMessage.text) || "Aucun message";
             return `
               <div class="entity-card">
                 <div class="entity-head">
-                  <div><strong>${escapeHtml(titre)}</strong><div style="font-size:.72rem;color:var(--muted);">ID : ${escapeHtml(c._docId)}</div></div>
-                  <span class="badge badge-info">${escapeHtml(c.status || "open")}</span>
+                  <div>
+                    <strong>${escapeHtml(titre)}</strong>
+                    <div style="font-size:.72rem;color:var(--muted);">Collection : <code>${escapeHtml(c._col)}</code> • ID : ${escapeHtml(c._docId)}</div>
+                  </div>
+                  <span class="badge badge-info">${escapeHtml(c.status || "ouvert")}</span>
                 </div>
                 <div class="entity-meta">Dernier message : ${escapeHtml(dernier)}</div>
                 <div class="btn-row">
-                  <button class="btn btn-primary btn-sm" onclick="ouvrirChatDirectAdmin('${escapeHtml(c._docId)}','${escapeHtml(titre)}')">💬 Ouvrir &amp; Répondre</button>
-                  <button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('chats','${escapeHtml(c._docId)}')">🗑️ Supprimer</button>
+                  <button class="btn btn-primary btn-sm" onclick="ouvrirChatDirectAdmin('${escapeHtml(c._docId)}','${escapeHtml(titre)}','${escapeHtml(c._col)}')">💬 Ouvrir &amp; Répondre</button>
+                  <button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('${escapeHtml(c._col)}','${escapeHtml(c._docId)}')">🗑️ Supprimer</button>
                 </div>
               </div>`;
           }).join("")
-        : `<p style="color:var(--muted);font-size:.82rem;">Aucune conversation dans <code>chats</code>.</p>`;
+        : `<p style="color:var(--muted);font-size:.82rem;">Aucune conversation dans <code>conversations</code> ou <code>chats</code>.</p>`;
 
       const boxAppels = document.getElementById("zone-appels-admin");
       const appels = getSheetRows("calls");
@@ -1607,16 +1620,18 @@
         : `<p style="color:var(--muted);font-size:.82rem;">Aucun appel enregistré dans <code>calls</code>.</p>`;
     }
 
-    function ouvrirChatDirectAdmin(chatId, titre) {
+    function ouvrirChatDirectAdmin(chatId, titre, colName = "conversations") {
       if (!db) return;
       adminState.activeChatId = chatId;
+      adminState.activeChatCol = colName;
       document.getElementById("admin-chat-direct-titre").textContent = `Vandooz Chat — ${titre}`;
       document.getElementById("admin-chat-direct-input").value = "";
       document.getElementById("modal-admin-chat-direct").classList.remove("hidden");
       const box = document.getElementById("admin-chat-direct-box");
       box.innerHTML = "<p style='font-size:.8rem;color:var(--muted);'>Chargement des messages...</p>";
       if (unsubChatDirect) unsubChatDirect();
-      unsubChatDirect = db.collection("chats").doc(chatId).collection("messages").orderBy("createdAt", "asc").limit(100).onSnapshot(snap => {
+      const orderField = colName === "conversations" ? "created_at" : "createdAt";
+      unsubChatDirect = db.collection(colName).doc(chatId).collection("messages").orderBy(orderField, "asc").limit(100).onSnapshot(snap => {
         const msgs = [];
         snap.forEach(d => msgs.push({ id: d.id, ...d.data() }));
         if (!msgs.length) {
@@ -1625,9 +1640,12 @@
         }
         const adminUid = adminState.sessionAdmin ? adminState.sessionAdmin.uid : "";
         box.innerHTML = msgs.map(m => {
-          const isAdmin = m.senderId === adminUid || m.senderRole === "admin_vandooz";
-          const heure = m.createdAt ? new Date(m.createdAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "";
-          return `<div class="chat-msg ${isAdmin ? "chat-msg-admin" : "chat-msg-user"}"><div class="chat-meta">${isAdmin ? "Administration Vandooz" : "Utilisateur"} • ${escapeHtml(heure)}</div><div style="white-space:pre-line;">${escapeHtml(m.text || "")}</div></div>`;
+          const sender = m.sender_uid || m.senderId || "";
+          const isAdmin = sender === adminUid || m.senderRole === "admin_vandooz";
+          const txt = m.texte || m.text || "";
+          const dt = m.created_at || m.createdAt || "";
+          const heure = dt ? new Date(dt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "";
+          return `<div class="chat-msg ${isAdmin ? "chat-msg-admin" : "chat-msg-user"}"><div class="chat-meta">${isAdmin ? "Administration Vandooz" : "Utilisateur"} • ${escapeHtml(heure)}</div><div style="white-space:pre-line;">${escapeHtml(txt)}</div></div>`;
         }).join("");
         box.scrollTop = box.scrollHeight;
       }, err => {
@@ -1644,19 +1662,31 @@
       if (!db || !adminState.activeChatId) return;
       const text = document.getElementById("admin-chat-direct-input").value.trim();
       if (!text) return showAdminToast("Écris un message.");
+      const colName = adminState.activeChatCol || "conversations";
       const adminUid = adminState.sessionAdmin ? adminState.sessionAdmin.uid : "admin";
       const now = new Date().toISOString();
       try {
-        const ref = db.collection("chats").doc(adminState.activeChatId);
-        await ref.collection("messages").add({
-          senderId: adminUid,
-          senderRole: "admin_vandooz",
-          type: "text",
-          text,
-          status: "sent",
-          createdAt: now
-        });
-        await ref.set({ lastMessage: { text, senderId: adminUid, createdAt: now }, updatedAt: now }, { merge: true });
+        const ref = db.collection(colName).doc(adminState.activeChatId);
+        if (colName === "conversations") {
+          await ref.collection("messages").add({
+            sender_uid: adminUid,
+            sender_name: "Direction Générale Vandooz",
+            senderRole: "admin_vandooz",
+            texte: text,
+            created_at: now
+          });
+          await ref.set({ last_message: text, updated_at: now }, { merge: true });
+        } else {
+          await ref.collection("messages").add({
+            senderId: adminUid,
+            senderRole: "admin_vandooz",
+            type: "text",
+            text,
+            status: "sent",
+            createdAt: now
+          });
+          await ref.set({ lastMessage: { text, senderId: adminUid, createdAt: now }, updatedAt: now }, { merge: true });
+        }
         document.getElementById("admin-chat-direct-input").value = "";
         showAdminToast("Réponse envoyée dans Vandooz Chat !");
       } catch (e) { showAdminToast("Erreur : " + e.message); }
