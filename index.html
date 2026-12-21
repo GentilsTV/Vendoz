@@ -205,22 +205,220 @@
     }
     .delivery-notice-box strong{color:#1f2937;font-weight:700}
 
-    .boutique-banner-box{position:relative;width:100%;min-height:190px;border-radius:16px;background:linear-gradient(135deg,#f8fafc,#eef2ff);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:14px}
-    .boutique-banner-logo{width:132px;height:132px;border-radius:24px;background:#fff;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 25px rgba(15,23,42,.08);text-align:center;padding:6px;overflow:hidden}
-    .boutique-banner-logo img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block}
-    .boutique-banner-cta{position:absolute;bottom:12px;right:12px;background:var(--primary);color:#fff;border:none;border-radius:12px;padding:9px 14px;font-size:.78rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 6px 18px rgba(91,76,240,.35)}
-    .boutique-banner-cta:hover{background:var(--primary-dark)}
-    .votes-row{display:flex;align-items:center;gap:8px;margin:10px 0 14px}
-    .vote-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;border:1px solid var(--border);background:#f8fafc;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .15s}
-    .vote-pill:hover{border-color:var(--primary);background:var(--primary-soft)}
-    .vote-pill.like{border-color:#bbf7d0;background:#f0fdf4;color:#15803d}
-    .boutique-actions-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:10px}
-    .btn-whatsapp-solid{background:var(--whatsapp);color:#fff;border:none;border-radius:12px;padding:12px 14px;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 6px 16px rgba(22,163,74,.25);text-decoration:none}
-    .btn-whatsapp-solid:hover{filter:brightness(1.05)}
-    .btn-call-outline{background:#fff;color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
-    .btn-call-outline:hover{border-color:var(--primary);color:var(--primary-dark)}
+    /* Carte Boutique Vandooz (.vdz-shop-card) */
+    .vdz-shop-card {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow-x: hidden;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #4b2ee6 0%, #6d4aff 55%, #24b47e 160%);
+      color: #ffffff;
+      padding: 16px;
+      position: relative;
+      font-family: system-ui, -apple-system, sans-serif;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-lg);
+    }
+    .vdz-shop-card *,
+    .vdz-shop-card *::before,
+    .vdz-shop-card *::after {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+    .vdz-shop-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .vdz-shop-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #ffffff;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .vdz-shop-meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .vdz-shop-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .vdz-shop-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+    .vdz-badge-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.94);
+      color: #1f2937;
+      white-space: nowrap;
+    }
+    .vdz-shop-url {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      max-width: 100%;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.35);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      text-decoration: none;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vdz-share-box {
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .vdz-share-label {
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+    .vdz-share-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .vdz-share-input {
+      flex: 1;
+      background: #ffffff;
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vdz-copy-btn {
+      flex-shrink: 0;
+      background: #ffffff;
+      color: #111827;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .vdz-reactions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .vdz-reaction-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: #111827;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vdz-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .vdz-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .vdz-btn-whatsapp {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .vdz-btn-call {
+      background: #ffffff;
+      color: #111827;
+    }
+    .vdz-articles-title {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .vdz-articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .vdz-article-card {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 12px;
+      padding: 6px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .vdz-article-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+    .vdz-discount {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
 
-    /* Boutons carte vendeur (modale produit) */
     .vendor-actions {
       display: flex;
       gap: 10px;
@@ -426,7 +624,6 @@
 
     .toast{position:fixed;top:66px;left:50%;transform:translateX(-50%);background:rgba(17,24,39,.92);color:#fff;padding:9px 16px;border-radius:14px;font-size:.82rem;font-weight:500;z-index:95;max-width:90%;box-shadow:0 8px 24px rgba(15,23,42,.25)}
 
-    /* === VANDOOZ CHAT === */
     .vz-chat-fab{
       position:fixed;right:14px;bottom:84px;z-index:24;
       width:52px;height:52px;border-radius:16px;border:none;
@@ -842,7 +1039,7 @@
 
       <div id="portail-vendeur" class="card">
         <h2>Espace Membre — Connexion &amp; Inscription</h2>
-        <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px;">Connectez-vous avec votre numéro ou e-mail (synchronisé avec Dooz) ou créez votre compte.</p>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px;">Connectez-vous avec votre numéro de téléphone ou votre adresse e-mail (synchronisé avec Dooz) ou créez votre compte.</p>
         <div id="banniere-compte-requis" class="info-banner hidden"></div>
         <div class="auth-tabs">
           <button type="button" class="auth-tab-btn active" id="tab-auth-connexion" onclick="basculerOngletAuth('connexion')">Connexion</button>
@@ -852,7 +1049,7 @@
         <form id="form-connexion" onsubmit="handleConnexionFirebase(event)">
           <div class="form-group">
             <label for="login-email">Numéro de téléphone ou adresse e-mail</label>
-            <input type="text" id="login-email" placeholder="Ex. 0700000000 ou vous@domaine.com" required />
+            <input type="text" id="login-email" placeholder="Ex. 0768485172, +2250768485172 ou vous@domaine.com" required />
           </div>
           <div class="form-group">
             <label for="login-password">Mot de passe</label>
@@ -969,6 +1166,58 @@
 
     <!-- SECTION 2 : PAGE BOUTIQUE DÉDIÉE -->
     <section id="section-page-boutique" class="hidden">
+      <section class="vdz-shop-card" id="vdzShopSection">
+        <div class="vdz-shop-header">
+          <img
+            id="vdzShopAvatar"
+            class="vdz-shop-avatar"
+            src="/assets/vandooz-logo.png"
+            alt="Vandooz"
+            onerror="this.onerror=null;this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%235b3df5%22/><text x=%2250%25%22 y=%2258%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23fff%22 font-size=%2236%22 font-family=%22sans-serif%22 font-weight=%22700%22>V</text></svg>';"
+          />
+          <div class="vdz-shop-meta">
+            <div class="vdz-shop-title-row">
+              <h2 class="vdz-shop-title" id="vdzShopTitle">Vandooz</h2>
+              <span class="vdz-badge-verified" id="vdzShopBadge">✓ Boutique Certifiée</span>
+            </div>
+            <a class="vdz-shop-url" id="vdzShopUrl" href="https://www.vandooz.online" target="_blank" rel="noopener">
+              🌐 www.vandooz.online
+            </a>
+          </div>
+        </div>
+
+        <div class="vdz-share-box">
+          <span class="vdz-share-label">🔗 Lien de partage</span>
+          <div class="vdz-share-row">
+            <input
+              id="vdzShareLink"
+              class="vdz-share-input"
+              type="text"
+              readonly
+              value="https://www.vandooz.online"
+            />
+            <button type="button" class="vdz-copy-btn" id="vdzCopyBtn">Copier</button>
+          </div>
+        </div>
+
+        <div class="vdz-reactions">
+          <button type="button" class="vdz-reaction-pill" id="vdzLikeBtn">👍 <span id="vdzLikes">1</span></button>
+          <button type="button" class="vdz-reaction-pill" id="vdzDislikeBtn">👎 <span id="vdzDislikes">0</span></button>
+        </div>
+
+        <div class="vdz-actions">
+          <a class="vdz-btn vdz-btn-whatsapp" id="vdzWhatsappBtn" href="#" target="_blank" rel="noopener">
+            💬 WhatsApp
+          </a>
+          <a class="vdz-btn vdz-btn-call" id="vdzCallBtn" href="tel:">
+            📞 Appeler
+          </a>
+        </div>
+
+        <h3 class="vdz-articles-title">Articles (<span id="vdzArticlesCount">0</span>)</h3>
+        <div class="vdz-articles-grid" id="vdzArticlesGrid"></div>
+      </section>
+
       <div id="contenu-page-boutique"></div>
     </section>
 
@@ -1126,6 +1375,16 @@
             </div>
             <div id="alerte-commandes-boutique" class="info-banner hidden"></div>
             <div id="liste-commandes-membre"><p style="color:var(--muted);font-size:.84rem;">Aucune commande enregistrée pour le moment.</p></div>
+          </div>
+
+          <div class="card" id="bloc-mes-articles-dashboard-card">
+            <div class="section-header-row">
+              <h3 style="margin:0;">📦 Mes articles publiés</h3>
+              <button type="button" class="btn btn-outline btn-sm" onclick="basculerTabMembre('tab-membre-catalogue')">+ Gérer / Publier</button>
+            </div>
+            <div id="liste-mes-articles-dashboard">
+              <p style="color:var(--muted);font-size:.84rem;">Aucun article publié.</p>
+            </div>
           </div>
 
           <div class="card hidden" id="bloc-commissions-apporteur">
@@ -1502,6 +1761,49 @@
       return (code || "225") + digits;
     }
 
+    function genererVariantesTelephone(raw, defaultCode = "225") {
+      const digits = String(raw || "").replace(/\D/g, "");
+      const code = String(defaultCode || "225").replace(/\D/g, "") || "225";
+      if (!digits) return [];
+      const set = new Set([digits]);
+      const sans00 = digits.startsWith("00") ? digits.slice(2) : digits;
+      set.add(sans00);
+      if (sans00.startsWith(code)) {
+        const local = sans00.slice(code.length);
+        set.add(local);
+        set.add(`+${sans00}`);
+      } else {
+        set.add(`${code}${sans00}`);
+        set.add(`+${code}${sans00}`);
+      }
+      return [...set].filter(Boolean);
+    }
+
+    async function resoudreIdentifiantConnexion(identifiant, defaultCode = "225") {
+      const raw = String(identifiant || "").trim();
+      if (!raw) return [];
+      if (raw.includes("@")) return [raw.toLowerCase()];
+
+      const variantes = genererVariantesTelephone(raw, defaultCode);
+      const candidats = new Set();
+
+      if (db) {
+        try {
+          for (const v of variantes.slice(0, 6)) {
+            const snap = await db.collection("utilisateurs").where("telephone", "==", v).limit(1).get();
+            if (!snap.empty) {
+              const mail = String(snap.docs[0].data()?.email || "").trim().toLowerCase();
+              if (mail) candidats.add(mail);
+            }
+          }
+        } catch (_) {}
+      }
+
+      const canon = vandoozCanonicalPhone(raw, defaultCode);
+      if (canon) candidats.add(`${canon}@vandooz.local`);
+      return [...candidats];
+    }
+
     function vandoozAuthEmail(identifiant, defaultCode = "225") {
       const clean = String(identifiant || "").trim();
       if (clean.includes("@")) return clean.toLowerCase();
@@ -1719,11 +2021,19 @@
 
     function construireLienBoutique(nomBoutique, domainePerso = "") {
       const domClean = normaliserDomaine(domainePerso);
-      if (domClean) return `https://${domClean}`;
-      const nomClean = String(nomBoutique || appState.profil?.nom || "").trim();
-      const base = `${window.location.origin}${window.location.pathname}`;
-      if (!nomClean) return base;
-      return `${base}?boutique=${encodeURIComponent(nomClean)}`;
+      const estDomainePlateforme = domClean && MAIN_PLATFORM_HOSTS.some(h => variantesDomaine(h).includes(domClean));
+      if (domClean && !estDomainePlateforme) return `https://${domClean}`;
+
+      const nomClean = String(
+        nomBoutique ||
+        appState.profil?.nom ||
+        appState.articles.find(a => appState.user && a.auteur_uid === appState.user.uid && a.boutique)?.boutique ||
+        ""
+      ).trim();
+
+      const base = `${window.location.origin}${window.location.pathname}`.replace(/\/$/, "");
+      if (!nomClean) return `${base}/`;
+      return `${base}/?boutique=${encodeURIComponent(nomClean)}`;
     }
 
     function rafraichirLiensBoutiquePartage() {
@@ -2710,7 +3020,7 @@
     function renderAvatarHtml(logoUrl, nom) {
       const init = escapeHtml(getInitials(nom || "VZ"));
       if (logoUrl) {
-        return `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(nom || "Boutique")}" onerror="this.onerror=null;this.parentElement.innerHTML='<span>${init}</span>';" />`;
+        return `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(nom || "Boutique")}" onerror="this.onerror=function(){this.onerror=null;this.parentElement.innerHTML='<span>${init}</span>';};" />`;
       }
       return `<span>${init}</span>`;
     }
@@ -3262,6 +3572,73 @@
       executerAppel();
     }
 
+    function syncVdzShopCard(boutique, articles, votes, estCert, domaineAffiche, lienBoutiquePartage) {
+      const avatar = $("vdzShopAvatar");
+      const title = $("vdzShopTitle");
+      const badge = $("vdzShopBadge");
+      const urlEl = $("vdzShopUrl");
+      const shareInput = $("vdzShareLink");
+      const likesEl = $("vdzLikes");
+      const dislikesEl = $("vdzDislikes");
+      const likeBtn = $("vdzLikeBtn");
+      const dislikeBtn = $("vdzDislikeBtn");
+      const waBtn = $("vdzWhatsappBtn");
+      const callBtn = $("vdzCallBtn");
+      const countEl = $("vdzArticlesCount");
+      const gridEl = $("vdzArticlesGrid");
+
+      if (avatar && boutique.logo) {
+        avatar.src = boutique.logo;
+        avatar.alt = boutique.nom;
+      }
+      if (title) title.textContent = boutique.nom || "Vandooz";
+      if (badge) {
+        badge.textContent = estCert ? "✓ Boutique Certifiée" : "Boutique Vandooz";
+      }
+      if (urlEl) {
+        const hostLabel = domaineAffiche || "www.vandooz.online";
+        urlEl.href = domaineAffiche ? `https://${domaineAffiche}` : "https://www.vandooz.online";
+        urlEl.textContent = `🌐 ${hostLabel}`;
+      }
+      if (shareInput) shareInput.value = lienBoutiquePartage;
+      if (likesEl) likesEl.textContent = String(votes.likes ?? 1);
+      if (dislikesEl) dislikesEl.textContent = String(votes.dislikes ?? 0);
+
+      if (likeBtn) likeBtn.onclick = () => voterBoutique(boutique.nom, "like");
+      if (dislikeBtn) dislikeBtn.onclick = () => voterBoutique(boutique.nom, "dislike");
+
+      if (waBtn) {
+        const parsed = parserTelephoneAvecIndicatif(boutique.telephone, "+225");
+        const phone = parsed.full.replace(/[^\d]/g, "") || ADMIN_WHATSAPP_NUMBER;
+        const txt = `Bonjour ${boutique.nom}, je vous contacte sur Vandooz.`;
+        waBtn.href = `https://wa.me/${phone}?text=${encodeURIComponent(txt)}`;
+      }
+      if (callBtn) {
+        const parsed = parserTelephoneAvecIndicatif(boutique.telephone, "+225");
+        callBtn.href = parsed.full ? `tel:${parsed.full}` : "tel:";
+      }
+
+      if (countEl) countEl.textContent = String(articles.length);
+      if (gridEl) {
+        gridEl.innerHTML = articles.slice(0, 6).map(a => {
+          const { aPromo, remise } = calculerPrixActif(a);
+          const imgs = extraireImagesArticle(a);
+          const imgSrc = imgs[0] || "./logo.svg";
+          const artKey = getArticleKey(a);
+          return `
+            <div class="vdz-article-card" onclick="ouvrirDetailProduit('${escapeHtml(artKey)}')">
+              ${aPromo && remise > 0 ? `<span class="vdz-discount">-${remise}%</span>` : ""}
+              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(a.titre || "Article")}" loading="lazy" />
+            </div>
+          `;
+        }).join("");
+      }
+
+      if (typeof window.fixVandoozShopShare === "function") {
+        window.fixVandoozShopShare(lienBoutiquePartage);
+      }
+    }
+
     function ouvrirPageBoutique(nomBoutique) {
       const toutes = construireCarteBoutiques(false);
       const key = String(nomBoutique || "").toLowerCase();
@@ -3286,7 +3663,6 @@
 
       appState.boutiqueActiveNom = boutique.nom;
       const votes = getVotesBoutique(boutique.nom);
-      const initiales = getInitials(boutique.nom);
       const articles = boutique.articles || [];
       const estCert = Boolean(boutique.verifie || aBadgeCertifie(owner));
       const domaineAffiche = boutique.domaine_personnalise || owner?.domaine_personnalise || meta.domaine_personnalise || "";
@@ -3300,43 +3676,14 @@
       $("sous-titre-boutique").textContent = domaineAffiche || "Vandooz";
       majTopbarAvatar();
 
+      syncVdzShopCard(boutique, articles, votes, estCert, domaineAffiche, lienBoutiquePartage);
+
       const articlesGridHtml = articles.length
         ? `<div class="products-grid" style="margin-top:10px;">${articles.map(a => genererCarteProduitHtml(a)).join("")}</div>`
         : `<p style="color:var(--muted);font-size:.86rem;margin-top:4px;">Aucun article disponible.</p>`;
 
       $("contenu-page-boutique").innerHTML = `
-        <div class="card">
-          <div class="boutique-banner-box">
-            <div class="boutique-banner-logo">
-              ${boutique.logo
-                ? `<img src="${escapeHtml(boutique.logo)}" alt="${escapeHtml(boutique.nom)}" />`
-                : `<span style="font-size:2.1rem;font-weight:800;color:var(--primary-dark);letter-spacing:-.03em;">${escapeHtml(initiales)}</span>
-                   <span style="font-size:.62rem;font-weight:800;color:var(--muted);text-transform:uppercase;margin-top:2px;">${escapeHtml(boutique.nom)}</span>`
-              }
-            </div>
-            <button type="button" class="boutique-banner-cta" onclick="contacterBoutiqueWhatsApp('${escapeHtml(boutique.nom)}','${escapeHtml(boutique.telephone)}')">💬 Contacter la boutique</button>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-            <span class="shop-logo-mini" style="width:32px;height:32px;border-radius:9px;font-size:.72rem;">${renderAvatarHtml(boutique.logo, boutique.nom)}</span>
-            <h2 style="margin:0;font-size:1.3rem;">${escapeHtml(boutique.nom)}</h2>
-            ${estCert ? `<span class="verified-pill">✔ Boutique Certifiée</span>` : `<span class="badge badge-nouvelle">Boutique Vandooz</span>`}
-            ${domaineAffiche ? `<a href="https://${escapeHtml(domaineAffiche)}" target="_blank" rel="noopener" class="domain-pill">🌐 ${escapeHtml(domaineAffiche)}</a>` : ""}
-          </div>
-          <div class="share-link-bar">
-            <span style="font-size:.74rem;font-weight:700;color:var(--primary-dark);">🔗 Lien de partage :</span>
-            <span class="share-link-code">${escapeHtml(lienBoutiquePartage)}</span>
-            <button type="button" class="btn btn-outline btn-sm" onclick="copierLienBoutique('${escapeHtml(boutique.nom)}','${escapeHtml(domaineAffiche)}')">📋 Copier le lien</button>
-          </div>
-          <div class="votes-row">
-            <button type="button" class="vote-pill like" onclick="voterBoutique('${escapeHtml(boutique.nom)}','like')">👍 ${votes.likes}</button>
-            <button type="button" class="vote-pill" onclick="voterBoutique('${escapeHtml(boutique.nom)}','dislike')">👎 ${votes.dislikes}</button>
-          </div>
-          <div class="boutique-actions-grid">
-            <button type="button" class="btn-whatsapp-solid" onclick="contacterBoutiqueWhatsApp('${escapeHtml(boutique.nom)}','${escapeHtml(boutique.telephone)}')">💬 Contacter sur WhatsApp</button>
-            <button type="button" class="btn-call-outline" onclick="appelerBoutique('${escapeHtml(boutique.telephone)}')">📞 Appeler</button>
-          </div>
-        </div>
-        <div class="card"><h3>Articles (${articles.length})</h3>${articlesGridHtml}</div>
+        <div class="card"><h3>Tous les articles (${articles.length})</h3>${articlesGridHtml}</div>
         <div class="btn-row" style="margin-bottom:10px;"><button type="button" class="btn btn-outline btn-sm" onclick="fermerPageBoutique()">← Retour à l'accueil Vandooz</button></div>
       `;
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3581,398 +3928,230 @@
                   <strong style="font-size:.94rem;">${escapeHtml(boutiqueNom)}</strong>
                   ${estCertifie ? `<span class="verified-dot" title="Boutique certifiée">✓</span>` : ""}
                 </div>
-                <button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px;font-size:.72rem;" onclick="fermerModale('modal-detail-produit'); ouvrirPageBoutique('${escapeHtml(boutiqueNom)}')">Voir la boutique</button>
+                <button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px;font-size:.72rem;" onclick="fermerModale('modal-detail-produit'); ouvrirPageBoutique('${escapeHtml(boutiqueNom)}')">🏪 Boutique</button>
               </div>
+              <div style="font-size:.74rem;color:var(--muted);">📍 ${escapeHtml(art.lieu || "Abidjan")}</div>
             </div>
           </div>
           <div class="vendor-actions">
-            <button type="button" class="vendor-btn vendor-btn--call" onclick="appelerBoutique('${escapeHtml(boutiqueTel)}')">
-              <span aria-hidden="true">📞</span>
-              <span>Appeler</span>
-            </button>
-            <button type="button" class="vendor-btn vendor-btn--dooz" onclick="ouvrirDansDooz({action:'chat',role:'vendeur',phone:'${escapeHtml(boutiqueTel)}',name:'${escapeHtml(boutiqueNom)}',msg:'Bonjour ${escapeHtml(boutiqueNom)}, je suis intéressé par ${escapeHtml(art.titre)} (${formatFCFA(prixEffectif)})'})">
-              <span aria-hidden="true">💬</span>
-              <span>Écrire au vendeur sur Dooz</span>
+            <a class="vendor-btn vendor-btn--call" href="tel:${escapeHtml(vandoozCanonicalPhone(boutiqueTel, "225"))}" onclick="event.stopPropagation()">
+              📞 Appeler
+            </a>
+            <button type="button" class="vendor-btn vendor-btn--dooz" onclick="event.stopPropagation(); ouvrirDansDooz({ action: 'chat', role: 'vendeur', phone: '${escapeHtml(vandoozCanonicalPhone(boutiqueTel, "225"))}', name: '${escapeHtml(boutiqueNom)}', msg: 'Bonjour ${escapeHtml(boutiqueNom)}, je suis intéressé par ${escapeHtml(art.titre)}' })">
+              💬 écrire au vendeur sur Dooz
             </button>
           </div>
-        </div>
-
-        <div class="form-group" style="margin-bottom:10px;">
-          <label for="detail-lieu-livraison">📍 Lieu de livraison (villa, quartier, commune) *</label>
-          <div class="geo-search-wrap">
-            <input type="text" id="detail-lieu-livraison" value="${escapeHtml(appState.profil?.lieu || "")}" placeholder="Rechercher villa, quartier, commune..." oninput="rechercherLocalisationAuto('detail-lieu-livraison','detail-lieu-sug','detail-lieu-info')" />
-            <div id="detail-lieu-sug" class="geo-suggestions hidden"></div>
-          </div>
-          <div id="detail-lieu-info" class="geo-badge-detected hidden"></div>
-        </div>
-
-        <div class="delivery-notice-box" id="vendorDeliveryNotice">
-          <strong>Ce vendeur se trouve à Abidjan, Côte d'Ivoire.</strong> Vérifie que la livraison est possible chez toi avant de valider.
         </div>
 
         <div class="product-modal-bottom-actions">
-          <button type="button" class="btn btn-primary" onclick="commanderArticleDirectement('${escapeHtml(artKey)}')">⚡ Commander</button>
-          <button type="button" class="btn btn-outline" onclick="ajouterPanier('${escapeHtml(artKey)}')">🛒 Ajouter</button>
+          <button type="button" class="btn btn-outline" onclick="ajouterAuPanier('${escapeHtml(artKey)}')">🛒 Ajouter au panier</button>
+          <button type="button" class="btn btn-primary" onclick="commanderDirectement('${escapeHtml(artKey)}')">⚡ Commander (${formatFCFA(prixEffectif)})</button>
         </div>
       `;
       ouvrirModale("modal-detail-produit");
     }
 
-    async function commanderArticleDirectement(articleId) {
-      const art = trouverArticleParCle(articleId);
-      if (!art) return;
-      const { prixEffectif } = calculerPrixActif(art);
-      const boutiqueNom = art.boutique || "Boutique";
-      const ownerFromMap = Object.values(appState.utilisateursMap).find(
-        u => (u.nom || "").trim().toLowerCase() === boutiqueNom.trim().toLowerCase()
-      );
-      const vendeurUid = art.auteur_uid || ownerFromMap?.uid || "";
-      const vendeurEmail = ownerFromMap?.email || "";
-      const vendeurTel = art.telephone || ownerFromMap?.telephone || "";
-      const pointRecup = art.lieu || ownerFromMap?.lieu || "Point de récupération boutique";
-      const lieuLivraison = ($("detail-lieu-livraison")?.value || appState.profil?.lieu || "").trim();
-
-      if (!lieuLivraison) {
-        showToast("⚠️ Veuillez renseigner le lieu de livraison.");
-        $("detail-lieu-livraison")?.focus();
-        return;
-      }
-
-      const executerCommandeDirecte = async () => {
-        fermerModale("modal-detail-produit");
-        const articlesEnrichis = [{
-          id: art.id, titre: art.titre, prix: prixEffectif, boutique: boutiqueNom,
-          vendeur_uid: vendeurUid, vendeur_email: vendeurEmail, vendeur_tel: vendeurTel,
-          point_recuperation: pointRecup, apporteur_uid: appState.refApporteur || "", qty: 1
-        }];
-        await soumettreCommandeVersFirestore(articlesEnrichis, prixEffectif, pointRecup, lieuLivraison);
-      };
-
-      if (!exigerCompteConnecte("commander cet article", executerCommandeDirecte)) return;
-      await executerCommandeDirecte();
-    }
-
-    function construireMessageApporteurProduit(art, lienApporteur) {
-      const { prixEffectif } = calculerPrixActif(art);
-      const titre = art.titre || "cet article";
-      const boutique = art.boutique || "une boutique Vandooz";
-      const lieu = art.lieu ? ` (${art.lieu})` : "";
-      return [
-        `🛍️ Découvrez *${titre}* au prix de *${formatFCFA(prixEffectif)}* !`,
-        `L'article est disponible sur *Vandooz* dans la boutique *${boutique}*${lieu}.`,
-        `Commandez dès maintenant ici : ${lienApporteur}`
-      ].join("\n");
-    }
-
-    async function copierLienApporteurProduit(articleId, titre) {
-      if (!estProfilApporteur()) {
-        return showToast("🔒 Réservé aux comptes Apporteur d'affaires.");
-      }
-      if (!aAbonnementActif(appState.profil)) {
-        return showToast("🔒 Activez votre abonnement Apporteur (5 000 FCFA / 3 mois).");
-      }
-      const uidRef = appState.user?.uid || "apporteur";
-      if (commissionEpuiseePourProduit(articleId)) {
-        return showToast("⛔ Commission épuisée pour ce produit.");
-      }
-      if (compterVentesProfilSurProduit(uidRef, articleId) >= MAX_VENTE_PAR_PROFIL_PRODUIT) {
-        return showToast("ℹ️ Commission déjà perçue par votre profil pour ce produit.");
-      }
-
-      const art = trouverArticleParCle(articleId) || { id: articleId, titre };
-      const baseUrl = `${window.location.origin}${window.location.pathname}`;
-      const lienApporteur = `${baseUrl}?ref_apporteur=${encodeURIComponent(uidRef)}&article=${encodeURIComponent(art.id || articleId)}`;
-      const texteACopier = construireMessageApporteurProduit(art, lienApporteur);
-
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(texteACopier);
-        } else {
-          const ta = document.createElement("textarea");
-          ta.value = texteACopier;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-        }
-        showToast(`📋 Message & lien copiés pour "${art.titre || titre}"`);
-      } catch (_) {
-        showToast("⚠️ Impossible de copier automatiquement sur ce navigateur.");
-      }
-    }
-
-    function ouvrirModalModifierArticle(id) {
-      const art = trouverArticleParCle(id);
-      if (!art) return;
-      $("edit-art-id").value = art.id || "";
-      $("edit-art-firestore-id").value = art._docId || "";
-      $("edit-art-titre").value = art.titre || "";
-      const catVal = art.categorie || "Mode & Vêtements";
-      $("edit-art-categorie").value = catVal;
-      const foundCat = CATEGORIES_DATA.find(c => c.value === catVal);
-      $("label-edit-art-categorie").textContent = foundCat ? `${foundCat.icon} ${foundCat.label}` : `👕 ${catVal}`;
-      $("edit-art-prix").value = art.prix ?? 0;
-      $("edit-art-prix-promo").value = art.prix_promo ?? "";
-      $("edit-art-lieu").value = art.lieu || "";
-      $("edit-art-desc").value = art.description || "";
-      const photos = extraireImagesArticle(art);
-      appState.editPhotosList = [...photos];
-      if ($("edit-art-photo-file")) $("edit-art-photo-file").value = "";
-      renderGrillePhotosMulti("edit-grille-photos-multi", appState.editPhotosList, "edit");
-      ouvrirModale("modal-modifier-article");
-    }
-
-    async function handleSauvegarderModificationArticle(e) {
-      e.preventDefault();
-      const artId = $("edit-art-id").value;
-      const docId = $("edit-art-firestore-id").value;
-      const prixNormal = Number($("edit-art-prix").value || 0);
-      const prixPromoVal = $("edit-art-prix-promo").value.trim();
-      const prixPromo = prixPromoVal !== "" ? Number(prixPromoVal) : null;
-      if (prixPromo !== null && prixPromo >= prixNormal) {
-        showToast("⚠️ Le prix promo doit être inférieur au prix normal.");
-        return;
-      }
-      const btn = $("btn-enregistrer-modif-article");
-      btn.disabled = true; btn.textContent = "Enregistrement...";
-      const photosFinales = [...appState.editPhotosList];
-      const imgPrincipale = photosFinales[0] || "";
-      const updates = {
-        titre: $("edit-art-titre").value.trim(),
-        categorie: $("edit-art-categorie").value,
-        prix: prixNormal, prix_promo: prixPromo,
-        images: photosFinales,
-        image_url: imgPrincipale, photo: imgPrincipale,
-        lieu: $("edit-art-lieu").value.trim() || "Abidjan",
-        description: $("edit-art-desc").value.trim(),
-        updated_at: new Date().toISOString()
-      };
-      try {
-        if (db && docId) await db.collection("articles").doc(docId).set(updates, { merge: true });
-        appState.articles = appState.articles.map(a =>
-          (docId ? String(a._docId || "") === String(docId) : String(a.id) === String(artId)) ? Object.assign({}, a, updates) : a
-        );
-        renderPromosDefilantes(); renderArticlesAccueil(); renderMesArticles();
-        if (appState.boutiqueActiveNom) ouvrirPageBoutique(appState.boutiqueActiveNom);
-        fermerModale("modal-modifier-article");
-        showToast("✅ Article modifié !");
-      } catch (err) {
-        showToast("Erreur modification : " + err.message);
-      } finally {
-        btn.disabled = false; btn.textContent = "💾 Enregistrer les modifications";
-      }
-    }
-
-    async function supprimerArticlePublie(id) {
-      const art = trouverArticleParCle(id);
-      if (!art || !confirm(`Supprimer définitivement "${art.titre}" ?`)) return;
-      try {
-        if (db && art._docId) await db.collection("articles").doc(art._docId).delete();
-        appState.articles = appState.articles.filter(x => {
-          if (art._docId && x._docId) return String(x._docId) !== String(art._docId);
-          return String(x.id) !== String(id);
-        });
-        renderPromosDefilantes(); renderArticlesAccueil(); renderMesArticles(); majQuotaArticlesBadge();
-        showToast("🗑️ Article supprimé.");
-      } catch (err) {
-        showToast("Erreur suppression : " + err.message);
-      }
-    }
-
-    function ajouterPanier(id) {
+    function ajouterAuPanier(id) {
       const art = trouverArticleParCle(id);
       if (!art) return;
       const { prixEffectif } = calculerPrixActif(art);
-      const boutiqueNom = art.boutique || "Boutique";
-      const ownerFromMap = Object.values(appState.utilisateursMap).find(
-        u => (u.nom || "").trim().toLowerCase() === boutiqueNom.trim().toLowerCase()
-      );
-      const vendeurUid = art.auteur_uid || ownerFromMap?.uid || "";
-      const vendeurEmail = ownerFromMap?.email || "";
-      const vendeurTel = art.telephone || ownerFromMap?.telephone || "";
-      const pointRecup = art.lieu || ownerFromMap?.lieu || "Point de récupération boutique";
       const artKey = getArticleKey(art);
-
-      const ex = appState.panier.find(x => String(x._key || x.id) === artKey);
-      if (ex) ex.qty += 1;
+      const imgs = extraireImagesArticle(art);
+      const existing = appState.panier.find(x => x.id === artKey);
+      if (existing) existing.quantite += 1;
       else appState.panier.push({
-        id: art.id, _key: artKey, titre: art.titre, prix: prixEffectif, boutique: boutiqueNom,
-        vendeur_uid: vendeurUid, vendeur_email: vendeurEmail, vendeur_tel: vendeurTel,
-        point_recuperation: pointRecup, apporteur_uid: appState.refApporteur || "", qty: 1
+        id: artKey, titre: art.titre, prix: prixEffectif, boutique: art.boutique || "Boutique",
+        lieu: art.lieu || "Abidjan", auteur_uid: art.auteur_uid || "", telephone: art.telephone || "",
+        image: imgs[0] || "", quantite: 1
       });
-      localStorage.setItem("vandooz_panier_fb", JSON.stringify(appState.panier));
-      majBadgePanier();
-      showToast("🛒 Ajouté au panier");
+      sauvegarderPanier();
+      showToast(`🛒 "${art.titre}" ajouté au panier`);
     }
 
-    function majBadgePanier() {
-      const total = appState.panier.reduce((s, x) => s + x.qty, 0);
-      const badge = $("badge-panier-count");
-      badge.textContent = String(total);
-      badge.classList.toggle("hidden", total === 0);
-      if ($("buyer-panier-count")) $("buyer-panier-count").textContent = String(total);
-    }
-
-    function ouvrirModalePanier() {
-      const list = $("contenu-panier-liste"), foot = $("pied-panier-total");
-      const blocLivraison = $("bloc-champs-livraison-panier");
-      if (!appState.panier.length) {
-        blocLivraison?.classList.add("hidden");
-        list.innerHTML = `<p style="color:var(--muted);font-size:.86rem;">Votre panier est vide.</p>`;
-        foot.innerHTML = "";
-        ouvrirModale("modal-panier");
-        return;
-      }
-
-      blocLivraison?.classList.remove("hidden");
-      const premierRecup = appState.panier[0]?.point_recuperation || "Point de récupération boutique";
-      if ($("panier-point-recuperation") && !$("panier-point-recuperation").value) {
-        $("panier-point-recuperation").value = premierRecup;
-      }
-      if ($("panier-lieu-livraison") && !$("panier-lieu-livraison").value && appState.profil?.lieu) {
-        $("panier-lieu-livraison").value = appState.profil.lieu;
-      }
-      mettreAJourResumePanierLivraison();
-
-      list.innerHTML = appState.panier.map((x, idx) => `
-        <div class="list-item">
-          <div class="list-item-header"><strong>${escapeHtml(x.titre)}</strong><span class="badge badge-paye">${formatFCFA(x.prix * x.qty)}</span></div>
-          <div style="font-size:.76rem;color:var(--muted);">Boutique : ${escapeHtml(x.boutique)} • Qté : ${x.qty} • 📍 Récup : ${escapeHtml(x.point_recuperation || "Boutique")}</div>
-          <div class="btn-row"><button type="button" class="btn btn-danger-outline btn-sm" onclick="retirerPanier(${idx})">Retirer</button></div>
-        </div>
-      `).join("");
-      const total = appState.panier.reduce((s, x) => s + x.prix * x.qty, 0);
-      foot.innerHTML = `
-        <div class="list-item-header" style="margin-bottom:10px;"><strong>Total articles</strong><strong style="color:var(--primary);font-size:1.1rem;">${formatFCFA(total)}</strong></div>
-        <button type="button" class="btn btn-primary" onclick="validerCommandePanier()">Valider la commande &amp; Trajet GPS</button>
-      `;
-      ouvrirModale("modal-panier");
-    }
-
-    function retirerPanier(idx) {
-      appState.panier.splice(idx, 1);
-      localStorage.setItem("vandooz_panier_fb", JSON.stringify(appState.panier));
-      majBadgePanier();
+    function commanderDirectement(id) {
+      ajouterAuPanier(id);
+      fermerModale("modal-detail-produit");
       ouvrirModalePanier();
     }
 
-    async function soumettreCommandeVersFirestore(articlesListe, total, pointRecup, lieuLivraison) {
-      const acheteurNom = appState.profil?.nom || appState.user.email || "Client";
-      const acheteurTel = appState.profil?.telephone || "";
-      const acheteurEmail = appState.user.email || "";
-      const boutiquesConcernees = [...new Set(articlesListe.map(x => x.boutique).filter(Boolean))];
-      const vendeursUids = [...new Set(articlesListe.map(x => x.vendeur_uid).filter(Boolean))];
-      const vendeursEmails = [...new Set(articlesListe.map(x => x.vendeur_email).filter(Boolean))];
-      const vendeurTelPrincipal = articlesListe[0]?.vendeur_tel || "";
-      const trajet = calculerTarifCourseParDistance(pointRecup, lieuLivraison);
+    function sauvegarderPanier() {
+      localStorage.setItem("vandooz_panier_fb", JSON.stringify(appState.panier));
+      mettreAJourBadgePanier();
+    }
 
-      const cmdDoc = {
-        client_uid: appState.user.uid,
-        client_nom: acheteurNom,
-        client_tel: acheteurTel,
-        client_email: acheteurEmail,
-        boutiques: boutiquesConcernees,
-        vendeurs_uids: vendeursUids,
-        vendeurs_emails: vendeursEmails,
-        vendeur_tel: vendeurTelPrincipal,
-        point_recuperation: trajet.pointRecuperation,
-        lieu_livraison: trajet.lieuLivraison,
-        distance_km: trajet.distanceKm,
-        valeur_course: trajet.valeurCourse,
-        articles: articlesListe,
-        total,
-        statut: "En attente",
-        etape_livraison: "en_attente_preparation",
-        livreur_uid: "",
-        livreur_nom: "",
-        livreur_tel: "",
-        created_at: new Date().toISOString()
-      };
+    function mettreAJourBadgePanier() {
+      const totalQte = appState.panier.reduce((s, x) => s + (x.quantite || 1), 0);
+      const b = $("badge-panier-count");
+      if (b) { b.textContent = String(totalQte); b.classList.toggle("hidden", totalQte === 0); }
+      const buyerCount = $("buyer-panier-count");
+      if (buyerCount) buyerCount.textContent = String(totalQte);
+    }
 
-      if (db) {
-        const docRef = await db.collection("commandes").add(cmdDoc);
-        const premierArticle = articlesListe[0];
-        const appUid = premierArticle?.apporteur_uid || appState.refApporteur || "";
-        if (appUid && appUid !== appState.user.uid && premierArticle?.id) {
-          if (profilApporteurEligibleCommission(appUid, premierArticle.id)) {
-            const montantCom = Math.round(total * COMMISSION_APPORTEUR_TAUX);
-            if (montantCom > 0) {
-              await db.collection("commissions_apporteurs").add({
-                apporteur_uid: appUid,
-                commande_id: docRef.id,
-                client_uid: appState.user.uid,
-                article_id: premierArticle.id,
-                article_titre: premierArticle.titre || "Article",
-                boutique: premierArticle.boutique || "",
-                montant_commande: total,
-                taux: COMMISSION_APPORTEUR_TAUX,
-                commission_fcfa: montantCom,
-                statut: "en_attente",
-                created_at: new Date().toISOString()
-              });
-            }
-          }
-        }
-        await db.collection("notifications_boutiques").add({
-          type: "nouvelle_commande",
-          commande_id: docRef.id,
-          boutiques: boutiquesConcernees,
-          vendeurs_uids: vendeursUids,
-          vendeurs_emails: vendeursEmails,
-          client_nom: acheteurNom,
-          client_tel: acheteurTel,
-          point_recuperation: trajet.pointRecuperation,
-          lieu_livraison: trajet.lieuLivraison,
-          distance_km: trajet.distanceKm,
-          valeur_course: trajet.valeurCourse,
-          total,
-          lu: false,
-          created_at: new Date().toISOString()
-        });
+    function ouvrirModalePanier() {
+      renderPanier();
+      ouvrirModale("modal-panier");
+    }
+
+    function renderPanier() {
+      const liste = $("contenu-panier-liste");
+      const pied = $("pied-panier-total");
+      const blocLivraison = $("bloc-champs-livraison-panier");
+      if (!appState.panier.length) {
+        liste.innerHTML = `<p style="color:var(--muted);font-size:.86rem;">Votre panier est vide.</p>`;
+        pied.innerHTML = "";
+        blocLivraison?.classList.add("hidden");
+        return;
       }
+      blocLivraison?.classList.remove("hidden");
 
-      appState.panier = [];
-      localStorage.setItem("vandooz_panier_fb", "[]");
-      majBadgePanier();
-      fermerModale("modal-panier");
-      showToast(`✅ Commande envoyée ! Course estimée : ${trajet.distanceKm} km (${formatFCFA(trajet.valeurCourse)})`);
-      chargerCommandesMembre();
+      const premiereBoutiqueLieu = appState.panier[0]?.lieu || "Abidjan";
+      const recupInp = $("panier-point-recuperation");
+      const livrInp = $("panier-lieu-livraison");
+      if (recupInp && !recupInp.value.trim()) recupInp.value = premiereBoutiqueLieu;
+      if (livrInp && !livrInp.value.trim()) livrInp.value = appState.profil?.lieu || "Cocody, Abidjan";
+      mettreAJourResumePanierLivraison();
+
+      liste.innerHTML = appState.panier.map((item, idx) => `
+        <div class="list-item">
+          <div class="list-item-header">
+            <strong>${escapeHtml(item.titre)}</strong>
+            <button type="button" class="btn btn-danger-outline btn-sm" onclick="supprimerLignePanier(${idx})">✕</button>
+          </div>
+          <div style="font-size:.78rem;color:var(--muted);">🏪 ${escapeHtml(item.boutique)} • 📍 ${escapeHtml(item.lieu || "Abidjan")} • ${formatFCFA(item.prix)} × ${item.quantite}</div>
+        </div>
+      `).join("");
+
+      const totalArticles = appState.panier.reduce((s, x) => s + Number(x.prix || 0) * Number(x.quantite || 1), 0);
+      const calc = calculerTarifCourseParDistance(recupInp?.value || premiereBoutiqueLieu, livrInp?.value || "Abidjan");
+      const totalAvecCourse = totalArticles + calc.valeurCourse;
+
+      pied.innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-size:.84rem;color:var(--muted);margin-bottom:4px;"><span>Sous-total articles</span><strong>${formatFCFA(totalArticles)}</strong></div>
+        <div style="display:flex;justify-content:space-between;font-size:.84rem;color:var(--muted);margin-bottom:6px;"><span>Course livreur (${calc.distanceKm} km)</span><strong>${formatFCFA(calc.valeurCourse)}</strong></div>
+        <div style="display:flex;justify-content:space-between;font-size:1rem;font-weight:800;margin-bottom:10px;"><span>Total à payer</span><span>${formatFCFA(totalAvecCourse)}</span></div>
+        <button type="button" class="btn btn-success" onclick="validerCommandePanier()">✓ Valider la commande &amp; Trajet GPS</button>
+      `;
+    }
+
+    function supprimerLignePanier(idx) {
+      appState.panier.splice(idx, 1);
+      sauvegarderPanier();
+      renderPanier();
     }
 
     async function validerCommandePanier() {
       if (!appState.panier.length) return;
-      const pointRecup = ($("panier-point-recuperation")?.value || appState.panier[0]?.point_recuperation || "Point de récupération boutique").trim();
-      const lieuLivraison = ($("panier-lieu-livraison")?.value || appState.profil?.lieu || "").trim();
-      if (!lieuLivraison) {
-        showToast("⚠️ Veuillez renseigner le lieu de livraison (villa, quartier, commune).");
-        $("panier-lieu-livraison")?.focus();
-        return;
+      if (!exigerCompteConnecte("valider votre commande", () => { ouvrirModalePanier(); })) return;
+
+      const recup = ($("panier-point-recuperation")?.value || appState.panier[0]?.lieu || "Abidjan").trim();
+      const livr = ($("panier-lieu-livraison")?.value || appState.profil?.lieu || "Abidjan").trim();
+      const calcCourse = calculerTarifCourseParDistance(recup, livr);
+
+      const totalArticles = appState.panier.reduce((s, x) => s + Number(x.prix || 0) * Number(x.quantite || 1), 0);
+      const total = totalArticles + calcCourse.valeurCourse;
+      const boutiques = [...new Set(appState.panier.map(x => x.boutique || "Boutique"))];
+      const vendeurUids = [...new Set(appState.panier.map(x => x.auteur_uid).filter(Boolean))];
+      const premierArticle = appState.panier[0];
+
+      const cmdData = {
+        client_uid: appState.user.uid,
+        client_nom: appState.profil?.nom || appState.user.email || "Client",
+        client_email: appState.user.email || "",
+        client_telephone: appState.profil?.telephone || "",
+        vendeur_uids: vendeurUids,
+        boutiques,
+        articles: appState.panier.map(x => ({ id: x.id, titre: x.titre, prix: x.prix, quantite: x.quantite, boutique: x.boutique, lieu: x.lieu || recup, telephone: x.telephone || "" })),
+        sous_total_articles: totalArticles,
+        point_recuperation: recup,
+        lieu_livraison: livr,
+        distance_km: calcCourse.distanceKm,
+        frais_livraison: calcCourse.valeurCourse,
+        valeur_course: calcCourse.valeurCourse,
+        total,
+        statut: "en_attente_paiement",
+        etape_livraison: "en_attente_preparation",
+        livreur_uid: "",
+        livreur_nom: "",
+        livreur_telephone: "",
+        ref_apporteur: appState.refApporteur || "",
+        ref_article: premierArticle?.id || appState.refArticle || "",
+        created_at: new Date().toISOString()
+      };
+
+      let commandeId = `cmd_${Date.now()}`;
+      try {
+        if (db) {
+          const docRef = await db.collection("commandes").add(cmdData);
+          commandeId = docRef.id;
+        }
+        cmdData.id = commandeId;
+        appState.commandesCache.unshift(cmdData);
+
+        if (appState.refApporteur && appState.refApporteur !== appState.user.uid) {
+          const articleIdCible = premierArticle?.id || appState.refArticle || "";
+          const appInfo = appState.utilisateursMap[appState.refApporteur];
+          const appAboActif = appInfo ? aAbonnementActif(appInfo) : true;
+          if (appAboActif && profilApporteurEligibleCommission(appState.refApporteur, articleIdCible) && db) {
+            const commissionMontant = Math.round(totalArticles * COMMISSION_APPORTEUR_TAUX);
+            await db.collection("commissions").add({
+              apporteur_uid: appState.refApporteur,
+              commande_id: commandeId,
+              client_uid: appState.user.uid,
+              article_id: articleIdCible,
+              article_titre: premierArticle?.titre || "",
+              boutique: boutiques[0] || "",
+              montant_vente: totalArticles,
+              taux: COMMISSION_APPORTEUR_TAUX,
+              commission: commissionMontant,
+              statut: "en_attente",
+              created_at: new Date().toISOString()
+            });
+          }
+        }
+      } catch (_) {}
+
+      appState.panier = [];
+      sauvegarderPanier();
+      fermerModale("modal-panier");
+      showToast(`✅ Commande enregistrée (Course : ${formatFCFA(calcCourse.valeurCourse)}).`);
+      if (estProfilAcheteur()) {
+        renderCommandesAcheteur();
+        basculerTabMembre("tab-membre-accueil");
+      } else {
+        chargerDonneesMembre();
       }
-      if (!exigerCompteConnecte("valider votre commande", () => validerCommandePanier())) return;
-      const total = appState.panier.reduce((s, x) => s + x.prix * x.qty, 0);
-      await soumettreCommandeVersFirestore(appState.panier, total, pointRecup, lieuLivraison);
     }
 
     async function handleConnexionFirebase(e) {
       e.preventDefault();
-      if (!auth) return showToast("Firebase Auth indisponible.");
-      const rawId = $("login-email").value.trim();
-      const mdp = $("login-password").value;
+      if (!auth) { showToast("Firebase non initialisé."); return; }
+      const rawLogin = $("login-email").value.trim();
+      const password = $("login-password").value;
       const btn = $("btn-connexion");
       btn.disabled = true; btn.textContent = "Connexion...";
       try {
-        const emailVandooz = vandoozAuthEmail(rawId, "225");
-        if (!emailVandooz) throw new Error("Identifiant invalide.");
-        await auth.signInWithEmailAndPassword(emailVandooz, mdp);
-        if (doozAuth) {
+        const candidats = await resoudreIdentifiantConnexion(rawLogin, "225");
+        if (!candidats.length) throw new Error("Identifiant invalide.");
+
+        let signedIn = false;
+        let lastErr = null;
+        for (const emailCand of candidats) {
           try {
-            const emailDooz = rawId.includes("@") ? rawId.toLowerCase() : doozAuthEmail(rawId, "225");
-            await doozAuth.signInWithEmailAndPassword(emailDooz, mdp);
-          } catch (_) {}
+            await auth.signInWithEmailAndPassword(emailCand, password);
+            signedIn = true;
+            break;
+          } catch (err) {
+            lastErr = err;
+          }
         }
-        $("banniere-compte-requis")?.classList.add("hidden");
+        if (!signedIn) throw lastErr || new Error("Connexion impossible.");
+
+        const telCanon = vandoozCanonicalPhone(rawLogin, "225");
+        if (doozAuth && telCanon) {
+          const doozMail = doozAuthEmail(telCanon, "225");
+          try { await doozAuth.signInWithEmailAndPassword(doozMail, password); }
+          catch (_) { try { await doozAuth.createUserWithEmailAndPassword(doozMail, password); } catch (__) {} }
+        }
         showToast("✅ Connexion réussie !");
       } catch (err) {
         showToast("Erreur connexion : " + err.message);
@@ -3983,77 +4162,70 @@
 
     async function handleInscriptionFirebase(e) {
       e.preventDefault();
-      if (!auth) return showToast("Firebase Auth indisponible.");
+      if (!auth || !db) { showToast("Firebase non initialisé."); return; }
       const nom = $("reg-nom").value.trim();
-      const dial = $("reg-dial").value || "+225";
-      const telLocal = $("reg-tel").value.trim();
+      const dialVal = $("reg-dial").value || "+225";
+      const telRaw = $("reg-tel").value.trim();
       const profil = $("reg-profil").value || "acheteur";
       const email = $("reg-email").value.trim().toLowerCase();
-      const mdp = $("reg-password").value;
+      const password = $("reg-password").value;
 
-      const telCheck = composerNumeroInternational(dial, telLocal);
-      if (telCheck.error) { showToast(`⚠️ ${telCheck.error}`); $("reg-tel").focus(); return; }
-      const telComplet = telCheck.full;
+      const phoneCheck = composerNumeroInternational(dialVal, telRaw);
+      if (phoneCheck.error) { showToast(phoneCheck.error); return; }
 
       let kycPayload = null;
       if (profil === "livreur") {
         const matricule = ($("kyc-matricule")?.value || "").trim();
         const couleur = ($("kyc-couleur")?.value || "").trim();
         if (!matricule || !couleur) {
-          showToast("⚠️ Veuillez renseigner le matricule et la couleur du véhicule/moto.");
+          showToast("⚠️ Renseignez le matricule et la couleur du véhicule pour le dossier KYC livreur.");
           return;
         }
-        const manquants = KYC_DOCS_CONFIG.filter(d => !appState.kycDocsBase64[d.key]);
-        if (manquants.length > 0) {
-          showToast(`⚠️ Dossier KYC incomplet : il manque ${manquants[0].label}.`);
+        const docsManquants = KYC_DOCS_CONFIG.filter(cfg => !appState.kycDocsBase64[cfg.key]);
+        if (docsManquants.length > 0) {
+          showToast(`⚠️ Documents KYC manquants (${docsManquants.length}/9).`);
           return;
         }
         kycPayload = {
-          matricule_vehicule: matricule, couleur_vehicule: couleur,
-          documents_recto_verso: Object.assign({}, appState.kycDocsBase64),
-          statut_kyc: "en_attente_validation_admin",
+          matricule, couleur,
+          documents: { ...appState.kycDocsBase64 },
+          statut: "en_attente_validation_admin",
           soumis_at: new Date().toISOString()
         };
       }
 
       const btn = $("btn-inscription");
-      btn.disabled = true; btn.textContent = "Création...";
+      btn.disabled = true; btn.textContent = "Création du compte...";
       try {
-        const cred = await auth.createUserWithEmailAndPassword(email, mdp);
+        const cred = await auth.createUserWithEmailAndPassword(email, password);
         const uid = cred.user.uid;
-        const profilData = {
-          uid, nom, telephone: telComplet, indicatif: telCheck.dial, email, profil,
-          logo: "", lieu: "", lien_wave: "", abonnement_actif: false, kyc_valide: false,
-          verifie: false, certifie: false, badge_certifie: false, created_at: new Date().toISOString()
+        const userDoc = {
+          uid, nom, telephone: phoneCheck.full, indicatif: phoneCheck.dial,
+          email, profil, verifie: false, kyc_valide: false, abonnement_actif: false,
+          created_at: new Date().toISOString()
         };
-        if (db) {
-          await db.collection("utilisateurs").doc(uid).set(profilData, { merge: true });
-          if (kycPayload) {
-            await db.collection("dossiers_kyc_livreurs").doc(uid).set({
-              user_uid: uid, nom, telephone: telComplet, email, ...kycPayload
-            }, { merge: true });
+        await db.collection("utilisateurs").doc(uid).set(userDoc);
+
+        if (profil === "livreur" && kycPayload) {
+          await db.collection("kyc_livreurs").doc(uid).set({
+            user_uid: uid, nom, telephone: phoneCheck.full, email, ...kycPayload
+          });
+        }
+
+        const doozMail = doozAuthEmail(phoneCheck.full, "225");
+        if (doozAuth && doozMail) {
+          try { await doozAuth.createUserWithEmailAndPassword(doozMail, password); } catch (_) {}
+          if (doozDb) {
+            await doozDb.collection("users").doc(uid).set({
+              uid, name: nom, phone: phoneCheck.full, email: doozMail,
+              source: "vandooz", updatedAt: new Date().toISOString()
+            }, { merge: true }).catch(() => {});
           }
         }
-        if (doozAuth && doozDb) {
-          try {
-            const doozEmail = doozAuthEmail(telComplet, "225");
-            const dCred = await doozAuth.createUserWithEmailAndPassword(doozEmail, mdp);
-            await doozDb.collection("users").doc(dCred.user.uid).set({
-              uid: dCred.user.uid,
-              name: nom,
-              phone: telComplet,
-              phoneDigits: telComplet.replace(/\D/g, ""),
-              email: doozEmail,
-              source: "vandooz",
-              createdAt: new Date().toISOString()
-            }, { merge: true });
-          } catch (_) {}
-        }
-        appState.profil = profilData;
-        $("banniere-compte-requis")?.classList.add("hidden");
-        showToast(profil === "livreur"
-          ? "✅ Compte & dossier KYC soumis. Validation admin requise."
-          : "✅ Compte Vandooz créé !");
+
+        appState.profil = userDoc;
+        appState.kycDocsBase64 = {};
+        showToast(profil === "livreur" ? "✅ Compte créé ! Dossier KYC envoyé à l'administration." : "✅ Compte créé !");
       } catch (err) {
         showToast("Erreur inscription : " + err.message);
       } finally {
@@ -4064,260 +4236,298 @@
     async function deconnexionFirebase() {
       if (auth) await auth.signOut();
       if (doozAuth) { try { await doozAuth.signOut(); } catch (_) {} }
-      appState.user = null; appState.profil = null; appState.boutiqueActiveNom = null;
-      appState.logoProfilBase64 = ""; appState.kycDocsBase64 = {};
-      $("btn-deconnexion").classList.add("hidden");
-      $("badge-role-session").classList.add("hidden");
-      $("espace-membre-connecte").classList.add("hidden");
-      $("section-page-boutique").classList.add("hidden");
-      $("section-accueil-public").classList.remove("hidden");
-      $("titre-boutique").textContent = "Vandooz";
-      $("sous-titre-boutique").textContent = "Vendez, encaissez, prouvez";
-      majTopbarAvatar(); mettreAJourVoyantConnexion();
+      appState.user = null;
+      appState.profil = null;
+      appState.boutiqueActiveNom = null;
+      mettreAJourVoyantConnexion();
       showToast("Déconnecté.");
-    }
-
-    function appliquerNavigationSelonProfil() {
-      const nav = $("nav-membre-bottom");
-      const btnAcc = $("nav-btn-accueil"), btnCat = $("nav-btn-catalogue"), btnInv = $("nav-btn-invites"), btnVit = $("nav-btn-vitrine"), btnProf = $("nav-btn-profil");
-      const blocLivreur = $("bloc-dashboard-livreur"), blocCreateur = $("bloc-dashboard-createur"), blocAcheteur = $("bloc-dashboard-acheteur"), blocVendeur = $("bloc-dashboard-vendeur");
-      const grilleStats = $("grille-stats-membre");
-
-      nav.classList.remove("buyer-nav", "courier-nav", "creator-nav");
-      [btnAcc, btnCat, btnInv, btnVit, btnProf].forEach(b => b?.classList.remove("hidden"));
-      [blocLivreur, blocCreateur, blocAcheteur, blocVendeur].forEach(b => b?.classList.add("hidden"));
-      grilleStats?.classList.remove("hidden");
-
-      if (estProfilAcheteur()) {
-        nav.classList.add("buyer-nav");
-        [btnCat, btnInv, btnVit].forEach(b => b?.classList.add("hidden"));
-        blocAcheteur?.classList.remove("hidden");
-        grilleStats?.classList.add("hidden");
-        $("buyer-dash-nom").textContent = appState.profil?.nom || appState.user?.email || "Acheteur";
-        $("buyer-dash-infos").textContent = `Téléphone : ${appState.profil?.telephone || "Non renseigné"} • Ville : ${appState.profil?.lieu || "Non renseignée"}`;
-        $("bloc-domaine-profil")?.classList.add("hidden");
-        $("bloc-lien-wave-profil")?.classList.add("hidden");
-        $("bloc-logo-boutique-profil")?.classList.add("hidden");
-        $("bloc-partage-lien-profil")?.classList.add("hidden");
-        $("bloc-vandooz-ads")?.classList.add("hidden");
-        $("titre-profil-membre").textContent = "Mon profil Acheteur";
-        $("label-profil-nom").textContent = "Nom complet";
-      } else if (estProfilLivreur()) {
-        nav.classList.add("courier-nav");
-        [btnCat, btnInv, btnVit].forEach(b => b?.classList.add("hidden"));
-        blocLivreur?.classList.remove("hidden");
-        const kycValide = aKycValide(appState.profil);
-        const aboActif = aAbonnementActif(appState.profil);
-        const certifie = aBadgeCertifie(appState.profil);
-        $("courier-dash-nom").textContent = appState.profil?.nom || "Livreur";
-        $("courier-cert-badge")?.classList.toggle("hidden", !certifie);
-        $("courier-dash-infos").textContent = `Zone : ${appState.profil?.lieu || "Non définie"} • KYC : ${kycValide ? "Validé" : "En attente admin"} • Abonnement : ${aboActif ? "Actif" : "Inactif"}`;
-        const verrou = $("bloc-verrou-acces-livreur");
-        const cardCourses = $("bloc-liste-courses-livreur-card");
-        if (!kycValide || !aboActif) {
-          verrou?.classList.remove("hidden");
-          cardCourses?.classList.add("hidden");
-          verrou.innerHTML = !kycValide
-            ? `🔒 <strong>Dossier KYC en attente de validation par l'Administration.</strong> L'accès aux courses est bloqué tant que l'admin n'a pas validé vos documents.`
-            : `🔒 <strong>Abonnement Livreur requis (3 000 FCFA / mois).</strong> Activez votre abonnement dans <strong>Mon profil &amp; Abonnement</strong> pour voir et choisir les courses.`;
-        } else {
-          verrou?.classList.add("hidden");
-          cardCourses?.classList.remove("hidden");
-        }
-        $("stat-label-1").textContent = "Courses livrées"; $("stat-label-2").textContent = "En cours"; $("stat-label-3").textContent = "Disponibles"; $("stat-label-4").textContent = "Gains estimés";
-        $("bloc-domaine-profil")?.classList.add("hidden");
-        $("bloc-lien-wave-profil")?.classList.add("hidden");
-        $("bloc-logo-boutique-profil")?.classList.remove("hidden");
-        $("bloc-partage-lien-profil")?.classList.add("hidden");
-        $("bloc-vandooz-ads")?.classList.add("hidden");
-        $("titre-profil-membre").textContent = "Mon profil Livreur & Abonnement";
-        $("label-profil-nom").textContent = "Nom complet du livreur";
-      } else if (estProfilCreateur()) {
-        nav.classList.add("creator-nav");
-        [btnCat, btnInv, btnVit].forEach(b => b?.classList.add("hidden"));
-        blocCreateur?.classList.remove("hidden");
-        const aboActif = aAbonnementActif(appState.profil);
-        $("creator-dash-nom").textContent = appState.profil?.nom || "Créateur";
-        $("creator-dash-infos").textContent = `Zone : ${appState.profil?.lieu || "Non définie"} • Visibilité & contact : ${aboActif ? "Actif" : "Abonnement 2 500 FCFA/mois requis"}`;
-        $("stat-label-1").textContent = "Boutiques créées"; $("stat-label-2").textContent = "Protégées"; $("stat-label-3").textContent = "Total créations"; $("stat-label-4").textContent = "Transférées";
-        $("bloc-domaine-profil")?.classList.add("hidden");
-        $("bloc-lien-wave-profil")?.classList.add("hidden");
-        $("bloc-logo-boutique-profil")?.classList.remove("hidden");
-        $("bloc-partage-lien-profil")?.classList.add("hidden");
-        $("bloc-vandooz-ads")?.classList.add("hidden");
-        $("titre-profil-membre").textContent = "Mon profil Créateur & Abonnement";
-        $("label-profil-nom").textContent = "Nom complet ou Studio Créateur";
-        renderBoutiquesCreateur();
-      } else if (estProfilApporteur()) {
-        btnInv?.classList.add("hidden");
-        blocVendeur?.classList.remove("hidden");
-        $("bloc-commissions-apporteur")?.classList.remove("hidden");
-        $("bloc-commandes-vendeur-card")?.classList.add("hidden");
-        $("btn-dash-voir-boutique")?.classList.add("hidden");
-        $("btn-dash-copier-lien")?.classList.add("hidden");
-        $("btn-dash-invites")?.classList.add("hidden");
-        $("btn-dash-publier").textContent = "🤝 Catalogue à partager (0,50%)";
-        $("titre-form-publication").textContent = "Recommandation Apporteur d'affaires (0,50%)";
-        $("bloc-form-publication")?.classList.add("hidden");
-        $("titre-liste-catalogue-membre").textContent = "Catalogue à partager (0,50% par vente)";
-        $("stat-label-1").textContent = "Commissions (0,50%)"; $("stat-label-2").textContent = "En attente"; $("stat-label-3").textContent = "Ventes référées"; $("stat-label-4").textContent = "Abonnement";
-        $("bloc-domaine-profil")?.classList.add("hidden");
-        $("bloc-lien-wave-profil")?.classList.add("hidden");
-        $("bloc-logo-boutique-profil")?.classList.add("hidden");
-        $("bloc-partage-lien-profil")?.classList.add("hidden");
-        $("bloc-vandooz-ads")?.classList.add("hidden");
-        $("titre-profil-membre").textContent = "Mon profil Apporteur & Abonnement";
-        $("label-profil-nom").textContent = "Nom complet";
-      } else {
-        blocVendeur?.classList.remove("hidden");
-        $("bloc-commissions-apporteur")?.classList.add("hidden");
-        $("bloc-commandes-vendeur-card")?.classList.remove("hidden");
-        $("btn-dash-voir-boutique")?.classList.remove("hidden");
-        $("btn-dash-copier-lien")?.classList.remove("hidden");
-        $("btn-dash-invites")?.classList.remove("hidden");
-        $("btn-dash-publier").textContent = "+ Publier des articles";
-        $("titre-form-publication").textContent = "Publier un ou plusieurs articles sur Vandooz";
-        $("bloc-form-publication")?.classList.remove("hidden");
-        $("titre-liste-catalogue-membre").textContent = "Mes articles publiés";
-        $("stat-label-1").textContent = "Total encaissé"; $("stat-label-2").textContent = "En attente"; $("stat-label-3").textContent = "Commandes"; $("stat-label-4").textContent = "Livrées";
-        $("bloc-domaine-profil")?.classList.remove("hidden");
-        $("bloc-lien-wave-profil")?.classList.remove("hidden");
-        $("bloc-logo-boutique-profil")?.classList.remove("hidden");
-        $("bloc-partage-lien-profil")?.classList.remove("hidden");
-        $("titre-profil-membre").textContent = "Mon profil Boutique, Domaine & Lien Wave";
-        $("label-profil-nom").textContent = "Nom de la boutique";
-        mettreAJourSimulateurAds();
-      }
-      renderOffresAbonnement();
-      rafraichirLiensBoutiquePartage();
     }
 
     async function activerModeBoutiqueDepuisAcheteur() {
       if (!appState.user || !db) return;
       try {
         await db.collection("utilisateurs").doc(appState.user.uid).set({ profil: "vendeur" }, { merge: true });
-        appState.profil = Object.assign({}, appState.profil, { profil: "vendeur" });
+        appState.profil = Object.assign(appState.profil || {}, { profil: "vendeur" });
         afficherVueConnectee(true);
-        showToast("🏪 Mode Boutique activé !");
-      } catch (err) {
-        showToast("Erreur : " + err.message);
-      }
+        chargerDonneesMembre();
+        showToast("🏪 Votre compte est maintenant en mode Boutique / Vendeur !");
+      } catch (err) { showToast("Erreur : " + err.message); }
     }
 
-    function afficherVueConnectee(resetTab = false) {
-      if (!appState.user) return;
+    async function chargerProfilEtDonnees(user) {
+      appState.user = user;
+      mettreAJourVoyantConnexion();
+      if (!db) { afficherVueConnectee(true); return; }
+      try {
+        const docRef = db.collection("utilisateurs").doc(user.uid);
+        const snap = await docRef.get();
+        if (snap.exists) {
+          appState.profil = { uid: user.uid, ...snap.data() };
+        } else {
+          appState.profil = { uid: user.uid, nom: user.email || "Membre", email: user.email || "", profil: "acheteur", verifie: false, abonnement_actif: false };
+          await docRef.set(appState.profil, { merge: true });
+        }
+        const parsedTel = parserTelephoneAvecIndicatif(appState.profil.telephone || "", appState.profil.indicatif || "+225");
+        mettreAJourAffichageIndicatif("dial_profil", parsedTel.dial);
+        $("profil-nom-boutique").value = appState.profil.nom || "";
+        $("profil-tel-boutique").value = parsedTel.localNumber || "";
+        $("profil-lieu-boutique").value = appState.profil.lieu || "";
+        if ($("profil-domaine-boutique")) $("profil-domaine-boutique").value = appState.profil.domaine_personnalise || "";
+        $("profil-lien-wave").value = appState.profil.lien_wave || "";
+        appState.logoProfilBase64 = appState.profil.logo || "";
+        rafraichirApercuLogoProfil();
+        afficherVueConnectee(true);
+        chargerDonneesMembre();
+        if (typeof appState.actionApresConnexion === "function") {
+          const fn = appState.actionApresConnexion;
+          appState.actionApresConnexion = null;
+          setTimeout(fn, 250);
+        }
+      } catch (_) { afficherVueConnectee(true); }
+    }
+
+    function afficherVueConnectee(connecte) {
+      const btnDeconn = $("btn-deconnexion");
+      const badgeRole = $("badge-role-session");
+      const navBottom = $("nav-membre-bottom");
+      const blocDashboardVendeur = $("bloc-dashboard-vendeur");
+      const blocDashboardAcheteur = $("bloc-dashboard-acheteur");
+      const blocDashboardLivreur = $("bloc-dashboard-livreur");
+      const blocDashboardCreateur = $("bloc-dashboard-createur");
+      const blocCommissions = $("bloc-commissions-apporteur");
+      const blocDomaineProfil = $("bloc-domaine-profil");
+      const blocPartageProfil = $("bloc-partage-lien-profil");
+      const blocLogoProfil = $("bloc-logo-boutique-profil");
+      const blocWaveProfil = $("bloc-lien-wave-profil");
+
+      if (!connecte) {
+        btnDeconn.classList.add("hidden");
+        badgeRole.classList.add("hidden");
+        $("espace-membre-connecte").classList.add("hidden");
+        if (!appState.boutiqueActiveNom) $("section-accueil-public").classList.remove("hidden");
+        return;
+      }
+
+      $("banniere-compte-requis")?.classList.add("hidden");
+      btnDeconn.classList.remove("hidden");
       $("section-accueil-public").classList.add("hidden");
-      $("section-page-boutique").classList.add("hidden");
-      $("espace-membre-connecte").classList.remove("hidden");
-      $("btn-deconnexion").classList.remove("hidden");
+      if (!appState.boutiqueActiveNom) $("espace-membre-connecte").classList.remove("hidden");
 
-      const u = appState.profil || { nom: appState.user.email, email: appState.user.email, profil: "vendeur" };
-      const roleLabel = estProfilAcheteur(u) ? "Acheteur" : estProfilLivreur(u) ? "Livreur" : estProfilCreateur(u) ? "Créateur" : estProfilApporteur(u) ? "Apporteur" : "Vendeur";
-      $("badge-role-session").textContent = roleLabel;
-      $("badge-role-session").classList.remove("hidden");
-      $("dash-badge-role").textContent = roleLabel;
-      $("dash-nom-profil").textContent = u.nom || u.email || "Mon espace";
-      $("dash-cert-badge")?.classList.toggle("hidden", !aBadgeCertifie(u));
-      $("dash-email-tel").textContent = `${u.email || ""} • ${u.telephone || ""}`;
-      $("titre-boutique").textContent = u.nom || "Vandooz";
-      $("sous-titre-boutique").textContent = `Espace ${roleLabel}`;
+      const profil = getProfilCourant();
+      const isAcheteur = profil === "acheteur";
+      const isLivreur = profil === "livreur";
+      const isCreateur = profil === "createur";
+      const isApporteur = profil === "apporteur";
 
-      $("profil-nom-boutique").value = u.nom || "";
-      const parsedTel = parserTelephoneAvecIndicatif(u.telephone || "", u.indicatif || "+225");
-      mettreAJourAffichageIndicatif("dial_profil", parsedTel.dial);
-      $("profil-tel-boutique").value = parsedTel.localNumber || u.telephone || "";
-      $("profil-lieu-boutique").value = u.lieu || "";
-      if ($("profil-domaine-boutique")) $("profil-domaine-boutique").value = u.domaine_personnalise || "";
-      $("profil-lien-wave").value = u.lien_wave || "";
-      appState.logoProfilBase64 = u.logo || "";
+      badgeRole.textContent = isAcheteur ? "Acheteur" : isLivreur ? "Livreur" : isCreateur ? "Créateur" : isApporteur ? "Apporteur" : "Vendeur";
+      badgeRole.classList.remove("hidden");
 
-      rafraichirApercuLogoProfil();
-      appliquerNavigationSelonProfil();
-      majQuotaArticlesBadge();
-      if (resetTab) basculerTabMembre("tab-membre-accueil");
-      chargerCommandesMembre();
-      chargerCommissionsApporteur();
-      chargerCampagnesAds();
-      chargerCoursesLivreur();
-      renderMesArticles();
-      chargerNotificationsBoutique();
+      navBottom.classList.remove("buyer-nav", "courier-nav", "creator-nav");
+      $("nav-btn-accueil").classList.remove("hidden");
+      $("nav-btn-catalogue").classList.toggle("hidden", isAcheteur || isLivreur || isCreateur);
+      $("nav-btn-invites").classList.toggle("hidden", isAcheteur || isLivreur || isCreateur || isApporteur);
+      $("nav-btn-vitrine").classList.toggle("hidden", isAcheteur || isLivreur || isCreateur);
+      $("nav-btn-profil").classList.remove("hidden");
+      if (isAcheteur) navBottom.classList.add("buyer-nav");
+      else if (isLivreur) navBottom.classList.add("courier-nav");
+      else if (isCreateur) navBottom.classList.add("creator-nav");
+
+      blocDashboardAcheteur.classList.toggle("hidden", !isAcheteur);
+      blocDashboardLivreur.classList.toggle("hidden", !isLivreur);
+      blocDashboardCreateur.classList.toggle("hidden", !isCreateur);
+      blocDashboardVendeur.classList.toggle("hidden", isAcheteur || isLivreur || isCreateur);
+
+      blocDomaineProfil?.classList.toggle("hidden", !(isCreateur || (!isAcheteur && !isLivreur && !isApporteur)));
+      blocPartageProfil?.classList.toggle("hidden", isAcheteur || isLivreur || isApporteur);
+      blocLogoProfil?.classList.toggle("hidden", isAcheteur);
+      blocWaveProfil?.classList.toggle("hidden", isAcheteur);
+      $("bloc-vandooz-ads")?.classList.toggle("hidden", isAcheteur || isLivreur || isCreateur || isApporteur);
+
+      const certifie = aBadgeCertifie(appState.profil);
+      $("dash-cert-badge")?.classList.toggle("hidden", !certifie);
+      $("courier-cert-badge")?.classList.toggle("hidden", !certifie);
+      $("dash-nom-profil").textContent = appState.profil?.nom || "Mon espace";
+      $("dash-email-tel").textContent = `${appState.profil?.email || ""} • ${appState.profil?.telephone || ""}`;
+      $("dash-badge-role").textContent = isApporteur ? "Apporteur (0,50%)" : "Vendeur";
+      blocCommissions.classList.toggle("hidden", !isApporteur);
+
+      if (isAcheteur) {
+        $("stat-label-1").textContent = "Mes commandes";
+        $("stat-label-2").textContent = "En cours";
+        $("stat-label-3").textContent = "Livrées";
+        $("stat-label-4").textContent = "Panier";
+        $("buyer-dash-nom").textContent = appState.profil?.nom || "Acheteur";
+        $("buyer-dash-infos").textContent = `${appState.profil?.email || ""} • ${appState.profil?.telephone || ""}`;
+        renderCommandesAcheteur();
+      } else if (isLivreur) {
+        const kycOk = aKycValide(appState.profil);
+        const aboOk = aAbonnementActif(appState.profil);
+        const autorise = livreurAutoriseAuxCourses(appState.profil);
+
+        $("stat-label-1").textContent = "Courses livrées";
+        $("stat-label-2").textContent = "En cours";
+        $("stat-label-3").textContent = "KYC";
+        $("stat-label-4").textContent = "Abonnement";
+        $("stat-encaisse").textContent = "0";
+        $("stat-attente").textContent = "0";
+        $("stat-commandes").textContent = kycOk ? "Validé" : "En attente";
+        $("stat-livraisons").textContent = aboOk ? "Actif" : "Inactif";
+
+        $("courier-dash-nom").textContent = appState.profil?.nom || "Livreur";
+        $("courier-dash-infos").textContent = `${appState.profil?.telephone || ""} • KYC : ${kycOk ? "Validé" : "En attente admin"} • Abonnement : ${aboOk ? "Actif" : "Inactif"}`;
+
+        const verrouBox = $("bloc-verrou-acces-livreur");
+        const listeCoursesCard = $("bloc-liste-courses-livreur-card");
+        if (!autorise) {
+          verrouBox.classList.remove("hidden");
+          verrouBox.innerHTML = `🔒 <strong>Accès courses bloqué :</strong> ${!kycOk ? "Votre dossier KYC est en attente de validation par l'administration." : ""} ${!aboOk ? "Votre abonnement livreur (3 000 FCFA / mois) n'est pas actif." : ""}`;
+          listeCoursesCard.classList.add("hidden");
+        } else {
+          verrouBox.classList.add("hidden");
+          listeCoursesCard.classList.remove("hidden");
+          chargerCoursesLivreur();
+        }
+      } else if (isCreateur) {
+        $("stat-label-1").textContent = "Boutiques créées";
+        $("stat-label-2").textContent = "Abonnement";
+        $("stat-label-3").textContent = "Total boutiques";
+        $("stat-label-4").textContent = "Transférées";
+        $("stat-attente").textContent = aAbonnementActif(appState.profil) ? "Actif" : "Inactif";
+        $("creator-dash-nom").textContent = appState.profil?.nom || "Créateur";
+        $("creator-dash-infos").textContent = `${appState.profil?.email || ""} • ${appState.profil?.telephone || ""}`;
+        renderBoutiquesCreateur();
+      } else {
+        $("stat-label-1").textContent = "Total encaissé";
+        $("stat-label-2").textContent = "En attente";
+        $("stat-label-3").textContent = "Commandes";
+        $("stat-label-4").textContent = "Livrées";
+      }
+
+      rafraichirLiensBoutiquePartage();
+      renderOffresAbonnement();
+      mettreAJourSimulateurAds();
+      majTopbarAvatar();
+      basculerTabMembre("tab-membre-accueil");
+    }
+
+    async function sauvegarderLienPaiementProfil() {
+      if (!appState.user || !db) return;
+      const nom = $("profil-nom-boutique").value.trim();
+      const dialVal = $("profil-dial").value || "+225";
+      const telRaw = $("profil-tel-boutique").value.trim();
+      const lieu = $("profil-lieu-boutique").value.trim();
+      const domaine = normaliserDomaine($("profil-domaine-boutique")?.value || "");
+      const lienWave = $("profil-lien-wave").value.trim();
+      const phoneCheck = composerNumeroInternational(dialVal, telRaw);
+      if (phoneCheck.error) { showToast(phoneCheck.error); return; }
+      try {
+        const updates = {
+          nom, telephone: phoneCheck.full, indicatif: phoneCheck.dial,
+          lieu, domaine_personnalise: domaine, lien_wave: lienWave,
+          logo: appState.logoProfilBase64 || ""
+        };
+        await db.collection("utilisateurs").doc(appState.user.uid).set(updates, { merge: true });
+        appState.profil = Object.assign(appState.profil || {}, updates);
+        if (nom && domaine) {
+          const k = nom.toLowerCase();
+          appState.boutiquesMeta[k] = Object.assign(appState.boutiquesMeta[k] || { nom }, {
+            nom, domaine_personnalise: domaine, updated_at: new Date().toISOString()
+          });
+          localStorage.setItem("vandooz_boutiques_meta", JSON.stringify(appState.boutiquesMeta));
+        }
+        rafraichirLiensBoutiquePartage();
+        majTopbarAvatar();
+        showToast("✅ Informations enregistrées !");
+      } catch (err) { showToast("Erreur : " + err.message); }
+    }
+
+    function getQuotaMaxArticles() {
+      if (!appState.profil) return QUOTA_ARTICLES_SANS_ABO;
+      if (aAbonnementActif(appState.profil)) return 9999;
+      return QUOTA_ARTICLES_SANS_ABO;
     }
 
     function majQuotaArticlesBadge() {
       const badge = $("quota-articles-badge");
       if (!badge || !appState.user) return;
-      if (estProfilApporteur()) { badge.textContent = "Mode Apporteur (0,50%)"; return; }
       const mesArts = appState.articles.filter(a => a.auteur_uid === appState.user.uid);
       if (aAbonnementActif(appState.profil)) {
-        badge.textContent = `${mesArts.length} article(s) • Abonnement actif`;
+        badge.textContent = `${mesArts.length} article(s) • Illimité (Abo actif)`;
+        badge.className = "badge badge-paye";
       } else {
-        badge.textContent = `${mesArts.length} / ${QUOTA_ARTICLES_SANS_ABO} produits (gratuit)`;
+        badge.textContent = `${mesArts.length} / ${QUOTA_ARTICLES_SANS_ABO} articles (gratuit)`;
+        badge.className = mesArts.length >= QUOTA_ARTICLES_SANS_ABO ? "badge badge-nouvelle" : "badge badge-paye";
       }
     }
 
     async function handlePublierArticle(e) {
       e.preventDefault();
-      if (!appState.user) return showToast("Connectez-vous d'abord.");
-      if (estProfilApporteur()) return showToast("🔒 Les apporteurs d'affaires partagent le catalogue existant.");
+      if (!appState.user || !db) return;
+      if (estProfilAcheteur() || estProfilLivreur() || estProfilCreateur()) { showToast("Action non autorisée pour ce profil."); return; }
+      if (estProfilApporteur() && !aAbonnementActif(appState.profil)) {
+        showToast("🔒 Abonnement Apporteur requis (5 000 FCFA / 3 mois).");
+        return;
+      }
 
       const mesArts = appState.articles.filter(a => a.auteur_uid === appState.user.uid);
-      if (!aAbonnementActif(appState.profil) && mesArts.length >= QUOTA_ARTICLES_SANS_ABO) {
-        showToast(`🔒 Limite gratuite atteinte (${QUOTA_ARTICLES_SANS_ABO} produits). Activez l'abonnement Vendeur (3 000 FCFA/mois).`);
+      const quotaMax = getQuotaMaxArticles();
+      if (mesArts.length >= quotaMax) {
+        showToast(`⚠️ Limite gratuite atteinte (${QUOTA_ARTICLES_SANS_ABO} articles). Activez l'abonnement Vendeur (3 000 FCFA/mois) dans Profil.`);
         basculerTabMembre("tab-membre-profil");
         return;
       }
 
-      const prixNormal = Number($("art-prix").value || 0);
-      const prixPromoVal = $("art-prix-promo").value.trim();
-      const prixPromo = prixPromoVal !== "" ? Number(prixPromoVal) : null;
-      if (prixPromo !== null && prixPromo >= prixNormal) {
-        showToast("⚠️ Le prix promo doit être inférieur au prix normal.");
-        return;
-      }
+      const titre = $("art-titre").value.trim();
+      const categorie = $("art-categorie").value;
+      const prix = Number($("art-prix").value || 0);
+      const prixPromoRaw = $("art-prix-promo").value.trim();
+      const prixPromo = prixPromoRaw ? Number(prixPromoRaw) : 0;
+      const lieu = $("art-lieu").value.trim() || appState.profil?.lieu || "Abidjan";
+      const description = $("art-desc").value.trim();
+      const ajoutContinu = Boolean($("art-ajout-continu")?.checked);
+
+      const images = appState.photosProduitList.slice(0, MAX_PHOTOS_PAR_ARTICLE);
+      const imageUrl = images[0] || "";
 
       const btn = $("btn-publier-article");
       btn.disabled = true; btn.textContent = "Publication...";
-      const boutiqueNom = ($("profil-nom-boutique")?.value || appState.profil?.nom || appState.user.email || "Boutique").trim();
-      const lieu = ($("art-lieu").value || appState.profil?.lieu || "Abidjan").trim();
-      const photosFinales = [...appState.photosProduitList];
-      const imgPrincipale = photosFinales[0] || "";
-      const ajoutContinu = Boolean($("art-ajout-continu")?.checked);
-
-      const artData = {
-        id: "art_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        titre: $("art-titre").value.trim(),
-        categorie: $("art-categorie").value,
-        prix: prixNormal, prix_promo: prixPromo,
-        images: photosFinales,
-        image_url: imgPrincipale, photo: imgPrincipale,
-        logo_boutique: appState.logoProfilBase64 || appState.profil?.logo || "",
-        boutique: boutiqueNom, lieu,
-        telephone: appState.profil?.telephone || "",
-        verifie: aBadgeCertifie(appState.profil),
-        description: $("art-desc").value.trim(),
-        auteur_uid: appState.user.uid,
-        created_at: new Date().toISOString()
-      };
-
       try {
-        let docId = "";
-        if (db) {
-          const ref = await db.collection("articles").add(artData);
-          docId = ref.id;
-        }
-        appState.articles.unshift({ ...artData, _docId: docId });
-        renderPromosDefilantes(); renderArticlesAccueil(); renderMesArticles(); majQuotaArticlesBadge();
+        const docRef = await db.collection("articles").add({
+          auteur_uid: appState.user.uid,
+          boutique: appState.profil?.nom || appState.user.email || "Boutique",
+          telephone: appState.profil?.telephone || "",
+          logo_boutique: appState.profil?.logo || "",
+          verifie: aBadgeCertifie(appState.profil),
+          titre, categorie, prix, prix_promo: prixPromo, lieu, description,
+          image_url: imageUrl, images,
+          created_at: new Date().toISOString()
+        });
+
+        appState.articles.unshift({
+          _docId: docRef.id, id: docRef.id,
+          auteur_uid: appState.user.uid,
+          boutique: appState.profil?.nom || appState.user.email || "Boutique",
+          telephone: appState.profil?.telephone || "",
+          logo_boutique: appState.profil?.logo || "",
+          verifie: aBadgeCertifie(appState.profil),
+          titre, categorie, prix, prix_promo: prixPromo, lieu, description,
+          image_url: imageUrl, images
+        });
 
         $("art-titre").value = "";
         $("art-prix").value = "";
         $("art-prix-promo").value = "";
         $("art-desc").value = "";
-        if (!ajoutContinu) $("art-lieu").value = "";
+        if (!ajoutContinu) {
+          $("art-lieu").value = "";
+        }
         viderPhotosPublication();
 
-        showToast(ajoutContinu
-          ? "✅ Article publié ! Prêt pour le suivant (catégorie & lieu conservés)."
-          : "✅ Article publié sur Vandooz !");
+        majQuotaArticlesBadge();
+        renderMesArticles();
+        renderPromosDefilantes();
+        renderArticlesAccueil();
+        showToast(ajoutContinu ? "✅ Article publié ! Prêt pour le suivant." : "✅ Article publié !");
       } catch (err) {
         showToast("Erreur publication : " + err.message);
       } finally {
@@ -4325,346 +4535,139 @@
       }
     }
 
+    function ouvrirModaleModifierArticle(cleArticle) {
+      const art = trouverArticleParCle(cleArticle);
+      if (!art) { showToast("Article introuvable."); return; }
+
+      $("edit-art-id").value = String(art.id || "");
+      $("edit-art-firestore-id").value = String(art._docId || art.id || "");
+      $("edit-art-titre").value = art.titre || "";
+      $("edit-art-prix").value = Number(art.prix || 0);
+      $("edit-art-prix-promo").value = art.prix_promo ? Number(art.prix_promo) : "";
+      $("edit-art-lieu").value = art.lieu || "";
+      $("edit-art-desc").value = art.description || "";
+
+      const catVal = art.categorie || "Mode & Vêtements";
+      $("edit-art-categorie").value = catVal;
+      const foundCat = CATEGORIES_DATA.find(c => c.value === catVal);
+      if ($("label-edit-art-categorie")) {
+        $("label-edit-art-categorie").textContent = foundCat ? `${foundCat.icon} ${foundCat.label}` : catVal;
+      }
+
+      appState.editPhotosList = extraireImagesArticle(art).slice(0, MAX_PHOTOS_PAR_ARTICLE);
+      renderGrillePhotosMulti("edit-grille-photos-multi", appState.editPhotosList, "edit");
+      if ($("edit-art-photo-file")) $("edit-art-photo-file").value = "";
+
+      ouvrirModale("modal-modifier-article");
+    }
+
+    async function handleSauvegarderModificationArticle(e) {
+      e.preventDefault();
+      if (!appState.user || !db) return;
+
+      const docId = $("edit-art-firestore-id").value.trim();
+      const titre = $("edit-art-titre").value.trim();
+      const categorie = $("edit-art-categorie").value;
+      const prix = Number($("edit-art-prix").value || 0);
+      const prixPromoRaw = $("edit-art-prix-promo").value.trim();
+      const prixPromo = prixPromoRaw ? Number(prixPromoRaw) : 0;
+      const lieu = $("edit-art-lieu").value.trim() || "Abidjan";
+      const description = $("edit-art-desc").value.trim();
+      const images = appState.editPhotosList.slice(0, MAX_PHOTOS_PAR_ARTICLE);
+      const imageUrl = images[0] || "";
+
+      const btn = $("btn-enregistrer-modif-article");
+      btn.disabled = true; btn.textContent = "Enregistrement...";
+      try {
+        const updates = {
+          titre, categorie, prix, prix_promo: prixPromo, lieu, description,
+          image_url: imageUrl, images, updated_at: new Date().toISOString()
+        };
+        if (docId) {
+          await db.collection("articles").doc(docId).update(updates);
+        }
+        const idx = appState.articles.findIndex(a => String(a._docId || a.id) === docId);
+        if (idx !== -1) appState.articles[idx] = Object.assign({}, appState.articles[idx], updates);
+
+        fermerModale("modal-modifier-article");
+        renderMesArticles();
+        renderPromosDefilantes();
+        renderArticlesAccueil();
+        showToast("✅ Article mis à jour !");
+      } catch (err) {
+        showToast("Erreur modification : " + err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = "💾 Enregistrer les modifications";
+      }
+    }
+
+    async function supprimerArticle(cleArticle) {
+      const art = trouverArticleParCle(cleArticle);
+      if (!art) return;
+      const docId = art._docId || art.id;
+      try {
+        if (db && docId) await db.collection("articles").doc(String(docId)).delete();
+        appState.articles = appState.articles.filter(a => String(a._docId || a.id) !== String(docId));
+        majQuotaArticlesBadge();
+        renderMesArticles();
+        renderPromosDefilantes();
+        renderArticlesAccueil();
+        showToast("Article supprimé");
+      } catch (err) { showToast("Erreur suppression : " + err.message); }
+    }
+
     function renderMesArticles() {
       const box = $("liste-mes-articles");
+      const boxDash = $("liste-mes-articles-dashboard");
       if (!box || !appState.user) return;
-      const list = estProfilApporteur()
-        ? appState.articles
-        : appState.articles.filter(a => a.auteur_uid === appState.user.uid);
-      if (!list.length) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun article publié.</p>`;
+      const mine = appState.articles.filter(a => a.auteur_uid === appState.user.uid);
+      if (!mine.length) {
+        const emptyHtml = `<p style="color:var(--muted);font-size:.84rem;">Aucun article publié.</p>`;
+        box.innerHTML = emptyHtml;
+        if (boxDash) boxDash.innerHTML = emptyHtml;
         return;
       }
-      box.innerHTML = list.map(a => {
-        const { prixNormal, prixPromo, aPromo } = calculerPrixActif(a);
+      const html = mine.map(a => {
+        const { aPromo, prixPromo, prixNormal } = calculerPrixActif(a);
         const artKey = getArticleKey(a);
-        const photos = extraireImagesArticle(a);
-        const estProprietaire = a.auteur_uid === appState.user.uid;
+        const imgs = extraireImagesArticle(a);
         return `
           <div class="list-item">
             <div class="list-item-header">
-              <strong>${escapeHtml(a.titre)} ${photos.length > 1 ? `<span class="badge badge-nouvelle">🖼️ ${photos.length} photos</span>` : ""}</strong>
+              <strong>${escapeHtml(a.titre)}</strong>
               <span class="badge badge-paye">${aPromo ? `${formatFCFA(prixPromo)} (promo)` : formatFCFA(prixNormal)}</span>
             </div>
-            <div style="font-size:.76rem;color:var(--muted);">Boutique : ${escapeHtml(a.boutique || "Boutique")} • ${escapeHtml(a.categorie || "")} • ${escapeHtml(a.lieu || "")}</div>
+            <div style="font-size:.76rem;color:var(--muted);">${escapeHtml(a.categorie || "")} • 📍 ${escapeHtml(a.lieu || "Abidjan")} • 🖼️ ${imgs.length} photo(s)</div>
             <div class="btn-row">
-              ${estProprietaire ? `
-                <button type="button" class="btn btn-outline btn-sm" onclick="ouvrirModalModifierArticle('${escapeHtml(artKey)}')">✏️ Modifier</button>
-                <button type="button" class="btn btn-danger-outline btn-sm" onclick="supprimerArticlePublie('${escapeHtml(artKey)}')">🗑️ Supprimer</button>
-              ` : ""}
-              ${estProfilApporteur() ? `<button type="button" class="btn btn-primary btn-sm" onclick="copierLienApporteurProduit('${escapeHtml(artKey)}','${escapeHtml(a.titre)}')">📋 Copier lien (0,50%)</button>` : ""}
+              <button type="button" class="btn btn-outline btn-sm" onclick="ouvrirModaleModifierArticle('${escapeHtml(artKey)}')">✏️ Modifier</button>
+              <button type="button" class="btn btn-danger-outline btn-sm" onclick="supprimerArticle('${escapeHtml(artKey)}')">Supprimer</button>
             </div>
           </div>
         `;
       }).join("");
-    }
-
-    async function sauvegarderLienPaiementProfil() {
-      if (!appState.user) return;
-      const nom = $("profil-nom-boutique").value.trim();
-      const dial = $("profil-dial").value || "+225";
-      const telLocal = $("profil-tel-boutique").value.trim();
-      const lieu = $("profil-lieu-boutique").value.trim();
-      const domainePerso = normaliserDomaine($("profil-domaine-boutique")?.value || "");
-      const lienWave = $("profil-lien-wave").value.trim();
-
-      const telCheck = composerNumeroInternational(dial, telLocal);
-      if (telCheck.error) { showToast(`⚠️ ${telCheck.error}`); $("profil-tel-boutique").focus(); return; }
-
-      const logoFinal = appState.logoProfilBase64 || "";
-      const updates = {
-        nom, telephone: telCheck.full, indicatif: telCheck.dial, lieu,
-        domaine_personnalise: domainePerso, lien_wave: lienWave, logo: logoFinal
-      };
-
-      try {
-        if (db) {
-          await db.collection("utilisateurs").doc(appState.user.uid).set(updates, { merge: true });
-          if (nom) {
-            const key = nom.toLowerCase();
-            appState.boutiquesMeta[key] = Object.assign(appState.boutiquesMeta[key] || { nom }, {
-              nom,
-              domaine_personnalise: domainePerso,
-              proprietaire_uid: appState.user.uid
-            });
-            localStorage.setItem("vandooz_boutiques_meta", JSON.stringify(appState.boutiquesMeta));
-          }
-        }
-        appState.profil = Object.assign({}, appState.profil, updates);
-        appState.utilisateursMap[appState.user.uid] = Object.assign({}, appState.utilisateursMap[appState.user.uid], updates);
-        rafraichirApercuLogoProfil();
-        renderPromosDefilantes(); renderArticlesAccueil();
-        showToast("✅ Informations enregistrées !");
-      } catch (err) {
-        showToast("Erreur : " + err.message);
-      }
-    }
-
-    async function chargerCommandesMembre() {
-      if (!db || !appState.user) return;
-      try {
-        const snap = await db.collection("commandes").get();
-        const all = [];
-        snap.forEach(d => all.push({ id: d.id, ...d.data() }));
-        all.sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
-        appState.commandesCache = all;
-
-        const uid = appState.user.uid;
-        const email = (appState.user.email || "").toLowerCase();
-        const nomBoutique = (appState.profil?.nom || "").trim().toLowerCase();
-
-        const mesCmds = all.filter(c =>
-          c.client_uid === uid ||
-          (c.vendeurs_uids || []).includes(uid) ||
-          (c.vendeurs_emails || []).map(x => String(x).toLowerCase()).includes(email) ||
-          (nomBoutique && (c.boutiques || []).map(b => String(b).toLowerCase()).includes(nomBoutique))
-        );
-
-        const cmdsAcheteur = all.filter(c => c.client_uid === uid);
-        const boxAcheteur = $("liste-commandes-acheteur");
-        if (boxAcheteur) {
-          boxAcheteur.innerHTML = cmdsAcheteur.length
-            ? cmdsAcheteur.map(c => renderCarteCommandeHtml(c, "acheteur")).join("")
-            : `<p style="color:var(--muted);font-size:.84rem;">Vous n'avez pas encore passé de commande sur Vandooz.</p>`;
-        }
-
-        const boxVendeur = $("liste-commandes-membre");
-        if (boxVendeur) {
-          boxVendeur.innerHTML = mesCmds.length
-            ? mesCmds.map(c => renderCarteCommandeHtml(c, "vendeur")).join("")
-            : `<p style="color:var(--muted);font-size:.84rem;">Aucune commande enregistrée pour le moment.</p>`;
-        }
-
-        if (!estProfilLivreur() && !estProfilCreateur() && !estProfilApporteur()) {
-          const totalEncaisse = mesCmds.filter(c => c.statut === "Payée" || c.statut === "Livrée").reduce((s, c) => s + Number(c.total || 0), 0);
-          const enAttente = mesCmds.filter(c => c.statut === "En attente").length;
-          const livrees = mesCmds.filter(c => c.statut === "Livrée").length;
-          $("stat-encaisse").textContent = formatFCFA(totalEncaisse);
-          $("stat-attente").textContent = String(enAttente);
-          $("stat-commandes").textContent = String(mesCmds.length);
-          $("stat-livraisons").textContent = String(livrees);
-        }
-      } catch (_) {}
-    }
-
-    function renderCarteCommandeHtml(c, roleVue) {
-      const recupText = c.point_recuperation || (c.boutiques && c.boutiques[0]) || "Boutique";
-      const livrText = c.lieu_livraison || "Non précisé";
-      const calc = calculerTarifCourseParDistance(recupText, livrText);
-      const distKm = c.distance_km || calc.distanceKm;
-      const valeurCourse = c.valeur_course || calc.valeurCourse;
-      const etape = c.etape_livraison || "en_attente_preparation";
-      const gps = c.gps_position;
-      const gpsText = gps?.lat ? `${Number(gps.lat).toFixed(5)}, ${Number(gps.lng).toFixed(5)}` : "En attente GPS";
-      const resumeCmd = `Commande #${String(c.id || "").slice(-6)} (${formatFCFA(c.total)})`;
-
-      return `
-        <div class="list-item">
-          <div class="list-item-header">
-            <strong>#${escapeHtml(String(c.id || "").slice(-6))} • ${escapeHtml(c.client_nom || "Client")}</strong>
-            <span class="badge ${c.statut === "Payée" || c.statut === "Livrée" ? "badge-paye" : "badge-nouvelle"}">${escapeHtml(c.statut || "En attente")}</span>
-          </div>
-          <div style="font-size:.78rem;color:var(--muted);">Total : <strong>${formatFCFA(c.total)}</strong> • Boutiques : ${escapeHtml((c.boutiques || []).join(", ") || "Vandooz")}</div>
-          <div class="trajet-box">
-            <div>📦 <strong>Récupération :</strong> ${escapeHtml(recupText)}</div>
-            <div>📍 <strong>Livraison :</strong> ${escapeHtml(livrText)}</div>
-            <div>📏 <strong>Distance :</strong> ${escapeHtml(distKm)} km • 🛵 <strong>Course :</strong> ${formatFCFA(valeurCourse)} • <strong>Étape :</strong> <code>${escapeHtml(etape)}</code></div>
-            <div>🛰️ <strong>Position GPS :</strong> ${escapeHtml(gpsText)} ${c.livreur_nom ? `• Livreur : <strong>${escapeHtml(c.livreur_nom)}</strong>` : ""}</div>
-            <div class="contacts-panel">
-              ${renderBoutonsContactHtml("Client", c.client_nom, c.client_tel, `Bonjour ${c.client_nom || ""}, suivi de votre ${resumeCmd}.`)}
-              ${renderBoutonsContactHtml("Boutique", (c.boutiques || []).join(", "), c.vendeur_tel, `Bonjour, suivi de la ${resumeCmd}.`)}
-              ${c.livreur_nom ? renderBoutonsContactHtml("Livreur", c.livreur_nom, c.livreur_tel, `Bonjour ${c.livreur_nom}, suivi GPS de la ${resumeCmd}.`) : ""}
-            </div>
-          </div>
-          <div class="btn-row">
-            <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirSuiviGpsDansApp('${escapeHtml(c.id)}')">🗺️ Suivi GPS sur Vandooz</button>
-            ${roleVue === "vendeur" && c.statut !== "Payée" ? `<button type="button" class="btn btn-success btn-sm" onclick="marquerCommandePayee('${escapeHtml(c.id)}')">Marquer payée</button>` : ""}
-          </div>
-        </div>
-      `;
-    }
-
-    async function chargerCoursesLivreur() {
-      const box = $("liste-courses-livreur");
-      const badge = $("badge-courses-livreur-count");
-      if (!box || !db || !appState.user) return;
-      if (!livreurAutoriseAuxCourses(appState.profil)) {
-        if (badge) badge.textContent = "Verrouillé";
-        return;
-      }
-
-      try {
-        const snap = await db.collection("commandes").get();
-        const courses = [];
-        snap.forEach(d => {
-          const data = { id: d.id, ...d.data() };
-          if (data.statut !== "Livrée") courses.push(data);
-        });
-
-        const filtre = normaliserTexteLieu($("filtre-lieu-course")?.value || "");
-        const filtered = courses.filter(c => {
-          if (!filtre) return true;
-          const hay = normaliserTexteLieu(`${c.point_recuperation || ""} ${c.lieu_livraison || ""} ${(c.boutiques || []).join(" ")}`);
-          return hay.includes(filtre);
-        });
-
-        if (badge) badge.textContent = `${filtered.length} course${filtered.length > 1 ? "s" : ""}`;
-
-        const uid = appState.user.uid;
-        const mesLivraisons = courses.filter(c => c.livreur_uid === uid && c.statut === "Livrée");
-        const enCours = courses.filter(c => c.livreur_uid === uid && c.statut !== "Livrée");
-        const gainsEstimes = mesLivraisons.reduce((s, c) => {
-          const calc = calculerTarifCourseParDistance(c.point_recuperation, c.lieu_livraison);
-          return s + Number(c.valeur_course || calc.valeurCourse);
-        }, 0);
-
-        if (estProfilLivreur()) {
-          $("stat-encaisse").textContent = String(mesLivraisons.length);
-          $("stat-attente").textContent = String(enCours.length);
-          $("stat-commandes").textContent = String(filtered.length);
-          $("stat-livraisons").textContent = formatFCFA(gainsEstimes);
-        }
-
-        if (!filtered.length) {
-          box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucune course disponible dans cette zone pour le moment.</p>`;
-          return;
-        }
-
-        box.innerHTML = filtered.map(c => {
-          const estAssigneeAMoi = c.livreur_uid === uid;
-          const estLibre = !c.livreur_uid;
-          const recupText = c.point_recuperation || (c.boutiques && c.boutiques[0]) || "Boutique";
-          const livrText = c.lieu_livraison || "Non précisé";
-          const calc = calculerTarifCourseParDistance(recupText, livrText);
-          const distKm = c.distance_km || calc.distanceKm;
-          const valeurCourse = c.valeur_course || calc.valeurCourse;
-          const resumeCourse = `Course #${String(c.id).slice(-6)} (${distKm} km • ${formatFCFA(valeurCourse)})`;
-
-          return `
-            <div class="list-item">
-              <div class="list-item-header">
-                <strong>#${escapeHtml(String(c.id).slice(-6))} • ${escapeHtml((c.boutiques || []).join(", ") || "Boutique")}</strong>
-                <span class="badge badge-paye">${escapeHtml(distKm)} km • ${formatFCFA(valeurCourse)}</span>
-              </div>
-              <div class="trajet-box">
-                <div>📦 <strong>Récupération :</strong> ${escapeHtml(recupText)}</div>
-                <div>📍 <strong>Livraison :</strong> ${escapeHtml(livrText)}</div>
-                <div>👤 <strong>Client :</strong> ${escapeHtml(c.client_nom || "Client")} • <strong>Étape :</strong> <code>${escapeHtml(c.etape_livraison || "en_attente_preparation")}</code></div>
-                <div class="contacts-panel">
-                  ${renderBoutonsContactHtml("Client", c.client_nom, c.client_tel, `Bonjour ${c.client_nom || ""}, je suis votre livreur Vandooz pour la ${resumeCourse}.`)}
-                  ${renderBoutonsContactHtml("Boutique", (c.boutiques || []).join(", "), c.vendeur_tel, `Bonjour, je suis le livreur Vandooz pour récupérer la ${resumeCourse}.`)}
-                </div>
-              </div>
-              <div class="btn-row">
-                ${estLibre ? `<button type="button" class="btn btn-primary btn-sm" onclick="accepterCourseLivreur('${escapeHtml(c.id)}')">🛵 Accepter cette course</button>` : ""}
-                ${estAssigneeAMoi ? `
-                  <button type="button" class="btn btn-outline btn-sm" onclick="mettreAJourEtapeLivraisonGPS('${escapeHtml(c.id)}','en_route_recuperation')">📦 En route récupération</button>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="mettreAJourEtapeLivraisonGPS('${escapeHtml(c.id)}','colis_recupere_en_route_client')">🛵 Colis récupéré / En route</button>
-                  <button type="button" class="btn btn-success btn-sm" onclick="mettreAJourEtapeLivraisonGPS('${escapeHtml(c.id)}','livree')">✅ Confirmer livrée</button>
-                ` : ""}
-                <button type="button" class="btn btn-outline btn-sm" onclick="ouvrirSuiviGpsDansApp('${escapeHtml(c.id)}')">🗺️ Suivi GPS sur Vandooz</button>
-              </div>
-            </div>
-          `;
-        }).join("");
-      } catch (_) {}
-    }
-
-    async function accepterCourseLivreur(commandeId) {
-      if (!db || !appState.user || !livreurAutoriseAuxCourses(appState.profil)) {
-        showToast("🔒 Accès livreur bloqué (KYC + Abonnement requis).");
-        return;
-      }
-      try {
-        await db.collection("commandes").doc(commandeId).set({
-          livreur_uid: appState.user.uid,
-          livreur_nom: appState.profil?.nom || appState.user.email || "Livreur",
-          livreur_tel: appState.profil?.telephone || "",
-          etape_livraison: "assignee_livreur",
-          updated_at: new Date().toISOString()
-        }, { merge: true });
-        showToast("🛵 Course acceptée !");
-        chargerCoursesLivreur();
-        chargerCommandesMembre();
-      } catch (err) {
-        showToast("Erreur : " + err.message);
-      }
-    }
-
-    async function mettreAJourEtapeLivraisonGPS(commandeId, nouvelleEtape) {
-      if (!db || !appState.user) return;
-      const executerMaj = async (coords) => {
-        const updates = {
-          livreur_uid: appState.user.uid,
-          livreur_nom: appState.profil?.nom || appState.user.email || "Livreur",
-          livreur_tel: appState.profil?.telephone || "",
-          updated_at: new Date().toISOString()
-        };
-        if (nouvelleEtape !== "position_gps_direct") updates.etape_livraison = nouvelleEtape;
-        if (nouvelleEtape === "livree") updates.statut = "Livrée";
-        if (coords) {
-          updates.gps_position = { lat: coords.lat, lng: coords.lng, accuracy: coords.accuracy || 0, updated_at: new Date().toISOString() };
-        }
-        await db.collection("commandes").doc(commandeId).set(updates, { merge: true });
-        showToast(nouvelleEtape === "livree" ? "✅ Livraison confirmée !" : "🛰️ Position GPS & étape mises à jour !");
-        chargerCoursesLivreur();
-        chargerCommandesMembre();
-      };
-
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-          pos => executerMaj({ lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy }),
-          () => executerMaj(null),
-          { enableHighAccuracy: true, timeout: 7000 }
-        );
-      } else {
-        await executerMaj(null);
-      }
-    }
-
-    async function chargerCommissionsApporteur() {
-      const box = $("liste-commissions-apporteur");
-      if (!box || !db || !appState.user || !estProfilApporteur()) return;
-      try {
-        const snap = await db.collection("commissions_apporteurs").where("apporteur_uid", "==", appState.user.uid).get();
-        const list = [];
-        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-        const totalCom = list.reduce((s, c) => s + Number(c.commission_fcfa || 0), 0);
-        const enAttente = list.filter(c => c.statut !== "payee").reduce((s, c) => s + Number(c.commission_fcfa || 0), 0);
-        $("stat-encaisse").textContent = formatFCFA(totalCom);
-        $("stat-attente").textContent = formatFCFA(enAttente);
-        $("stat-commandes").textContent = String(list.length);
-        $("stat-livraisons").textContent = aAbonnementActif(appState.profil) ? "Actif" : "Inactif";
-        box.innerHTML = list.length
-          ? list.map(c => `<div class="list-item"><div class="list-item-header"><strong>${escapeHtml(c.article_titre || "Article")}</strong><span class="badge badge-paye">+${formatFCFA(c.commission_fcfa)} (0,50%)</span></div><div style="font-size:.76rem;color:var(--muted);">Vente : ${formatFCFA(c.montant_commande)} • Statut : ${escapeHtml(c.statut || "en_attente")}</div></div>`).join("")
-          : `<p style="color:var(--muted);font-size:.84rem;">Aucune commission enregistrée pour le moment.</p>`;
-      } catch (_) {}
-    }
-
-    async function marquerCommandePayee(id) {
-      if (!db) return;
-      await db.collection("commandes").doc(id).set({ statut: "Payée" }, { merge: true });
-      showToast("💰 Commande marquée payée");
-      chargerCommandesMembre();
+      box.innerHTML = html;
+      if (boxDash) boxDash.innerHTML = html;
     }
 
     async function handleInviterMembreBoutique(e) {
       e.preventDefault();
-      if (!db || !appState.user) return;
-      const emailInvite = $("inv-email").value.trim().toLowerCase();
-      const roleInvite = $("inv-role").value || "catalogue_photos";
-      const permCatalogue = Boolean($("inv-perm-catalogue")?.checked);
-      const permCommandes = Boolean($("inv-perm-commandes")?.checked);
-      const boutiqueNom = appState.profil?.nom || appState.user.email || "Ma Boutique";
-      await db.collection("boutique_invites").add({
-        proprietaire_uid: appState.user.uid, proprietaire_email: (appState.user.email || "").toLowerCase(),
-        boutique_nom: boutiqueNom, invite_email: emailInvite, role: roleInvite,
-        permissions: { catalogue: permCatalogue, commandes: permCommandes },
-        statut: "actif", created_at: new Date().toISOString()
-      });
-      $("inv-email").value = "";
-      showToast(`✅ Invitation envoyée à ${emailInvite}`);
-      chargerInvitesBoutique();
+      if (!appState.user || !db) return;
+      const email = $("inv-email").value.trim().toLowerCase();
+      const role = $("inv-role").value;
+      const permCatalogue = $("inv-perm-catalogue").checked;
+      const permCommandes = $("inv-perm-commandes").checked;
+      try {
+        await db.collection("boutique_invites").add({
+          proprietaire_uid: appState.user.uid,
+          boutique_nom: appState.profil?.nom || appState.user.email || "Boutique",
+          invite_email: email, role,
+          permissions: { catalogue: permCatalogue, commandes: permCommandes },
+          statut: "actif", created_at: new Date().toISOString()
+        });
+        $("inv-email").value = "";
+        chargerInvitesBoutique();
+        showToast("✅ Invitation ajoutée !");
+      } catch (err) { showToast("Erreur invitation : " + err.message); }
     }
 
     async function chargerInvitesBoutique() {
@@ -4672,18 +4675,21 @@
       if (!box || !db || !appState.user) return;
       try {
         const snap = await db.collection("boutique_invites").where("proprietaire_uid", "==", appState.user.uid).get();
-        const list = [];
-        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-        box.innerHTML = list.length
-          ? list.map(inv => `<div class="list-item"><div class="list-item-header"><strong>${escapeHtml(inv.invite_email)}</strong><span class="badge badge-paye">${escapeHtml(inv.role)}</span></div><div class="btn-row"><button type="button" class="btn btn-danger-outline btn-sm" onclick="retirerInviteBoutique('${escapeHtml(inv.id)}')">Retirer</button></div></div>`).join("")
-          : `<p style="color:var(--muted);font-size:.84rem;">Aucun invité ajouté pour le moment.</p>`;
+        const rows = [];
+        snap.forEach(d => rows.push({ id: d.id, ...d.data() }));
+        if (!rows.length) { box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun invité ajouté pour le moment.</p>`; return; }
+        box.innerHTML = rows.map(r => `
+          <div class="list-item">
+            <div class="list-item-header"><strong>${escapeHtml(r.invite_email)}</strong><span class="badge badge-paye">${escapeHtml(r.role)}</span></div>
+            <div class="btn-row"><button type="button" class="btn btn-danger-outline btn-sm" onclick="retirerInviteBoutique('${escapeHtml(r.id)}')">Retirer</button></div>
+          </div>
+        `).join("");
       } catch (_) {}
     }
 
     async function retirerInviteBoutique(id) {
-      if (!db) return;
+      if (!db || !id) return;
       await db.collection("boutique_invites").doc(id).delete();
-      showToast("Invité retiré.");
       chargerInvitesBoutique();
     }
 
@@ -4692,485 +4698,593 @@
       if (!box || !db || !appState.user?.email) return;
       try {
         const snap = await db.collection("boutique_invites").where("invite_email", "==", appState.user.email.toLowerCase()).get();
-        const list = [];
-        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-        box.innerHTML = list.length
-          ? list.map(inv => `<div class="list-item"><div class="list-item-header"><strong>${escapeHtml(inv.boutique_nom || "Boutique")}</strong><span class="badge badge-nouvelle">${escapeHtml(inv.role)}</span></div></div>`).join("")
-          : `<p style="color:var(--muted);font-size:.84rem;">Aucune boutique partagée avec votre compte.</p>`;
+        const rows = [];
+        snap.forEach(d => rows.push({ id: d.id, ...d.data() }));
+        if (!rows.length) { box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucune boutique partagée avec votre compte.</p>`; return; }
+        box.innerHTML = rows.map(r => `
+          <div class="list-item">
+            <div class="list-item-header"><strong>${escapeHtml(r.boutique_nom || "Boutique")}</strong><span class="badge badge-nouvelle">${escapeHtml(r.role)}</span></div>
+            <div class="btn-row"><button type="button" class="btn btn-primary btn-sm" onclick="ouvrirPageBoutique('${escapeHtml(r.boutique_nom || "")}')">Ouvrir la boutique</button></div>
+          </div>
+        `).join("");
       } catch (_) {}
     }
 
-    async function chargerNotificationsBoutique() {
-      if (!db || !appState.user) return;
-      try {
-        const snap = await db.collection("notifications_boutiques").get();
-        const list = [];
-        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-        const uid = appState.user.uid;
-        const email = (appState.user.email || "").toLowerCase();
-        const nomBoutique = (appState.profil?.nom || "").trim().toLowerCase();
-        const mine = list.filter(n =>
-          (n.vendeurs_uids || []).includes(uid) ||
-          (n.vendeurs_emails || []).map(x => String(x).toLowerCase()).includes(email) ||
-          (nomBoutique && (n.boutiques || []).map(b => String(b).toLowerCase()).includes(nomBoutique))
-        ).sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
-        appState.notificationsBoutique = mine;
-        const nonLus = mine.filter(n => !n.lu).length;
-        const badge = $("badge-notif-count");
-        badge.textContent = String(nonLus);
-        badge.classList.toggle("hidden", nonLus === 0);
-      } catch (_) {}
-    }
-
-    async function ouvrirModaleNotifications() {
-      const box = $("liste-notifications-boutique");
-      if (!appState.user) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Connectez-vous pour voir vos notifications de commandes.</p>`;
-        ouvrirModale("modal-notifications");
-        return;
-      }
-      await chargerNotificationsBoutique();
-      const mine = appState.notificationsBoutique;
-      box.innerHTML = mine.length
-        ? mine.map(n => `<div class="list-item"><div class="list-item-header"><strong>🛒 Commande ${formatFCFA(n.total)}</strong><span class="badge ${n.lu ? "badge-paye" : "badge-nouvelle"}">${n.lu ? "Lu" : "Nouveau"}</span></div><div style="font-size:.78rem;color:var(--muted);">Client : ${escapeHtml(n.client_nom || "Client")} • 📦 ${escapeHtml(n.point_recuperation || "Boutique")} → 📍 ${escapeHtml(n.lieu_livraison || "")} (${escapeHtml(n.distance_km || "?")} km • ${formatFCFA(n.valeur_course || 0)})</div></div>`).join("")
-        : `<p style="color:var(--muted);font-size:.84rem;">Aucune notification de commande.</p>`;
-      ouvrirModale("modal-notifications");
-      if (db && mine.some(n => !n.lu)) {
-        for (const n of mine.filter(x => !x.lu)) {
-          try { await db.collection("notifications_boutiques").doc(n.id).set({ lu: true }, { merge: true }); } catch (_) {}
-        }
-        chargerNotificationsBoutique();
-      }
-    }
-
-    async function chargerDonneesPubliques() {
+    async function chargerUtilisateursMap() {
       if (!db) return;
       try {
-        const usersSnap = await db.collection("utilisateurs").get();
-        const uMap = {};
-        usersSnap.forEach(d => {
-          const uData = { uid: d.id, ...d.data() };
-          uMap[d.id] = uData;
-          if (uData.domaine_personnalise) {
-            const key = String(uData.nom || d.id).trim().toLowerCase();
-            appState.boutiquesMeta[key] = Object.assign(appState.boutiquesMeta[key] || { nom: uData.nom || key }, {
-              nom: uData.nom || key,
-              domaine_personnalise: uData.domaine_personnalise,
-              proprietaire_uid: d.id
-            });
-          }
-        });
-        appState.utilisateursMap = uMap;
-
-        try {
-          const bSnap = await db.collection("boutiques_gestion").get();
-          bSnap.forEach(d => {
-            const bData = { id: d.id, ...d.data() };
-            if (!bData.nom) return;
-            const key = bData.nom.trim().toLowerCase();
-            appState.boutiquesMeta[key] = Object.assign(appState.boutiquesMeta[key] || {}, bData);
-          });
-          localStorage.setItem("vandooz_boutiques_meta", JSON.stringify(appState.boutiquesMeta));
-        } catch (_) {}
-
-        try {
-          const comSnap = await db.collection("commissions_apporteurs").get();
-          const comList = [];
-          comSnap.forEach(d => comList.push({ id: d.id, ...d.data() }));
-          appState.commissions = comList;
-        } catch (_) {}
-
-        const snap = await db.collection("articles").get();
-        const list = [];
-        snap.forEach(d => {
-          const art = { _docId: d.id, ...d.data() };
-          const owner = art.auteur_uid ? appState.utilisateursMap[art.auteur_uid] : null;
-          if (owner && String(owner.profil || "").toLowerCase() === "apporteur" && !aAbonnementActif(owner)) return;
-          list.push(art);
-        });
-        list.sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
-        appState.articles = list;
-
-        renderPromosDefilantes();
-        renderArticlesAccueil();
-        if (appState.user) {
-          renderMesArticles();
-          majQuotaArticlesBadge();
-          renderBoutiquesCreateur();
-          rafraichirLiensBoutiquePartage();
-        }
+        const snap = await db.collection("utilisateurs").get();
+        const map = {};
+        snap.forEach(d => { map[d.id] = { uid: d.id, ...d.data() }; });
+        appState.utilisateursMap = map;
         detecterBoutiqueParNomDeDomaine();
         ouvrirBoutiqueDepuisParamUrlSiDisponible();
       } catch (_) {}
     }
 
-    function actualiserDonnees() {
-      chargerDonneesPubliques();
-      if (appState.user) {
-        chargerCommandesMembre();
-        chargerCommissionsApporteur();
-        chargerCampagnesAds();
-        chargerCoursesLivreur();
-        chargerNotificationsBoutique();
-      }
-      showToast("Actualisé.");
+    async function chargerArticlesPublics() {
+      if (!db) { renderPromosDefilantes(); renderArticlesAccueil(); return; }
+      try {
+        const snap = await db.collection("articles").get();
+        const list = [];
+        snap.forEach(d => {
+          const data = d.data();
+          const owner = data.auteur_uid ? appState.utilisateursMap[data.auteur_uid] : null;
+          if (owner && String(owner.profil || "").toLowerCase() === "apporteur" && !aAbonnementActif(owner)) return;
+          list.push({ _docId: d.id, id: data.id || d.id, ...data });
+        });
+        appState.articles = list;
+        majQuotaArticlesBadge();
+        renderPromosDefilantes();
+        renderArticlesAccueil();
+        renderMesArticles();
+        renderBoutiquesCreateur();
+        ouvrirBoutiqueDepuisParamUrlSiDisponible();
+        if (appState.boutiqueActiveNom) ouvrirPageBoutique(appState.boutiqueActiveNom);
+      } catch (_) { renderPromosDefilantes(); renderArticlesAccueil(); }
     }
 
-    function initFirebaseAuthListener() {
-      if (!auth) {
-        mettreAJourVoyantConnexion();
-        renderCategories();
-        chargerDonneesPubliques();
+    function renderCommandesAcheteur() {
+      const box = $("liste-commandes-acheteur");
+      if (!box || !appState.user) return;
+      const mine = appState.commandesCache.filter(c => c.client_uid === appState.user.uid);
+      if ($("stat-encaisse")) $("stat-encaisse").textContent = String(mine.length);
+      if ($("stat-attente")) $("stat-attente").textContent = String(mine.filter(c => c.etape_livraison !== "livree").length);
+      if ($("stat-commandes")) $("stat-commandes").textContent = String(mine.filter(c => c.etape_livraison === "livree").length);
+      if ($("stat-livraisons")) $("stat-livraisons").textContent = String(appState.panier.reduce((s, x) => s + (x.quantite || 1), 0));
+
+      if (!mine.length) {
+        box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Vous n'avez pas encore passé de commande sur Vandooz.</p>`;
         return;
       }
-      auth.onAuthStateChanged(async user => {
-        appState.user = user || null;
-        mettreAJourVoyantConnexion();
-        if (!user) {
-          appState.profil = null;
-          majTopbarAvatar();
-          renderCategories();
-          chargerDonneesPubliques();
-          return;
-        }
-        try {
-          const doc = await db.collection("utilisateurs").doc(user.uid).get();
-          appState.profil = doc.exists ? { uid: user.uid, ...doc.data() } : { uid: user.uid, email: user.email, nom: user.email, profil: "vendeur" };
-        } catch (_) {
-          appState.profil = { uid: user.uid, email: user.email, nom: user.email, profil: "vendeur" };
-        }
-        afficherVueConnectee(true);
-        chargerDonneesPubliques();
-        if (typeof appState.actionApresConnexion === "function") {
-          const reprise = appState.actionApresConnexion;
-          appState.actionApresConnexion = null;
-          setTimeout(() => reprise(), 250);
-        }
-      });
+      box.innerHTML = mine.map(c => {
+        const recup = c.point_recuperation || (c.boutiques && c.boutiques[0]) || "Boutique";
+        const livr = c.lieu_livraison || "Abidjan";
+        const calc = calculerTarifCourseParDistance(recup, livr);
+        const valeurCourse = Number(c.valeur_course || c.frais_livraison || calc.valeurCourse);
+        const vendeurUid = (c.vendeur_uids && c.vendeur_uids[0]) || "";
+        const vendeurInfo = vendeurUid ? appState.utilisateursMap[vendeurUid] : null;
+        const vendeurNom = (c.boutiques && c.boutiques[0]) || vendeurInfo?.nom || "Boutique";
+        const vendeurTel = vendeurInfo?.telephone || (c.articles && c.articles[0]?.telephone) || "";
+        const livreurInfo = c.livreur_uid ? appState.utilisateursMap[c.livreur_uid] : null;
+        const livreurNom = c.livreur_nom || livreurInfo?.nom || "";
+        const livreurTel = c.livreur_telephone || livreurInfo?.telephone || "";
+
+        return `
+          <div class="list-item">
+            <div class="list-item-header">
+              <strong>Commande #${escapeHtml(String(c.id).slice(-6))}</strong>
+              <span class="badge badge-paye">${escapeHtml(c.etape_livraison || c.statut || "en_attente")}</span>
+            </div>
+            <div style="font-size:.78rem;color:var(--muted);">Total : <strong>${formatFCFA(c.total)}</strong> • 🛵 Course : <strong>${formatFCFA(valeurCourse)}</strong> (${calc.distanceKm} km)</div>
+            <div class="trajet-box">
+              <div>📦 <strong>Récupération :</strong> ${escapeHtml(recup)}</div>
+              <div>📍 <strong>Livraison :</strong> ${escapeHtml(livr)}</div>
+              <div class="contacts-panel">
+                ${renderBoutonsContactHtml("🏪 Boutique", vendeurNom, vendeurTel, `Bonjour ${vendeurNom}, commande #${String(c.id).slice(-6)}.`)}
+                ${livreurNom ? renderBoutonsContactHtml("🛵 Livreur", livreurNom, livreurTel, `Bonjour ${livreurNom}, suivi livraison #${String(c.id).slice(-6)}.`) : `<div style="font-size:.74rem;color:var(--muted);">🛵 Livreur : en attente d'acceptation</div>`}
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-outline btn-sm" onclick="ouvrirSuiviGpsDansApp('${escapeHtml(c.id)}')">🗺️ Suivre sur la carte GPS</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
-    /* === VANDOOZ CHAT === */
-    const vzChatState = {
-      activeThreadId: null,
-      otherUid: null,
-      otherName: "",
-      unsubscribeMessages: null,
-      unsubscribePresence: null,
-      unsubscribeInbox: null,
-      typingTimeout: null,
-      lastNotifiedMsgId: null,
-      audioCtx: null
-    };
-
-    function getVzChatUid() {
-      return appState.user?.uid || null;
-    }
-
-    function playVzChatSound() {
+    async function chargerCoursesLivreur() {
+      const box = $("liste-courses-livreur");
+      const badge = $("badge-courses-livreur-count");
+      if (!box || !db) return;
+      if (!livreurAutoriseAuxCourses(appState.profil)) {
+        box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Accès bloqué : validation KYC + abonnement livreur requis.</p>`;
+        return;
+      }
+      const filtreLieu = ($("filtre-lieu-course")?.value || "").trim().toLowerCase();
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        if (!vzChatState.audioCtx) vzChatState.audioCtx = new AudioCtx();
-        const ctx = vzChatState.audioCtx;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.2);
+        const snap = await db.collection("commandes").get();
+        const courses = [];
+        snap.forEach(d => {
+          const data = { id: d.id, ...d.data() };
+          const libre = !data.livreur_uid && data.etape_livraison !== "livree";
+          const assigneeMoi = appState.user && data.livreur_uid === appState.user.uid;
+          if (!libre && !assigneeMoi) return;
+          const trajetStr = `${data.point_recuperation || ""} ${data.lieu_livraison || ""} ${(data.boutiques || []).join(" ")}`.toLowerCase();
+          if (filtreLieu && !trajetStr.includes(filtreLieu)) return;
+          courses.push(data);
+        });
+        if (badge) badge.textContent = `${courses.length} course${courses.length > 1 ? "s" : ""}`;
+        if (!courses.length) { box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucune course disponible pour ce lieu.</p>`; return; }
+
+        box.innerHTML = courses.map(c => {
+          const recup = c.point_recuperation || (c.boutiques && c.boutiques[0]) || "Boutique";
+          const livr = c.lieu_livraison || "Client";
+          const calc = calculerTarifCourseParDistance(recup, livr);
+          const valeurCourse = Number(c.valeur_course || c.frais_livraison || calc.valeurCourse);
+          const estMoi = appState.user && c.livreur_uid === appState.user.uid;
+          const vendeurUid = (c.vendeur_uids && c.vendeur_uids[0]) || "";
+          const vendeurInfo = vendeurUid ? appState.utilisateursMap[vendeurUid] : null;
+          const vendeurNom = (c.boutiques && c.boutiques[0]) || vendeurInfo?.nom || "Boutique";
+          const vendeurTel = vendeurInfo?.telephone || (c.articles && c.articles[0]?.telephone) || "";
+
+          return `
+            <div class="list-item">
+              <div class="list-item-header">
+                <strong>Course #${escapeHtml(String(c.id).slice(-6))} • ${formatFCFA(valeurCourse)}</strong>
+                <span class="badge badge-paye">${escapeHtml(c.etape_livraison || "disponible")}</span>
+              </div>
+              <div class="trajet-box">
+                <div>📦 <strong>Récupération :</strong> ${escapeHtml(recup)}</div>
+                <div>📍 <strong>Livraison :</strong> ${escapeHtml(livr)} • 📏 <strong>${calc.distanceKm} km</strong></div>
+                <div class="contacts-panel">
+                  ${renderBoutonsContactHtml("🏪 Boutique", vendeurNom, vendeurTel, `Bonjour ${vendeurNom}, je suis le livreur pour la course #${String(c.id).slice(-6)}.`)}
+                  ${renderBoutonsContactHtml("👤 Client", c.client_nom || "Client", c.client_telephone || "", `Bonjour ${c.client_nom || ""}, livraison de votre commande #${String(c.id).slice(-6)}.`)}
+                </div>
+              </div>
+              <div class="btn-row">
+                ${!c.livreur_uid ? `<button type="button" class="btn btn-primary btn-sm" onclick="accepterCourseLivreur('${escapeHtml(c.id)}')">✓ Accepter la course</button>` : ""}
+                ${estMoi ? `
+                  <button type="button" class="btn btn-outline btn-sm" onclick="mettreAJourEtapeLivraisonGPS('${escapeHtml(c.id)}','en_route_recuperation')">🛵 En route récup.</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="mettreAJourEtapeLivraisonGPS('${escapeHtml(c.id)}','colis_recupere')">📦 Colis récupéré</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="mettreAJourEtapeLivraisonGPS('${escapeHtml(c.id)}','en_cours_livraison')">🚚 En livraison</button>
+                  <button type="button" class="btn btn-success btn-sm" onclick="mettreAJourEtapeLivraisonGPS('${escapeHtml(c.id)}','livree')">✅ Livré</button>
+                ` : ""}
+                <button type="button" class="btn btn-outline btn-sm" onclick="ouvrirSuiviGpsDansApp('${escapeHtml(c.id)}')">🗺️ Carte GPS</button>
+              </div>
+            </div>
+          `;
+        }).join("");
       } catch (_) {}
     }
 
-    function triggerVzChatAlert(title, body) {
-      playVzChatSound();
-      if (navigator.vibrate) {
-        try { navigator.vibrate([120, 60, 120]); } catch (_) {}
+    async function accepterCourseLivreur(cmdId) {
+      if (!appState.user || !db || !livreurAutoriseAuxCourses(appState.profil)) {
+        showToast("🔒 Validation KYC + abonnement livreur requis.");
+        return;
       }
-      showToast(`💬 ${title} : ${body}`);
-      if ("Notification" in window && Notification.permission === "granted" && document.hidden) {
-        try { new Notification(title, { body, icon: "./icon-192.png" }); } catch (_) {}
-      }
+      await db.collection("commandes").doc(cmdId).set({
+        livreur_uid: appState.user.uid,
+        livreur_nom: appState.profil?.nom || appState.user.email || "Livreur",
+        livreur_telephone: appState.profil?.telephone || "",
+        etape_livraison: "assignee_livreur"
+      }, { merge: true });
+      showToast("✅ Course acceptée !");
+      chargerCoursesLivreur();
     }
 
-    function requestVzChatNotificationPermission() {
-      if ("Notification" in window && Notification.permission === "default") {
-        Notification.requestPermission().catch(() => {});
-      }
+    async function mettreAJourEtapeLivraisonGPS(cmdId, etape) {
+      if (!db || !cmdId) return;
+      const appliquerMaj = async coords => {
+        const payload = { etape_livraison: etape, gps_updated_at: new Date().toISOString() };
+        if (etape === "livree") payload.statut = "livre";
+        if (coords) payload.gps_position = coords;
+        await db.collection("commandes").doc(cmdId).set(payload, { merge: true });
+        const idx = appState.commandesCache.findIndex(c => String(c.id) === String(cmdId));
+        if (idx !== -1) appState.commandesCache[idx] = Object.assign({}, appState.commandesCache[idx], payload);
+        showToast(`📍 Position GPS mise à jour (${etape})`);
+        chargerCoursesLivreur();
+        chargerDonneesMembre();
+      };
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          pos => appliquerMaj({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+          () => appliquerMaj(null),
+          { enableHighAccuracy: true, timeout: 6000 }
+        );
+      } else { appliquerMaj(null); }
     }
 
-    function buildVzThreadId(uidA, uidB) {
+    function ouvrirModaleNotifications() {
+      const box = $("liste-notifications-boutique");
+      if (box) {
+        const notifs = appState.notificationsBoutique || [];
+        box.innerHTML = notifs.length
+          ? notifs.map(n => `
+              <div class="list-item" style="margin-bottom:8px;">
+                <div class="list-item-header"><strong>🛍️ ${escapeHtml(n.client_nom || "Client")}</strong><span class="badge badge-nouvelle">${formatFCFA(n.total)}</span></div>
+                <div style="font-size:.76rem;color:var(--muted);">📍 ${escapeHtml(n.lieu_livraison || "Abidjan")} • 🛵 Course : ${formatFCFA(n.valeur_course || n.frais_livraison || 0)}</div>
+              </div>
+            `).join("")
+          : `<p style="color:var(--muted);font-size:.82rem;">Aucune nouvelle notification boutique.</p>`;
+      }
+      ouvrirModale("modal-notifications");
+    }
+
+    async function chargerDonneesMembre() {
+      if (!appState.user || !db) return;
+      try {
+        const cmdSnap = await db.collection("commandes").get();
+        const toutesCmd = [];
+        cmdSnap.forEach(d => toutesCmd.push({ id: d.id, ...d.data() }));
+        appState.commandesCache = toutesCmd;
+
+        if (estProfilAcheteur()) { renderCommandesAcheteur(); return; }
+        if (estProfilLivreur()) { chargerCoursesLivreur(); return; }
+        if (estProfilCreateur()) { renderBoutiquesCreateur(); return; }
+
+        const uid = appState.user.uid;
+        const mesCmd = toutesCmd.filter(c => Array.isArray(c.vendeur_uids) && c.vendeur_uids.includes(uid));
+        appState.notificationsBoutique = mesCmd;
+        const badgeNotif = $("badge-notif-count");
+        if (badgeNotif) { badgeNotif.textContent = String(mesCmd.length); badgeNotif.classList.toggle("hidden", mesCmd.length === 0); }
+        const badgeDash = $("badge-nouvelles-commandes-dash");
+        if (badgeDash) { badgeDash.textContent = `${mesCmd.length} commande(s)`; badgeDash.classList.toggle("hidden", mesCmd.length === 0); }
+
+        const totalEncaisse = mesCmd.filter(c => c.statut === "paye" || c.etape_livraison === "livree").reduce((s, c) => s + Number(c.sous_total_articles || c.total || 0), 0);
+        $("stat-encaisse").textContent = formatFCFA(totalEncaisse);
+        $("stat-attente").textContent = String(mesCmd.filter(c => c.etape_livraison !== "livree").length);
+        $("stat-commandes").textContent = String(mesCmd.length);
+        $("stat-livraisons").textContent = String(mesCmd.filter(c => c.etape_livraison === "livree").length);
+
+        const box = $("liste-commandes-membre");
+        box.innerHTML = mesCmd.length ? mesCmd.map(c => {
+          const recup = c.point_recuperation || (c.boutiques && c.boutiques[0]) || "Boutique";
+          const livr = c.lieu_livraison || "Client";
+          const calc = calculerTarifCourseParDistance(recup, livr);
+          const valeurCourse = Number(c.valeur_course || c.frais_livraison || calc.valeurCourse);
+          const livreurInfo = c.livreur_uid ? appState.utilisateursMap[c.livreur_uid] : null;
+          const livreurNom = c.livreur_nom || livreurInfo?.nom || "";
+          const livreurTel = c.livreur_telephone || livreurInfo?.telephone || "";
+          return `
+            <div class="list-item">
+              <div class="list-item-header"><strong>#${escapeHtml(String(c.id).slice(-6))} • ${escapeHtml(c.client_nom || "Client")}</strong><span class="badge badge-paye">${escapeHtml(c.etape_livraison || c.statut || "en_attente")}</span></div>
+              <div style="font-size:.78rem;color:var(--muted);">Total : <strong>${formatFCFA(c.total)}</strong> • 🛵 Course : <strong>${formatFCFA(valeurCourse)}</strong> (${calc.distanceKm} km)</div>
+              <div class="trajet-box">
+                <div>📦 <strong>Récupération :</strong> ${escapeHtml(recup)}</div>
+                <div>📍 <strong>Livraison :</strong> ${escapeHtml(livr)}</div>
+                <div class="contacts-panel">
+                  ${renderBoutonsContactHtml("👤 Client", c.client_nom || "Client", c.client_telephone || "", `Bonjour ${c.client_nom || ""}, suivi de votre commande #${String(c.id).slice(-6)}.`)}
+                  ${livreurNom ? renderBoutonsContactHtml("🛵 Livreur", livreurNom, livreurTel, `Bonjour ${livreurNom}, commande #${String(c.id).slice(-6)}.`) : `<div style="font-size:.74rem;color:var(--muted);">🛵 Livreur : en attente d'acceptation</div>`}
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="ouvrirSuiviGpsDansApp('${escapeHtml(c.id)}')">🗺️ Suivre GPS</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("") : `<p style="color:var(--muted);font-size:.84rem;">Aucune commande enregistrée pour le moment.</p>`;
+
+        if (estProfilApporteur()) {
+          const commSnap = await db.collection("commissions").where("apporteur_uid", "==", uid).get();
+          const comms = [];
+          commSnap.forEach(d => comms.push({ id: d.id, ...d.data() }));
+          appState.commissions = comms;
+          const totalComm = comms.reduce((s, x) => s + Number(x.commission || 0), 0);
+          $("stat-encaisse").textContent = formatFCFA(totalComm);
+          $("liste-commissions-apporteur").innerHTML = comms.length ? comms.map(cm => `
+            <div class="list-item"><div class="list-item-header"><strong>${escapeHtml(cm.article_titre || "Vente")}</strong><span class="badge badge-paye">+${formatFCFA(cm.commission)}</span></div></div>
+          `).join("") : `<p style="color:var(--muted);font-size:.84rem;">Aucune commission enregistrée pour le moment.</p>`;
+        }
+
+        chargerCampagnesAds();
+      } catch (_) {}
+    }
+
+    function actualiserDonnees() {
+      chargerUtilisateursMap().then(() => chargerArticlesPublics());
+      if (appState.user) chargerDonneesMembre();
+      showToast("↻ Données actualisées");
+    }
+
+    const VZ_CHAT_ADMIN_UID = "admin_vandooz";
+    const vzChatState = {
+      threadId: null, peerUid: null, peerName: "", peerPhone: "",
+      isServiceClient: false, unsubMessages: null, unsubPresence: null,
+      unsubInbox: null, typingTimer: null, lastPresenceWrite: 0
+    };
+
+    function getChatActorId() {
+      if (appState.user?.uid) return appState.user.uid;
+      let guestId = localStorage.getItem("vandooz_guest_uid");
+      if (!guestId) {
+        guestId = "guest_" + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem("vandooz_guest_uid", guestId);
+      }
+      return guestId;
+    }
+
+    function getChatActorName() {
+      return appState.profil?.nom || appState.user?.email || "Visiteur Vandooz";
+    }
+
+    function buildThreadId(uidA, uidB) {
       return [String(uidA), String(uidB)].sort().join("__");
     }
 
-    function updateVzPresence(isOnline, typingTo = "") {
-      const uid = getVzChatUid();
-      if (!db || !uid) return;
-      db.collection("vandooz_presence").doc(uid).set({
-        uid,
-        nom: appState.profil?.nom || appState.user?.email || "Utilisateur",
-        online: Boolean(isOnline),
-        typingTo: typingTo || "",
-        updatedAt: Date.now()
-      }, { merge: true }).catch(() => {});
-    }
-
-    function signalerFrappeVandoozChat() {
-      if (!vzChatState.otherUid) return;
-      updateVzPresence(true, vzChatState.otherUid);
-      clearTimeout(vzChatState.typingTimeout);
-      vzChatState.typingTimeout = setTimeout(() => {
-        updateVzPresence(true, "");
-      }, 2200);
+    function formatChatTime(iso) {
+      if (!iso) return "";
+      try { return new Date(iso).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); }
+      catch (_) { return ""; }
     }
 
     function ouvrirVandoozChatServiceClient() {
-      ouvrirVandoozChatAvec("admin_vandooz", "Service Client Vandooz", "Bonjour Administration Vandooz, j'ai besoin d'aide.");
+      ouvrirFilVandoozChat({
+        peerUid: VZ_CHAT_ADMIN_UID,
+        peerName: "Service Client Vandooz",
+        peerPhone: ADMIN_WHATSAPP_NUMBER,
+        isServiceClient: true
+      });
     }
 
     function ouvrirInboxVandoozChat() {
-      if (!exigerCompteConnecte("utiliser Vandooz Chat", () => ouvrirInboxVandoozChat())) return;
-      requestVzChatNotificationPermission();
-      $("modal-vandooz-chat")?.classList.remove("hidden");
+      $("modal-vandooz-chat").classList.remove("hidden");
       afficherInboxVandoozChat();
     }
 
     function fermerVandoozChat() {
-      if (vzChatState.unsubscribeMessages) { vzChatState.unsubscribeMessages(); vzChatState.unsubscribeMessages = null; }
-      if (vzChatState.unsubscribePresence) { vzChatState.unsubscribePresence(); vzChatState.unsubscribePresence = null; }
-      updateVzPresence(true, "");
-      $("modal-vandooz-chat")?.classList.add("hidden");
+      if (vzChatState.unsubMessages) { vzChatState.unsubMessages(); vzChatState.unsubMessages = null; }
+      if (vzChatState.unsubPresence) { vzChatState.unsubPresence(); vzChatState.unsubPresence = null; }
+      if (vzChatState.unsubInbox) { vzChatState.unsubInbox(); vzChatState.unsubInbox = null; }
+      $("modal-vandooz-chat").classList.add("hidden");
     }
 
     function afficherInboxVandoozChat() {
-      const uid = getVzChatUid();
-      if (!uid || !db) return;
-      vzChatState.activeThreadId = null;
-      vzChatState.otherUid = null;
-      if (vzChatState.unsubscribeMessages) { vzChatState.unsubscribeMessages(); vzChatState.unsubscribeMessages = null; }
-      if (vzChatState.unsubscribePresence) { vzChatState.unsubscribePresence = null; }
+      if (vzChatState.unsubMessages) { vzChatState.unsubMessages(); vzChatState.unsubMessages = null; }
+      if (vzChatState.unsubPresence) { vzChatState.unsubPresence(); vzChatState.unsubPresence = null; }
 
+      vzChatState.threadId = null;
       $("vz-chat-titre").textContent = "💬 Vandooz Chat";
-      $("vz-chat-sous-titre").textContent = "Vos conversations";
+      $("vz-chat-sous-titre").textContent = "Vos conversations récentes";
       $("vz-chat-sous-titre").className = "vz-chat-status";
-      $("btn-vz-chat-retour")?.classList.add("hidden");
-      $("vz-chat-inbox-view")?.classList.remove("hidden");
-      $("vz-chat-thread-view")?.classList.add("hidden");
+      $("btn-vz-chat-retour").classList.add("hidden");
+      $("vz-chat-inbox-view").classList.remove("hidden");
+      $("vz-chat-thread-view").classList.add("hidden");
 
-      const box = $("vz-chat-inbox-view");
-      box.innerHTML = `<div class="list-item"><button type="button" class="btn btn-primary btn-sm" onclick="ouvrirVandoozChatServiceClient()">🛡️ Contacter le Service Client Vandooz</button></div>`;
+      const myUid = getChatActorId();
+      const inboxEl = $("vz-chat-inbox-view");
 
-      if (vzChatState.unsubscribeInbox) vzChatState.unsubscribeInbox();
-      vzChatState.unsubscribeInbox = db.collection("vandooz_chats")
-        .where("participants", "array-contains", uid)
+      const topAction = `
+        <div class="list-item" style="background:var(--primary-soft);border-color:#c7d2fe;">
+          <div class="list-item-header">
+            <strong>🛡️ Service Client Vandooz</strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirVandoozChatServiceClient()">Discuter</button>
+          </div>
+          <small style="color:var(--muted);">Support paiements Wave, abonnements &amp; commandes.</small>
+        </div>
+      `;
+
+      if (!db) { inboxEl.innerHTML = topAction; return; }
+
+      if (vzChatState.unsubInbox) vzChatState.unsubInbox();
+      vzChatState.unsubInbox = db.collection("chat_threads")
+        .where("participants", "array-contains", myUid)
         .onSnapshot(snap => {
           const threads = [];
           snap.forEach(doc => threads.push({ id: doc.id, ...doc.data() }));
-          threads.sort((a, b) => Number(b.updatedAt || 0) - Number(a.updatedAt || 0));
+          threads.sort((a, b) => String(b.updated_at || "").localeCompare(String(a.updated_at || "")));
 
-          const rows = threads.map(t => {
-            const otherUid = (t.participants || []).find(p => p !== uid) || "admin_vandooz";
-            const otherName = (t.names && t.names[otherUid]) || (otherUid === "admin_vandooz" ? "Service Client Vandooz" : "Membre Vandooz");
-            const unread = Number((t.unread && t.unread[uid]) || 0);
+          if (!threads.length) {
+            inboxEl.innerHTML = topAction + `<p style="color:var(--muted);font-size:.82rem;">Aucune conversation pour le moment.</p>`;
+            return;
+          }
+
+          inboxEl.innerHTML = topAction + threads.map(t => {
+            const otherUid = (t.participants || []).find(p => p !== myUid) || VZ_CHAT_ADMIN_UID;
+            const peerName = (t.participant_names && t.participant_names[otherUid]) || (otherUid === VZ_CHAT_ADMIN_UID ? "Service Client Vandooz" : "Membre Vandooz");
+            const unread = Number((t.unread && t.unread[myUid]) || 0);
             return `
-              <div class="list-item" style="cursor:pointer;" onclick="ouvrirVandoozChatAvec('${escapeHtml(otherUid)}','${escapeHtml(otherName)}')">
+              <div class="list-item" style="cursor:pointer;" onclick="ouvrirFilVandoozChat({ peerUid: '${escapeHtml(otherUid)}', peerName: '${escapeHtml(peerName)}', isServiceClient: ${otherUid === VZ_CHAT_ADMIN_UID} })">
                 <div class="list-item-header">
-                  <strong>${escapeHtml(otherName)}</strong>
-                  ${unread > 0 ? `<span class="badge badge-nouvelle">${unread} non lu</span>` : `<span class="badge badge-paye">Actif</span>`}
+                  <strong>${escapeHtml(peerName)}</strong>
+                  ${unread > 0 ? `<span class="badge badge-nouvelle">${unread} nouveau(x)</span>` : `<span style="font-size:.7rem;color:var(--muted);">${escapeHtml(formatChatTime(t.updated_at))}</span>`}
                 </div>
-                <div style="font-size:.78rem;color:var(--muted);">${escapeHtml(t.lastMessage || "Démarrer la discussion")}</div>
+                <div style="font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t.last_message || "Démarrer la discussion")}</div>
               </div>
             `;
           }).join("");
-
-          box.innerHTML = `
-            <div class="list-item">
-              <button type="button" class="btn btn-primary btn-sm" onclick="ouvrirVandoozChatServiceClient()">🛡️ Contacter le Service Client Vandooz</button>
-            </div>
-            ${rows || `<p style="color:var(--muted);font-size:.84rem;">Aucune conversation pour le moment.</p>`}
-          `;
-        }, () => {});
+        }, () => { inboxEl.innerHTML = topAction; });
     }
 
-    async function ouvrirVandoozChatAvec(otherUid, otherName, prefillMsg = "") {
-      if (!exigerCompteConnecte("discuter sur Vandooz Chat", () => ouvrirVandoozChatAvec(otherUid, otherName, prefillMsg))) return;
-      const uid = getVzChatUid();
-      if (!uid || !db) return;
+    async function ouvrirFilVandoozChat({ peerUid, peerName, peerPhone = "", isServiceClient = false }) {
+      const myUid = getChatActorId();
+      const targetUid = peerUid || VZ_CHAT_ADMIN_UID;
+      const threadId = buildThreadId(myUid, targetUid);
 
-      requestVzChatNotificationPermission();
-      const threadId = buildVzThreadId(uid, otherUid);
-      vzChatState.activeThreadId = threadId;
-      vzChatState.otherUid = otherUid;
-      vzChatState.otherName = otherName || "Membre Vandooz";
+      vzChatState.threadId = threadId;
+      vzChatState.peerUid = targetUid;
+      vzChatState.peerName = peerName || "Boutique Vandooz";
+      vzChatState.peerPhone = peerPhone;
+      vzChatState.isServiceClient = Boolean(isServiceClient || targetUid === VZ_CHAT_ADMIN_UID);
 
-      $("modal-vandooz-chat")?.classList.remove("hidden");
-      $("vz-chat-titre").textContent = `💬 ${vzChatState.otherName}`;
-      $("btn-vz-chat-retour")?.classList.remove("hidden");
-      $("vz-chat-inbox-view")?.classList.add("hidden");
-      $("vz-chat-thread-view")?.classList.remove("hidden");
+      $("modal-vandooz-chat").classList.remove("hidden");
+      $("vz-chat-inbox-view").classList.add("hidden");
+      $("vz-chat-thread-view").classList.remove("hidden");
+      $("btn-vz-chat-retour").classList.remove("hidden");
+      $("vz-chat-titre").textContent = `💬 ${vzChatState.peerName}`;
+      $("vz-chat-sous-titre").textContent = "Connexion...";
+      $("vz-chat-sous-titre").className = "vz-chat-status";
 
-      const myName = appState.profil?.nom || appState.user?.email || "Utilisateur";
-      await db.collection("vandooz_chats").doc(threadId).set({
-        participants: [uid, otherUid],
-        names: { [uid]: myName, [otherUid]: vzChatState.otherName },
-        [`unread.${uid}`]: 0,
-        updatedAt: Date.now()
-      }, { merge: true });
+      if (!db) return;
 
-      if (vzChatState.unsubscribePresence) vzChatState.unsubscribePresence();
-      vzChatState.unsubscribePresence = db.collection("vandooz_presence").doc(otherUid).onSnapshot(doc => {
-        const sub = $("vz-chat-sous-titre");
-        if (!sub) return;
-        const p = doc.exists ? doc.data() : null;
-        const isOnline = Boolean(p && p.online && (Date.now() - Number(p.updatedAt || 0) < 90000));
-        if (p && p.typingTo === uid && isOnline) {
-          sub.textContent = "✍️ En train d'écrire...";
-          sub.className = "vz-chat-status typing";
-        } else if (isOnline) {
-          sub.textContent = "🟢 En ligne";
-          sub.className = "vz-chat-status online";
-        } else {
-          sub.textContent = "⚪ Hors ligne";
-          sub.className = "vz-chat-status";
-        }
-      });
+      const myName = getChatActorName();
+      await db.collection("chat_threads").doc(threadId).set({
+        participants: [myUid, targetUid],
+        participant_names: { [myUid]: myName, [targetUid]: vzChatState.peerName },
+        updated_at: new Date().toISOString()
+      }, { merge: true }).catch(() => {});
 
-      if (vzChatState.unsubscribeMessages) vzChatState.unsubscribeMessages();
-      const msgBox = $("vz-chat-messages");
-      msgBox.innerHTML = `<p style="color:var(--muted);font-size:.8rem;text-align:center;">Chargement...</p>`;
+      await db.collection("chat_threads").doc(threadId).set({ unread: { [myUid]: 0 } }, { merge: true }).catch(() => {});
 
-      vzChatState.unsubscribeMessages = db.collection("vandooz_chats")
-        .doc(threadId)
-        .collection("messages")
-        .orderBy("createdAt", "asc")
+      if (vzChatState.unsubMessages) vzChatState.unsubMessages();
+      vzChatState.unsubMessages = db.collection("chat_threads").doc(threadId)
+        .collection("messages").orderBy("created_at", "asc")
         .onSnapshot(snap => {
           const msgs = [];
           snap.forEach(doc => msgs.push({ id: doc.id, ...doc.data() }));
-
-          msgBox.innerHTML = msgs.map(m => {
-            const isMe = m.senderUid === uid;
-            const timeStr = m.createdAt ? new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
-            const tickHtml = isMe ? `<span class="vz-msg-tick ${m.read ? "read" : ""}">${m.read ? "✓✓" : "✓"}</span>` : "";
-            return `
-              <div class="vz-msg ${isMe ? "me" : "other"}">
-                <div>${escapeHtml(m.text || "")}</div>
-                <div class="vz-msg-meta">${escapeHtml(timeStr)} ${tickHtml}</div>
-              </div>
-            `;
-          }).join("");
-          msgBox.scrollTop = msgBox.scrollHeight;
-
-          const last = msgs[msgs.length - 1];
-          if (last && last.senderUid !== uid && last.id !== vzChatState.lastNotifiedMsgId) {
-            vzChatState.lastNotifiedMsgId = last.id;
-            triggerVzChatAlert(vzChatState.otherName, last.text || "Nouveau message");
-          }
-
-          snap.docs.forEach(d => {
-            const data = d.data();
-            if (data.senderUid !== uid && !data.read) {
-              d.ref.set({ read: true, readAt: Date.now() }, { merge: true }).catch(() => {});
+          renderMessagesVandoozChat(msgs, myUid);
+          snap.docChanges().forEach(ch => {
+            if (ch.type === "added" || ch.type === "modified") {
+              const d = ch.doc.data();
+              if (d.sender_uid !== myUid && !d.read_at) {
+                ch.doc.ref.set({ read_at: new Date().toISOString() }, { merge: true }).catch(() => {});
+              }
             }
           });
         });
 
-      if (prefillMsg && $("vz-chat-input") && !$("vz-chat-input").value) {
-        $("vz-chat-input").value = prefillMsg;
-      }
+      if (vzChatState.unsubPresence) vzChatState.unsubPresence();
+      vzChatState.unsubPresence = db.collection("chat_presence").doc(targetUid)
+        .onSnapshot(doc => {
+          const stEl = $("vz-chat-sous-titre");
+          if (!stEl) return;
+          const p = doc.exists ? doc.data() : null;
+          const typingToMe = p && p.typing_to === myUid && p.typing_until && new Date(p.typing_until).getTime() > Date.now();
+          const isOnline = p && p.last_seen && (Date.now() - new Date(p.last_seen).getTime()) < 90000;
+          if (typingToMe) { stEl.textContent = "✍️ En train d'écrire..."; stEl.className = "vz-chat-status typing"; }
+          else if (isOnline || vzChatState.isServiceClient) { stEl.textContent = "● En ligne"; stEl.className = "vz-chat-status online"; }
+          else { stEl.textContent = p?.last_seen ? `Vu à ${formatChatTime(p.last_seen)}` : "Hors ligne"; stEl.className = "vz-chat-status"; }
+        });
+
+      ecrirePresenceVandoozChat(false);
     }
 
-    async function envoyerMessageTexteVandoozChat(texte) {
-      const clean = String(texte || "").trim();
-      const uid = getVzChatUid();
-      const otherUid = vzChatState.otherUid;
-      const threadId = vzChatState.activeThreadId;
-      if (!clean || !uid || !otherUid || !threadId || !db) return;
+    function renderMessagesVandoozChat(msgs, myUid) {
+      const box = $("vz-chat-messages");
+      if (!box) return;
+      if (!msgs.length) {
+        box.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:.8rem;margin:auto;">Envoyez un message pour démarrer la discussion.</div>`;
+        return;
+      }
+      box.innerHTML = msgs.map(m => {
+        const isMe = m.sender_uid === myUid;
+        const ticks = isMe ? `<span class="vz-msg-tick ${m.read_at ? "read" : ""}">${m.read_at ? "✓✓" : "✓"}</span>` : "";
+        return `
+          <div class="vz-msg ${isMe ? "me" : "other"}">
+            <div>${escapeHtml(m.text || "")}</div>
+            <div class="vz-msg-meta">${escapeHtml(formatChatTime(m.created_at))} ${ticks}</div>
+          </div>
+        `;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
 
-      const myName = appState.profil?.nom || appState.user?.email || "Utilisateur";
+    async function ecrirePresenceVandoozChat(isTyping) {
+      if (!db) return;
+      const myUid = getChatActorId();
       const now = Date.now();
-      await db.collection("vandooz_chats").doc(threadId).collection("messages").add({
-        senderUid: uid,
-        senderName: myName,
-        receiverUid: otherUid,
-        text: clean,
-        read: false,
-        createdAt: now
-      });
-      await db.collection("vandooz_chats").doc(threadId).set({
-        participants: [uid, otherUid],
-        names: { [uid]: myName, [otherUid]: vzChatState.otherName },
-        lastMessage: clean,
-        updatedAt: now,
-        [`unread.${otherUid}`]: firebase.firestore.FieldValue.increment(1)
+      if (!isTyping && now - vzChatState.lastPresenceWrite < 25000) return;
+      vzChatState.lastPresenceWrite = now;
+      await db.collection("chat_presence").doc(myUid).set({
+        uid: myUid, name: getChatActorName(), last_seen: new Date().toISOString(),
+        typing_to: isTyping ? vzChatState.peerUid : "",
+        typing_until: isTyping ? new Date(now + 4000).toISOString() : ""
+      }, { merge: true }).catch(() => {});
+    }
+
+    function signalerFrappeVandoozChat() {
+      ecrirePresenceVandoozChat(true);
+      clearTimeout(vzChatState.typingTimer);
+      vzChatState.typingTimer = setTimeout(() => ecrirePresenceVandoozChat(false), 2500);
+    }
+
+    async function envoyerMessageTexteChat(texte) {
+      const clean = String(texte || "").trim();
+      if (!clean || !vzChatState.threadId || !db) return;
+      const myUid = getChatActorId();
+      const peerUid = vzChatState.peerUid;
+      const nowIso = new Date().toISOString();
+
+      await db.collection("chat_threads").doc(vzChatState.threadId)
+        .collection("messages").add({
+          sender_uid: myUid, sender_name: getChatActorName(),
+          text: clean, created_at: nowIso, read_at: null
+        });
+
+      await db.collection("chat_threads").doc(vzChatState.threadId).set({
+        last_message: clean, updated_at: nowIso,
+        unread: { [peerUid]: firebase.firestore.FieldValue.increment(1) }
       }, { merge: true });
-      updateVzPresence(true, "");
+
+      ecrirePresenceVandoozChat(false);
     }
 
     async function handleEnvoyerMessageVandoozChat(e) {
       e.preventDefault();
       const inp = $("vz-chat-input");
-      if (!inp) return;
       const txt = inp.value.trim();
       if (!txt) return;
       inp.value = "";
-      await envoyerMessageTexteVandoozChat(txt);
+      await envoyerMessageTexteChat(txt);
     }
 
-    async function envoyerReponseRapideChat(txt) {
-      await envoyerMessageTexteVandoozChat(txt);
-    }
-
-    function initVzGlobalUnreadListener() {
-      if (!auth || !db) return;
-      auth.onAuthStateChanged(user => {
-        if (!user) return;
-        updateVzPresence(true, "");
-        setInterval(() => { if (auth.currentUser) updateVzPresence(true, vzChatState.otherUid || ""); }, 45000);
-
-        db.collection("vandooz_chats")
-          .where("participants", "array-contains", user.uid)
-          .onSnapshot(snap => {
-            let totalUnread = 0;
-            snap.forEach(doc => {
-              const t = doc.data();
-              const uCount = Number((t.unread && t.unread[user.uid]) || 0);
-              totalUnread += uCount;
-              if (uCount > 0 && doc.id !== vzChatState.activeThreadId && t.lastMessage) {
-                const otherUid = (t.participants || []).find(p => p !== user.uid);
-                const otherName = (t.names && t.names[otherUid]) || "Vandooz Chat";
-                const sig = `${doc.id}_${t.updatedAt}_${uCount}`;
-                if (vzChatState.lastNotifiedMsgId !== sig) {
-                  vzChatState.lastNotifiedMsgId = sig;
-                  triggerVzChatAlert(otherName, t.lastMessage);
-                }
-              }
-            });
-            const fab = $("btn-fab-vandooz-chat");
-            if (fab) fab.title = totalUnread > 0 ? `Vandooz Chat (${totalUnread} non lu)` : "Vandooz Chat";
-          }, () => {});
-      });
+    function envoyerReponseRapideChat(texte) {
+      envoyerMessageTexteChat(texte);
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      majBadgePanier();
+      mettreAJourAffichageIndicatif("dial_reg", "+225");
+      mettreAJourAffichageIndicatif("dial_profil", "+225");
+      renderCategories();
+      mettreAJourBadgePanier();
       rafraichirBoutonInstallPWA();
+      mettreAJourVoyantConnexion();
       synchroniserFormulaireKycInscription();
-      renderGrillePhotosMulti("grille-photos-produit-multi", [], "create");
+      renderPromosDefilantes();
+      renderArticlesAccueil();
       ecouterAnnoncesEnTempsReel();
-      initFirebaseAuthListener();
-      initVzGlobalUnreadListener();
+
+      chargerUtilisateursMap().then(() => chargerArticlesPublics());
+
+      if (auth) {
+        auth.onAuthStateChanged(user => {
+          if (user) chargerProfilEtDonnees(user);
+          else afficherVueConnectee(false);
+        });
+      }
     });
   </script>
 
   <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
+    (function fixVandoozShopShare(overrideUrl) {
+      const input = document.getElementById("vdzShareLink");
+      const copyBtn = document.getElementById("vdzCopyBtn");
+      if (!input) return;
+
+      const rawUrl = overrideUrl || window.location.href || "";
+      const isLocal = rawUrl.includes("localhost") || rawUrl.includes("127.0.0.1");
+      const cleanUrl = isLocal
+        ? "https://www.vandooz.online" + window.location.pathname + window.location.search
+        : rawUrl;
+
+      input.value = cleanUrl;
+
+      if (copyBtn && !copyBtn.dataset.vdzBound) {
+        copyBtn.dataset.vdzBound = "1";
+        copyBtn.addEventListener("click", async () => {
+          const urlToCopy = input.value || cleanUrl;
+          try {
+            await navigator.clipboard.writeText(urlToCopy);
+            const prev = copyBtn.textContent;
+            copyBtn.textContent = "Copié ✓";
+            setTimeout(() => { copyBtn.textContent = prev; }, 1600);
+          } catch {
+            input.select();
+            document.execCommand("copy");
+          }
+        });
+      }
+    })();
   </script>
 </body>
 </html>
