@@ -5054,5 +5054,144 @@
     .observe(document.body, { childList: true, subtree: true, characterData: true });
 })();
 </script>
+<!-- ===== BLOC DOOZ UNIQUE : après le bloc « AJOUTS VANDOOZ », juste avant </body> ===== -->
+<style>
+  a[href^="tel:"],#vdzCallBtn,.btn-mini-call,.product-modal-bottom-actions .btn-success,
+  .vz-msg,.footer-pill-btn[href*="vdooz"],.footer-copy a,a.btn[href*="vdooz"]:not(#vdzWhatsappBtn){display:none!important}
+  .product-modal-bottom-actions,.vdz-actions{grid-template-columns:1fr!important}
+  .dz-btn{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;padding:8px 14px!important;border:0!important;border-radius:12px!important;background:#0f7a58!important;color:#fff!important;font:800 .9rem "Plus Jakarta Sans",sans-serif!important;box-shadow:none!important;text-decoration:none;cursor:pointer}
+  .dz-btn.btn-mini-wa{width:auto;min-height:34px;font-size:.76rem!important}
+  .dz-ico{width:22px;height:22px;flex-shrink:0}
+  .vendor-actions{flex-direction:column}
+  #btn-fab-vandooz-chat{width:46px;height:46px;padding:0;right:20px;bottom:104px;border-radius:13px;background:none;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+  #btn-fab-vandooz-chat .dz-ico{width:46px;height:46px}
+  #dz-service{position:fixed;right:8px;bottom:80px;z-index:24;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid #cfe5dc;color:#0a6348;font:700 .62rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
+  .verified-dot,.dz-cert{display:inline-block;width:19px!important;height:19px!important;padding:0!important;border:0!important;box-shadow:none!important;font-size:0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231877F2' d='M23 12l-2.44-2.79.34-3.69-3.61-.82L15.4 1.5 12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69z'/%3E%3Cpath fill='white' d='M10 17l-4-4 1.4-1.4L10 14.2l6.6-6.6L18 9z'/%3E%3C/svg%3E") center/contain no-repeat!important}
+</style>
+<script>
+(function () {
+  const SERVICE = "2250768485172";
+  const ICO = `<svg class="dz-ico" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#12966b"/><path fill="#fff" d="M14 11h12c8 0 13 5 13 12s-5 12-13 12h-5l-7 5V11zm7 7v10h5c4 0 6-2 6-5s-2-5-6-5h-5z"/></svg>`;
+
+  /* ----- MESSAGES PRÉDÉFINIS (modifiables) ----- */
+  const MSG = {
+    article: (b, a, p) => `Bonjour ${b}, je suis intéressé(e) par « ${a} » à ${p} vu sur Vandooz. Est-il disponible ?`,
+    boutique: b => `Bonjour ${b}, j’ai vu votre boutique sur Vandooz et j’aimerais avoir des informations.`,
+    createur: b => `Bonjour, je vous contacte au sujet de la boutique ${b} que vous avez créée sur Vandooz.`,
+    apporteur: a => `Bonjour, vous m’avez recommandé un produit sur Vandooz. J’ai une question sur « ${a} ».`,
+    service: "Bonjour le service client Vandooz, j’ai besoin d’aide."
+  };
+
+  const lien = (tel, msg) => `https://www.vdooz.site/?n=${vandoozCanonicalPhone(tel)}` + (msg ? `&msg=${encodeURIComponent(msg)}` : "");
+  function ecrire(tel, msg) {
+    if (!vandoozCanonicalPhone(tel)) return showToast("Ce compte n’a pas encore de numéro.");
+    if (msg && navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
+    window.location.href = lien(tel, msg);
+  }
+  const user = id => appState.utilisateursMap[id] || {};
+  const bouton = (tel, msg, texte) =>
+    `<button type="button" class="dz-btn dz-contact" data-dz-tel="${escapeHtml(tel)}" data-dz-msg="${escapeHtml(msg)}">${ICO}<span>${texte}</span></button>`;
+
+  /* Contacts vendeur, livreur et client dans les commandes et courses */
+  renderBoutonsContactHtml = (role, nom, tel, msg) => `
+    <div class="contact-line"><span>${escapeHtml(role)} : <strong>${escapeHtml(nom || "Non défini")}</strong></span>
+    <button type="button" class="btn-mini-wa" data-dz-tel="${escapeHtml(tel || "")}" data-dz-msg="${escapeHtml(msg || "")}">Dooz le</button></div>`;
+
+  /* Créateur : sur la page boutique */
+  const syncOriginal = syncVdzShopCard;
+  syncVdzShopCard = function (b, ...reste) {
+    syncOriginal(b, ...reste);
+    document.getElementById("dz-createur")?.remove();
+    const tel = user(appState.boutiquesMeta[b.nom.toLowerCase()]?.createur_uid).telephone;
+    if (tel && tel !== b.telephone)
+      document.querySelector(".vdz-actions").insertAdjacentHTML("beforeend",
+        `<div id="dz-createur">${bouton(tel, MSG.createur(b.nom), "Dooz le créateur")}</div>`);
+  };
+
+  /* Apporteur : sur la fiche produit, si le client vient de son lien */
+  const detailOriginal = ouvrirDetailProduit;
+  ouvrirDetailProduit = function (id) {
+    detailOriginal(id);
+    const a = trouverArticleParCle(id), p = user(appState.refApporteur);
+    if (a && p.profil === "apporteur" && p.telephone)
+      document.querySelector("#contenu-detail-produit .vendor-actions")
+        .insertAdjacentHTML("beforeend", bouton(p.telephone, MSG.apporteur(a.titre), "Dooz l’apporteur"));
+  };
+
+  window.addEventListener("click", e => {
+    const el = e.target.closest("[data-dz-tel],.vendor-btn--dooz,#vdzWhatsappBtn,#btn-fab-vandooz-chat,#dz-service,#dz-mien");
+    if (!el) return;
+    e.preventDefault(); e.stopPropagation();
+    if (el.id === "btn-fab-vandooz-chat" || el.id === "dz-service") return ecrire(SERVICE, MSG.service);
+    if (el.dataset.dzTel !== undefined) return ecrire(el.dataset.dzTel, el.dataset.dzMsg);
+    if (el.id === "vdzWhatsappBtn") {
+      const nom = appState.boutiqueActiveNom || "";
+      const b = construireCarteBoutiques().find(x => x.nom.toLowerCase() === nom.toLowerCase());
+      return ecrire(b?.telephone, MSG.boutique(nom));
+    }
+    if (el.id === "dz-mien") {
+      const tel = appState.profil?.telephone;
+      if (!tel) return showToast("Ajoutez d’abord votre numéro.");
+      return navigator.clipboard.writeText(lien(tel)).then(() => showToast("✅ Lien Dooz copié"), () => showToast(lien(tel)));
+    }
+    const a = trouverArticleParCle(appState.detailArticleId);
+    if (a) ecrire(a.telephone || user(a.auteur_uid).telephone,
+      MSG.article(a.boutique || "", a.titre, formatFCFA(calculerPrixActif(a).prixEffectif)));
+  }, true);
+
+  /* « Commander » : enregistre puis écrit au vendeur */
+  const commanderOriginal = validerCommandePanier;
+  validerCommandePanier = async function () {
+    const panier = [...appState.panier];
+    if (!panier.length) return;
+    const val = id => ($(id)?.value || "").trim();
+    const recup = val("panier-point-recuperation"), livr = val("panier-lieu-livraison");
+    const client = [val("panier-client-nom"), val("panier-client-tel")].filter(Boolean).join(" ");
+    await commanderOriginal();
+    if (appState.panier.length) return;
+
+    const groupes = {};
+    panier.forEach(x => (groupes[x.auteur_uid || x.boutique] ||= []).push(x));
+    const envois = Object.values(groupes).map(items => {
+      const v = items[0];
+      const lignes = items.map(x => `• ${x.qte} × ${x.titre} (${formatFCFA(x.prix)})`).join("\n");
+      return {
+        nom: v.boutique,
+        tel: v.telephone || user(v.auteur_uid).telephone || "",
+        msg: `Bonjour ${v.boutique}, je viens de commander sur Vandooz :\n${lignes}\nRécupération : ${recup}\nLivraison : ${livr}${client ? "\nClient : " + client : ""}\nMerci de confirmer.`
+      };
+    });
+    if (envois.length === 1) return ecrire(envois[0].tel, envois[0].msg);
+    $("contenu-panier-liste").innerHTML = "<p>Commande enregistrée. Prévenez chaque vendeur :</p>";
+    $("bloc-champs-livraison-panier").classList.add("hidden");
+    $("pied-panier-total").innerHTML = envois.map(x => bouton(x.tel, x.msg, "Dooz le : " + escapeHtml(x.nom))).join("<br>");
+    ouvrirModale("modal-panier");
+  };
+
+  function decorer() {
+    document.querySelectorAll(".vendor-btn--dooz,#vdzWhatsappBtn,.btn-mini-wa").forEach(el => {
+      if (el.querySelector(".dz-ico")) return;
+      el.classList.add("dz-btn");
+      el.innerHTML = ICO + "<span>Dooz le</span>";
+    });
+    const fab = $("btn-fab-vandooz-chat");
+    if (fab && !fab.querySelector(".dz-ico")) fab.innerHTML = ICO;
+    document.querySelectorAll("#vdzShopBadge,#dash-cert-badge,#courier-cert-badge")
+      .forEach(b => b.classList.toggle("dz-cert", /Certifi/.test(b.textContent)));
+  }
+
+  document.body.insertAdjacentHTML("beforeend", '<button type="button" id="dz-service">Service client</button>');
+  $("titre-profil-membre").insertAdjacentHTML("afterend",
+    `<button type="button" id="dz-mien" class="dz-btn" style="margin-bottom:12px">${ICO}<span>Copier mon lien Dooz</span></button>`);
+  const texte = (s, t) => { const el = document.querySelector(s); if (el) el.textContent = t; };
+  texte(".hero p", "Achetez sans compte, ouvrez votre boutique, engagez un créateur ou trouvez un livreur vérifié.");
+  texte("#portail-vendeur > p", "Aucun compte n’est exigé pour acheter. L’inscription est réservée aux professionnels.");
+  texte(".footer-copy span", "Vandooz — Vitrine, encaissements, promotions et livreurs vérifiés");
+
+  decorer();
+  new MutationObserver(decorer).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+
 </body>
 </html>
