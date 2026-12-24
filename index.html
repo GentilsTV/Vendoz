@@ -5204,5 +5204,22 @@ for (let i = PROFILS_DATA.length - 1; i >= 0; i--)
 document.querySelector(".hero p").textContent =
   "Achetez sans compte, ouvrez votre boutique ou devenez livreur vérifié.";
 </script>
+<style>
+  .site-footer{align-items:center;text-align:center;margin-bottom:70px}
+  .footer-actions{justify-content:center;flex-wrap:nowrap;width:100%}
+  .footer-app-btn,#btn-iphone{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 12px;border:0;border-radius:11px;font:700 .78rem "Plus Jakarta Sans",sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer}
+  .footer-app-btn{background:var(--grad);color:#fff}
+  .footer-app-btn img{width:22px;height:22px;border-radius:6px}
+  #btn-iphone{background:#111827;color:#fff}
+  #btn-installer-app,.footer-copy img{display:none!important}
+</style>
+<script>
+(function () {
+  const app = document.querySelector(".footer-app-btn");
+  app.innerHTML = '<img src="./logo.svg" alt="" onerror="this.onerror=null;this.src=\'https://www.vandooz.online/icon-192.png\'"><span>Vandooz Android</span>';
+  app.insertAdjacentHTML("afterend",
+    '<button type="button" id="btn-iphone" onclick="ouvrirModale(\'modal-aide-ios\')"> Vandooz iPhone</button>');
+})();
+</script>
 </body>
 </html>
