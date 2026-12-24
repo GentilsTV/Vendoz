@@ -5192,6 +5192,17 @@
   new MutationObserver(decorer).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+<style>.btn-createur{display:none}.hero .btn-livreur{grid-column:1/-1}</style>
+<script>
+for (let i = PROFILS_DATA.length - 1; i >= 0; i--)
+  if (["createur","apporteur"].includes(PROFILS_DATA[i].value)) PROFILS_DATA.splice(i, 1);
 
+["reg-dial","profil-dial"].forEach(id =>
+  $(id).closest(".form-group").querySelector("label").textContent =
+    "Numéro Dooz (inscrivez-vous sur Dooz avec le même numéro)");
+
+document.querySelector(".hero p").textContent =
+  "Achetez sans compte, ouvrez votre boutique ou devenez livreur vérifié.";
+</script>
 </body>
 </html>
