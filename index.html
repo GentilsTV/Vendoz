@@ -5063,6 +5063,10 @@
   .dz-btn.btn-mini-wa{width:auto;min-height:34px;font-size:.76rem!important}
   .dz-ico{width:22px;height:22px;flex-shrink:0}
   .vendor-actions{flex-direction:column}
+  .dz-sc{max-width:330px;padding:28px 22px 14px;text-align:center}
+  .dz-sc .dz-ico{width:52px;height:52px}
+  .dz-sc p{margin:16px 0 22px;font-size:1rem;font-weight:600;line-height:1.5;color:var(--text)}
+  .dz-sc-annuler{width:100%;min-height:44px;margin-top:4px;border:0;background:none;color:var(--muted);font:600 .88rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
   #btn-fab-vandooz-chat{width:46px;height:46px;padding:0;right:20px;bottom:104px;border-radius:13px;background:none;box-shadow:0 4px 10px rgba(0,0,0,.18)}
   #btn-fab-vandooz-chat .dz-ico{width:46px;height:46px}
   #dz-service{position:fixed;right:8px;bottom:80px;z-index:24;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid #cfe5dc;color:#0a6348;font:700 .62rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
@@ -5070,7 +5074,7 @@
 </style>
 <script>
 (function () {
-  const SERVICE = "2250768485172";
+  const SERVICE_URL = "https://www.vdooz.site/?n=2250768485172"; // contact Dooz du service client
   const ICO = `<svg class="dz-ico" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#12966b"/><path fill="#fff" d="M14 11h12c8 0 13 5 13 12s-5 12-13 12h-5l-7 5V11zm7 7v10h5c4 0 6-2 6-5s-2-5-6-5h-5z"/></svg>`;
 
   /* ----- MESSAGES PRÉDÉFINIS (modifiables) ----- */
@@ -5078,8 +5082,7 @@
     article: (b, a, p) => `Bonjour ${b}, je suis intéressé(e) par « ${a} » à ${p} vu sur Vandooz. Est-il disponible ?`,
     boutique: b => `Bonjour ${b}, j’ai vu votre boutique sur Vandooz et j’aimerais avoir des informations.`,
     createur: b => `Bonjour, je vous contacte au sujet de la boutique ${b} que vous avez créée sur Vandooz.`,
-    apporteur: a => `Bonjour, vous m’avez recommandé un produit sur Vandooz. J’ai une question sur « ${a} ».`,
-    service: "Bonjour le service client Vandooz, j’ai besoin d’aide."
+    apporteur: a => `Bonjour, vous m’avez recommandé un produit sur Vandooz. J’ai une question sur « ${a} ».`
   };
 
   const lien = (tel, msg) => `https://www.vdooz.site/?n=${vandoozCanonicalPhone(tel)}` + (msg ? `&msg=${encodeURIComponent(msg)}` : "");
@@ -5122,7 +5125,7 @@
     const el = e.target.closest("[data-dz-tel],.vendor-btn--dooz,#vdzWhatsappBtn,#btn-fab-vandooz-chat,#dz-service,#dz-mien");
     if (!el) return;
     e.preventDefault(); e.stopPropagation();
-    if (el.id === "btn-fab-vandooz-chat" || el.id === "dz-service") return ecrire(SERVICE, MSG.service);
+    if (el.id === "btn-fab-vandooz-chat" || el.id === "dz-service") return ouvrirModale("modal-service-client");
     if (el.dataset.dzTel !== undefined) return ecrire(el.dataset.dzTel, el.dataset.dzMsg);
     if (el.id === "vdzWhatsappBtn") {
       const nom = appState.boutiqueActiveNom || "";
@@ -5181,6 +5184,17 @@
   }
 
   document.body.insertAdjacentHTML("beforeend", '<button type="button" id="dz-service">Service client</button>');
+
+  /* Cadre affiché avant l'ouverture de la messagerie */
+  document.body.insertAdjacentHTML("beforeend", `
+    <div id="modal-service-client" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dz-sc-texte" onclick="if(event.target===this) fermerModale('modal-service-client')">
+      <div class="modal-box dz-sc">
+        ${ICO}
+        <p id="dz-sc-texte">Vous allez être renvoyé vers la messagerie pour entrer en contact avec le service client.</p>
+        <a class="dz-btn" id="dz-sc-ouvrir" href="${SERVICE_URL}" onclick="fermerModale('modal-service-client')">Continuer</a>
+        <button type="button" class="dz-sc-annuler" onclick="fermerModale('modal-service-client')">Annuler</button>
+      </div>
+    </div>`);
   $("titre-profil-membre").insertAdjacentHTML("afterend",
     `<button type="button" id="dz-mien" class="dz-btn" style="margin-bottom:12px">${ICO}<span>Copier mon lien Dooz</span></button>`);
   const texte = (s, t) => { const el = document.querySelector(s); if (el) el.textContent = t; };
