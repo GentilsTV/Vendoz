@@ -326,6 +326,7 @@
     }
     .vdz-reactions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
       margin-bottom: 12px;
@@ -343,6 +344,9 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .vdz-reaction-pill:disabled { opacity: 1; cursor: default; }
+    .vdz-reaction-pill.mon-avis { background: #efedff; border-color: #5b4cf0; color: #4638d4; }
+    .vdz-votes-total { font-size: 0.8rem; font-weight: 700; color: #475569; }
     .vdz-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1152,8 +1156,9 @@
         </div>
 
         <div class="vdz-reactions">
-          <button type="button" class="vdz-reaction-pill" id="vdzLikeBtn">👍 <span id="vdzLikes">1</span></button>
-          <button type="button" class="vdz-reaction-pill" id="vdzDislikeBtn">👎 <span id="vdzDislikes">0</span></button>
+          <button type="button" class="vdz-reaction-pill" id="vdzLikeBtn">👍 <span id="vdzLikes">–</span></button>
+          <button type="button" class="vdz-reaction-pill" id="vdzDislikeBtn">👎 <span id="vdzDislikes">–</span></button>
+          <span class="vdz-votes-total" id="vdzVotesTotal" aria-live="polite">Chargement des avis…</span>
         </div>
 
         <div class="vdz-actions">
@@ -1804,7 +1809,6 @@
       commissions: [],
       campagnesAds: [],
       boutiquesMeta: JSON.parse(localStorage.getItem("vandooz_boutiques_meta") || "{}"),
-      votesBoutiques: JSON.parse(localStorage.getItem("vandooz_votes_boutiques") || "{}"),
       boutiqueActiveNom: null,
       domaineHoteDetecte: false,
       photosProduitList: [],
@@ -3309,19 +3313,93 @@
       `;
     }
 
-    function getVotesBoutique(nomBoutique) {
-      const key = String(nomBoutique || "").toLowerCase();
-      if (!appState.votesBoutiques[key]) appState.votesBoutiques[key] = { likes: 1, dislikes: 0 };
-      return appState.votesBoutiques[key];
+    /* ---------- AVIS RÉELS SUR LES BOUTIQUES ----------
+       Un document par votant et par boutique dans « votes_boutiques » : un seul avis, définitif.
+       Compte connecté : identifié par son UID. Visiteur : identifié par son appareil. */
+    const votesEtat = { cle: "", liste: [], charge: false, erreur: false, envoi: false, stop: null };
+
+    function idAppareil() {
+      let id = "";
+      try { id = localStorage.getItem("vandooz_appareil") || ""; } catch (_) {}
+      if (!/^[a-f0-9]{32}$/.test(id)) {
+        id = votesEtat.appareil || [...crypto.getRandomValues(new Uint8Array(16))].map(o => o.toString(16).padStart(2, "0")).join("");
+        try { localStorage.setItem("vandooz_appareil", id); } catch (_) {}
+      }
+      return votesEtat.appareil = id;
     }
 
-    function voterBoutique(nomBoutique, type) {
-      const key = String(nomBoutique || "").toLowerCase();
-      const v = getVotesBoutique(nomBoutique);
-      if (type === "like") v.likes++; else v.dislikes++;
-      appState.votesBoutiques[key] = v;
-      localStorage.setItem("vandooz_votes_boutiques", JSON.stringify(appState.votesBoutiques));
-      if (appState.boutiqueActiveNom) ouvrirPageBoutique(appState.boutiqueActiveNom);
+    /* Liée au compte du vendeur : changer le nom de la boutique ne remet pas les avis à zéro */
+    function cleBoutique(nom, uid) {
+      return uid ? `b_${uid}` : `n_${normaliserTexteLieu(nom).replace(/[^a-z0-9]+/g, "-").slice(0, 80)}`;
+    }
+
+    function monAvis() {
+      const uid = appState.user?.uid, appareil = idAppareil();
+      return votesEtat.liste.find(v => uid
+        ? v.votant === `u_${uid}` || v.votant === `v_${appareil}`
+        : v.appareil === appareil);
+    }
+
+    function ecouterVotesBoutique(nom, uid) {
+      const cle = cleBoutique(nom, uid);
+      if (votesEtat.stop && votesEtat.cle === cle && !votesEtat.erreur) return peindreVotes();
+      arreterVotesBoutique();
+      Object.assign(votesEtat, { cle, liste: [], charge: false, erreur: !db });
+      peindreVotes();
+      if (!db) return;
+      votesEtat.stop = db.collection("votes_boutiques").where("boutique_id", "==", cle).onSnapshot(snap => {
+        votesEtat.liste = snap.docs.map(d => d.data());
+        votesEtat.charge = true; votesEtat.erreur = false;
+        peindreVotes();
+      }, err => {
+        console.warn("Lecture des avis refusée (règles Firestore de votes_boutiques) :", err.message);
+        votesEtat.erreur = true;
+        peindreVotes();
+      });
+    }
+
+    function arreterVotesBoutique() {
+      votesEtat.stop?.();
+      votesEtat.stop = null; votesEtat.cle = "";
+    }
+
+    function peindreVotes() {
+      const pret = votesEtat.charge && !votesEtat.erreur;
+      const total = votesEtat.liste.length;
+      const pour = votesEtat.liste.filter(v => v.type === "like").length;
+      const mien = pret ? monAvis() : null;
+      $("vdzLikes").textContent = pret ? String(pour) : "–";
+      $("vdzDislikes").textContent = pret ? String(total - pour) : "–";
+      $("vdzVotesTotal").textContent = votesEtat.erreur ? "Avis indisponibles"
+        : !pret ? "Chargement des avis…"
+        : !total ? "Aucun avis pour le moment"
+        : `${total} avis au total • ${Math.round((pour / total) * 100)} % positifs`;
+      [["vdzLikeBtn", "like"], ["vdzDislikeBtn", "dislike"]].forEach(([id, type]) => {
+        $(id).disabled = !pret || votesEtat.envoi;
+        $(id).classList.toggle("mon-avis", mien?.type === type);
+        $(id).setAttribute("aria-label", `${type === "like" ? "Avis positif" : "Avis négatif"}${mien?.type === type ? " (votre avis)" : ""}`);
+      });
+    }
+
+    async function voterBoutique(type) {
+      if (!votesEtat.charge || votesEtat.erreur || votesEtat.envoi) return;
+      if (monAvis()) return showToast("Vous avez déjà donné votre avis sur cette boutique.");
+      const cle = votesEtat.cle, appareil = idAppareil();
+      const votant = appState.user ? `u_${appState.user.uid}` : `v_${appareil}`;
+      const ref = db.collection("votes_boutiques").doc(`${cle}__${votant}`);
+      votesEtat.envoi = true; peindreVotes();
+      try {
+        await db.runTransaction(async tx => {
+          if ((await tx.get(ref)).exists) throw new Error("deja_vote");
+          tx.set(ref, { boutique_id: cle, votant, appareil, type, created_at: firebase.firestore.FieldValue.serverTimestamp() });
+        });
+        showToast("✅ Merci, votre avis est enregistré.");
+      } catch (err) {
+        console.warn("Avis non enregistré :", err.message);
+        showToast(err.message === "deja_vote" ? "Vous avez déjà donné votre avis sur cette boutique." : "Avis non enregistré, réessayez.");
+      } finally {
+        votesEtat.envoi = false; peindreVotes();
+      }
     }
 
     function contacterBoutiqueWhatsApp(nomBoutique, tel, produitTitre = "", produitPrix = "") {
@@ -3343,13 +3421,11 @@
       window.location.href = `tel:${parsed.full}`;
     }
 
-    function syncVdzShopCard(boutique, articles, votes, estCert, domaineAffiche, lienBoutiquePartage) {
+    function syncVdzShopCard(boutique, articles, estCert, domaineAffiche, lienBoutiquePartage) {
       const avatar = $("vdzShopAvatar");
       const title = $("vdzShopTitle");
       const badge = $("vdzShopBadge");
       const shareInput = $("vdzShareLink");
-      const likesEl = $("vdzLikes");
-      const dislikesEl = $("vdzDislikes");
       const likeBtn = $("vdzLikeBtn");
       const dislikeBtn = $("vdzDislikeBtn");
       const waBtn = $("vdzWhatsappBtn");
@@ -3364,11 +3440,9 @@
       if (title) title.textContent = boutique.nom || "Vandooz";
       if (badge) badge.textContent = estCert ? "✓ Boutique Certifiée" : "Boutique Vandooz";
       if (shareInput) shareInput.value = lienBoutiquePartage;
-      if (likesEl) likesEl.textContent = String(votes.likes ?? 1);
-      if (dislikesEl) dislikesEl.textContent = String(votes.dislikes ?? 0);
 
-      if (likeBtn) likeBtn.onclick = () => voterBoutique(boutique.nom, "like");
-      if (dislikeBtn) dislikeBtn.onclick = () => voterBoutique(boutique.nom, "dislike");
+      if (likeBtn) likeBtn.onclick = () => voterBoutique("like");
+      if (dislikeBtn) dislikeBtn.onclick = () => voterBoutique("dislike");
 
       if (waBtn) {
         waBtn.href = VDOOZ_CHAT_URL;
@@ -3426,7 +3500,6 @@
       }
 
       appState.boutiqueActiveNom = boutique.nom;
-      const votes = getVotesBoutique(boutique.nom);
       const articles = boutique.articles || [];
       const estCert = Boolean(boutique.verifie || aBadgeCertifie(owner));
       const domaineAffiche = boutique.domaine_personnalise || owner?.domaine_personnalise || meta.domaine_personnalise || "";
@@ -3440,7 +3513,9 @@
       $("sous-titre-boutique").textContent = boutique.lieu || "Boutique Vandooz";
       majTopbarAvatar();
 
-      syncVdzShopCard(boutique, articles, votes, estCert, domaineAffiche, lienBoutiquePartage);
+      syncVdzShopCard(boutique, articles, estCert, domaineAffiche, lienBoutiquePartage);
+
+      ecouterVotesBoutique(boutique.nom, boutique.uid || owner?.uid || meta.proprietaire_uid || "");
 
       const articlesGridHtml = articles.length
         ? `<div class="products-grid" style="margin-top:10px;">${articles.map(a => genererCarteProduitHtml(a)).join("")}</div>`
@@ -3454,6 +3529,7 @@
     }
 
     function fermerPageBoutique() {
+      arreterVotesBoutique();
       appState.boutiqueActiveNom = null;
       $("section-page-boutique").classList.add("hidden");
       if (appState.user) afficherVueConnectee(true);
@@ -5200,23 +5276,35 @@
   const texte = (s, t) => { const el = document.querySelector(s); if (el) el.textContent = t; };
   texte(".hero p", "Achetez sans compte, ouvrez votre boutique, engagez un créateur ou trouvez un livreur vérifié.");
   texte("#portail-vendeur > p", "Aucun compte n’est exigé pour acheter. L’inscription est réservée aux professionnels.");
-  texte(".footer-copy span", "Vandooz — Vitrine, encaissements, promotions et livreurs vérifiés");
+  texte(".footer-copy span", "Vandooz — Vitrine, encaissements et promotions");
 
   decorer();
   new MutationObserver(decorer).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
-<style>.btn-createur{display:none}.hero .btn-livreur{grid-column:1/-1}</style>
+<style>
+  .btn-createur,.btn-livreur{display:none}
+  @media(min-width:600px){.hero-cta-row{grid-template-columns:repeat(2,1fr)}}
+  /* Service client aux couleurs de Vandooz */
+  #btn-fab-vandooz-chat .dz-ico,.dz-sc .dz-ico{background:var(--grad);border-radius:13px}
+  #btn-fab-vandooz-chat .dz-ico rect,.dz-sc .dz-ico rect{fill:none}
+  #btn-fab-vandooz-chat{box-shadow:0 6px 16px rgba(91,76,240,.32)}
+  #dz-service{border-color:#d9d4ff;color:var(--primary-dark)}
+  #dz-sc-ouvrir{background:var(--grad)!important}
+</style>
 <script>
 for (let i = PROFILS_DATA.length - 1; i >= 0; i--)
-  if (["createur","apporteur"].includes(PROFILS_DATA[i].value)) PROFILS_DATA.splice(i, 1);
+  if (["createur","apporteur","livreur"].includes(PROFILS_DATA[i].value)) PROFILS_DATA.splice(i, 1);
 
 ["reg-dial","profil-dial"].forEach(id =>
   $(id).closest(".form-group").querySelector("label").textContent =
     "Numéro Dooz (inscrivez-vous sur Dooz avec le même numéro)");
 
 document.querySelector(".hero p").textContent =
-  "Achetez sans compte, ouvrez votre boutique ou devenez livreur vérifié.";
+  "Achetez sans compte ou ouvrez votre boutique.";
+/* Un seul profil proposé à l'inscription : le choix n'a plus lieu d'être.
+   Les livreurs déjà inscrits gardent leur compte et leur espace. */
+$("trigger-reg-profil").closest(".form-group").classList.add("hidden");
 </script>
 <style>
   .site-footer{align-items:center;text-align:center;margin-bottom:70px}
