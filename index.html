@@ -2331,8 +2331,11 @@
       if (!u) return false;
       return Boolean(u.verifie === true || u.certifie === true || u.badge_certifie === true);
     }
+    /* Blocage décidé dans admin.html : articles et boutique masqués, connexion refusée */
+    function estBloque(u) { return String(u?.mode_actif || "").toLowerCase() === "bloque"; }
     function estProfilVisibleEtContactable(u) {
       if (!u) return true;
+      if (estBloque(u)) return false;
       const p = String(u.profil || "").toLowerCase();
       if (p === "livreur") return aKycValide(u);
       return true;
@@ -3495,7 +3498,7 @@
         u => (u.nom || "").trim().toLowerCase() === boutique.nom.toLowerCase()
       );
       if (owner && !estProfilVisibleEtContactable(owner)) {
-        showToast("🔒 Ce profil livreur est masqué tant que son dossier KYC n'est pas validé.");
+        showToast(estBloque(owner) ? "Cette boutique n'est pas disponible." : "🔒 Ce profil livreur est masqué tant que son dossier KYC n'est pas validé.");
         return;
       }
 
@@ -4658,9 +4661,13 @@
     async function chargerCommandesMembre() {
       if (!db || !appState.user) return;
       try {
-        const snap = await db.collection("commandes").get();
-        const all = [];
-        snap.forEach(d => all.push({ id: d.id, ...d.data() }));
+        /* Chacun ne lit que ses commandes ; seul un livreur validé voit toutes les courses */
+        const col = db.collection("commandes"), moi = appState.user.uid;
+        const lectures = livreurAutoriseAuxCourses() ? [col.get()]
+          : [col.where("client_uid", "==", moi).get(), col.where("vendeur_uids", "array-contains", moi).get()];
+        const parId = new Map();
+        (await Promise.all(lectures)).forEach(snap => snap.forEach(d => parId.set(d.id, { id: d.id, ...d.data() })));
+        const all = [...parId.values()];
         all.sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
         appState.commandesCache = all;
 
@@ -4850,6 +4857,12 @@
           appState.profil = doc.exists ? { uid: user.uid, ...doc.data() } : { uid: user.uid, email: user.email, nom: user.email, profil: "vendeur" };
         } catch (_) {
           appState.profil = { uid: user.uid, email: user.email, nom: user.email, profil: "vendeur" };
+        }
+        if (estBloque(appState.profil)) {
+          appState.user = null; appState.profil = null;
+          await auth.signOut();
+          showToast("⛔ Ce compte est bloqué. Contactez le service client.");
+          return;
         }
         afficherVueConnectee();
       });
