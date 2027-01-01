@@ -495,7 +495,7 @@
         <span class="badge badge-info">DIRECTION GÉNÉRALE • FIREBASE</span>
       </div>
       <h2>Connexion Vandooz Admin</h2>
-      <p>Accès réservé aux comptes ayant <code>profil == 'admin'</code> ou <code>role == 'admin'</code> dans Firestore.</p>
+      <p>Accès réservé aux administrateurs de Vandooz.</p>
       <div class="form-group">
         <label>Adresse e-mail Admin</label>
         <input type="email" id="admin-login-email" placeholder="admin@vandooz.online" />
@@ -993,28 +993,23 @@
       return Boolean(u && (u.certifie === true || u.badge_certifie === true || u.verifie === true));
     }
 
+    /* Mêmes adresses que dans isAdmin() des règles Firestore : ce sont les règles qui protègent les données */
+    const EMAILS_ADMIN = ["vandoozlivraison@gmail.com", "app.gentils@gmail.com"];
+    const ROLES_ADMIN = ["admin", "administrateur"];
+
     async function verifierDroitsAdminFirestore(user) {
       if (!db || !user) return null;
+      const parEmail = EMAILS_ADMIN.includes(String(user.email || "").toLowerCase());
+      let d = {};
       try {
-        const snapUtil = await db.collection("utilisateurs").doc(user.uid).get();
-        if (snapUtil.exists) {
-          const d = snapUtil.data() || {};
-          if (String(d.profil || "").toLowerCase() === "admin" || String(d.role || "").toLowerCase() === "admin") {
-            return Object.assign({ uid: user.uid, email: user.email, _col: "utilisateurs" }, d);
-          }
-        }
-      } catch (e) { console.warn("Vérification utilisateurs :", e.message); }
-
-      try {
-        const snapUser = await db.collection("users").doc(user.uid).get();
-        if (snapUser.exists) {
-          const d = snapUser.data() || {};
-          if (String(d.role || "").toLowerCase() === "admin" || String(d.profil || "").toLowerCase() === "admin") {
-            return Object.assign({ uid: user.uid, email: user.email, _col: "users" }, d);
-          }
-        }
-      } catch (e) { console.warn("Vérification users :", e.message); }
-      return null;
+        const snap = await db.collection("utilisateurs").doc(user.uid).get();
+        if (snap.exists) d = snap.data() || {};
+      } catch (e) {
+        console.warn("Vérification utilisateurs :", e.message);
+        if (!parEmail) throw new Error("Vérification impossible, contrôlez votre connexion.");
+      }
+      const parRole = [d.profil, d.role].some(r => ROLES_ADMIN.includes(String(r || "").toLowerCase()));
+      return parEmail || parRole ? { ...d, uid: user.uid, email: user.email } : null;
     }
 
     async function connexionAdminDG() {
@@ -1029,7 +1024,7 @@
         const adminObj = await verifierDroitsAdminFirestore(cred.user);
         if (!adminObj) {
           await auth.signOut();
-          throw new Error("Accès refusé : votre document Firestore doit avoir profil='admin' ou role='admin'.");
+          throw new Error("Accès refusé : ce compte n'est pas administrateur.");
         }
         adminState.sessionAdmin = adminObj;
         activerSessionAdminUI(adminObj);
@@ -1274,7 +1269,7 @@
                 : `<button class="btn btn-outline btn-sm" onclick="certifierCompte(${jsArg(u._docId)}, false)">Retirer le badge</button>`}
               ${livreur ? `<button class="btn btn-success btn-sm" onclick="activerPass(${jsArg(u._docId)}, 12)">Pass 12 h</button><button class="btn btn-success btn-sm" onclick="activerPass(${jsArg(u._docId)}, 24)">Pass 24 h</button>` : ""}
               ${!bloque
-                ? `<button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('utilisateurs',${jsArg(u._docId)},{mode_actif:'bloque'},'Compte marqué bloqué')">⛔ Bloquer</button>`
+                ? `<button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('utilisateurs',${jsArg(u._docId)},{mode_actif:'bloque'},'Compte bloqué')">⛔ Bloquer</button>`
                 : `<button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('utilisateurs',${jsArg(u._docId)},{mode_actif:'actif'},'Compte débloqué')">🔓 Débloquer</button>`}
               <button class="btn btn-outline btn-sm" onclick="ouvrirEditeurLigne('utilisateurs',${jsArg(u._docId)})">✏️ Éditer</button>
               <button class="btn btn-danger btn-sm" aria-label="Supprimer" onclick="supprimerEnregistrementSheet('utilisateurs',${jsArg(u._docId)})">🗑️</button>
@@ -2070,7 +2065,7 @@
       if (auth) {
         auth.onAuthStateChanged(async user => {
           if (!user) return;
-          const adminObj = await verifierDroitsAdminFirestore(user);
+          const adminObj = await verifierDroitsAdminFirestore(user).catch(() => null);
           if (adminObj) { adminState.sessionAdmin = adminObj; activerSessionAdminUI(adminObj); }
         });
       }
