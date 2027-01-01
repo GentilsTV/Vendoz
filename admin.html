@@ -103,6 +103,11 @@
     .topbar-left h1 { font-size: .96rem; font-weight: 800; line-height: 1.25; }
     .topbar-left small { font-size: .72rem; color: #94a3b8; display: block; }
     .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .topbar-left { min-width: 0; }
+    @media (max-width: 640px) {
+      .topbar-left small { display: none; }
+      .topbar-left h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    }
 
     .icon-btn {
       position: relative;
@@ -179,7 +184,7 @@
       gap: 10px;
       margin-bottom: 14px;
     }
-    @media (min-width: 760px) { .stats-grid { grid-template-columns: repeat(5, 1fr); } }
+    @media (min-width: 760px) { .stats-grid { grid-template-columns: repeat(6, 1fr); } }
     .stat-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -511,10 +516,10 @@
   <header class="topbar">
     <div class="topbar-left">
       <h1 id="topbar-admin-title">Vandooz Admin — Direction Générale</h1>
-      <small id="topbar-admin-sub">Validations, abonnements, badges certifiés &amp; contrôle Firestore temps réel</small>
+      <small id="topbar-admin-sub">Comptes, avis, paiements et commandes en temps réel</small>
     </div>
     <div class="topbar-actions">
-      <button type="button" class="icon-btn" id="btn-admin-cloche" title="Messages reçus">
+      <button type="button" class="icon-btn" id="btn-admin-cloche" title="Alertes" aria-label="Alertes">
         🔔<span class="notif-badge hidden" id="admin-notif-badge">0</span>
       </button>
       <button type="button" class="icon-btn" id="btn-admin-refresh" title="Synchroniser Firestore">↻ Sync</button>
@@ -524,7 +529,7 @@
   </header>
 
   <nav class="nav-tabs" id="admin-nav-tabs">
-    <button type="button" class="tab-pill active" data-tab="tab-validations">✅ Comptes, Abonnements &amp; Badges</button>
+    <button type="button" class="tab-pill active" data-tab="tab-validations">✅ Comptes, Avis &amp; Badges</button>
     <button type="button" class="tab-pill" data-tab="tab-attributions">🛵 Commandes &amp; Suivi GPS</button>
     <button type="button" class="tab-pill" data-tab="tab-finances">💳 Paiements Wave, Ads &amp; Commissions</button>
     <button type="button" class="tab-pill" data-tab="tab-messages">💬 Messages, Chats &amp; Appels</button>
@@ -537,12 +542,12 @@
   <div id="modal-admin-messages" class="modal-backdrop hidden" onclick="if(event.target.id==='modal-admin-messages')fermerModaleAdminMsg()">
     <div class="modal-box">
       <div class="section-header">
-        <h3>🔔 Alertes &amp; Messages entrants</h3>
+        <h3>🔔 Alertes</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleAdminMsg()">×</button>
       </div>
       <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
         <button type="button" class="btn btn-outline btn-sm" onclick="sonnerClocheAdmin(true)">🔔 Tester la sonnerie</button>
-        <button type="button" class="btn btn-primary btn-sm" onclick="synchroniserToutAdmin(true)">↻ Actualiser</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="rafraichirVuesDepuisEtat();renderModaleMessagesAdmin()">↻ Actualiser</button>
       </div>
       <div id="admin-modal-messages-liste">Chargement...</div>
     </div>
@@ -592,19 +597,21 @@
       <div class="form-group">
         <label>Étape de livraison</label>
         <select id="attr-etape-livraison">
-          <option value="assigne_recuperation_colis">Assigné — Récupération colis</option>
-          <option value="recuperation_colis">Cherche le colis</option>
-          <option value="en_cours_livraison">En cours de livraison</option>
-          <option value="colis_livre">Colis livré</option>
+          <option value="assignee_livreur">Livreur assigné</option>
+          <option value="en_route_recuperation">En route vers le colis</option>
+          <option value="colis_recupere">Colis récupéré</option>
+          <option value="en_route_livraison">En route vers le client</option>
+          <option value="livre">Livré</option>
         </select>
       </div>
       <div class="form-group">
         <label>Statut global de la commande</label>
         <select id="attr-statut-commande">
-          <option value="en_attente">En attente</option>
+          <option value="en_attente_paiement">En attente de paiement</option>
           <option value="paye">Payée</option>
+          <option value="en_livraison">En livraison</option>
           <option value="livree">Livrée</option>
-          <option value="annulee">Annulée / Bloquée</option>
+          <option value="annulee">Annulée</option>
         </select>
       </div>
       <button type="button" class="btn btn-success" onclick="confirmerAttributionLivreur()">Enregistrer l'attribution</button>
@@ -655,17 +662,18 @@
   <main class="container">
     <div class="stats-grid">
       <div class="stat-box"><div class="label">Utilisateurs &amp; Boutiques</div><div class="value" id="kpi-boutiques">0</div></div>
-      <div class="stat-box"><div class="label">Abonnements Actifs</div><div class="value" id="kpi-partenaires">0</div></div>
+      <div class="stat-box"><div class="label">Comptes certifiés</div><div class="value" id="kpi-partenaires">0</div></div>
       <div class="stat-box"><div class="label">Commandes</div><div class="value" id="kpi-commandes">0</div></div>
-      <div class="stat-box"><div class="label">Paiements &amp; Commissions</div><div class="value" id="kpi-paiements">0</div></div>
+      <div class="stat-box"><div class="label">Paiements à vérifier</div><div class="value" id="kpi-paiements">0</div></div>
       <div class="stat-box"><div class="label">Articles &amp; Produits</div><div class="value" id="kpi-messages">0</div></div>
+      <div class="stat-box"><div class="label">Avis boutiques</div><div class="value" id="kpi-avis">0</div></div>
     </div>
 
     <!-- ONGLET 1 -->
     <div id="tab-validations" class="tab-panel">
       <section class="card">
         <div class="section-header">
-          <h2>🏪 Comptes Utilisateurs, Abonnements &amp; Badges Certifiés</h2>
+          <h2>🏪 Comptes et badges certifiés</h2>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <select id="filtre-profil-users" style="max-width:170px;" onchange="renderBoutiquesAdmin()">
               <option value="">Tous les profils</option>
@@ -680,6 +688,11 @@
           </div>
         </div>
         <div id="zone-boutiques-admin"><p style="color:var(--muted);font-size:.84rem;">Chargement...</p></div>
+      </section>
+
+      <section class="card">
+        <div class="section-header"><h2>⭐ Avis réels des boutiques</h2><span class="badge badge-info" id="total-avis-admin">0 avis</span></div>
+        <div id="zone-avis-admin"></div>
       </section>
 
       <section class="card">
@@ -718,12 +731,17 @@
     <!-- ONGLET 3 -->
     <div id="tab-finances" class="tab-panel hidden">
       <section class="card">
-        <div class="section-header"><h2>💰 Paiements Wave, Abonnements &amp; Campagnes Ads (paiements)</h2></div>
+        <div class="section-header"><h2>💰 Paiements Wave : badges, pass livreurs et publicités</h2></div>
         <div id="zone-paiements-admin"><p style="color:var(--muted);font-size:.84rem;">Chargement...</p></div>
       </section>
 
       <section class="card">
-        <div class="section-header"><h2>🤝 Commissions Apporteurs d'Affaires 0,50 % (commissions_apporteurs)</h2></div>
+        <div class="section-header"><h2>📣 Campagnes Vandooz Ads</h2></div>
+        <div id="zone-campagnes-admin"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-header"><h2>🤝 Commissions Apporteurs d'Affaires 0,50 %</h2></div>
         <div id="zone-commissions-admin"><p style="color:var(--muted);font-size:.84rem;">Chargement...</p></div>
       </section>
 
@@ -857,12 +875,15 @@
     }
 
     const FIRESTORE_COLLECTIONS = [
-      "utilisateurs","users","boutiques","articles","produits","commandes",
-      "paiements","commissions_apporteurs","commissions","notifications_boutiques","notifications",
-      "invitations_boutique","invitations","createurs","livreurs","documents_livreurs",
-      "dossiers_kyc_prives","chats","conversations","calls","comptes","messages",
-      "annonces","reglement","personnel_vandooz"
+      "utilisateurs","articles","commandes","paiements","commissions","campagnes_ads","votes_boutiques",
+      "boutiques_gestion","boutique_invites","documents_livreurs","annonces","reglement","personnel_vandooz","messages",
+      /* anciennes collections, gardées pour consultation */
+      "users","boutiques","produits","commissions_apporteurs","notifications_boutiques","notifications",
+      "invitations_boutique","invitations","createurs","livreurs","dossiers_kyc_prives","chats","conversations","calls","comptes"
     ];
+    /* Un avis donné ne se modifie pas, même depuis l'admin */
+    const LECTURE_SEULE = new Set(["votes_boutiques"]);
+    const CHAMPS_MASQUES = /^(password|mot_de_passe|mdp)$/i;
 
     const ID_COL_BY_SHEET = {
       utilisateurs: "uid", users: "uid", boutiques: "id", articles: "id", produits: "id",
@@ -878,7 +899,8 @@
       sheets: {},
       unsubscribers: [],
       messages: [],
-      seenIds: {},
+      erreurs: {},
+      alertes: [],
       unreadCount: 0,
       openGroups: new Set(),
       initializedGroups: false,
@@ -891,8 +913,7 @@
     };
 
     let unsubChatDirect = null;
-    let kycSubUnsubs = [];
-    let adminKycDocs = [];
+    let dossiersKyc = () => [];
     let vandoozMap = null, vandoozMarkersLayer = null;
     let deferredAdminPromptPWA = null;
 
@@ -968,14 +989,6 @@
       const s = String(val ?? "").trim().toLowerCase();
       return s === "true" || s === "1" || s === "oui" || s === "valide" || s === "validé" || s === "actif" || s === "paye";
     }
-    function aAbonnementActifAdmin(u) {
-      if (!u) return false;
-      if (u.abonnement_actif === true) {
-        if (!u.abonnement_expire_at) return true;
-        return new Date(u.abonnement_expire_at).getTime() > Date.now();
-      }
-      return false;
-    }
     function aBadgeCertifieAdmin(u) {
       return Boolean(u && (u.certifie === true || u.badge_certifie === true || u.verifie === true));
     }
@@ -1030,6 +1043,7 @@
         `Vandooz Admin — ${compte.nom || compte.nom_activite || "Direction Générale"}`;
       document.getElementById("topbar-admin-sub").textContent =
         `Connecté : ${compte.email || ""} • Règles Firestore Admin actives`;
+      adminState.ouvertA = Date.now();
       demanderPermissionNotifications();
       demarrerEcouteFirestoreTempsReel();
     }
@@ -1038,15 +1052,15 @@
       if (auth) await auth.signOut();
       adminState.unsubscribers.forEach(unsub => typeof unsub === "function" && unsub());
       adminState.unsubscribers = [];
-      kycSubUnsubs.forEach(u => typeof u === "function" && u());
-      kycSubUnsubs = [];
+      arreterKyc();
       if (unsubChatDirect) { unsubChatDirect(); unsubChatDirect = null; }
-      adminKycDocs = [];
+      adminState.erreurs = {};
       adminState.sessionAdmin = null;
       adminState.sheets = {};
       adminState.messages = [];
-      adminState.seenIds = {};
+      adminState.alertes = [];
       adminState.unreadCount = 0;
+      adminState.alertesPretes = false;
       adminState.openGroups = new Set();
       adminState.initializedGroups = false;
       mettreAJourBadgeClocheAdmin();
@@ -1068,20 +1082,22 @@
               rows.push(Object.assign({ _docId: doc.id }, data));
             });
             adminState.sheets[colName] = { headers: Array.from(headerSet), rows };
-            rafraichirVuesDepuisEtat(colName === "messages" || colName === "chats" || colName === "conversations");
+            delete adminState.erreurs[colName];
+            planifierRafraichissement();
           },
-          err => console.warn(`Collection ${colName} :`, err.message)
+          err => { console.warn(`Collection ${colName} :`, err.message); adminState.erreurs[colName] = err.message; planifierRafraichissement(); }
         );
         adminState.unsubscribers.push(unsub);
       });
     }
 
-    function synchroniserToutAdmin(playAlertIfNew = true) {
-      ecouterSousCollectionsKycAdmin();
-      rafraichirVuesDepuisEtat(playAlertIfNew);
-    }
+    function synchroniserToutAdmin() { rafraichirVuesDepuisEtat(); }
+    /* Plusieurs collections arrivent en même temps : un seul affichage */
+    let minuterieVues = null;
+    function planifierRafraichissement() { clearTimeout(minuterieVues); minuterieVues = setTimeout(rafraichirVuesDepuisEtat, 150); }
 
-    function rafraichirVuesDepuisEtat(playAlertIfNew = true) {
+    function rafraichirVuesDepuisEtat() {
+      if (!adminState.sessionAdmin) return;
       ecouterSousCollectionsKycAdmin();
       const rawMsgs = getSheetRows("messages");
       const uniqueMap = new Map();
@@ -1094,38 +1110,33 @@
       });
 
       const entrants = Array.from(uniqueMap.values());
-      let hasNew = false;
-      entrants.forEach(m => {
-        if (!adminState.seenIds[m._key]) {
-          adminState.seenIds[m._key] = true;
-          hasNew = true;
-          adminState.unreadCount += 1;
-        }
-      });
       adminState.messages = entrants.slice().reverse();
 
       const utilisateurs = getSheetRows("utilisateurs");
       const commandes = getSheetRows("commandes");
       const paiements = getSheetRows("paiements");
-      const commissions = getSheetRows("commissions_apporteurs").concat(getSheetRows("commissions"));
       const articles = getSheetRows("articles").concat(getSheetRows("produits"));
 
       document.getElementById("kpi-boutiques").textContent = String(utilisateurs.length);
-      document.getElementById("kpi-partenaires").textContent = String(utilisateurs.filter(aAbonnementActifAdmin).length);
+      document.getElementById("kpi-partenaires").textContent = String(utilisateurs.filter(aBadgeCertifieAdmin).length);
       document.getElementById("kpi-commandes").textContent = String(commandes.length);
-      document.getElementById("kpi-paiements").textContent = String(paiements.length + commissions.length);
+      document.getElementById("kpi-paiements").textContent = String(paiements.filter(paiementEnAttente).length);
       document.getElementById("kpi-messages").textContent = String(articles.length);
 
-      mettreAJourBadgeClocheAdmin();
+      document.getElementById("kpi-avis").textContent = String(getSheetRows("votes_boutiques").length);
+
+      calculerAlertes();
       renderBoutiquesAdmin();
+      renderAvisAdmin();
       renderDocsLivreursAdmin();
       renderCatalogueAdmin();
       renderCommandesAdmin();
       renderPaiementsAdmin();
+      renderCampagnesAdmin();
       renderCommissionsAdmin();
       renderLiensPaiementAdmin();
       renderListeMessagesAdmin();
-      renderModaleMessagesAdmin();
+      if (document.getElementById("modal-admin-messages").classList.contains("hidden")) renderModaleMessagesAdmin();
       renderChatsEtAppelsAdmin();
       renderContenuEtPersonnelAdmin();
       initSelectGoogleSheets();
@@ -1133,33 +1144,28 @@
       if (!document.getElementById("tab-attributions")?.classList.contains("hidden")) {
         rafraichirCarteGPSAdmin();
       }
-      if (hasNew && playAlertIfNew && Object.keys(adminState.seenIds).length > entrants.length) {
-        sonnerClocheAdmin(false);
-        notifierSystemeAdmin("Vandooz Admin — Nouveau message", "Un message entrant vous attend dans le tableau de bord.");
-      }
     }
 
+    /* Un écouteur par livreur, gardé tant que le compte existe (avant : tout était relu à chaque rafraîchissement) */
+    const kycEcoutes = new Map();
     function ecouterSousCollectionsKycAdmin() {
       if (!db) return;
-      kycSubUnsubs.forEach(u => typeof u === "function" && u());
-      kycSubUnsubs = [];
-      const users = getSheetRows("utilisateurs");
-      const cibles = users.filter(u => u.kyc_soumis === true || String(u.profil || "").toLowerCase() === "livreur");
-      const mapParUser = new Map();
-      cibles.forEach(u => {
-        const uid = u._docId || u.uid;
-        if (!uid) return;
-        const unsub = db.collection("utilisateurs").doc(uid).collection("kyc_documents").onSnapshot(snap => {
-          const docs = [];
-          snap.forEach(d => docs.push(Object.assign({ _docId: d.id }, d.data() || {})));
-          if (docs.length > 0 || u.kyc_soumis === true) mapParUser.set(uid, { uid, user: u, docs });
-          else mapParUser.delete(uid);
-          adminKycDocs = Array.from(mapParUser.values());
+      const cibles = new Set(getSheetRows("utilisateurs")
+        .filter(u => u.kyc_soumis === true || String(u.profil || "").toLowerCase() === "livreur").map(u => u._docId));
+      kycEcoutes.forEach((e, uid) => { if (!cibles.has(uid)) { e.stop(); kycEcoutes.delete(uid); } });
+      cibles.forEach(uid => {
+        if (kycEcoutes.has(uid)) return;
+        const e = { docs: [] };
+        kycEcoutes.set(uid, e);
+        e.stop = db.collection("utilisateurs").doc(uid).collection("kyc_documents").onSnapshot(snap => {
+          e.docs = snap.docs.map(d => Object.assign({ _docId: d.id }, d.data() || {}));
           renderDocsLivreursAdmin();
         }, err => console.warn("KYC sous-collection", uid, ":", err.message));
-        kycSubUnsubs.push(unsub);
       });
+      const users = new Map(getSheetRows("utilisateurs").map(u => [u._docId, u]));
+      dossiersKyc = () => [...kycEcoutes].map(([uid, e]) => ({ uid, user: users.get(uid) || {}, docs: e.docs })).filter(x => x.docs.length || x.user.kyc_soumis === true);
     }
+    function arreterKyc() { kycEcoutes.forEach(e => e.stop()); kycEcoutes.clear(); dossiersKyc = () => []; }
 
     async function majEnregistrementSheet(colName, docIdOrIdValue, updates, msgSucces = "Mise à jour effectuée") {
       if (!db) return;
@@ -1170,7 +1176,8 @@
         const targetDocId = found ? found._docId : String(docIdOrIdValue);
         await db.collection(colName).doc(targetDocId).set(updates, { merge: true });
         showAdminToast(msgSucces);
-      } catch (e) { showAdminToast("Erreur Firestore : " + e.message); }
+        return true;
+      } catch (e) { showAdminToast("Erreur Firestore : " + e.message); return false; }
     }
 
     async function supprimerEnregistrementSheet(colName, docIdOrIdValue) {
@@ -1232,51 +1239,101 @@
       const box = document.getElementById("zone-boutiques-admin");
       const q = (document.getElementById("filtre-boutiques")?.value || "").trim().toLowerCase();
       const filtreProfil = (document.getElementById("filtre-profil-users")?.value || "").trim().toLowerCase();
+      const avis = avisParBoutique();
       const rows = getSheetRows("utilisateurs")
         .filter(u => !filtreProfil || String(u.profil || u.role || "").toLowerCase() === filtreProfil)
-        .filter(u => !q || [u._docId, u.uid, u.nom, u.email, u.telephone, u.lieu, u.profil].join(" ").toLowerCase().includes(q));
+        .filter(u => !q || [u._docId, u.uid, u.nom, u.email, u.telephone, u.lieu, u.profil].join(" ").toLowerCase().includes(q))
+        .sort(parDate);
       if (!rows.length) { box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun utilisateur trouvé.</p>`; return; }
       box.innerHTML = rows.map(u => {
         const profilStr = String(u.profil || u.role || "acheteur").toLowerCase();
-        const aboActif = aAbonnementActifAdmin(u), certifie = aBadgeCertifieAdmin(u);
+        const certifie = aBadgeCertifieAdmin(u), livreur = profilStr === "livreur", fin = finPassAdmin(u), passActif = fin > Date.now();
         const bloque = String(u.mode_actif || "").toLowerCase() === "bloque";
-        const dureeJours = profilStr === "apporteur" ? 90 : 30;
-        const expireStr = u.abonnement_expire_at ? new Date(u.abonnement_expire_at).toLocaleDateString("fr-FR") : "";
+        const a = avis.get(`b_${u._docId}`), wave = lienSur(u.lien_paiement_wave || u.lien_wave);
         return `
           <div class="entity-card ${bloque ? "blocked" : ""}">
             <div class="entity-head">
               <div><strong>${escapeHtml(u.nom || u.email || u._docId)}</strong> <span style="font-size:.73rem;color:var(--muted);">(${escapeHtml(u._docId)})</span></div>
               <div style="display:flex;gap:5px;flex-wrap:wrap;">
                 <span class="badge badge-info">${escapeHtml(profilStr.toUpperCase())}</span>
-                <span class="badge ${aboActif ? "badge-ok" : "badge-warn"}">${aboActif ? `✓ Abonné${expireStr ? " (exp. " + expireStr + ")" : ""}` : "Sans abonnement"}</span>
                 <span class="badge ${certifie ? "badge-ok" : "badge-info"}">${certifie ? "✔ Certifié" : "Non certifié"}</span>
+                ${livreur ? `<span class="badge ${passActif ? "badge-ok" : "badge-warn"}">${passActif ? "Pass jusqu'au " + dateFr(fin) : "Sans pass"}</span>` : ""}
+                ${a ? `<span class="badge badge-info">👍 ${a.pour} · 👎 ${a.contre}</span>` : ""}
                 ${bloque ? `<span class="badge badge-danger">⛔ BLOQUÉ</span>` : ""}
               </div>
             </div>
             <div class="entity-meta">
-              Tél : <strong>${escapeHtml(u.telephone || "-")}</strong> • E-mail : <strong>${escapeHtml(u.email || "-")}</strong> • Lieu : ${escapeHtml(u.lieu || "-")}
-              ${u.lien_wave ? `<br/>Lien Wave : <a href="${escapeHtml(u.lien_wave)}" target="_blank" rel="noopener">${escapeHtml(u.lien_wave)}</a>` : ""}
+              Tél : <strong>${escapeHtml(u.telephone || "-")}</strong> • E-mail : <strong>${escapeHtml(u.email || "-")}</strong> • Lieu : ${escapeHtml(u.lieu || "-")}${u.created_at ? ` • Inscrit le ${dateFr(u.created_at)}` : ""}
+              ${u.domaine_personnalise ? `<br/>Domaine : ${escapeHtml(u.domaine_personnalise)}` : ""}
+              ${wave ? `<br/>Lien Wave : <a href="${escapeHtml(wave)}" target="_blank" rel="noopener">${escapeHtml(wave)}</a>` : ""}
             </div>
             <div class="btn-row">
-              ${!aboActif
-                ? `<button class="btn btn-success btn-sm" onclick="adminActiverAbonnement('${escapeHtml(u._docId)}', true, ${dureeJours})">✅ Activer Abo (${dureeJours}j)</button>`
-                : `<button class="btn btn-warning btn-sm" onclick="adminActiverAbonnement('${escapeHtml(u._docId)}', false, ${dureeJours})">⏸️ Désactiver Abo</button>`}
+              ${boutonDooz(u.telephone, `Bonjour ${u.nom || ""}, ici l'administration Vandooz.`)}
               ${!certifie
-                ? `<button class="btn btn-primary btn-sm" onclick="majEnregistrementSheet('utilisateurs','${escapeHtml(u._docId)}',{certifie:true,badge_certifie:true,verifie:true},'✔ Badge certifié activé')">✔ Certifier Profil</button>`
-                : `<button class="btn btn-outline btn-sm" onclick="majEnregistrementSheet('utilisateurs','${escapeHtml(u._docId)}',{certifie:false,badge_certifie:false,verifie:false},'Badge certifié retiré')">Retirer Badge</button>`}
+                ? `<button class="btn btn-primary btn-sm" onclick="certifierCompte(${jsArg(u._docId)}, true)">✔ Certifier</button>`
+                : `<button class="btn btn-outline btn-sm" onclick="certifierCompte(${jsArg(u._docId)}, false)">Retirer le badge</button>`}
+              ${livreur ? `<button class="btn btn-success btn-sm" onclick="activerPass(${jsArg(u._docId)}, 12)">Pass 12 h</button><button class="btn btn-success btn-sm" onclick="activerPass(${jsArg(u._docId)}, 24)">Pass 24 h</button>` : ""}
               ${!bloque
-                ? `<button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('utilisateurs','${escapeHtml(u._docId)}',{mode_actif:'bloque',abonnement_actif:false},'Compte bloqué')">⛔ Bloquer</button>`
-                : `<button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('utilisateurs','${escapeHtml(u._docId)}',{mode_actif:'actif'},'Compte débloqué')">🔓 Débloquer</button>`}
-              <button class="btn btn-outline btn-sm" onclick="ouvrirEditeurLigne('utilisateurs','${escapeHtml(u._docId)}')">✏️ Éditer</button>
-              <button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('utilisateurs','${escapeHtml(u._docId)}')">🗑️</button>
+                ? `<button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('utilisateurs',${jsArg(u._docId)},{mode_actif:'bloque'},'Compte marqué bloqué')">⛔ Bloquer</button>`
+                : `<button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('utilisateurs',${jsArg(u._docId)},{mode_actif:'actif'},'Compte débloqué')">🔓 Débloquer</button>`}
+              <button class="btn btn-outline btn-sm" onclick="ouvrirEditeurLigne('utilisateurs',${jsArg(u._docId)})">✏️ Éditer</button>
+              <button class="btn btn-danger btn-sm" aria-label="Supprimer" onclick="supprimerEnregistrementSheet('utilisateurs',${jsArg(u._docId)})">🗑️</button>
             </div>
           </div>`;
       }).join("");
     }
 
+    /* Le badge est aussi recopié sur les articles : il faut mettre les deux à jour */
+    async function certifierCompte(uid, actif) {
+      const ok = await majEnregistrementSheet("utilisateurs", uid, { certifie: actif, badge_certifie: actif, verifie: actif },
+        actif ? "✔ Badge certifié activé" : "Badge certifié retiré");
+      if (!ok) return false;
+      try {
+        for (const a of getSheetRows("articles").filter(x => x.auteur_uid === uid))
+          await db.collection("articles").doc(a._docId).set({ verifie: actif, abonnement_actif: actif }, { merge: true });
+      } catch (e) { showAdminToast("Badge changé, mais pas sur tous les articles : " + e.message); }
+      return true;
+    }
+
+    /* Un pass acheté pendant un pass en cours s'ajoute au temps restant */
+    async function activerPass(uid, heures) {
+      const u = getSheetRows("utilisateurs").find(x => x._docId === uid);
+      const fin = new Date(Math.max(Date.now(), finPassAdmin(u)) + Number(heures) * 3600000);
+      return majEnregistrementSheet("utilisateurs", uid, { pass_expire_at: fin.toISOString() }, `✅ Pass ${heures} h actif jusqu'au ${dateFr(fin)}`);
+    }
+
+    /* ---------- AVIS RÉELS (votes_boutiques) : lecture seule ---------- */
+    function avisParBoutique() {
+      const map = new Map();
+      getSheetRows("votes_boutiques").forEach(v => {
+        const cle = String(v.boutique_id || "");
+        if (!cle) return;
+        const g = map.get(cle) || { cle, pour: 0, contre: 0, comptes: 0, visiteurs: 0, soi: false };
+        if (v.type === "like") g.pour++; else g.contre++;
+        if (String(v.votant).startsWith("u_")) g.comptes++; else g.visiteurs++;
+        if (cle === `b_${String(v.votant).slice(2)}`) g.soi = true;
+        map.set(cle, g);
+      });
+      return map;
+    }
+    function renderAvisAdmin() {
+      const box = document.getElementById("zone-avis-admin"), liste = [...avisParBoutique().values()].sort((a, b) => b.pour + b.contre - a.pour - a.contre);
+      const total = liste.reduce((n, g) => n + g.pour + g.contre, 0);
+      document.getElementById("total-avis-admin").textContent = `${total} avis`;
+      if (adminState.erreurs.votes_boutiques) { box.innerHTML = `<p style="color:var(--danger);font-size:.84rem;">Lecture refusée : ajoutez la règle Firestore de <code>votes_boutiques</code>.</p>`; return; }
+      box.innerHTML = liste.length ? liste.map(g => {
+        const n = g.pour + g.contre, u = getSheetRows("utilisateurs").find(x => `b_${x._docId}` === g.cle);
+        return `
+          <div class="entity-card">
+            <div class="entity-head"><strong>🏪 ${escapeHtml(u?.nom || g.cle.slice(2))}</strong><span class="badge badge-ok">${n} avis • ${Math.round(g.pour / n * 100)} % positifs</span></div>
+            <div class="entity-meta">👍 ${g.pour} • 👎 ${g.contre} • Comptes : ${g.comptes} • Visiteurs : ${g.visiteurs}${g.soi ? " • La boutique a voté pour elle-même" : ""}</div>
+          </div>`;
+      }).join("") : `<p style="color:var(--muted);font-size:.84rem;">Aucun avis pour le moment.</p>`;
+    }
+
     async function adminActiverAbonnement(uid, actif, dureeJours = 30) {
       const expireAt = actif ? new Date(Date.now() + Number(dureeJours || 30) * 86400000).toISOString() : null;
-      await majEnregistrementSheet("utilisateurs", uid, { abonnement_actif: actif, abonnement_expire_at: expireAt },
+      return majEnregistrementSheet("utilisateurs", uid, { abonnement_actif: actif, abonnement_expire_at: expireAt },
         actif ? `✅ Abonnement activé pour ${dureeJours} jours !` : "Abonnement désactivé.");
     }
 
@@ -1308,14 +1365,15 @@
     function renderDocsLivreursAdmin() {
       const box = document.getElementById("zone-docs-livreurs-admin");
       if (!box) return;
-      if (!adminKycDocs.length) {
+      const dossiers = dossiersKyc();
+      if (!dossiers.length) {
         box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucun dossier justificatif livreur déposé pour le moment.</p>`;
         return;
       }
-      box.innerHTML = adminKycDocs.map(item => {
+      box.innerHTML = dossiers.map(item => {
         const u = item.user || {};
         const valide = u.kyc_valide === true || item.docs.some(d => estVrai(d.valide_admin));
-        const aboActif = aAbonnementActifAdmin(u);
+        const fin = finPassAdmin(u), passActif = fin > Date.now();
         const visuels = [], detailsDocs = [];
         item.docs.forEach(d => {
           extraireImagesKyc(d).forEach(img => {
@@ -1327,18 +1385,18 @@
         return `
           <div class="entity-card">
             <div class="entity-head">
-              <div><strong>${escapeHtml(u.nom || u.email || item.uid)}</strong><div style="font-size:.73rem;color:var(--muted);">UID : <code>${escapeHtml(item.uid)}</code> • Véhicule : ${escapeHtml(u.matricule_vehicule || "-")} (${escapeHtml(u.couleur_vehicule || "-")})</div></div>
+              <div><strong>${escapeHtml(u.nom || u.email || item.uid)}</strong><div style="font-size:.73rem;color:var(--muted);">UID : <code>${escapeHtml(item.uid)}</code> • Véhicule : ${escapeHtml(u.kyc_vehicule?.matricule || u.matricule_vehicule || "-")} (${escapeHtml(u.kyc_vehicule?.couleur || u.couleur_vehicule || "-")})</div></div>
               <div style="display:flex;gap:5px;flex-wrap:wrap;">
                 <span class="badge ${valide ? "badge-ok" : "badge-warn"}">${valide ? "✓ KYC Validé" : "En attente validation KYC"}</span>
-                <span class="badge ${aboActif ? "badge-ok" : "badge-info"}">${aboActif ? "✓ Abo 30j actif" : "Abo inactif"}</span>
+                <span class="badge ${passActif ? "badge-ok" : "badge-info"}">${passActif ? "Pass jusqu'au " + dateFr(fin) : "Sans pass"}</span>
               </div>
             </div>
             <div class="entity-meta">Tél : <strong>${escapeHtml(u.telephone || "-")}</strong> • kyc_soumis : <code>${String(Boolean(u.kyc_soumis))}</code> • Pièce(s) : <strong>${item.docs.length}</strong>${detailsDocs.join("")}</div>
             ${visuels.length ? `<div class="thumb-strip">${visuels.join("")}</div>` : `<p style="font-size:.75rem;color:var(--warning);margin-top:6px;">⚠️ Aucune image détectée dans ce dossier.</p>`}
             <div class="btn-row">
-              <button type="button" class="btn btn-success btn-sm" onclick="validerDossierLivreurComplet('${escapeHtml(item.uid)}')">✅ Valider KYC</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="adminActiverAbonnement('${escapeHtml(item.uid)}', true, 30)">💳 Activer Abo 30j</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="rejeterDossierLivreur('${escapeHtml(item.uid)}')">⛔ Rejeter KYC</button>
+              <button type="button" class="btn btn-success btn-sm" onclick="validerDossierLivreurComplet(${jsArg(item.uid)})">✅ Valider KYC</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="activerPass(${jsArg(item.uid)}, 24)">Pass 24 h</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="rejeterDossierLivreur(${jsArg(item.uid)})">⛔ Rejeter KYC</button>
             </div>
           </div>`;
       }).join("");
@@ -1347,7 +1405,7 @@
     async function validerDossierLivreurComplet(uid) {
       if (!db) return;
       try {
-        await db.collection("utilisateurs").doc(uid).set({ kyc_valide: true, kyc_statut: "valide", verifie: true }, { merge: true });
+        await db.collection("utilisateurs").doc(uid).set({ kyc_valide: true, kyc_statut: "valide" }, { merge: true });
         const snap = await db.collection("utilisateurs").doc(uid).collection("kyc_documents").get();
         for (const doc of snap.docs) await doc.ref.set({ valide_admin: true, validated_at: new Date().toISOString() }, { merge: true });
         showAdminToast("✅ KYC livreur validé !");
@@ -1378,30 +1436,45 @@
                 <div class="entity-meta">Boutique : <strong>${escapeHtml(it.boutique || "-")}</strong> • Lieu : ${escapeHtml(it.lieu || "-")} • Auteur UID : <code>${escapeHtml(it.auteur_uid || "-")}</code></div>
                 ${img ? `<div class="thumb-strip"><img src="${escapeHtml(img)}" onclick="apercevoirImage(this.src)" /></div>` : ""}
                 <div class="btn-row">
-                  <button class="btn btn-outline btn-sm" onclick="ouvrirEditeurLigne('${it._col}','${escapeHtml(it._docId)}')">✏️ Modifier</button>
-                  <button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('${it._col}','${escapeHtml(it._docId)}')">🗑️ Supprimer</button>
+                  <button class="btn btn-outline btn-sm" onclick="ouvrirEditeurLigne('${it._col}',${jsArg(it._docId)})">✏️ Modifier</button>
+                  <button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('${it._col}',${jsArg(it._docId)})">🗑️ Supprimer</button>
                 </div>
               </div>`;
           }).join("")
         : `<p style="color:var(--muted);font-size:.82rem;">Aucun article publié dans la vitrine.</p>`;
     }
 
+    const ETAPES = {
+      en_attente_livreur: "En attente d'un livreur", assignee_livreur: "Livreur assigné", en_route_recuperation: "En route vers le colis",
+      colis_recupere: "Colis récupéré", en_route_livraison: "En route vers le client", position_gps_direct: "Position GPS reçue", livre: "Livré",
+      /* anciennes valeurs de l'admin */
+      en_attente_preparation: "En attente d'un livreur", assigne_recuperation_colis: "Livreur assigné", recuperation_colis: "En route vers le colis",
+      en_cours_livraison: "En route vers le client", colis_livre: "Livré"
+    };
+    const ANCIENNES_ETAPES = { en_attente_preparation: "assignee_livreur", en_attente_livreur: "assignee_livreur", assigne_recuperation_colis: "assignee_livreur", recuperation_colis: "en_route_recuperation", en_cours_livraison: "en_route_livraison", position_gps_direct: "en_route_livraison", colis_livre: "livre" };
+    const STATUTS = { en_attente_paiement: "En attente de paiement", en_attente: "En attente de paiement", paye: "Payée", en_livraison: "En livraison", livree: "Livrée", annulee: "Annulée" };
+    const totalCommande = c => Number(c.total ?? c.montant_total ?? 0);
+    const telClient = c => c.client_telephone || c.client_tel || "";
+
     function renderCommandesAdmin() {
       const box = document.getElementById("zone-commandes-admin");
-      const commandes = getSheetRows("commandes").slice().sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
+      const commandes = getSheetRows("commandes").slice().sort(parDate);
       if (!commandes.length) { box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucune commande enregistrée.</p>`; return; }
       box.innerHTML = commandes.map(cmd => {
-        const statut = cmd.statut || "en_attente";
-        const resume = Array.isArray(cmd.articles) ? cmd.articles.map(a => `${escapeHtml(a.titre)} ×${a.qty}`).join(", ") : "Commande Vandooz";
+        const statut = cmd.statut || "en_attente_paiement", items = cmd.items || cmd.articles;
+        const resume = Array.isArray(items) ? items.map(a => `${escapeHtml(a.titre)} ×${escapeHtml(a.qte ?? a.qty ?? 1)}`).join(", ") : "Commande Vandooz";
+        const vendeur = getSheetRows("utilisateurs").find(u => u._docId === cmd.vendeur_uids?.[0]), num = cmd._docId.slice(0, 8);
         return `
           <div class="entity-card">
-            <div class="entity-head"><div><strong>Commande #${escapeHtml(cmd._docId)}</strong> — <strong>${formatFCFA(cmd.montant_total)}</strong></div><span class="badge ${statut === "paye" || statut === "livree" ? "badge-ok" : "badge-warn"}">${escapeHtml(statut)}</span></div>
-            <div class="entity-meta">Articles : <strong>${resume}</strong><br/>Client : <strong>${escapeHtml(cmd.client_nom || cmd.client_email || "-")}</strong> (${escapeHtml(cmd.client_tel || "-")})<br/>Boutique(s) : ${escapeHtml(Array.isArray(cmd.boutiques) ? cmd.boutiques.join(", ") : "-")}<br/>Livreur : <strong>${escapeHtml(cmd.livreur_nom || "Non assigné")}</strong> • Étape : <code>${escapeHtml(cmd.etape_livraison || "en_attente_preparation")}</code></div>
+            <div class="entity-head"><div><strong>Commande #${escapeHtml(num)}</strong> — <strong>${formatFCFA(totalCommande(cmd))}</strong></div><span class="badge ${["paye", "livree"].includes(statut) ? "badge-ok" : statut === "annulee" ? "badge-danger" : "badge-warn"}">${escapeHtml(STATUTS[statut] || statut)}</span></div>
+            <div class="entity-meta">${dateFr(cmd.created_at)}<br/>Articles : <strong>${resume}</strong>${cmd.frais_livraison ? ` • Livraison : ${formatFCFA(cmd.frais_livraison)} (${escapeHtml(cmd.distance_km ?? "?")} km)` : ""}<br/>Client : <strong>${escapeHtml(cmd.client_nom || cmd.client_email || "-")}</strong> (${escapeHtml(telClient(cmd) || "-")})<br/>Boutique(s) : ${escapeHtml(Array.isArray(cmd.boutiques) ? cmd.boutiques.join(", ") : "-")}<br/>Trajet : ${escapeHtml(cmd.point_recuperation || "-")} → ${escapeHtml(cmd.lieu_livraison || "-")}<br/>Livreur : <strong>${escapeHtml(cmd.livreur_nom || "Non assigné")}</strong> • Étape : ${escapeHtml(ETAPES[cmd.etape_livraison] || cmd.etape_livraison || "En attente d'un livreur")}</div>
             <div class="btn-row">
-              <button class="btn btn-primary btn-sm" onclick="ouvrirModaleAttribution('${escapeHtml(cmd._docId)}')">🛵 Attribuer / Changer livreur</button>
-              <button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('commandes','${escapeHtml(cmd._docId)}',{statut:'paye'},'Commande marquée Payée')">💳 Confirmer Paiement</button>
-              <button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('commandes','${escapeHtml(cmd._docId)}',{statut:'livree',etape_livraison:'colis_livre'},'Commande marquée Livrée')">📦 Marquer Livrée</button>
-              <button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('commandes','${escapeHtml(cmd._docId)}')">🗑️</button>
+              ${boutonDooz(telClient(cmd), `Bonjour ${cmd.client_nom || ""}, ici Vandooz au sujet de votre commande #${num}.`, "Client")}
+              ${boutonDooz(vendeur?.telephone || items?.[0]?.telephone, `Bonjour, ici Vandooz au sujet de la commande #${num}.`, "Vendeur")}
+              <button class="btn btn-primary btn-sm" onclick="ouvrirModaleAttribution(${jsArg(cmd._docId)})">🛵 Livreur et étape</button>
+              ${statut !== "paye" ? `<button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('commandes',${jsArg(cmd._docId)},{statut:'paye'},'Commande marquée payée')">💳 Payée</button>` : ""}
+              ${statut !== "livree" ? `<button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('commandes',${jsArg(cmd._docId)},{statut:'livree',etape_livraison:'livre',statut_course:'livree',updated_at:new Date().toISOString()},'Commande marquée livrée')">📦 Livrée</button>` : ""}
+              <button class="btn btn-danger btn-sm" aria-label="Supprimer" onclick="supprimerEnregistrementSheet('commandes',${jsArg(cmd._docId)})">🗑️</button>
             </div>
           </div>`;
       }).join("");
@@ -1411,14 +1484,15 @@
       const cmd = getSheetRows("commandes").find(c => String(c._docId) === String(docId));
       if (!cmd) return;
       adminState.activeCommandeAttr = cmd;
-      document.getElementById("attr-cmd-info").textContent = `Commande ${cmd._docId} — Client : ${cmd.client_nom || cmd.client_email || "-"} (${formatFCFA(cmd.montant_total)})`;
+      document.getElementById("attr-cmd-info").textContent = `Commande ${cmd._docId} — Client : ${cmd.client_nom || cmd.client_email || "-"} (${formatFCFA(totalCommande(cmd))})`;
       const livreurs = getSheetRows("utilisateurs").filter(u => String(u.profil || "").toLowerCase() === "livreur");
       const sel = document.getElementById("attr-livreur-select");
       sel.innerHTML = livreurs.length
-        ? livreurs.map(l => `<option value="${escapeHtml(l._docId)}">${escapeHtml(l.nom || l.email)} (${escapeHtml(l.telephone || "-")}) ${aAbonnementActifAdmin(l) ? "• Abo Actif" : "• Sans Abo"}</option>`).join("")
+        ? livreurs.map(l => `<option value="${escapeHtml(l._docId)}">${escapeHtml(l.nom || l.email)} (${escapeHtml(l.telephone || "-")}) ${l.kyc_valide ? "• KYC validé" : "• KYC non validé"}${finPassAdmin(l) > Date.now() ? " • Pass actif" : ""}</option>`).join("")
         : `<option value="">Aucun livreur inscrit</option>`;
-      document.getElementById("attr-etape-livraison").value = cmd.etape_livraison || "assigne_recuperation_colis";
-      document.getElementById("attr-statut-commande").value = cmd.statut || "en_attente";
+      document.getElementById("attr-etape-livraison").value = ANCIENNES_ETAPES[cmd.etape_livraison] || cmd.etape_livraison || "assignee_livreur";
+      if (cmd.livreur_uid) sel.value = cmd.livreur_uid;
+      document.getElementById("attr-statut-commande").value = cmd.statut === "en_attente" ? "en_attente_paiement" : cmd.statut || "en_attente_paiement";
       document.getElementById("modal-attribuer-livreur").classList.remove("hidden");
     }
 
@@ -1427,58 +1501,108 @@
     async function confirmerAttributionLivreur() {
       if (!adminState.activeCommandeAttr) return;
       const livreurUid = document.getElementById("attr-livreur-select").value;
-      const liv = getSheetRows("utilisateurs").find(l => String(l._docId) === String(livreurUid)) || {};
-      await majEnregistrementSheet("commandes", adminState.activeCommandeAttr._docId, {
-        livreur_uid: livreurUid,
-        livreur_nom: liv.nom || liv.email || "Livreur Vandooz",
-        etape_livraison: document.getElementById("attr-etape-livraison").value,
-        statut: document.getElementById("attr-statut-commande").value
-      }, "🛵 Livreur attribué avec succès !");
-      fermerModaleAttribution();
+      const liv = getSheetRows("utilisateurs").find(l => String(l._docId) === String(livreurUid));
+      const etape = document.getElementById("attr-etape-livraison").value, statut = document.getElementById("attr-statut-commande").value;
+      if (!liv && statut !== "annulee") return showAdminToast("Choisissez un livreur.");
+      const livre = etape === "livre" || statut === "livree";
+      const ok = await majEnregistrementSheet("commandes", adminState.activeCommandeAttr._docId, {
+        ...(liv ? { livreur_uid: livreurUid, livreur_nom: liv.nom || liv.email || "Livreur Vandooz", livreur_telephone: liv.telephone || "" } : {}),
+        etape_livraison: livre ? "livre" : etape,
+        statut_course: statut === "annulee" ? "annulee" : livre ? "livree" : etape === "assignee_livreur" ? "assignee" : "en_cours",
+        statut: livre ? "livree" : statut,
+        updated_at: new Date().toISOString()
+      }, "🛵 Commande mise à jour");
+      if (ok) fermerModaleAttribution();
     }
+
+    const paiementEnAttente = p => !["paye", "valide", "rejete"].includes(p.statut);
+    const heuresPass = p => Number(p.duree_heures) || ({ pass_12h: 12, pass_24h: 24 })[p.type_offre] || 0;
 
     function renderPaiementsAdmin() {
       const box = document.getElementById("zone-paiements-admin");
-      const paiements = getSheetRows("paiements").slice().sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
+      const paiements = getSheetRows("paiements").slice().sort((a, b) => paiementEnAttente(b) - paiementEnAttente(a) || parDate(a, b));
       if (!paiements.length) { box.innerHTML = `<p style="color:var(--muted);font-size:.82rem;">Aucune demande de paiement Wave enregistrée.</p>`; return; }
       box.innerHTML = paiements.map(p => {
-        const statut = p.statut || "en_attente_validation_admin", valide = statut === "paye" || statut === "valide";
+        const attente = paiementEnAttente(p), h = heuresPass(p), tel = getSheetRows("utilisateurs").find(u => u._docId === p.user_uid)?.telephone;
+        const duree = h ? `${h} heures` : p.type_offre === "badge_certifie" ? "Badge certifié" : `${escapeHtml(p.duree_jours || 30)} jours`;
         return `
           <div class="entity-card">
-            <div class="entity-head"><div><strong>${escapeHtml(p.libelle_offre || p.type_offre || "Paiement Wave")}</strong> — <strong>${formatFCFA(p.montant)}</strong></div><span class="badge ${valide ? "badge-ok" : "badge-warn"}">${escapeHtml(statut)}</span></div>
-            <div class="entity-meta">Utilisateur : <strong>${escapeHtml(p.user_nom || p.user_email || p.user_uid || "-")}</strong> (UID : <code>${escapeHtml(p.user_uid || "-")}</code>)<br/>Durée : ${escapeHtml(p.duree_jours || 30)} jours • Date : ${escapeHtml(p.created_at || "-")}</div>
+            <div class="entity-head"><div><strong>${escapeHtml(p.libelle_offre || p.type_offre || "Paiement Wave")}</strong> — <strong>${formatFCFA(p.montant)}</strong></div><span class="badge ${attente ? "badge-warn" : p.statut === "rejete" ? "badge-danger" : "badge-ok"}">${attente ? "À vérifier" : p.statut === "rejete" ? "Rejeté" : "Validé"}</span></div>
+            <div class="entity-meta">Utilisateur : <strong>${escapeHtml(p.user_nom || p.user_email || p.user_uid || "-")}</strong> (UID : <code>${escapeHtml(p.user_uid || "-")}</code>)<br/>Offre : ${duree} • Demandé le ${dateFr(p.created_at)}</div>
             <div class="btn-row">
-              ${!valide ? `<button class="btn btn-success btn-sm" onclick="validerPaiementEtActiverUtilisateur('${escapeHtml(p._docId)}')">✅ Valider Paiement &amp; Activer Compte</button>` : ""}
-              <button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('paiements','${escapeHtml(p._docId)}',{statut:'rejete'},'Paiement rejeté')">⛔ Rejeter</button>
-              <button class="btn btn-outline btn-sm" onclick="supprimerEnregistrementSheet('paiements','${escapeHtml(p._docId)}')">🗑️</button>
+              ${boutonDooz(tel, `Bonjour ${p.user_nom || ""}, ici Vandooz au sujet de votre paiement « ${p.libelle_offre || ""} ».`)}
+              ${attente ? `<button class="btn btn-success btn-sm" onclick="validerPaiementEtActiverUtilisateur(${jsArg(p._docId)})">✅ Argent reçu, activer</button>
+              <button class="btn btn-danger btn-sm" onclick="rejeterPaiement(${jsArg(p._docId)})">⛔ Rejeter</button>` : ""}
+              <button class="btn btn-outline btn-sm" aria-label="Supprimer" onclick="supprimerEnregistrementSheet('paiements',${jsArg(p._docId)})">🗑️</button>
             </div>
           </div>`;
       }).join("");
     }
 
+    /* Le site enregistre la campagne et son paiement au même moment, sans lien entre eux */
+    function campagneDuPaiement(p) {
+      return getSheetRows("campagnes_ads").find(c => c.vendeur_uid === p.user_uid && Number(c.budget_total) === Number(p.montant)
+        && Math.abs(ms(c.created_at) - ms(p.created_at)) < 60000);
+    }
+    async function changerCampagne(id, statut) {
+      const c = getSheetRows("campagnes_ads").find(x => x._docId === id);
+      if (!c) return false;
+      const maj = { statut };
+      if (statut === "active") Object.assign(maj, { debut_at: new Date().toISOString(), fin_at: new Date(Date.now() + Number(c.jours || 1) * 86400000).toISOString() });
+      return majEnregistrementSheet("campagnes_ads", id, maj, statut === "active" ? "📣 Campagne activée" : "Campagne mise à jour");
+    }
+    function renderCampagnesAdmin() {
+      const box = document.getElementById("zone-campagnes-admin"), list = getSheetRows("campagnes_ads").slice().sort(parDate);
+      box.innerHTML = list.length ? list.map(c => {
+        const finie = c.fin_at && ms(c.fin_at) < Date.now(), active = c.statut === "active" && !finie;
+        return `
+          <div class="entity-card">
+            <div class="entity-head"><strong>${escapeHtml(c.boutique || c.vendeur_uid || "-")} — ${formatFCFA(c.budget_total)}</strong><span class="badge ${active ? "badge-ok" : "badge-warn"}">${active ? "Active jusqu'au " + dateFr(c.fin_at) : finie ? "Terminée" : c.statut === "rejetee" ? "Rejetée" : c.statut === "arretee" ? "Arrêtée" : "En attente"}</span></div>
+            <div class="entity-meta">${c.cible === "article_unique" ? "Un seul article" : "Boutique complète"} • ${escapeHtml(c.nb_articles || 1)} article(s) • ${escapeHtml(c.jours || 1)} jour(s) à ${formatFCFA(c.tarif_jour)}</div>
+            <div class="btn-row">${active ? `<button class="btn btn-outline btn-sm" onclick="changerCampagne(${jsArg(c._docId)},'arretee')">Arrêter</button>` : `<button class="btn btn-success btn-sm" onclick="changerCampagne(${jsArg(c._docId)},'active')">Activer</button>`}</div>
+          </div>`;
+      }).join("") : `<p style="color:var(--muted);font-size:.82rem;">Aucune campagne.</p>`;
+    }
+
+    /* L'offre est activée d'abord : si elle échoue, le paiement reste « à vérifier » */
     async function validerPaiementEtActiverUtilisateur(paiementDocId) {
       const p = getSheetRows("paiements").find(x => String(x._docId) === String(paiementDocId));
-      if (!p) return;
-      await majEnregistrementSheet("paiements", paiementDocId, { statut: "paye", validated_at: new Date().toISOString() }, "✅ Paiement Wave validé !");
-      if (p.user_uid) {
-        if (p.type_offre === "badge_certifie") await majEnregistrementSheet("utilisateurs", p.user_uid, { certifie: true, badge_certifie: true, verifie: true }, "✔ Badge certifié activé pour l'utilisateur !");
-        else if (p.type_offre !== "vandooz_ads") await adminActiverAbonnement(p.user_uid, true, Number(p.duree_jours || 30));
-      }
+      if (!p || !paiementEnAttente(p) || adminState.paiementEnCours) return;
+      if (!confirm(`Avez-vous bien reçu ${formatFCFA(p.montant)} de ${p.user_nom || p.user_email || "cet utilisateur"} sur Wave ?`)) return;
+      adminState.paiementEnCours = true;
+      try {
+        let ok = true;
+        if (p.type_offre === "vandooz_ads") {
+          const c = campagneDuPaiement(p);
+          if (c) ok = await changerCampagne(c._docId, "active");
+        } else if (!p.user_uid) return showAdminToast("Paiement sans compte : activation impossible.");
+        else if (heuresPass(p)) ok = await activerPass(p.user_uid, heuresPass(p));
+        else if (p.type_offre === "badge_certifie") ok = await certifierCompte(p.user_uid, true);
+        else ok = await adminActiverAbonnement(p.user_uid, true, Number(p.duree_jours || 30));
+        if (ok) await majEnregistrementSheet("paiements", paiementDocId, { statut: "paye", validated_at: new Date().toISOString() }, "✅ Paiement validé et offre activée");
+      } finally { adminState.paiementEnCours = false; }
+    }
+    async function rejeterPaiement(id) {
+      const p = getSheetRows("paiements").find(x => x._docId === id);
+      if (!p || !confirm("Rejeter ce paiement ?")) return;
+      const c = p.type_offre === "vandooz_ads" && campagneDuPaiement(p);
+      if (c) await changerCampagne(c._docId, "rejetee");
+      await majEnregistrementSheet("paiements", id, { statut: "rejete" }, "Paiement rejeté");
     }
 
     function renderCommissionsAdmin() {
       const box = document.getElementById("zone-commissions-admin");
-      const list = getSheetRows("commissions_apporteurs");
+      const list = ["commissions", "commissions_apporteurs"].flatMap(col => getSheetRows(col).map(c => ({ ...c, _col: col }))).sort(parDate);
       if (!list.length) { box.innerHTML = `<p style="color:var(--muted);font-size:.82rem;">Aucune commission apporteur enregistrée.</p>`; return; }
       box.innerHTML = list.map(c => {
-        const validee = c.statut === "validee";
+        const payee = c.statut === "paye", u = getSheetRows("utilisateurs").find(x => x._docId === c.apporteur_uid);
         return `
           <div class="entity-card">
-            <div class="entity-head"><strong>Commission 0,50% : ${formatFCFA(c.montant_commission)}</strong><span class="badge ${validee ? "badge-ok" : "badge-warn"}">${escapeHtml(c.statut || "en_attente_validation")}</span></div>
-            <div class="entity-meta">Apporteur UID : <code>${escapeHtml(c.apporteur_uid || "-")}</code> • Produit : <code>${escapeHtml(c.article_id || "-")}</code> • Commande : ${formatFCFA(c.montant_commande)}</div>
+            <div class="entity-head"><strong>${formatFCFA(c.montant_commission)}</strong><span class="badge ${payee ? "badge-ok" : "badge-warn"}">${payee ? "Payée" : "À payer"}</span></div>
+            <div class="entity-meta">Apporteur : <strong>${escapeHtml(u?.nom || c.apporteur_uid || "-")}</strong> • Produit : ${escapeHtml(c.article_titre || c.article_id || "-")} • Vente : ${formatFCFA(c.montant_vente ?? c.montant_commande)}</div>
             <div class="btn-row">
-              ${!validee ? `<button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('commissions_apporteurs','${escapeHtml(c._docId)}',{statut:'validee',validated_at:new Date().toISOString()},'✅ Commission validée')">✅ Valider la commission</button>` : ""}
-              <button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('commissions_apporteurs','${escapeHtml(c._docId)}')">🗑️</button>
+              ${!payee ? `<button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('${c._col}',${jsArg(c._docId)},{statut:'paye',validated_at:new Date().toISOString()},'✅ Commission marquée payée')">✅ Marquer payée</button>` : ""}
+              <button class="btn btn-danger btn-sm" aria-label="Supprimer" onclick="supprimerEnregistrementSheet('${c._col}',${jsArg(c._docId)})">🗑️</button>
             </div>
           </div>`;
       }).join("");
@@ -1486,13 +1610,13 @@
 
     function renderLiensPaiementAdmin() {
       const box = document.getElementById("zone-liens-paiement-admin");
-      const usersAvecLien = getSheetRows("utilisateurs").filter(u => u.lien_wave);
-      if (!usersAvecLien.length) { box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucune boutique n'a encore renseigné son lien Wave dans son profil.</p>`; return; }
-      box.innerHTML = usersAvecLien.map(u => `
+      const users = getSheetRows("utilisateurs").map(u => ({ ...u, wave: lienSur(u.lien_paiement_wave || u.lien_wave) })).filter(u => u.wave);
+      if (!users.length) { box.innerHTML = `<p style="color:var(--muted);font-size:.84rem;">Aucune boutique n'a encore renseigné son lien Wave dans son profil.</p>`; return; }
+      box.innerHTML = users.map(u => `
         <div class="entity-card">
           <div class="entity-head"><strong>🏪 ${escapeHtml(u.nom || u.email)}</strong><span class="badge badge-info">Tél : ${escapeHtml(u.telephone || "-")}</span></div>
-          <div class="entity-meta">Lien Wave : <a href="${escapeHtml(u.lien_wave)}" target="_blank" rel="noopener"><strong>${escapeHtml(u.lien_wave)}</strong></a></div>
-          <div class="btn-row"><button class="btn btn-outline btn-sm" onclick="ouvrirEditeurLigne('utilisateurs','${escapeHtml(u._docId)}')">✏️ Modifier le lien</button></div>
+          <div class="entity-meta">Lien Wave : <a href="${escapeHtml(u.wave)}" target="_blank" rel="noopener"><strong>${escapeHtml(u.wave)}</strong></a></div>
+          <div class="btn-row"><button class="btn btn-outline btn-sm" onclick="ouvrirEditeurLigne('utilisateurs',${jsArg(u._docId)})">✏️ Modifier le lien</button></div>
         </div>`).join("");
     }
 
@@ -1537,18 +1661,43 @@
       box.innerHTML = groupes.map((g, idx) => {
         const domId = `acc-page-${idx}`, isOpen = adminState.openGroups.has(g.cle);
         const entriesHtml = g.itemsChrono.map(m => `<div class="msg-entry"><div class="msg-entry-meta"><strong>${escapeHtml(m.expediteur_nom || "Utilisateur")}</strong><span>${escapeHtml(m.date_creation || "")}</span></div><div class="msg-entry-text">${escapeHtml(m.texte || "")}</div></div>`).join("");
-        return `<div class="msg-accordion ${isOpen ? "open" : ""}" id="${domId}" data-group-key="${escapeHtml(g.cle)}"><button type="button" class="msg-accordion-btn" onclick="basculerAccordeonAdmin('${domId}', '${escapeHtml(g.cle)}')"><span class="msg-accordion-left"><span class="msg-arrow">▸</span><span class="msg-accordion-title">${escapeHtml(g.expediteurNom)}</span><span class="msg-accordion-preview">— ${escapeHtml(g.apercu)}</span></span><span class="badge badge-info">${g.items.length} msg</span></button><div class="msg-accordion-body">${entriesHtml}<button type="button" class="btn btn-primary btn-sm" onclick="ouvrirFenetreReponseParCle('${escapeHtml(g.cle)}')">↩ Répondre</button></div></div>`;
+        return `<div class="msg-accordion ${isOpen ? "open" : ""}" id="${domId}" data-group-key="${escapeHtml(g.cle)}"><button type="button" class="msg-accordion-btn" onclick="basculerAccordeonAdmin('${domId}', ${jsArg(g.cle)})"><span class="msg-accordion-left"><span class="msg-arrow">▸</span><span class="msg-accordion-title">${escapeHtml(g.expediteurNom)}</span><span class="msg-accordion-preview">— ${escapeHtml(g.apercu)}</span></span><span class="badge badge-info">${g.items.length} msg</span></button><div class="msg-accordion-body">${entriesHtml}<button type="button" class="btn btn-primary btn-sm" onclick="ouvrirFenetreReponseParCle(${jsArg(g.cle)})">↩ Répondre</button></div></div>`;
       }).join("");
     }
 
-    function renderModaleMessagesAdmin() {
-      const box = document.getElementById("admin-modal-messages-liste");
-      if (!box) return;
-      const groupes = grouperMessagesAdmin(adminState.messages);
-      box.innerHTML = groupes.length
-        ? groupes.map(g => `<div class="entity-card"><div class="entity-head"><strong>${escapeHtml(g.expediteurNom)}</strong><span class="badge badge-info">${g.items.length} msg</span></div><div class="entity-meta">${escapeHtml(g.apercu)}</div><div class="btn-row"><button type="button" class="btn btn-primary btn-sm" onclick="fermerModaleAdminMsg(); ouvrirFenetreReponseParCle('${escapeHtml(g.cle)}')">↩ Répondre</button></div></div>`).join("")
-        : `<p style="color:var(--muted);font-size:.84rem;">Aucun message reçu.</p>`;
+    /* ---------- ALERTES : paiements, commandes, dossiers livreurs, inscriptions, messages ---------- */
+    function calculerAlertes() {
+      const liste = [
+        ...getSheetRows("paiements").filter(paiementEnAttente).map(p => ({ at: ms(p.created_at), onglet: "tab-finances", icone: "💳", titre: `Paiement à vérifier : ${formatFCFA(p.montant)}`, texte: `${p.user_nom || p.user_email || ""} • ${p.libelle_offre || p.type_offre || ""}` })),
+        ...getSheetRows("commandes").map(c => ({ at: ms(c.created_at), onglet: "tab-attributions", icone: "📦", titre: `Commande : ${formatFCFA(totalCommande(c))}`, texte: `${c.client_nom || "Visiteur"} • ${(c.boutiques || []).join(", ")}` })),
+        ...getSheetRows("utilisateurs").map(u => ({ at: ms(u.created_at), onglet: "tab-validations", icone: u.profil === "livreur" ? "🛵" : "🏪", titre: u.profil === "livreur" && !u.kyc_valide ? "Dossier livreur à valider" : "Nouvelle inscription", texte: `${u.nom || u.email || ""} • ${u.profil || ""}` })),
+        ...adminState.messages.filter(m => m.expediteur_role !== "admin_vandooz").map(m => ({ at: ms(m.date_creation), onglet: "tab-messages", icone: "💬", titre: m.expediteur_nom || "Utilisateur", texte: m.texte || "" }))
+      ].filter(a => a.at).sort((a, b) => b.at - a.at);
+      const ids = new Set(adminState.alertes.map(a => a.at + a.titre + a.texte)), premier = !adminState.alertesPretes;
+      const vu = lireVu(), neuves = liste.filter(a => a.at > vu);
+      const arrivees = premier ? [] : neuves.filter(a => !ids.has(a.at + a.titre + a.texte) && a.at > adminState.ouvertA);
+      adminState.alertes = liste; adminState.alertesPretes = true;
+      adminState.unreadCount = neuves.length;
+      mettreAJourBadgeClocheAdmin();
+      if (arrivees.length) {
+        sonnerClocheAdmin(false);
+        showAdminToast(`${arrivees[0].icone} ${arrivees[0].titre}`);
+        notifierSystemeAdmin(arrivees[0].titre, arrivees[0].texte);
+      }
     }
+    /* Première utilisation : on part des dernières 24 heures */
+    function lireVu() { try { return Number(localStorage.getItem("vandooz_admin_vu")) || Date.now() - 86400000; } catch (_) { return Date.now() - 86400000; } }
+
+    function renderModaleMessagesAdmin(vu = lireVu()) {
+      const box = document.getElementById("admin-modal-messages-liste");
+      box.innerHTML = adminState.alertes.slice(0, 30).map(a => `
+        <div class="entity-card" ${a.at > vu ? 'style="border-color:var(--primary);background:var(--primary-soft)"' : ""}>
+          <div class="entity-head"><strong>${a.icone} ${escapeHtml(a.titre)}</strong><span style="font-size:.72rem;color:var(--muted);">${dateFr(a.at)}</span></div>
+          <div class="entity-meta">${escapeHtml(a.texte)}</div>
+          <div class="btn-row"><button type="button" class="btn btn-outline btn-sm" onclick="fermerModaleAdminMsg();ouvrirOnglet('${a.onglet}')">Ouvrir</button></div>
+        </div>`).join("") || `<p style="color:var(--muted);font-size:.84rem;">Aucune alerte.</p>`;
+    }
+    function ouvrirOnglet(id) { document.querySelector(`#admin-nav-tabs [data-tab="${id}"]`)?.click(); scrollTo({ top: 0 }); }
 
     function ouvrirFenetreReponseParCle(cleGroupe) {
       const msg = adminState.messages.find(m => String(m.thread_key || m.expediteur_nom || "").trim() === String(cleGroupe).trim());
@@ -1606,8 +1755,8 @@
                 </div>
                 <div class="entity-meta">Dernier message : ${escapeHtml(dernier)}</div>
                 <div class="btn-row">
-                  <button class="btn btn-primary btn-sm" onclick="ouvrirChatDirectAdmin('${escapeHtml(c._docId)}','${escapeHtml(titre)}','${escapeHtml(c._col)}')">💬 Ouvrir &amp; Répondre</button>
-                  <button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('${escapeHtml(c._col)}','${escapeHtml(c._docId)}')">🗑️ Supprimer</button>
+                  <button class="btn btn-primary btn-sm" onclick="ouvrirChatDirectAdmin(${jsArg(c._docId)},${jsArg(titre)},${jsArg(c._col)})">💬 Ouvrir &amp; Répondre</button>
+                  <button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet(${jsArg(c._col)},${jsArg(c._docId)})">🗑️ Supprimer</button>
                 </div>
               </div>`;
           }).join("")
@@ -1616,7 +1765,7 @@
       const boxAppels = document.getElementById("zone-appels-admin");
       const appels = getSheetRows("calls");
       boxAppels.innerHTML = appels.length
-        ? appels.map(a => `<div class="entity-card"><div class="entity-head"><strong>Appel ${escapeHtml(a.caller_uid || "-")} → ${escapeHtml(a.callee_uid || "-")}</strong><span class="badge badge-info">${escapeHtml(a.statut || a.status || "-")}</span></div><div class="btn-row"><button class="btn btn-outline btn-sm" onclick="majEnregistrementSheet('calls','${escapeHtml(a._docId)}',{statut:'termine'},'Appel clôturé')">Clôturer</button><button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('calls','${escapeHtml(a._docId)}')">🗑️</button></div></div>`).join("")
+        ? appels.map(a => `<div class="entity-card"><div class="entity-head"><strong>Appel ${escapeHtml(a.caller_uid || "-")} → ${escapeHtml(a.callee_uid || "-")}</strong><span class="badge badge-info">${escapeHtml(a.statut || a.status || "-")}</span></div><div class="btn-row"><button class="btn btn-outline btn-sm" onclick="majEnregistrementSheet('calls',${jsArg(a._docId)},{statut:'termine'},'Appel clôturé')">Clôturer</button><button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('calls',${jsArg(a._docId)})">🗑️</button></div></div>`).join("")
         : `<p style="color:var(--muted);font-size:.82rem;">Aucun appel enregistré dans <code>calls</code>.</p>`;
     }
 
@@ -1750,9 +1899,9 @@
     }
 
     function renderContenuEtPersonnelAdmin() {
-      document.getElementById("zone-annonces-liste").innerHTML = getSheetRows("annonces").map(a => `<div class="entity-card"><div class="entity-head"><strong>${escapeHtml(a.texte || "(Image seule)")}</strong><span class="badge badge-ok">Publiée</span></div><div class="btn-row"><button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('annonces','${escapeHtml(a._docId)}')">🗑️ Supprimer</button></div></div>`).join("");
-      document.getElementById("zone-reglement-liste").innerHTML = getSheetRows("reglement").map(r => `<div class="entity-card"><div class="entity-head"><strong>#${escapeHtml(r.ordre || 1)} — ${escapeHtml(r.titre)}</strong></div><div class="entity-meta">${escapeHtml(r.contenu)}</div><div class="btn-row"><button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('reglement','${escapeHtml(r._docId)}')">🗑️ Supprimer</button></div></div>`).join("");
-      document.getElementById("zone-personnel-liste").innerHTML = getSheetRows("personnel_vandooz").map(p => `<div class="entity-card"><div class="entity-head"><strong>${escapeHtml(p.nom_complet)} (${escapeHtml(p.titre_role)})</strong><span class="badge ${estVrai(p.actif) ? "badge-ok" : "badge-danger"}">${estVrai(p.actif) ? "Actif" : "Bloqué"}</span></div><div class="entity-meta">Tél : <strong>${escapeHtml(p.telephone || "-")}</strong> • E-mail : ${escapeHtml(p.email || "-")} • Agence : ${escapeHtml(p.agence || "-")}</div><div class="btn-row"><button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('personnel_vandooz','${escapeHtml(p._docId)}',{actif:false},'Accès agent bloqué')">⛔ Bloquer accès</button><button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('personnel_vandooz','${escapeHtml(p._docId)}',{actif:true},'Accès agent activé')">🔓 Réactiver</button></div></div>`).join("");
+      document.getElementById("zone-annonces-liste").innerHTML = getSheetRows("annonces").map(a => `<div class="entity-card"><div class="entity-head"><strong>${escapeHtml(a.texte || "(Image seule)")}</strong><span class="badge badge-ok">Publiée</span></div><div class="btn-row"><button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('annonces',${jsArg(a._docId)})">🗑️ Supprimer</button></div></div>`).join("");
+      document.getElementById("zone-reglement-liste").innerHTML = getSheetRows("reglement").map(r => `<div class="entity-card"><div class="entity-head"><strong>#${escapeHtml(r.ordre || 1)} — ${escapeHtml(r.titre)}</strong></div><div class="entity-meta">${escapeHtml(r.contenu)}</div><div class="btn-row"><button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('reglement',${jsArg(r._docId)})">🗑️ Supprimer</button></div></div>`).join("");
+      document.getElementById("zone-personnel-liste").innerHTML = getSheetRows("personnel_vandooz").map(p => `<div class="entity-card"><div class="entity-head"><strong>${escapeHtml(p.nom_complet)} (${escapeHtml(p.titre_role)})</strong><span class="badge ${estVrai(p.actif) ? "badge-ok" : "badge-danger"}">${estVrai(p.actif) ? "Actif" : "Bloqué"}</span></div><div class="entity-meta">Tél : <strong>${escapeHtml(p.telephone || "-")}</strong> • E-mail : ${escapeHtml(p.email || "-")} • Agence : ${escapeHtml(p.agence || "-")}</div><div class="btn-row"><button class="btn btn-danger btn-sm" onclick="majEnregistrementSheet('personnel_vandooz',${jsArg(p._docId)},{actif:false},'Accès agent bloqué')">⛔ Bloquer accès</button><button class="btn btn-success btn-sm" onclick="majEnregistrementSheet('personnel_vandooz',${jsArg(p._docId)},{actif:true},'Accès agent activé')">🔓 Réactiver</button></div></div>`).join("");
     }
 
     function initSelectGoogleSheets() {
@@ -1779,11 +1928,13 @@
         ? rows.map(r => {
             const docId = String(r._docId ?? "");
             const cells = headers.map(h => {
-              const v = typeof r[h] === "object" && r[h] !== null ? JSON.stringify(r[h]) : String(r[h] ?? "");
-              if (v.startsWith("data:image")) return `<td><button class="btn btn-outline btn-sm" onclick="apercevoirImage('${escapeHtml(v)}')">🖼️ Voir image</button></td>`;
+              if (CHAMPS_MASQUES.test(h)) return `<td>${r[h] ? "••••••" : ""}</td>`;
+              const v = r[h]?.toDate ? dateFr(r[h]) : typeof r[h] === "object" && r[h] !== null ? JSON.stringify(r[h]).slice(0, 300) : String(r[h] ?? "");
+              if (v.startsWith("data:image")) return `<td><button class="btn btn-outline btn-sm" onclick="apercevoirImage(${jsArg(v)})">🖼️ Voir image</button></td>`;
               return `<td title="${escapeHtml(v)}">${escapeHtml(v)}</td>`;
             }).join("");
-            return `<tr><td style="white-space:nowrap;"><button class="btn btn-primary btn-sm" onclick="ouvrirEditeurLigne('${escapeHtml(colName)}','${escapeHtml(docId)}')">✏️</button><button class="btn btn-danger btn-sm" onclick="supprimerEnregistrementSheet('${escapeHtml(colName)}','${escapeHtml(docId)}')">🗑️</button></td>${cells}</tr>`;
+            const actions = LECTURE_SEULE.has(colName) ? "Lecture seule" : `<button class="btn btn-primary btn-sm" aria-label="Modifier" onclick="ouvrirEditeurLigne(${jsArg(colName)},${jsArg(docId)})">✏️</button><button class="btn btn-danger btn-sm" aria-label="Supprimer" onclick="supprimerEnregistrementSheet(${jsArg(colName)},${jsArg(docId)})">🗑️</button>`;
+            return `<tr><td style="white-space:nowrap;">${actions}</td>${cells}</tr>`;
           }).join("")
         : `<tr><td colspan="${headers.length + 1}" style="color:var(--muted);">Aucun document correspondant.</td></tr>`;
     }
@@ -1791,12 +1942,15 @@
     function ouvrirEditeurLigne(colName, docId) {
       const colObj = adminState.sheets[colName]; if (!colObj) return;
       const row = (colObj.rows || []).find(r => String(r._docId) === String(docId)); if (!row) return;
-      const editableHeaders = colObj.headers.filter(h => h !== "_docId");
+      if (LECTURE_SEULE.has(colName)) return;
+      const editableHeaders = colObj.headers.filter(h => h !== "_docId" && !CHAMPS_MASQUES.test(h));
       adminState.editorContext = { mode: "edit", colName, docId, headers: editableHeaders };
       document.getElementById("sheet-editor-title").textContent = `Modifier ${colName} (${docId})`;
       document.getElementById("sheet-editor-fields").innerHTML = editableHeaders.map(h => {
-        const val = typeof row[h] === "object" && row[h] !== null ? JSON.stringify(row[h]) : String(row[h] ?? "");
-        return `<div class="form-group"><label>${escapeHtml(h)}</label><input type="text" data-col="${escapeHtml(h)}" value="${escapeHtml(val)}" /></div>`;
+        /* images, listes et objets : affichés mais pas modifiables ici, pour ne pas les abîmer */
+        const v = row[h], fige = (v && typeof v === "object") || String(v ?? "").startsWith("data:");
+        const val = fige ? (typeof v === "string" ? "Image jointe" : Array.isArray(v) ? `Liste (${v.length})` : "Données groupées") : String(v ?? "");
+        return `<div class="form-group"><label>${escapeHtml(h)}</label><input type="text" ${fige ? "disabled" : `data-col="${escapeHtml(h)}"`} value="${escapeHtml(val)}" /></div>`;
       }).join("");
       document.getElementById("modal-sheet-editor").classList.remove("hidden");
     }
@@ -1804,6 +1958,7 @@
     function ouvrirAjoutLigneSheet() {
       const colName = document.getElementById("select-google-sheet").value;
       const colObj = adminState.sheets[colName];
+      if (LECTURE_SEULE.has(colName)) return showAdminToast("Cette collection est en lecture seule.");
       const headers = (colObj && colObj.headers.length > 1) ? colObj.headers.filter(h => h !== "_docId") : ["nom", "statut", "description"];
       adminState.editorContext = { mode: "add", colName, headers };
       document.getElementById("sheet-editor-title").textContent = `Ajouter un document dans ${colName}`;
@@ -1815,11 +1970,15 @@
 
     async function sauvegarderEditionSheet() {
       const ctx = adminState.editorContext; if (!ctx || !db) return;
-      const payloadData = {};
+      const payloadData = {}, rows = getSheetRows(ctx.colName), row = rows.find(r => r._docId === ctx.docId) || {};
       document.querySelectorAll("#sheet-editor-fields input[data-col]").forEach(inp => {
-        let val = inp.value; if (val === "true") val = true; else if (val === "false") val = false;
-        payloadData[inp.dataset.col] = val;
+        const col = inp.dataset.col, txt = inp.value;
+        /* n'envoyer que ce qui a changé, et garder le type d'origine (un prix reste un nombre) */
+        if (ctx.mode === "edit" ? txt === String(row[col] ?? "") : txt === "") return;
+        const type = typeof (row[col] ?? rows.find(r => r[col] !== undefined && r[col] !== null)?.[col]);
+        payloadData[col] = type === "number" && txt.trim() !== "" && Number.isFinite(Number(txt)) ? Number(txt) : txt === "true" ? true : txt === "false" ? false : txt;
       });
+      if (!Object.keys(payloadData).length) return fermerModaleSheetEditor();
       try {
         if (ctx.mode === "edit") { await db.collection(ctx.colName).doc(ctx.docId).set(payloadData, { merge: true }); showAdminToast("✅ Document mis à jour dans Firestore !"); }
         else { await db.collection(ctx.colName).add(payloadData); showAdminToast("✅ Nouveau document ajouté dans Firestore !"); }
@@ -1858,11 +2017,31 @@
       }
     }
 
-    function ouvrirModaleAdminMsg() { adminState.unreadCount = 0; mettreAJourBadgeClocheAdmin(); renderModaleMessagesAdmin(); document.getElementById("modal-admin-messages").classList.remove("hidden"); }
+    function ouvrirModaleAdminMsg() {
+      const vu = lireVu();
+      renderModaleMessagesAdmin(vu);
+      try { localStorage.setItem("vandooz_admin_vu", String(Math.max(Date.now(), ...adminState.alertes.map(a => a.at)))); } catch (_) {}
+      adminState.unreadCount = 0; mettreAJourBadgeClocheAdmin();
+      document.getElementById("modal-admin-messages").classList.remove("hidden");
+    }
     function fermerModaleAdminMsg() { document.getElementById("modal-admin-messages").classList.add("hidden"); }
 
     function escapeHtml(s) {
-      return String(s ?? "").replace(/\\/g, "\\\\").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    /* Valeur placée dans un onclick : un nom contenant une apostrophe ou du code ne peut pas s'exécuter */
+    function jsArg(v) { return escapeHtml(JSON.stringify(String(v ?? ""))); }
+    function ms(v) { return v?.toMillis ? v.toMillis() : v ? new Date(v).getTime() || 0 : 0; }
+    function dateFr(v) { const t = typeof v === "number" ? v : ms(v); return t ? new Date(t).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "-"; }
+    function parDate(a, b) { return ms(b.created_at) - ms(a.created_at); }
+    function lienSur(url) { return /^https?:\/\//i.test(String(url || "").trim()) ? String(url).trim() : ""; }
+    function finPassAdmin(u) { return ms(u?.pass_expire_at); }
+    /* La messagerie passe maintenant par Dooz */
+    function boutonDooz(tel, msg, qui = "") {
+      let n = String(tel || "").replace(/\D/g, "").replace(/^00/, "");
+      if (!n) return "";
+      if (!String(tel).trim().startsWith("+") && !(n.startsWith("225") && n.length >= 11)) n = "225" + n;
+      return `<a class="btn btn-sm" style="background:#0f7a58;color:#fff" target="_blank" rel="noopener" href="https://www.vdooz.site/?n=${n}&amp;msg=${encodeURIComponent(msg)}">Dooz le${qui ? " : " + qui : ""}</a>`;
     }
 
     function showAdminToast(msg) {
